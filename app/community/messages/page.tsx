@@ -6,6 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import {
   MessageCircle, ArrowLeft, ChevronRight, Loader2,
 } from 'lucide-react';
+import OnlineNow from '@/components/OnlineNow';
 import { getSupabase, getAuthHeaders } from '@/lib/supabase';
 import type { ConversationView, MessageRow, MemberProfile } from '@/components/messages/types';
 import ConversationList from '@/components/messages/ConversationList';
@@ -44,9 +45,11 @@ function MessagesPage() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   /* ── Group creation ─────────────────────────────────────── */
+  const [startError, setStartError] = useState<string | null>(null);
   const [showGroupModal, setShowGroupModal] = useState(false);
 
   const selectConversation = useCallback((id: string | null) => {
+    setStartError(null);
     setActiveId(id);
     router.replace(id ? `/community/messages?c=${encodeURIComponent(id)}` : '/community/messages');
   }, [router]);
@@ -89,9 +92,13 @@ function MessagesPage() {
       const sb = getSupabase();
       const { data: target } = await sb
         .from('profiles').select('id').eq('username', to.replace(/^@/, '').toLowerCase()).maybeSingle();
-      if (!target) return;
+      if (!target) { setStartError('That member could not be found.'); return; }
       const { data: convId, error } = await sb.rpc('get_or_create_dm', { p_other_user_id: target.id });
-      if (error) { console.warn('[messages] rpc', error); return; }
+      if (error) {
+        setStartError(/does not accept/.test(error.message) ? 'This member isn’t accepting messages from you.' : 'The chat could not be opened. Please try again.');
+        return;
+      }
+      setStartError(null);
       selectConversation(convId as string);
       await loadConversations();
     })();
@@ -258,7 +265,7 @@ function MessagesPage() {
           <MessageCircle className="w-10 h-10 text-teal-800 mx-auto mb-3" />
           <h1 className="text-[#15313f] font-serif tracking-tight text-lg mb-2">Sign in to message</h1>
           <p className="text-slate-600 text-sm mb-5">Direct messages are for signed-in anglers.</p>
-          <Link href="/login?next=/community/messages" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold">
+          <Link href={`/login?next=${encodeURIComponent(`/community/messages${searchParams.get('to') ? `?to=${searchParams.get('to')}` : ''}`)}`} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold">
             Sign in
           </Link>
         </div>
@@ -282,9 +289,10 @@ function MessagesPage() {
         </div>
       </div>
 
+      {startError && <p role="alert" className="mx-auto mt-4 w-full max-w-5xl px-4"><span className="block rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{startError}</span></p>}
       <div className="flex flex-1 max-w-5xl mx-auto w-full px-4 py-6 gap-5">
         {/* Conversation list */}
-        <div className={`${activeId ? 'hidden sm:flex' : 'flex'} flex-col`}>
+        <div className={`${activeId ? 'hidden sm:flex' : 'flex'} w-full flex-col sm:w-auto`}>
           <ConversationList
             conversations={conversations}
             activeId={activeId}
@@ -295,6 +303,7 @@ function MessagesPage() {
             onNewGroup={() => setShowGroupModal(true)}
             deletingId={deletingId}
           />
+          <OnlineNow className="mt-6 sm:w-72" />
         </div>
 
         {/* Chat panel */}
@@ -320,7 +329,7 @@ function MessagesPage() {
             </div>
             <p className="text-[#15313f] font-bold text-lg mb-2">Select a conversation</p>
             <p className="text-slate-600 text-sm max-w-xs">
-              Pick a thread on the left, or start a new one from any angler&apos;s profile.
+              Pick a thread on the left, or press Chat beside anyone who&apos;s online.
             </p>
           </div>
         )}

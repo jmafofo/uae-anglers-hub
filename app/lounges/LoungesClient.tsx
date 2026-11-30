@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { MapPin, MessagesSquare, Trophy, Waves } from 'lucide-react';
 import FishSplashBackdrop from '@/components/FishSplashBackdrop';
+import OnlineNow from '@/components/OnlineNow';
 import { GlassCard, SectionHeader } from '@/components/ui';
 
 const FEATURED = [
@@ -51,6 +52,7 @@ export default function LoungesClient() {
       </div>
 
       <div className="mx-auto max-w-6xl px-6 py-14">
+        <OnlineNow className="mb-12" />
         <SectionHeader eyebrow="Always on" title="Featured lounges" />
         <div className="grid gap-5 sm:grid-cols-2">
           {FEATURED.map((lounge) => (

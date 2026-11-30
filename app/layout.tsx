@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import AIChatButton from '@/components/AIChatButton';
 import PwaRegister from '@/components/PwaRegister';
+import OnlineHeartbeat from '@/components/OnlineHeartbeat';
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, SOCIAL_IMAGE, SOCIAL_TITLE, SOCIAL_DESCRIPTION } from '@/lib/seo';
 
 const inter = Inter({ subsets: ['latin'] });
@@ -102,6 +103,7 @@ export default function RootLayout({
         <Footer />
         <AIChatButton />
         <PwaRegister />
+        <OnlineHeartbeat />
       </body>
     </html>
   );

@@ -1,5 +1,6 @@
 'use client';
 
+import OnlineDot from '@/components/OnlineDot';
 import { useState } from 'react';
 import Link from 'next/link';
 import {
@@ -87,7 +88,7 @@ export default function ConversationList({
           <div className="py-12 text-center">
             <MessageCircle className="w-10 h-10 mx-auto mb-3 text-slate-600" />
             <p className="text-sm text-slate-600">No conversations yet</p>
-            <p className="text-xs text-slate-600 mt-1">Start chatting from an angler&apos;s profile</p>
+            <p className="text-xs text-slate-600 mt-1">Press Chat beside an angler to start one</p>
           </div>
         ) : (
           filtered.map((conv) => {
@@ -116,6 +117,7 @@ export default function ConversationList({
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
                       <p className="text-sm font-semibold text-[#15313f] truncate">{conv.display_name}</p>
+                      <OnlineDot userId={conv.other_user_id} className="ml-2" />
                       <span className="text-xs text-slate-600 shrink-0 ml-2">{timeAgo(conv.last_message_at)}</span>
                     </div>
                   </div>

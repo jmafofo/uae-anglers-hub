@@ -117,6 +117,15 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: 'All specified users are already members' }, { status: 409 });
   }
 
+  const { data: refused, error: refusedErr } = await admin.rpc('refuses_messages', { p_from: auth.user.id, p_ids: toAdd });
+  if (refusedErr) {
+    console.error('[group members] permission check', refusedErr);
+    return NextResponse.json({ error: 'Could not check who can be added' }, { status: 503 });
+  }
+  if (refused.length > 0) {
+    return NextResponse.json({ error: 'Someone you chose isn’t accepting messages from you. Remove them and try again.' }, { status: 403 });
+  }
+
   const totalAfter = existingIds.size + toAdd.length;
   if (totalAfter > MAX_MEMBERS) {
     return NextResponse.json({ error: `Maximum ${MAX_MEMBERS} members allowed` }, { status: 400 });

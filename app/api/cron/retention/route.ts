@@ -183,6 +183,12 @@ export async function GET(req: NextRequest) {
     results.errors.push(`review alerts: ${(e as Error).message}`);
   }
 
+  // ── E. Forget activity older than a week ───────────────────────────────
+  {
+    const { error } = await admin.from('member_activity').delete().lt('last_seen_at', new Date(Date.now() - 7 * 86400e3).toISOString());
+    if (error) results.errors.push(`activity: ${error.message}`);
+  }
+
   console.log('[cron] retention finished', JSON.stringify(results).slice(0, 300));
   return NextResponse.json({ ok: results.errors.length === 0, ...results });
 }

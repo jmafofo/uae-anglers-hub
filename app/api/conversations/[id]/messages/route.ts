@@ -95,6 +95,9 @@ export async function POST(
     .single();
 
   if (error) {
+    if (/can no longer message/.test(error.message)) {
+      return NextResponse.json({ error: error.message }, { status: 403 });
+    }
     console.error('[conversations/messages] insert', error);
     return NextResponse.json(
       { error: error.message || 'Failed to send message' },

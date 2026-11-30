@@ -6,7 +6,10 @@ import { Bot } from 'lucide-react';
 
 export default function AIChatButton() {
   // On phones the full pill covers shop controls, so the shop gets the icon alone.
-  const compact = /^\/shop(\/|$)/.test(usePathname() ?? '');
+  const path = usePathname() ?? '';
+  const compact = /^\/shop(\/|$)/.test(path);
+  // In a chat it would sit on top of the Send button.
+  if (/^\/(community\/messages|lounges\/.+)/.test(path)) return null;
   return (
     <Link
       href="/assistant"

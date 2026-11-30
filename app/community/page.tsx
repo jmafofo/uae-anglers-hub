@@ -5,7 +5,7 @@ import {
   ChevronRight, Rss, ArrowRight, Flame,
   Eye, Lock, UserCheck,
 } from 'lucide-react';
-import CommunityPresence from '@/components/CommunityPresence';
+import OnlineNow from '@/components/OnlineNow';
 import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { createServerClient } from '@supabase/ssr';
@@ -143,6 +143,8 @@ export default async function CommunityPage() {
           </p>
         </div>
 
+        <OnlineNow className="mb-8 lg:hidden" />
+
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Main content */}
           <div className="flex-1 min-w-0">
@@ -260,8 +262,7 @@ export default async function CommunityPage() {
 
           {/* Sidebar — Trending */}
           <div className="lg:w-80 shrink-0 space-y-4">
-            {/* Online count */}
-            <CommunityPresence />
+            <OnlineNow className="hidden lg:block" />
 
             <div className="rounded-2xl bg-white border border-slate-200 p-5">
               <h3 className="text-sm font-semibold text-amber-800 text-center mb-5">Trending topics/Forums</h3>

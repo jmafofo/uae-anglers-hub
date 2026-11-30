@@ -291,7 +291,7 @@ function ProfileTab() {
           <div className="flex-1 min-w-0">
             <p className="text-sm text-[#15313f]">Appear offline</p>
             <p className="text-xs text-slate-600 mt-0.5">
-              Other anglers won&apos;t see you in the online count or as &ldquo;Online&rdquo; on your profile. You can still see who&apos;s online.
+              Other anglers won&apos;t see you as online or recently active once you save. You can still see who&apos;s online.
             </p>
           </div>
           <button

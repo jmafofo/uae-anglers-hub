@@ -1,5 +1,6 @@
 'use client';
 
+import OnlineDot from '@/components/OnlineDot';
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft, Users, Trash2, LogOut, Send, Loader2,
@@ -63,7 +64,9 @@ export default function ChatPanel({
 
   // Auto-scroll to bottom
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    // Scroll the message list only; scrollIntoView would also move the whole page.
+    const list = bottomRef.current?.parentElement;
+    if (list) list.scrollTop = list.scrollHeight;
   }, [messages.length]);
 
   async function handleSend(e: React.FormEvent) {
@@ -84,7 +87,7 @@ export default function ChatPanel({
   }
 
   return (
-    <div className="flex flex-col flex-1 rounded-2xl border border-slate-200 bg-white overflow-hidden">
+    <div className="flex flex-col flex-1 min-w-0 self-start h-[calc(100dvh-10rem)] min-h-96 rounded-2xl border border-slate-200 bg-white overflow-hidden sm:sticky sm:top-20">
       {/* Header */}
       <div className="flex items-center gap-3 px-5 py-3.5 border-b border-slate-200">
         <button onClick={onBack} className="sm:hidden text-slate-600 hover:text-[#15313f] mr-1">
@@ -103,6 +106,7 @@ export default function ChatPanel({
             {isGroup
               ? `${groupMembers.length > 0 ? groupMembers.length : ''} Group chat`
               : 'Direct message'}
+            <OnlineDot userId={conversation.other_user_id} label className="ml-2" />
           </p>
         </div>
 

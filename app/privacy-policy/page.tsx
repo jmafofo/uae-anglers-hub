@@ -50,6 +50,7 @@ export default function PrivacyPolicyPage() {
           <ul className="space-y-2 text-slate-700 list-disc pl-5">
             <li>Device information, IP address, browser type, operating system.</li>
             <li>App interaction data, feature usage, and crash reports.</li>
+            <li>When you were last active. Signed-in members can see that you are online or were active in the last 7 days, unless you choose &ldquo;Appear offline&rdquo; in Settings. Members you have blocked, or who have blocked you, cannot see this. We keep only your latest activity time and delete it after 7 days.</li>
           </ul>
 
           <h3 className="text-lg font-semibold text-[#15313f] mt-6 mb-2">1.3 Location Data</h3>
