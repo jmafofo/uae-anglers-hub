@@ -40,7 +40,8 @@ export async function POST(req: NextRequest) {
   const { data: result, error } = await sb.rpc('fulfill_stripe_event', {
     p_event_id: event.id,
     p_event_type: event.type,
-    p_object: event.data.object,
+    // Lets the database ignore messages that arrive late.
+    p_object: { ...event.data.object, _event_created: event.created },
   });
   if (error) {
     console.error('[webhook] fulfillment failed', error);
