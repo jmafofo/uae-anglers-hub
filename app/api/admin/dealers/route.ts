@@ -1,0 +1,33 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
+import { requireAuth } from '@/lib/api-auth';
+import { getSupabaseAdmin } from '@/lib/supabase-admin';
+
+async function requireAdmin(req: NextRequest) {
+  const auth = await requireAuth(req);
+  if (!auth.ok) return auth;
+  const { data } = await getSupabaseAdmin().from('profiles').select('is_admin').eq('id', auth.user.id).maybeSingle();
+  return data?.is_admin ? auth : { ok: false as const, response: NextResponse.json({ error: 'Admins only' }, { status: 403 }) };
+}
+export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req); if (!auth.ok) return auth.response;
+  const db = getSupabaseAdmin();
+  const { data: dealers, error } = await db.from('profiles').select('id,username,display_name,shop_name,emirate,verified_retailer,subscription_status').eq('subscription_tier', 'business').order('verified_retailer').limit(500);
+  if (error) return NextResponse.json({ error: 'Dealers are unavailable' }, { status: 503 });
+  const { data: reviews, error: reviewError } = dealers.length
+    ? await db.from('dealer_reviews').select('user_id,verified,licence_number,note,created_at').in('user_id', dealers.map(d => d.id)).order('created_at', { ascending: false })
+    : { data: [], error: null };
+  if (reviewError) return NextResponse.json({ error: 'Dealers are unavailable' }, { status: 503 });
+  return NextResponse.json({ dealers: dealers.map(d => ({ ...d, lastReview: reviews?.find(r => r.user_id === d.id) ?? null })) });
+}
+const input = z.object({ userId: z.uuid(), verified: z.boolean(), licence: z.string().trim().max(60).default(''), note: z.string().trim().max(1000).default('') })
+  .refine(v => !v.verified || v.licence.length >= 3);
+export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req); if (!auth.ok) return auth.response;
+  const body = input.safeParse(await req.json().catch(() => null));
+  if (!body.success) return NextResponse.json({ error: 'Enter the trade licence number.' }, { status: 400 });
+  const b = body.data;
+  const { error } = await getSupabaseAdmin().rpc('set_dealer_verified', { p_user: b.userId, p_admin: auth.user.id, p_verified: b.verified, p_licence: b.licence, p_note: b.note });
+  if (error) return NextResponse.json({ error: error.message }, { status: 409 });
+  return NextResponse.json({ ok: true });
+}

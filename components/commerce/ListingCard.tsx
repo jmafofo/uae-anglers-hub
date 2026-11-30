@@ -8,7 +8,7 @@ import { stockLabel } from '@/lib/shop';
 export type ShopListing = {
   id: string; user_id: string; title: string; price: number | null; photos: string[] | null; condition: string; category: string;
   emirate: string | null; is_boosted: boolean | null; stock_quantity: number | null; created_at: string;
-  profiles: { display_name: string | null; shop_name: string | null; verified_retailer: boolean | null } | null;
+  profiles: { display_name: string | null; shop_name: string | null; verified_retailer: boolean | null; subscription_tier: string | null } | null;
 };
 const aed = (n: number) => `AED ${Number(n).toLocaleString('en-AE')}`;
 

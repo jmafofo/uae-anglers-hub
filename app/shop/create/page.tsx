@@ -182,9 +182,9 @@ export default function CreateListingPage() {
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-semibold text-[#18333f]">Upgrade plan</span>
                 </div>
-                <p className="text-xs text-[#5b6b77]">Business dealers: unlimited listings for AED 299 a month.</p>
-                <Link href="/contact" className="block rounded-lg bg-[#23675e] py-2 text-center text-xs font-bold text-white transition-colors hover:bg-[#174e47]">
-                  Ask about Business
+                <p className="text-xs text-[#5b6b77]">Business dealers: unlimited listings for AED 299 a month, plus VAT.</p>
+                <Link href="/dealers/join" className="block rounded-lg bg-[#23675e] py-2 text-center text-xs font-bold text-white transition-colors hover:bg-[#174e47]">
+                  See the Business plan
                 </Link>
               </div>
             </div>
@@ -307,7 +307,7 @@ export default function CreateListingPage() {
             <p className="text-xs leading-relaxed text-[#5b6b77]">
               Individual sellers pay a <span className="font-semibold text-[#18333f]">5% commission</span> on the item price, only when a sale is completed.
               Dealers on a monthly subscription pay <span className="font-semibold text-[#18333f]">no commission</span>.{' '}
-              <Link href="/contact" className="font-medium text-[#23675e] hover:underline">Ask about a dealer account</Link>.
+              <Link href="/dealers/join" className="font-medium text-[#23675e] hover:underline">See the dealer plan</Link>.
             </p>
           </div>
 

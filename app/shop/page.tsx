@@ -20,7 +20,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   if (f.category !== 'All') brandQuery = brandQuery.eq('category', f.category);
   const { data: brandRows } = await brandQuery.limit(1000);
   const brands = brandOptions((brandRows ?? []).map(r => r.brand as string | null));
-  let query = db.from('listings').select('id,user_id,title,price,photos,condition,category,emirate,is_boosted,stock_quantity,created_at,profiles(display_name,shop_name,verified_retailer)').eq('is_active', true).eq('is_sold', false);
+  let query = db.from('listings').select('id,user_id,title,price,photos,condition,category,emirate,is_boosted,stock_quantity,created_at,profiles(display_name,shop_name,verified_retailer,subscription_tier)').eq('is_active', true).eq('is_sold', false);
   if (f.category !== 'All') query = query.eq('category', f.category);
   const term = searchTerm(f.q);
   if (term) query = query.or(`title.ilike."%${term}%",brand.ilike."%${term}%"`);
@@ -34,7 +34,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
     : query.order('price', { ascending: f.sort === 'price_low', nullsFirst: false });
   const { data, error } = await query.limit(120);
   const listings = ((data ?? []) as unknown as ShopListing[]).filter(l => {
-    const dealer = l.profiles?.verified_retailer === true;
+    const dealer = l.profiles?.subscription_tier === 'business' || l.profiles?.verified_retailer === true;
     return f.market === 'all' || (f.market === 'dealers' ? dealer : !dealer && l.condition !== 'new');
   });
   const [promos, delivery] = await Promise.all([getListingPromotions(listings), getDeliveryDays(listings)]);

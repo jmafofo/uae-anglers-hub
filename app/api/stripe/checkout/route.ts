@@ -76,30 +76,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ url: session.url });
   }
 
-  if (type === 'business') {
-    // Recurring subscription — requires Price IDs created in Stripe Dashboard
-    const priceId = process.env.STRIPE_PRICE_BUSINESS;
-
-    if (!priceId) {
-      return NextResponse.json(
-        { error: `Missing env var STRIPE_PRICE_${type.toUpperCase()}` },
-        { status: 500 }
-      );
-    }
-
-    const session = await getStripe().checkout.sessions.create({
-      mode: 'subscription',
-      line_items: [{ price: priceId, quantity: 1 }],
-      success_url: `${origin}/advertise/success?session_id={CHECKOUT_SESSION_ID}&plan=${type}`,
-      cancel_url: `${origin}/advertise#pricing`,
-      ...customerParam,
-      metadata: { userId, type },
-      subscription_data: { metadata: { userId, type } },
-    });
-
-    return NextResponse.json({ url: session.url });
-  }
-
   if (type === 'slots') {
     const slots = Math.max(1, Math.min(50, Number(qty)));
     const session = await getStripe().checkout.sessions.create({
@@ -116,7 +92,7 @@ export async function POST(req: NextRequest) {
         quantity: slots,
       }],
       success_url: `${origin}/shop/create?slots_added=${slots}`,
-      cancel_url: `${origin}/advertise#slots`,
+      cancel_url: `${origin}/shop/create`,
       ...customerParam,
       metadata: { userId, type: 'slots', qty: String(slots) },
     });

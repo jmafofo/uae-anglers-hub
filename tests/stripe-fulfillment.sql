@@ -15,7 +15,9 @@ create function apply_slot_purchase() returns trigger language plpgsql as $$ beg
  return new;
 end $$;
 create trigger slot_apply after insert on slot_purchases for each row execute function apply_slot_purchase();
+alter table profiles add column is_admin boolean default false;
 \ir ../supabase/migrations/20261126000000_atomic_stripe_fulfillment.sql
+\ir ../supabase/migrations/20261130200000_dealer_verification.sql
 insert into profiles(id) values ('00000000-0000-0000-0000-000000000001');
 -- Inject a failure AFTER fulfillment writes, proving the event and benefits roll back together.
 create function fail_slot() returns trigger language plpgsql as $$ begin raise exception 'injected failure'; end $$;
@@ -57,8 +59,22 @@ do $$ declare result jsonb; metadata jsonb := '{"userId":"00000000-0000-0000-000
  assert (select subscription_tier = 'pro' and listing_slots_included = 50 from profiles);
  perform fulfill_stripe_event('evt_business', 'customer.subscription.updated', jsonb_build_object('status', 'active', 'metadata', metadata || '{"type":"business"}'::jsonb));
  assert (select subscription_tier = 'business' and listing_slots_included = 999999 from profiles);
+ assert (select verified_retailer is not true from profiles), 'paying does not verify';
+ begin perform set_dealer_verified('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', true, 'CN-123', null); raise exception 'expected refusal'; exception when others then assert sqlerrm = 'Admins only', sqlerrm; end;
+ update profiles set is_admin = true;
+ begin perform set_dealer_verified('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', true, ' ', null); raise exception 'expected refusal'; exception when check_violation then null; end;
+ perform set_dealer_verified('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', true, 'CN-123', 'checked');
+ perform fulfill_stripe_event('evt_renew', 'customer.subscription.updated', jsonb_build_object('status', 'active', 'metadata', metadata || '{"type":"business"}'::jsonb));
+ assert (select verified_retailer from profiles), 'renewal keeps the decision';
+ perform set_dealer_verified('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', false, null, 'licence expired');
+ perform fulfill_stripe_event('evt_renew2', 'customer.subscription.updated', jsonb_build_object('status', 'active', 'metadata', metadata || '{"type":"business"}'::jsonb));
+ assert (select not verified_retailer from profiles), 'renewal does not restore a removed badge';
+ perform set_dealer_verified('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', true, 'CN-124', null);
+ assert (select count(*) = 3 from dealer_reviews);
+ assert not has_function_privilege('authenticated', 'set_dealer_verified(uuid,uuid,boolean,text,text)', 'execute') and not has_table_privilege('authenticated', 'dealer_reviews', 'select') and not has_table_privilege('anon', 'dealer_reviews', 'select');
  perform fulfill_stripe_event('evt_cancel', 'customer.subscription.deleted', jsonb_build_object('metadata', metadata || '{"type":"business"}'::jsonb));
  assert (select subscription_tier = 'free' and not verified_retailer from profiles);
+ begin perform set_dealer_verified('00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', true, 'CN-1', null); raise exception 'expected refusal'; exception when others then assert sqlerrm like 'Only Business%', sqlerrm; end;
  perform fulfill_stripe_event('evt_ocean', 'checkout.session.completed', jsonb_build_object('metadata', metadata || '{"type":"ocean_sentinel"}'::jsonb));
  assert (select ocean_sentinel_premium from profiles);
  perform fulfill_stripe_event('evt_ocean_cancel', 'customer.subscription.deleted', jsonb_build_object('metadata', metadata || '{"type":"ocean_sentinel"}'::jsonb));

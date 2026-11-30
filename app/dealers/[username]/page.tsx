@@ -32,7 +32,7 @@ function supabase() {
 async function getDealer(username: string) {
   const { data: profile } = await supabase()
     .from('profiles')
-    .select('id, username, display_name, avatar_url, bio, emirate, created_at')
+    .select('id, username, display_name, avatar_url, bio, emirate, created_at, verified_retailer')
     .eq('username', username)
     .maybeSingle();
   if (!profile) return null;
@@ -50,8 +50,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const dealer = await getDealer(username);
   if (!dealer) return { title: 'Dealer not found — UAE Anglers' };
   return {
-    title: `${dealer.merchant.display_name} — Verified Dealer · UAE Anglers`,
-    description: `Shop tackle and gear from ${dealer.merchant.display_name}, a verified UAE Anglers Hub dealer${dealer.profile.emirate ? ` in ${dealer.profile.emirate}` : ''}.`,
+    title: `${dealer.merchant.display_name} — ${dealer.profile.verified_retailer ? 'Verified Dealer' : 'Dealer'} · UAE Anglers`,
+    description: `Shop tackle and gear from ${dealer.merchant.display_name}, a UAE Anglers Hub dealer${dealer.profile.emirate ? ` in ${dealer.profile.emirate}` : ''}.`,
   };
 }
 
@@ -100,7 +100,7 @@ export default async function DealerStorefront({ params }: PageProps) {
               <h1 className="font-serif text-[clamp(1.8rem,3.5vw,2.6rem)] tracking-[-0.03em] text-[#15313f]">
                 {merchant.display_name}
               </h1>
-              <PremiumBadge label="Verified Dealer" />
+              <PremiumBadge label={profile.verified_retailer ? 'Verified Dealer' : 'Dealer'} />
             </div>
             <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-[#5b6b77]">
               {profile.emirate && (

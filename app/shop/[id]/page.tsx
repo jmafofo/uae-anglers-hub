@@ -37,6 +37,7 @@ interface Listing {
     shop_name: string | null;
     avatar_url: string | null;
     verified_retailer: boolean | null;
+    subscription_tier: string | null;
   } | null;
 }
 
@@ -55,7 +56,7 @@ export default async function ListingPage({ params }: PageProps) {
   const { id } = await params;
   const { data: raw } = await supabase()
     .from('listings')
-    .select('*, profiles(display_name, username, shop_name, avatar_url, verified_retailer)')
+    .select('*, profiles(display_name, username, shop_name, avatar_url, verified_retailer, subscription_tier)')
     .eq('id', id)
     .eq('is_active', true)
     .single();
@@ -68,7 +69,9 @@ export default async function ListingPage({ params }: PageProps) {
     .select('delivery_days, seller_class, enabled')
     .eq('user_id', l.user_id)
     .maybeSingle();
-  const isDealer = Boolean(merchant?.enabled && merchant.seller_class === 'dealer') || Boolean(l.profiles?.verified_retailer);
+  const hasStorefront = Boolean(merchant?.enabled && merchant.seller_class === 'dealer');
+  const isVerified = l.profiles?.verified_retailer === true; // an admin checked the trade licence
+  const isDealer = hasStorefront || isVerified || l.profiles?.subscription_tier === 'business';
   const sellerName = l.profiles?.shop_name ?? l.profiles?.display_name ?? 'UAEAngler seller';
 
   const promo = (await getListingPromotions([l]))[l.id] ?? null;
@@ -205,7 +208,7 @@ export default async function ListingPage({ params }: PageProps) {
 
             {/* Dealer card */}
             <Link
-              href={isDealer && l.profiles?.username ? `/dealers/${l.profiles.username}` : l.profiles?.username ? `/profile/${l.profiles.username}` : '#'}
+              href={hasStorefront && l.profiles?.username ? `/dealers/${l.profiles.username}` : l.profiles?.username ? `/profile/${l.profiles.username}` : '#'}
               className="group flex items-center gap-4 rounded-2xl border border-[#e1e7eb] bg-white p-4 transition-all hover:border-[#a8c9c2] hover:shadow-[0_12px_32px_#173b4a0b]"
             >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#18333f] text-lg font-bold text-[#d4af5a]">
@@ -219,11 +222,11 @@ export default async function ListingPage({ params }: PageProps) {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="truncate font-semibold text-[#18333f] group-hover:text-[#23675e]">{sellerName}</p>
-                  {isDealer && <PremiumBadge label="Verified Dealer" />}
+                  {isDealer && <PremiumBadge label={isVerified ? 'Verified Dealer' : 'Dealer'} />}
                 </div>
                 <p className="mt-0.5 flex items-center gap-1 text-xs text-[#7a8891]">
                   <Store size={11} />
-                  {isDealer ? 'Visit dealer storefront' : 'View seller profile'}
+                  {hasStorefront ? 'Visit dealer storefront' : 'View seller profile'}
                 </p>
               </div>
               <ChevronRight size={17} className="shrink-0 text-[#a8c9c2] transition-transform group-hover:translate-x-0.5" />
