@@ -49,7 +49,7 @@ export default function DealerPlan({ open, justPaid, priceLabel }: { open: boole
       : justPaid && signedIn ? <><p className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900">Your plan isn’t active yet. If you’ve been charged, please don’t pay again: refresh in a few minutes or email info@uaeangler.com.</p>{manage}</>
       : !open ? <><p className="text-sm text-slate-700">Sign-up opens soon. Tell us about your shop and we’ll let you know.</p><Link href="/contact" className="coastal-button w-full">Register your interest</Link>{manage}</>
       : signedIn === false ? <Link href="/login?next=/dealers/join" className="coastal-button w-full">Sign in to subscribe</Link>
-      : <><button type="button" disabled={busy || !plan} onClick={() => go('/api/dealers/subscribe')} className="coastal-button w-full disabled:opacity-60">{busy ? 'Opening secure checkout…' : `Subscribe for ${priceLabel} a month + VAT`}</button>{manage}</>}
+      : <><button type="button" disabled={busy || !plan} onClick={() => go('/api/dealers/subscribe')} className="coastal-button w-full disabled:opacity-60">{busy ? 'Opening secure checkout…' : `Subscribe for ${priceLabel} a month`}</button>{manage}</>}
     {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
   </div>;
 }

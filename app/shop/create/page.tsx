@@ -182,7 +182,7 @@ export default function CreateListingPage() {
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-semibold text-[#18333f]">Upgrade plan</span>
                 </div>
-                <p className="text-xs text-[#5b6b77]">Business dealers: unlimited listings for AED 299 a month, plus VAT.</p>
+                <p className="text-xs text-[#5b6b77]">Business dealers: unlimited listings for AED 299 a month.</p>
                 <Link href="/dealers/join" className="block rounded-lg bg-[#23675e] py-2 text-center text-xs font-bold text-white transition-colors hover:bg-[#174e47]">
                   See the Business plan
                 </Link>

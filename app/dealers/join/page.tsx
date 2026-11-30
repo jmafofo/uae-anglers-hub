@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Check } from 'lucide-react';
-import { BUSINESS_PRICE_LABEL, BUSINESS_TOTAL_LABEL, VAT_PERCENT, dealerSignupOpen } from '@/lib/business-plan';
+import { BUSINESS_PRICE_LABEL, dealerSignupOpen } from '@/lib/business-plan';
 import { publicMetadata } from '@/lib/seo';
 import DealerPlan from './DealerPlan';
 
@@ -27,8 +27,7 @@ export default async function DealerJoin({ searchParams }: { searchParams: Promi
       </div>
       <section aria-labelledby="plan" className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
         <h2 id="plan" className="text-lg font-semibold">Business</h2>
-        <p className="mt-2"><span className="font-serif text-4xl tracking-tight">{BUSINESS_PRICE_LABEL}</span> <span className="text-slate-700">a month, plus VAT</span></p>
-        <p className="mt-1 text-sm text-slate-600">{BUSINESS_TOTAL_LABEL} including {VAT_PERCENT}% VAT</p>
+        <p className="mt-2"><span className="font-serif text-4xl tracking-tight">{BUSINESS_PRICE_LABEL}</span> <span className="text-slate-700">a month</span></p>
         <ul className="mt-6 space-y-3">{BENEFITS.map(b => <li key={b} className="flex gap-3"><Check size={18} className="mt-0.5 shrink-0 text-teal-800" aria-hidden="true" />{b}</li>)}</ul>
         <DealerPlan open={open} justPaid={checkout === 'complete'} priceLabel={BUSINESS_PRICE_LABEL} />
         <p className="mt-5 text-sm leading-relaxed text-slate-600">Renews every month until you cancel. When online checkout opens, the card processing fee is deducted from each sale.</p>
