@@ -206,6 +206,34 @@ export async function sendSuggestionToSupport(params: {
   if (error) throw new Error(error.message);
 }
 
+export type ReviewItem = { kind: 'report' | 'spot' | 'video'; title: string };
+const REVIEW = {
+  report: { one: 'reported post', many: 'reported posts', path: '/admin/moderation' },
+  spot: { one: 'suggested spot', many: 'suggested spots', path: '/admin/contributions' },
+  video: { one: 'video to approve', many: 'videos to approve', path: '/admin/videos' },
+};
+
+/** Throws unless the mail service accepted it, so the caller can try again later. */
+export async function sendReviewAlert(items: ReviewItem[], idempotencyKey: string): Promise<void> {
+  const resend = getResend();
+  if (!resend) throw new Error('RESEND_API_KEY is not configured');
+  const groups = (Object.keys(REVIEW) as Array<keyof typeof REVIEW>)
+    .map((kind) => ({ ...REVIEW[kind], items: items.filter((i) => i.kind === kind) }))
+    .filter((g) => g.items.length)
+    .map((g) => ({ ...g, label: `${g.items.length} ${g.items.length === 1 ? g.one : g.many}` }));
+  const { error } = await resend.emails.send({
+    from: FROM_EMAIL,
+    to: SUPPORT_EMAIL,
+    subject: `Needs review: ${groups.map((g) => g.label).join(', ')}`,
+    html: `
+    <div style="font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 24px; color: #1a1a1a;">
+      <h2 style="color: #15313f;">Waiting for your review</h2>
+      ${groups.map((g) => `<h3 style="color: #15313f;">${g.label}</h3><ul style="line-height: 1.6;">${g.items.map((i) => `<li>${escapeHtml(i.title)}</li>`).join('')}</ul><p><a href="https://uaeangler.com${g.path}" style="color: #23675e; font-weight: 600;">Review on UAEAngler</a></p>`).join('')}
+    </div>`,
+  }, { idempotencyKey });
+  if (error) throw new Error(error.message);
+}
+
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, '&amp;')

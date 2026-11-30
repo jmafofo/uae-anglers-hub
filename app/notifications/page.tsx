@@ -4,13 +4,13 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   Bell, ArrowLeft, CheckCheck, MessageSquare, Reply, AtSign, Fish,
-  MessageCircle, Trash2, Loader2,
+  MessageCircle, Lightbulb, Trash2, Loader2,
 } from 'lucide-react';
 import { getAuthHeaders } from '@/lib/supabase';
 
 interface Notification {
   id: string;
-  type: 'new_thread' | 'new_reply' | 'mention' | 'catch_comment' | 'new_message';
+  type: 'new_thread' | 'new_reply' | 'mention' | 'catch_comment' | 'new_message' | 'suggestion_status';
   title: string;
   body: string | null;
   link: string | null;
@@ -24,6 +24,7 @@ const TYPE_ICON: Record<string, React.ReactNode> = {
   new_reply:     <Reply         className="w-5 h-5 text-blue-400" />,
   mention:       <AtSign        className="w-5 h-5 text-amber-400" />,
   catch_comment: <Fish          className="w-5 h-5 text-teal-400" />,
+  suggestion_status: <Lightbulb className="w-5 h-5 text-amber-700" />,
   new_message:   <MessageCircle className="w-5 h-5 text-emerald-400" />,
 };
 
@@ -163,7 +164,7 @@ export default function NotificationsPage() {
                       : 'bg-white/5 border-white/10'
                   }`}
                 >
-                  <div className="mt-0.5 shrink-0">{TYPE_ICON[n.type]}</div>
+                  <div className="mt-0.5 shrink-0">{TYPE_ICON[n.type] ?? <Bell className="w-5 h-5" />}</div>
                   <div className="flex-1 min-w-0">
                     <Link
                       href={href}

@@ -147,6 +147,7 @@ function SuggestionsPage() {
     });
     if (res.ok) {
       setSuggestions((prev) => prev.map((s) => s.id === id ? { ...s, status: status as Suggestion['status'] } : s));
+      if ((await res.json()).notified === false) alert('The status was saved, but the member could not be notified.');
     } else {
       alert('The status could not be saved. Please try again.');
     }

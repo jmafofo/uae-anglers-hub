@@ -10,7 +10,14 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireAuthUniversal } from '@/lib/api-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 
-const VALID_STATUS = ['pending', 'under_review', 'planned', 'implemented', 'declined'];
+const STATUS_NEWS: Record<string, string> = {
+  pending: 'Your suggestion is back in the queue',
+  under_review: 'Your suggestion is being reviewed',
+  planned: 'Your suggestion is planned',
+  implemented: 'Your suggestion has been added to UAEAngler',
+  declined: 'We won’t be going ahead with your suggestion',
+};
+const VALID_STATUS = Object.keys(STATUS_NEWS);
 
 export async function DELETE(
   req: NextRequest,
@@ -85,15 +92,35 @@ export async function PATCH(
     return NextResponse.json({ error: 'Invalid status' }, { status: 400 });
   }
 
-  const { error } = await admin
+  const { data: before } = await admin.from('suggestions').select('user_id,title,status').eq('id', id).maybeSingle();
+  if (!before) return NextResponse.json({ error: 'Suggestion not found' }, { status: 404 });
+  if (before.status === status) return NextResponse.json({ updated: true });
+
+  // Matching the old status means two admins acting at once send one notification, not two.
+  const { data: changed, error } = await admin
     .from('suggestions')
     .update({ status, updated_at: new Date().toISOString() })
-    .eq('id', id);
+    .eq('id', id)
+    .eq('status', before.status)
+    .select('id');
 
   if (error) {
     console.error('[suggestions/patch]', error);
     return NextResponse.json({ error: 'Failed to update' }, { status: 500 });
   }
+  if (!changed.length) return NextResponse.json({ error: 'Someone else just changed this. Reload the page.' }, { status: 409 });
 
-  return NextResponse.json({ updated: true });
+  const { error: notifyError } = await admin.from('notifications').insert({
+    user_id: before.user_id,
+    type: 'suggestion_status',
+    title: STATUS_NEWS[status],
+    body: before.title,
+    link: '/suggestions?sort=newest',
+  });
+  if (notifyError) {
+    console.error('[suggestions/patch] notify', notifyError);
+    return NextResponse.json({ updated: true, notified: false });
+  }
+
+  return NextResponse.json({ updated: true, notified: true });
 }

@@ -10,13 +10,13 @@ import {
   AtSign,
   CheckCheck,
   Fish,
-  MessageCircle,
+  MessageCircle, Lightbulb,
 } from 'lucide-react';
 import { getSupabase, getAuthHeaders } from '@/lib/supabase';
 
 interface Notification {
   id: string;
-  type: 'new_thread' | 'new_reply' | 'mention' | 'catch_comment' | 'new_message';
+  type: 'new_thread' | 'new_reply' | 'mention' | 'catch_comment' | 'new_message' | 'suggestion_status';
   title: string;
   body: string | null;
   link: string | null;
@@ -30,6 +30,7 @@ const TYPE_ICON: Record<string, React.ReactNode> = {
   new_reply:     <Reply         className="w-4 h-4 text-blue-400" />,
   mention:       <AtSign        className="w-4 h-4 text-amber-400" />,
   catch_comment: <Fish          className="w-4 h-4 text-teal-400" />,
+  suggestion_status: <Lightbulb className="w-4 h-4 text-amber-700" />,
   new_message:   <MessageCircle className="w-4 h-4 text-emerald-400" />,
 };
 
@@ -186,7 +187,7 @@ export default function NotificationsDropdown() {
                       n.is_read ? 'opacity-60' : ''
                     }`}
                   >
-                    <div className="mt-0.5 shrink-0">{TYPE_ICON[n.type]}</div>
+                    <div className="mt-0.5 shrink-0">{TYPE_ICON[n.type] ?? <Bell className="w-4 h-4" />}</div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm text-white truncate">{n.title}</p>
                       {n.body && (

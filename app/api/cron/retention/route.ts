@@ -8,6 +8,7 @@
  *      notifies the new king (crowned) and the previous one (dethroned).
  *
  *   C. Suggestions: emails support any that were not delivered when sent.
+ *   D. Review alerts: emails support about new reports, spots and videos.
  *
  * Notifications are inserted into public.notifications; the existing DB
  * trigger → /api/push/deliver pipeline turns them into Expo pushes.
@@ -21,6 +22,7 @@ import { isCronRequest } from '@/lib/cron-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { getWeeklyKings } from '@/lib/crowns';
 import { eventDateLabel } from '@/lib/events';
+import { sendAdminAlerts } from '@/lib/admin-alerts';
 import { deliverSuggestions } from '@/lib/suggestion-delivery';
 
 export const dynamic = 'force-dynamic';
@@ -40,7 +42,7 @@ export async function GET(req: NextRequest) {
   }
 
   const admin = getSupabaseAdmin();
-  const results = { reminders24h: 0, reminders1h: 0, crownEvents: 0, suggestions: 0, errors: [] as string[] };
+  const results = { reminders24h: 0, reminders1h: 0, crownEvents: 0, suggestions: 0, reviewAlerts: 0, errors: [] as string[] };
 
   /** Insert a notification if this exact trigger hasn't been sent before. */
   async function notifyOnce(
@@ -171,6 +173,14 @@ export async function GET(req: NextRequest) {
     results.errors.push(...errors.map((e) => `suggestion ${e}`));
   } catch (e) {
     results.errors.push(`suggestions: ${(e as Error).message}`);
+  }
+
+  // ── D. Items waiting for review ────────────────────────────────────────
+  try {
+    results.reviewAlerts = await sendAdminAlerts();
+  } catch (e) {
+    console.error('[admin alerts]', (e as Error).message);
+    results.errors.push(`review alerts: ${(e as Error).message}`);
   }
 
   console.log('[cron] retention finished', JSON.stringify(results).slice(0, 300));
