@@ -26,9 +26,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export const dynamic = 'force-dynamic';
 
 const VISIBILITY_ICON: Record<string, React.ReactNode> = {
-  public: <Eye className="w-3 h-3 text-gray-500" />,
-  followers: <UserCheck className="w-3 h-3 text-amber-400" />,
-  private: <Lock className="w-3 h-3 text-rose-400" />,
+  public: <Eye className="w-3 h-3 text-slate-600" />,
+  followers: <UserCheck className="w-3 h-3 text-amber-800" />,
+  private: <Lock className="w-3 h-3 text-rose-700" />,
 };
 
 async function getSupabaseServer() {
@@ -94,7 +94,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-3xl mx-auto">
-        <Link href="/forum" className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-6 transition-colors">
+        <Link href="/forum" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back to Forum
         </Link>
 
@@ -102,15 +102,15 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
           <div className="flex min-w-0 items-center gap-3">
             <span className="text-3xl">{cat.icon}</span>
             <div>
-              <h1 className="text-2xl font-extrabold text-white">{cat.name}</h1>
-              <p className="text-gray-400 text-sm">{cat.description}</p>
+              <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">{cat.name}</h1>
+              <p className="text-slate-600 text-sm">{cat.description}</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <CategorySubscribeButton categoryId={cat.id} />
             <Link
               href={`/forum/new?category=${cat.id}`}
-              className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+              className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
             >
               <Plus className="w-4 h-4" />
               New Thread
@@ -123,21 +123,21 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
             <Link
               key={t.id}
               href={`/forum/thread/${t.id}`}
-              className="group flex items-start gap-4 p-5 rounded-xl bg-white/5 border border-white/10 hover:border-teal-500/40 transition-all"
+              className="group flex items-start gap-4 p-5 rounded-xl bg-white border border-slate-200 hover:border-teal-500/40 transition-all"
             >
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
                   {t.is_pinned && (
-                    <span className="text-xs bg-teal-500/10 text-teal-400 border border-teal-500/20 px-2 py-0.5 rounded-full">
+                    <span className="text-xs bg-teal-500/10 text-teal-800 border border-teal-500/20 px-2 py-0.5 rounded-full">
                       Pinned
                     </span>
                   )}
-                  <h2 className="font-semibold text-white group-hover:text-teal-400 transition-colors truncate">
+                  <h2 className="font-semibold text-[#15313f] group-hover:text-teal-800 transition-colors truncate">
                     {t.title}
                   </h2>
                 </div>
-                <p className="text-gray-500 text-sm truncate">{t.body.slice(0, 100)}...</p>
-                <div className="flex items-center gap-4 mt-2 text-xs text-gray-600">
+                <p className="text-slate-600 text-sm truncate">{t.body.slice(0, 100)}...</p>
+                <div className="flex items-center gap-4 mt-2 text-xs text-slate-600">
                   <span>by {profileMap.get(t.user_id)?.display_name ?? 'Angler'}</span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-3 h-3" />
@@ -151,14 +151,14 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
                   )}
                 </div>
               </div>
-              <div className="flex flex-col items-end gap-2 shrink-0 text-xs text-gray-500">
+              <div className="flex flex-col items-end gap-2 shrink-0 text-xs text-slate-600">
                 <span className="flex items-center gap-1">
                   <MessageSquare className="w-3.5 h-3.5" /> {t.reply_count}
                 </span>
                 <span className="flex items-center gap-1">
                   <ThumbsUp className="w-3.5 h-3.5" /> {t.upvotes}
                 </span>
-                <span className="flex items-center gap-1 text-teal-400 group-hover:text-teal-300 transition-colors mt-1">
+                <span className="flex items-center gap-1 text-teal-800 group-hover:text-teal-800 transition-colors mt-1">
                   View <ArrowRight className="w-3 h-3" />
                 </span>
               </div>
@@ -166,11 +166,11 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
           ))}
 
           {(!threads || threads.length === 0) && (
-            <div className="text-center py-16 text-gray-500">
+            <div className="text-center py-16 text-slate-600">
               <MessageSquare className="w-10 h-10 mx-auto mb-3 opacity-30" />
               <p className="mb-4">{page > 1 ? 'No more threads on this page.' : 'No threads yet. Start the conversation!'}</p>
               {page === 1 && (
-                <Link href={`/forum/new?category=${cat.id}`} className="text-teal-400 hover:underline text-sm">
+                <Link href={`/forum/new?category=${cat.id}`} className="text-teal-800 hover:underline text-sm">
                   Post the first thread
                 </Link>
               )}
@@ -186,21 +186,21 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
               tabIndex={hasPrev ? 0 : -1}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm border transition-colors ${
                 hasPrev
-                  ? 'border-white/10 text-gray-300 hover:border-teal-500/40 hover:text-white'
-                  : 'border-white/5 text-gray-700 cursor-not-allowed'
+                  ? 'border-slate-200 text-slate-700 hover:border-teal-500/40 hover:text-[#15313f]'
+                  : 'border-slate-200 text-slate-600 cursor-not-allowed'
               }`}
             >
               <ChevronLeft className="w-3.5 h-3.5" /> Previous
             </Link>
-            <span className="text-xs text-gray-500">Page {page}</span>
+            <span className="text-xs text-slate-600">Page {page}</span>
             <Link
               href={hasNext ? `/forum/${slug}?page=${page + 1}` : '#'}
               aria-disabled={!hasNext}
               tabIndex={hasNext ? 0 : -1}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm border transition-colors ${
                 hasNext
-                  ? 'border-white/10 text-gray-300 hover:border-teal-500/40 hover:text-white'
-                  : 'border-white/5 text-gray-700 cursor-not-allowed'
+                  ? 'border-slate-200 text-slate-700 hover:border-teal-500/40 hover:text-[#15313f]'
+                  : 'border-slate-200 text-slate-600 cursor-not-allowed'
               }`}
             >
               Next <ChevronRight className="w-3.5 h-3.5" />

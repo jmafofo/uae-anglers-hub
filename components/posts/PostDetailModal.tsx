@@ -140,7 +140,7 @@ export default function PostDetailModal({ post, onClose }: PostDetailModalProps)
       onClick={onClose}
     >
       <div
-        className="relative flex flex-col sm:flex-row w-full max-w-4xl max-h-[90vh] rounded-2xl bg-[#0a0f1a] border border-white/10 overflow-hidden"
+        className="relative flex flex-col sm:flex-row w-full max-w-4xl max-h-[90vh] rounded-2xl bg-white border border-slate-200 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
@@ -158,11 +158,11 @@ export default function PostDetailModal({ post, onClose }: PostDetailModalProps)
         </div>
 
         {/* Details sidebar */}
-        <div className="w-full sm:w-80 flex flex-col border-t sm:border-t-0 sm:border-l border-white/10">
+        <div className="w-full sm:w-80 flex flex-col border-t sm:border-t-0 sm:border-l border-slate-200">
           {/* Header */}
-          <div className="flex items-center gap-3 p-4 border-b border-white/10">
+          <div className="flex items-center gap-3 p-4 border-b border-slate-200">
             <Link href={`/profile/${post.profile.username}`}>
-              <div className="w-8 h-8 rounded-full bg-teal-500/20 flex items-center justify-center text-xs font-bold text-teal-400 overflow-hidden">
+              <div className="w-8 h-8 rounded-full bg-teal-500/20 flex items-center justify-center text-xs font-bold text-teal-800 overflow-hidden">
                 {post.profile.avatar_url ? (
                   <img src={post.profile.avatar_url} alt="" className="w-full h-full object-cover" />
                 ) : (
@@ -171,18 +171,18 @@ export default function PostDetailModal({ post, onClose }: PostDetailModalProps)
               </div>
             </Link>
             <div>
-              <Link href={`/profile/${post.profile.username}`} className="text-sm font-semibold text-white hover:text-teal-400 transition-colors">
+              <Link href={`/profile/${post.profile.username}`} className="text-sm font-semibold text-[#15313f] hover:text-teal-800 transition-colors">
                 {displayName}
               </Link>
-              <p className="text-[11px] text-gray-500">{timeAgo(post.created_at)}</p>
+              <p className="text-[11px] text-slate-600">{timeAgo(post.created_at)}</p>
             </div>
           </div>
 
           {/* Caption + Comments */}
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
             {post.caption && (
-              <p className="text-sm text-gray-300">
-                <Link href={`/profile/${post.profile.username}`} className="font-semibold text-white hover:text-teal-400 transition-colors mr-1">
+              <p className="text-sm text-slate-700">
+                <Link href={`/profile/${post.profile.username}`} className="font-semibold text-[#15313f] hover:text-teal-800 transition-colors mr-1">
                   {displayName}
                 </Link>
                 {post.caption}
@@ -190,14 +190,14 @@ export default function PostDetailModal({ post, onClose }: PostDetailModalProps)
             )}
 
             {loadingComments ? (
-              <div className="text-center text-gray-500 text-sm">
+              <div className="text-center text-slate-600 text-sm">
                 <Loader2 className="w-4 h-4 inline animate-spin" />
               </div>
             ) : (
               comments.map((c) => (
                 <div key={c.id} className="flex gap-2">
                   <Link href={`/profile/${c.profiles.username}`}>
-                    <div className="w-7 h-7 rounded-full bg-teal-500/10 flex items-center justify-center text-[10px] font-bold text-teal-400 overflow-hidden shrink-0">
+                    <div className="w-7 h-7 rounded-full bg-teal-500/10 flex items-center justify-center text-[10px] font-bold text-teal-800 overflow-hidden shrink-0">
                       {c.profiles.avatar_url ? (
                         <img src={c.profiles.avatar_url} alt="" className="w-full h-full object-cover" />
                       ) : (
@@ -206,13 +206,13 @@ export default function PostDetailModal({ post, onClose }: PostDetailModalProps)
                     </div>
                   </Link>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm text-gray-300">
-                      <Link href={`/profile/${c.profiles.username}`} className="font-semibold text-white hover:text-teal-400 transition-colors mr-1">
+                    <p className="text-sm text-slate-700">
+                      <Link href={`/profile/${c.profiles.username}`} className="font-semibold text-[#15313f] hover:text-teal-800 transition-colors mr-1">
                         {c.profiles.display_name || c.profiles.username}
                       </Link>
                       {c.body}
                     </p>
-                    <p className="text-[10px] text-gray-600 mt-0.5">{timeAgo(c.created_at)}</p>
+                    <p className="text-[10px] text-slate-600 mt-0.5">{timeAgo(c.created_at)}</p>
                   </div>
                 </div>
               ))
@@ -220,29 +220,29 @@ export default function PostDetailModal({ post, onClose }: PostDetailModalProps)
           </div>
 
           {/* Actions */}
-          <div className="p-4 border-t border-white/10">
+          <div className="p-4 border-t border-slate-200">
             <div className="flex items-center gap-4 mb-3">
               <button
                 onClick={toggleLike}
                 disabled={savingLike}
-                className={`transition-colors ${liked ? 'text-red-400' : 'text-white hover:text-red-400'}`}
+                className={`transition-colors ${liked ? 'text-red-700' : 'text-[#15313f] hover:text-red-700'}`}
               >
                 <Heart className={`w-5 h-5 ${liked ? 'fill-current' : ''}`} />
               </button>
-              <button className="text-white hover:text-teal-400 transition-colors">
+              <button className="text-[#15313f] hover:text-teal-800 transition-colors">
                 <MessageCircle className="w-5 h-5" />
               </button>
               <button
                 onClick={() => {
                   navigator.clipboard.writeText(`${window.location.origin}/feed?post=${post.id}`);
                 }}
-                className="text-white hover:text-teal-400 transition-colors"
+                className="text-[#15313f] hover:text-teal-800 transition-colors"
               >
                 <Share2 className="w-5 h-5" />
               </button>
             </div>
             {likesCount > 0 && (
-              <p className="text-sm font-semibold text-white mb-1">{likesCount.toLocaleString()} like{likesCount !== 1 ? 's' : ''}</p>
+              <p className="text-sm font-semibold text-[#15313f] mb-1">{likesCount.toLocaleString()} like{likesCount !== 1 ? 's' : ''}</p>
             )}
 
             {/* Comment input */}
@@ -253,12 +253,12 @@ export default function PostDetailModal({ post, onClose }: PostDetailModalProps)
                 onChange={(e) => setCommentText(e.target.value)}
                 placeholder="Add a comment..."
                 maxLength={1000}
-                className="flex-1 bg-transparent text-sm text-white placeholder:text-gray-600 focus:outline-none"
+                className="flex-1 bg-transparent text-sm text-[#15313f] placeholder:text-slate-600 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={sendingComment || !commentText.trim()}
-                className="text-teal-400 hover:text-teal-300 disabled:text-gray-700 transition-colors"
+                className="text-teal-800 hover:text-teal-800 disabled:text-slate-600 transition-colors"
               >
                 {sendingComment ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
               </button>

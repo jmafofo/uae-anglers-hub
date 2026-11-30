@@ -47,7 +47,7 @@ export default async function RegulationsPage() {
         className="relative pt-28 pb-14 px-4"
         style={{
           background:
-            'radial-gradient(ellipse at top right, rgba(239,68,68,0.10) 0%, transparent 50%), #0a0f1a',
+            'radial-gradient(ellipse at top right, rgba(239,68,68,0.10) 0%, transparent 50%), #f5f8f7',
         }}
       >
         <div
@@ -60,41 +60,41 @@ export default async function RegulationsPage() {
         />
         <div className="relative z-10 max-w-4xl mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-gray-500 text-sm mb-6">
-            <Link href="/" className="hover:text-teal-400 transition-colors">Home</Link>
+          <div className="flex items-center gap-2 text-slate-600 text-sm mb-6">
+            <Link href="/" className="hover:text-teal-800 transition-colors">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-gray-300">Regulations</span>
+            <span className="text-slate-700">Regulations</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/30 rounded-full px-4 py-1.5 text-red-400 text-sm mb-6">
+          <div className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/30 rounded-full px-4 py-1.5 text-red-700 text-sm mb-6">
             <Shield className="w-4 h-4" />
             MOCCAE Official Regulations
           </div>
 
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">
+          <h1 className="text-4xl sm:text-5xl font-serif tracking-tight text-[#15313f] mb-4">
             UAE Fishing
             <br />
             <span className="text-transparent bg-clip-text"
-              style={{ backgroundImage: 'linear-gradient(135deg, #ef4444, #f97316)' }}>
+              style={{ backgroundImage: 'linear-gradient(135deg, #b91c1c, #c2410c)' }}>
               Regulations & Bans
             </span>
           </h1>
 
-          <p className="text-gray-400 text-lg max-w-2xl mb-6 leading-relaxed">
+          <p className="text-slate-600 text-lg max-w-2xl mb-6 leading-relaxed">
             Official fishing regulations from the UAE Ministry of Climate Change and Environment (MOCCAE).
             Seasonal bans, minimum size limits, protected species, and licensing requirements — all in one place.
           </p>
 
           {/* Disclaimer */}
           <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 max-w-2xl">
-            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-            <p className="text-amber-200/80 text-xs leading-relaxed">
+            <AlertTriangle className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
+            <p className="text-amber-800 text-xs leading-relaxed">
               This page is for informational purposes. Always verify current regulations directly with{' '}
               <a
                 href="https://moccae.gov.ae"
                 target="_blank" rel="noopener noreferrer"
                 
-                className="underline hover:text-amber-100"
+                className="underline hover:text-amber-800"
               >
                 MOCCAE
               </a>{' '}
@@ -108,17 +108,17 @@ export default async function RegulationsPage() {
       <div className="max-w-4xl mx-auto px-4 pb-20 pt-10">
         {regulations.length === 0 ? (
           <div className="text-center py-20">
-            <Shield className="w-12 h-12 text-gray-600 mx-auto mb-4" />
-            <p className="text-gray-400">Regulations database not yet populated.</p>
-            <p className="text-gray-600 text-sm mt-2">Run the SQL migration in Supabase to seed the regulations.</p>
+            <Shield className="w-12 h-12 text-slate-600 mx-auto mb-4" />
+            <p className="text-slate-600">Regulations database not yet populated.</p>
+            <p className="text-slate-600 text-sm mt-2">Run the SQL migration in Supabase to seed the regulations.</p>
           </div>
         ) : (
           <RegulationsClient regulations={regulations} />
         )}
 
         {/* Footer links */}
-        <div className="mt-12 pt-8 border-t border-white/10">
-          <h3 className="text-white font-semibold mb-4">Official Sources & Useful Links</h3>
+        <div className="mt-12 pt-8 border-t border-slate-200">
+          <h3 className="text-[#15313f] font-semibold mb-4">Official Sources & Useful Links</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             {[
               { label: 'MOCCAE — Federal Authority', href: 'https://moccae.gov.ae', external: true },
@@ -134,18 +134,18 @@ export default async function RegulationsPage() {
                   href={href}
                   target="_blank" rel="noopener noreferrer"
                   
-                  className="flex items-center gap-2 p-3 rounded-lg bg-white/5 border border-white/10 hover:border-teal-500/30 text-gray-400 hover:text-white transition-all"
+                  className="flex items-center gap-2 p-3 rounded-lg bg-white border border-slate-200 hover:border-teal-500/30 text-slate-600 hover:text-[#15313f] transition-all"
                 >
-                  <ChevronRight className="w-4 h-4 text-teal-400" />
+                  <ChevronRight className="w-4 h-4 text-teal-800" />
                   {label}
                 </a>
               ) : (
                 <Link
                   key={label}
                   href={href}
-                  className="flex items-center gap-2 p-3 rounded-lg bg-white/5 border border-white/10 hover:border-teal-500/30 text-gray-400 hover:text-white transition-all"
+                  className="flex items-center gap-2 p-3 rounded-lg bg-white border border-slate-200 hover:border-teal-500/30 text-slate-600 hover:text-[#15313f] transition-all"
                 >
-                  <ChevronRight className="w-4 h-4 text-teal-400" />
+                  <ChevronRight className="w-4 h-4 text-teal-800" />
                   {label}
                 </Link>
               )

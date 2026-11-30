@@ -25,13 +25,13 @@ export default function VisitorCounter() {
   }, []);
 
   return (
-    <div className="flex items-center justify-center gap-2 py-4 text-xs text-gray-500">
+    <div className="flex items-center justify-center gap-2 py-4 text-xs text-slate-600">
       <Eye className="w-3.5 h-3.5" />
       {total === null ? (
         <span>Counting visitors…</span>
       ) : (
         <span>
-          <span className="text-teal-400 font-semibold">{total.toLocaleString()}</span>{' '}
+          <span className="text-teal-800 font-semibold">{total.toLocaleString()}</span>{' '}
           {total === 1 ? 'visitor' : 'visitors'} to date
         </span>
       )}

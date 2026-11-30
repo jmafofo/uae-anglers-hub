@@ -93,22 +93,22 @@ export default function ClubSettingsPage() {
     }
   }
 
-  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-gray-500">Loading...</div>;
-  if (error) return <div className="min-h-screen pt-20 flex items-center justify-center text-red-400">{error}</div>;
+  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Loading...</div>;
+  if (error) return <div className="min-h-screen pt-20 flex items-center justify-center text-red-700">{error}</div>;
 
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-2xl mx-auto">
-        <Link href={`/clubs/${slug}`} className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-6 transition-colors">
+        <Link href={`/clubs/${slug}`} className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back to Club
         </Link>
 
-        <h1 className="text-2xl font-extrabold text-white mb-6">Club Settings</h1>
+        <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-6">Club Settings</h1>
 
         {/* Invite Members */}
-        <div className="p-5 rounded-xl bg-white/5 border border-white/10 mb-6">
-          <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-            <UserPlus className="w-4 h-4 text-teal-400" />
+        <div className="p-5 rounded-xl bg-white border border-slate-200 mb-6">
+          <h2 className="text-lg font-bold text-[#15313f] mb-4 flex items-center gap-2">
+            <UserPlus className="w-4 h-4 text-teal-800" />
             Invite Members
           </h2>
           <form onSubmit={handleInvite} className="flex gap-2">
@@ -117,46 +117,46 @@ export default function ClubSettingsPage() {
               value={inviteUsername}
               onChange={(e) => setInviteUsername(e.target.value)}
               placeholder="Enter username"
-              className="flex-1 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-teal-500/50 transition-colors text-sm"
+              className="flex-1 px-4 py-2 rounded-lg bg-white border border-slate-200 text-[#15313f] placeholder-slate-500 focus:outline-none focus:border-teal-500/50 transition-colors text-sm"
             />
             <button
               type="submit"
               disabled={inviteLoading || !inviteUsername.trim()}
-              className="px-4 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 disabled:bg-teal-800 text-white text-sm font-semibold transition-colors"
+              className="px-4 py-2 rounded-lg bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 text-white text-sm font-semibold transition-colors"
             >
               {inviteLoading ? '...' : 'Invite'}
             </button>
           </form>
-          {inviteError && <p className="text-red-400 text-sm mt-2">{inviteError}</p>}
-          {inviteSuccess && <p className="text-teal-400 text-sm mt-2">{inviteSuccess}</p>}
+          {inviteError && <p className="text-red-700 text-sm mt-2">{inviteError}</p>}
+          {inviteSuccess && <p className="text-teal-800 text-sm mt-2">{inviteSuccess}</p>}
         </div>
 
         {/* Member List */}
-        <div className="p-5 rounded-xl bg-white/5 border border-white/10">
-          <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-            <Users className="w-4 h-4 text-teal-400" />
+        <div className="p-5 rounded-xl bg-white border border-slate-200">
+          <h2 className="text-lg font-bold text-[#15313f] mb-4 flex items-center gap-2">
+            <Users className="w-4 h-4 text-teal-800" />
             Members ({members.length})
           </h2>
 
           <div className="space-y-2">
             {members.map((m) => (
-              <div key={m.id} className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/5">
+              <div key={m.id} className="flex items-center justify-between p-3 rounded-lg bg-white border border-slate-200">
                 <div className="flex items-center gap-3">
                   {m.avatar_url ? (
                     <img src={m.avatar_url} alt="" className="w-8 h-8 rounded-full object-cover" />
                   ) : (
-                    <div className="w-8 h-8 rounded-full bg-teal-500/20 flex items-center justify-center text-xs text-teal-400 font-bold">
+                    <div className="w-8 h-8 rounded-full bg-teal-500/20 flex items-center justify-center text-xs text-teal-800 font-bold">
                       {(m.display_name || m.username)?.charAt(0).toUpperCase()}
                     </div>
                   )}
                   <div>
-                    <Link href={`/profile/${m.username}`} className="text-sm font-medium text-white hover:text-teal-400 transition-colors">
+                    <Link href={`/profile/${m.username}`} className="text-sm font-medium text-[#15313f] hover:text-teal-800 transition-colors">
                       {m.display_name || m.username}
                     </Link>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs text-gray-500">@{m.username}</span>
-                      {m.role === 'owner' && <Crown className="w-3 h-3 text-yellow-400" />}
-                      {m.role === 'admin' && <Shield className="w-3 h-3 text-teal-400" />}
+                      <span className="text-xs text-slate-600">@{m.username}</span>
+                      {m.role === 'owner' && <Crown className="w-3 h-3 text-yellow-800" />}
+                      {m.role === 'admin' && <Shield className="w-3 h-3 text-teal-800" />}
                     </div>
                   </div>
                 </div>
@@ -165,7 +165,7 @@ export default function ClubSettingsPage() {
                   <select
                     value={m.role}
                     onChange={(e) => handleChangeRole(m.id, e.target.value)}
-                    className="px-2 py-1 rounded bg-white/5 border border-white/10 text-xs text-gray-300 focus:outline-none"
+                    className="px-2 py-1 rounded bg-white border border-slate-200 text-xs text-slate-700 focus:outline-none"
                   >
                     <option value="member">Member</option>
                     <option value="admin">Admin</option>
@@ -173,7 +173,7 @@ export default function ClubSettingsPage() {
                   </select>
                   <button
                     onClick={() => handleRemove(m.id)}
-                    className="p-1.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 transition-colors"
+                    className="p-1.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-700 hover:bg-red-500/20 transition-colors"
                     title="Remove member"
                   >
                     <UserX className="w-3.5 h-3.5" />

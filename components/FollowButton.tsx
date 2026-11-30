@@ -74,7 +74,7 @@ export default function FollowButton({
     return (
       <button
         disabled
-        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-500 text-xs font-semibold cursor-wait ${className}`}
+        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 text-xs font-semibold cursor-wait ${className}`}
       >
         <Loader2 className="w-3.5 h-3.5 animate-spin" />
         …
@@ -88,8 +88,8 @@ export default function FollowButton({
       disabled={loading}
       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
         isFollowing
-          ? 'bg-teal-500/10 border border-teal-500/30 text-teal-400 hover:bg-red-500/10 hover:border-red-500/30 hover:text-red-400'
-          : 'bg-teal-500/10 border border-teal-500/30 text-teal-400 hover:bg-teal-500/20'
+          ? 'bg-teal-500/10 border border-teal-500/30 text-teal-800 hover:bg-red-500/10 hover:border-red-500/30 hover:text-red-700'
+          : 'bg-teal-500/10 border border-teal-500/30 text-teal-800 hover:bg-teal-500/20'
       } ${className}`}
       title={isFollowing ? 'Unfollow' : 'Follow'}
     >

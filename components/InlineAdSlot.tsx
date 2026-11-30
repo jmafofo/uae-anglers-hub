@@ -93,12 +93,12 @@ export async function InlineAdSlot({
         className="flex flex-col items-center justify-center text-center p-6 group hover:bg-amber-500/[0.06] transition-colors"
         style={{ aspectRatio: `${ph.w} / ${ph.h}` }}
       >
-        <Megaphone className="w-6 h-6 text-amber-500/40 mb-3 group-hover:text-amber-400 transition-colors" />
-        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-500/40 group-hover:text-amber-300 transition-colors">
+        <Megaphone className="w-6 h-6 text-amber-800 mb-3 group-hover:text-amber-800 transition-colors" />
+        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 group-hover:text-amber-800 transition-colors">
           Advertise Here
         </span>
-        <span className="text-[10px] text-amber-500/30 mt-1">{ph.label}</span>
-        <span className="text-[10px] text-amber-500/30">{ph.w}×{ph.h}px</span>
+        <span className="text-[10px] text-amber-800 mt-1">{ph.label}</span>
+        <span className="text-[10px] text-amber-800">{ph.w}×{ph.h}px</span>
       </Link>
     </aside>
   );

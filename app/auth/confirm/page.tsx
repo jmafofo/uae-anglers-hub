@@ -121,16 +121,16 @@ export default function ConfirmPage() {
       <div className="text-center">
         {status === 'loading' ? (
           <>
-            <div className="w-8 h-8 border-2 border-teal-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-            <p className="text-gray-400 text-sm">{message}</p>
+            <div className="w-8 h-8 border-2 border-teal-700 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+            <p className="text-slate-600 text-sm">{message}</p>
           </>
         ) : (
           <>
             <div className="w-16 h-16 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center mx-auto mb-4">
-              <span className="text-red-400 text-2xl">!</span>
+              <span className="text-red-700 text-2xl">!</span>
             </div>
-            <p className="text-red-400 text-sm">{message}</p>
-            <p className="text-gray-500 text-xs mt-2">Redirecting…</p>
+            <p className="text-red-700 text-sm">{message}</p>
+            <p className="text-slate-600 text-xs mt-2">Redirecting…</p>
           </>
         )}
       </div>

@@ -22,9 +22,9 @@ interface TreeNode {
 }
 
 const ASSEMBLY_COLORS: Record<string, string> = {
-  'Chromosome': '#00d4aa',
-  'Scaffold': '#4fc3f7',
-  'Contig': '#ffb74d',
+  'Chromosome': '#0f766e',
+  'Scaffold': '#0369a1',
+  'Contig': '#b45309',
   'Not sequenced': '#374151',
 };
 
@@ -113,10 +113,10 @@ function layoutTree(roots: TreeNode[]): { nodes: LayoutNode[]; height: number } 
 
 function rankColor(rank: TreeNode['rank']): string {
   switch (rank) {
-    case 'class': return '#818cf8';
-    case 'order': return '#38bdf8';
-    case 'family': return '#34d399';
-    case 'species': return '#f9fafb';
+    case 'class': return '#4338ca';
+    case 'order': return '#0369a1';
+    case 'family': return '#047857';
+    case 'species': return '#15313f';
   }
 }
 
@@ -161,7 +161,7 @@ export default function PhylogeneticTree({ entries }: { entries: BiogenomeEntry[
         {Object.entries(ASSEMBLY_COLORS).map(([level, color]) => (
           <div key={level} className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-full" style={{ backgroundColor: color }} />
-            <span className="text-gray-400">{level}</span>
+            <span className="text-slate-600">{level}</span>
           </div>
         ))}
       </div>
@@ -182,7 +182,7 @@ export default function PhylogeneticTree({ entries }: { entries: BiogenomeEntry[
                 key={e.key}
                 d={path}
                 fill="none"
-                stroke="rgba(255,255,255,0.12)"
+                stroke="rgba(21,49,63,0.25)"
                 strokeWidth={1}
               />
             );
@@ -192,7 +192,7 @@ export default function PhylogeneticTree({ entries }: { entries: BiogenomeEntry[
           {nodes.map((ln) => {
             const isSpecies = ln.node.rank === 'species';
             const entry = ln.node.entry;
-            const dotColor = entry ? ASSEMBLY_COLORS[entry.assembly_level] ?? ASSEMBLY_COLORS['Not sequenced'] : 'rgba(255,255,255,0.2)';
+            const dotColor = entry ? ASSEMBLY_COLORS[entry.assembly_level] ?? ASSEMBLY_COLORS['Not sequenced'] : 'rgba(21,49,63,0.35)';
             const isHovered = hoveredId === entry?.id;
 
             return (
@@ -218,7 +218,7 @@ export default function PhylogeneticTree({ entries }: { entries: BiogenomeEntry[
                   r={isSpecies ? 4 : 3}
                   fill={dotColor}
                   opacity={isSpecies ? 1 : 0.5}
-                  stroke={isHovered ? 'white' : 'transparent'}
+                  stroke={isHovered ? '#15313f' : 'transparent'}
                   strokeWidth={1.5}
                 />
 
@@ -248,20 +248,20 @@ export default function PhylogeneticTree({ entries }: { entries: BiogenomeEntry[
               top: tooltip.y - 60,
             }}
           >
-            <div className="bg-[#0f2044] border border-teal-500/30 rounded-xl p-3 text-xs shadow-xl min-w-[200px] max-w-[260px]">
-              <p className="text-white font-semibold italic mb-0.5">{tooltip.entry.scientific_name}</p>
+            <div className="bg-white border border-teal-500/30 rounded-xl p-3 text-xs shadow-xl min-w-[200px] max-w-[260px]">
+              <p className="text-[#15313f] font-semibold italic mb-0.5">{tooltip.entry.scientific_name}</p>
               {tooltip.entry.common_name && (
-                <p className="text-gray-400 mb-2">{tooltip.entry.common_name}</p>
+                <p className="text-slate-600 mb-2">{tooltip.entry.common_name}</p>
               )}
               <div className="flex items-center gap-2">
                 <span
                   className="w-2.5 h-2.5 rounded-full shrink-0"
                   style={{ backgroundColor: ASSEMBLY_COLORS[tooltip.entry.assembly_level] ?? '#374151' }}
                 />
-                <span className="text-gray-300">{tooltip.entry.assembly_level}</span>
+                <span className="text-slate-700">{tooltip.entry.assembly_level}</span>
               </div>
               {tooltip.entry.taxon_family && (
-                <p className="text-gray-500 mt-1">Family: {tooltip.entry.taxon_family}</p>
+                <p className="text-slate-600 mt-1">Family: {tooltip.entry.taxon_family}</p>
               )}
             </div>
           </div>

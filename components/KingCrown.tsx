@@ -76,7 +76,7 @@ export function KingCrown({ src, alt, className, maxCrownPx = 72 }: Props) {
         alt={alt}
         crossOrigin="anonymous"
         onLoad={() => setLoaded(true)}
-        className="w-full h-full object-cover rounded-xl border border-white/10"
+        className="w-full h-full object-cover rounded-xl border border-slate-200"
       />
       <div
         className="absolute -translate-x-1/2 -translate-y-full pointer-events-none transition-all duration-500"
@@ -88,7 +88,7 @@ export function KingCrown({ src, alt, className, maxCrownPx = 72 }: Props) {
         }}
       >
         <Crown
-          className="w-full h-full text-amber-300 drop-shadow-[0_0_14px_rgba(252,211,77,0.75)]"
+          className="w-full h-full text-amber-800 drop-shadow-[0_0_14px_rgba(252,211,77,0.75)]"
           strokeWidth={1.5}
           fill="currentColor"
           fillOpacity={0.3}

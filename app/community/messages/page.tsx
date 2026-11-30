@@ -16,7 +16,7 @@ import DeleteConfirmModal from '@/components/messages/DeleteConfirmModal';
 export default function MessagesPageWrapper() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen pt-14 flex items-center justify-center text-gray-500">
+      <div className="min-h-screen pt-14 flex items-center justify-center text-slate-600">
         <Loader2 className="w-5 h-5 animate-spin" />
       </div>
     }>
@@ -246,7 +246,7 @@ function MessagesPage() {
 
   /* ── Render ─────────────────────────────────────────────── */
   if (!authChecked) return (
-    <div className="min-h-screen pt-14 flex items-center justify-center text-gray-500">
+    <div className="min-h-screen pt-14 flex items-center justify-center text-slate-600">
       <Loader2 className="w-5 h-5 animate-spin" />
     </div>
   );
@@ -254,11 +254,11 @@ function MessagesPage() {
   if (!userId) {
     return (
       <div className="min-h-screen pt-14 flex items-center justify-center px-4">
-        <div className="max-w-md text-center bg-white/5 border border-white/10 rounded-2xl p-8">
-          <MessageCircle className="w-10 h-10 text-teal-400 mx-auto mb-3" />
-          <h1 className="text-white font-bold text-lg mb-2">Sign in to message</h1>
-          <p className="text-gray-400 text-sm mb-5">Direct messages are for signed-in anglers.</p>
-          <Link href="/login?next=/community/messages" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold">
+        <div className="max-w-md text-center bg-white border border-slate-200 rounded-2xl p-8">
+          <MessageCircle className="w-10 h-10 text-teal-800 mx-auto mb-3" />
+          <h1 className="text-[#15313f] font-serif tracking-tight text-lg mb-2">Sign in to message</h1>
+          <p className="text-slate-600 text-sm mb-5">Direct messages are for signed-in anglers.</p>
+          <Link href="/login?next=/community/messages" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold">
             Sign in
           </Link>
         </div>
@@ -271,14 +271,14 @@ function MessagesPage() {
   return (
     <div className="min-h-screen pt-14 flex flex-col">
       {/* Sub-nav breadcrumb */}
-      <div className="border-b border-white/10 bg-[#0a0f1a]/90 backdrop-blur-md px-4 py-3">
+      <div className="border-b border-slate-200 bg-white backdrop-blur-md px-4 py-3">
         <div className="max-w-5xl mx-auto flex items-center gap-3">
-          <Link href="/community" className="flex items-center gap-1.5 text-gray-400 hover:text-white text-sm transition-colors">
+          <Link href="/community" className="flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Community
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-gray-700" />
-          <span className="text-sm text-white font-semibold">Messages</span>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
+          <span className="text-sm text-[#15313f] font-semibold">Messages</span>
         </div>
       </div>
 
@@ -314,12 +314,12 @@ function MessagesPage() {
             deletingId={deletingId}
           />
         ) : (
-          <div className="hidden sm:flex flex-1 flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-center py-20 px-4">
+          <div className="hidden sm:flex flex-1 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white text-center py-20 px-4">
             <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-5">
-              <MessageCircle className="w-7 h-7 text-indigo-400" />
+              <MessageCircle className="w-7 h-7 text-indigo-700" />
             </div>
-            <p className="text-white font-bold text-lg mb-2">Select a conversation</p>
-            <p className="text-gray-500 text-sm max-w-xs">
+            <p className="text-[#15313f] font-bold text-lg mb-2">Select a conversation</p>
+            <p className="text-slate-600 text-sm max-w-xs">
               Pick a thread on the left, or start a new one from any angler&apos;s profile.
             </p>
           </div>

@@ -53,16 +53,16 @@ const SECTIONS = [
 ];
 
 const ACCENT: Record<string, { bg: string; border: string; icon: string; badge: string }> = {
-  teal:   { bg: 'bg-teal-500/10',   border: 'border-teal-500/20',   icon: 'text-teal-400',   badge: 'bg-teal-500/10 text-teal-400 border-teal-500/20' },
-  blue:   { bg: 'bg-blue-500/10',   border: 'border-blue-500/20',   icon: 'text-blue-400',   badge: 'bg-blue-500/10 text-blue-400 border-blue-500/20' },
-  indigo: { bg: 'bg-indigo-500/10', border: 'border-indigo-500/20', icon: 'text-indigo-400', badge: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20' },
-  green:  { bg: 'bg-green-500/10',  border: 'border-green-500/20',  icon: 'text-green-400',  badge: 'bg-green-500/10 text-green-400 border-green-500/20' },
+  teal:   { bg: 'bg-teal-500/10',   border: 'border-teal-500/20',   icon: 'text-teal-800',   badge: 'bg-teal-500/10 text-teal-800 border-teal-500/20' },
+  blue:   { bg: 'bg-blue-500/10',   border: 'border-blue-500/20',   icon: 'text-blue-700',   badge: 'bg-blue-500/10 text-blue-700 border-blue-500/20' },
+  indigo: { bg: 'bg-indigo-500/10', border: 'border-indigo-500/20', icon: 'text-indigo-700', badge: 'bg-indigo-500/10 text-indigo-700 border-indigo-500/20' },
+  green:  { bg: 'bg-green-500/10',  border: 'border-green-500/20',  icon: 'text-green-800',  badge: 'bg-green-500/10 text-green-800 border-green-500/20' },
 };
 
 const VISIBILITY_ICON: Record<string, React.ReactNode> = {
-  public: <Eye className="w-3 h-3 text-gray-500" />,
-  followers: <UserCheck className="w-3 h-3 text-amber-400" />,
-  private: <Lock className="w-3 h-3 text-rose-400" />,
+  public: <Eye className="w-3 h-3 text-slate-600" />,
+  followers: <UserCheck className="w-3 h-3 text-amber-800" />,
+  private: <Lock className="w-3 h-3 text-rose-700" />,
 };
 
 async function getSupabaseServer() {
@@ -134,11 +134,11 @@ export default async function CommunityPage() {
         <div className="mb-10">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center">
-              <Users className="w-5 h-5 text-teal-400" />
+              <Users className="w-5 h-5 text-teal-800" />
             </div>
-            <h1 className="text-3xl font-extrabold text-white">Community</h1>
+            <h1 className="text-3xl font-serif tracking-tight text-[#15313f]">Community</h1>
           </div>
-          <p className="text-gray-400 ml-13 pl-0.5">
+          <p className="text-slate-600 ml-13 pl-0.5">
             Connect with UAE anglers — follow, chat, share catches, and discuss the sport.
           </p>
         </div>
@@ -154,16 +154,16 @@ export default async function CommunityPage() {
                   <Link
                     key={href}
                     href={href}
-                    className="group flex items-center gap-4 p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-teal-500/30 hover:bg-white/8 transition-all"
+                    className="group flex items-center gap-4 p-5 rounded-2xl bg-white border border-slate-200 hover:border-teal-500/30 hover:bg-slate-100 transition-all"
                   >
                     <div className={`w-11 h-11 rounded-xl ${a.bg} border ${a.border} flex items-center justify-center shrink-0`}>
                       <Icon className={`w-5 h-5 ${a.icon}`} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-bold text-white group-hover:text-teal-400 transition-colors">{label}</p>
-                      <p className="text-sm text-gray-400 truncate">{desc}</p>
+                      <p className="font-bold text-[#15313f] group-hover:text-teal-800 transition-colors">{label}</p>
+                      <p className="text-sm text-slate-600 truncate">{desc}</p>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-gray-600 group-hover:text-teal-400 transition-colors shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-teal-800 transition-colors shrink-0" />
                   </Link>
                 );
               })}
@@ -175,29 +175,29 @@ export default async function CommunityPage() {
               {/* Recent catches */}
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-widest">Recent Catches</h2>
-                  <Link href="/catches" className="text-xs text-teal-400 hover:text-teal-300 transition-colors flex items-center gap-1">
+                  <h2 className="text-sm font-semibold text-slate-600 uppercase tracking-widest">Recent Catches</h2>
+                  <Link href="/catches" className="text-xs text-teal-800 hover:text-teal-800 transition-colors flex items-center gap-1">
                     All catches <ArrowRight className="w-3 h-3" />
                   </Link>
                 </div>
                 <div className="space-y-3">
                   {!recentCatches || recentCatches.length === 0 ? (
-                    <div className="py-8 text-center rounded-xl bg-white/5 border border-white/10">
-                      <Fish className="w-8 h-8 mx-auto mb-2 text-gray-700" />
-                      <p className="text-sm text-gray-600">No catches yet — be the first!</p>
-                      <Link href="/log-catch" className="text-xs text-teal-400 hover:underline mt-1 block">Log a catch →</Link>
+                    <div className="py-8 text-center rounded-xl bg-white border border-slate-200">
+                      <Fish className="w-8 h-8 mx-auto mb-2 text-slate-600" />
+                      <p className="text-sm text-slate-600">No catches yet — be the first!</p>
+                      <Link href="/log-catch" className="text-xs text-teal-800 hover:underline mt-1 block">Log a catch →</Link>
                     </div>
                   ) : (
                     recentCatches.map((c) => {
                       const profile = c.profiles as unknown as { display_name: string; username: string } | null;
                       return (
-                        <div key={c.id} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                        <div key={c.id} className="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200">
                           <div className="w-9 h-9 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center shrink-0">
-                            <Fish className="w-4 h-4 text-green-400" />
+                            <Fish className="w-4 h-4 text-green-800" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm font-semibold text-white truncate">{c.species}</p>
-                            <p className="text-xs text-gray-500">
+                            <p className="text-sm font-semibold text-[#15313f] truncate">{c.species}</p>
+                            <p className="text-xs text-slate-600">
                               {profile?.display_name ?? 'Angler'}{c.emirate ? ` · ${c.emirate}` : ''}
                             </p>
                           </div>
@@ -211,18 +211,18 @@ export default async function CommunityPage() {
               {/* Recent forum threads */}
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-widest">Forum Activity</h2>
-                  <Link href="/forum/all" className="text-xs text-teal-400 hover:text-teal-300 transition-colors flex items-center gap-1">
+                  <h2 className="text-sm font-semibold text-slate-600 uppercase tracking-widest">Forum Activity</h2>
+                  <Link href="/forum/all" className="text-xs text-teal-800 hover:text-teal-800 transition-colors flex items-center gap-1">
                     All threads <ArrowRight className="w-3 h-3" />
                   </Link>
                 </div>
                 <div className="space-y-3">
                   {!recentThreads || recentThreads.length === 0 ? (
-                    <div className="py-8 text-center rounded-xl bg-white/5 border border-white/10">
-                      <MessageSquare className="w-8 h-8 mx-auto mb-2 text-gray-700" />
-                      <p className="text-sm text-gray-600">No public threads yet — start a discussion!</p>
-                      <Link href="/forum/new" className="text-xs text-teal-400 hover:underline mt-1 block">New thread →</Link>
-                      <Link href="/forum/all" className="text-xs text-gray-500 hover:underline mt-1 block">Browse all topics →</Link>
+                    <div className="py-8 text-center rounded-xl bg-white border border-slate-200">
+                      <MessageSquare className="w-8 h-8 mx-auto mb-2 text-slate-600" />
+                      <p className="text-sm text-slate-600">No public threads yet — start a discussion!</p>
+                      <Link href="/forum/new" className="text-xs text-teal-800 hover:underline mt-1 block">New thread →</Link>
+                      <Link href="/forum/all" className="text-xs text-slate-600 hover:underline mt-1 block">Browse all topics →</Link>
                     </div>
                   ) : (
                     recentThreads.map((t) => {
@@ -231,17 +231,17 @@ export default async function CommunityPage() {
                         <Link
                           key={t.id}
                           href={`/forum/thread/${t.id}`}
-                          className="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-teal-500/30 transition-colors group"
+                          className="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500/30 transition-colors group"
                         >
                           <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                            <MessageSquare className="w-4 h-4 text-blue-400" />
+                            <MessageSquare className="w-4 h-4 text-blue-700" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm font-semibold text-white group-hover:text-teal-400 transition-colors line-clamp-1">{t.title}</p>
+                            <p className="text-sm font-semibold text-[#15313f] group-hover:text-teal-800 transition-colors line-clamp-1">{t.title}</p>
                             <div className="flex items-center gap-2 mt-0.5">
-                              <p className="text-xs text-gray-500">{profile?.display_name ?? 'Angler'}</p>
+                              <p className="text-xs text-slate-600">{profile?.display_name ?? 'Angler'}</p>
                               {t.visibility !== 'public' && (
-                                <span className="flex items-center gap-1 text-xs text-gray-600">
+                                <span className="flex items-center gap-1 text-xs text-slate-600">
                                   {VISIBILITY_ICON[t.visibility]}
                                   <span className="capitalize">{t.visibility}</span>
                                 </span>
@@ -263,8 +263,8 @@ export default async function CommunityPage() {
             {/* Online count */}
             <CommunityPresence />
 
-            <div className="rounded-2xl bg-[#0d1f33] border border-white/10 p-5">
-              <h3 className="text-sm font-semibold text-amber-400 text-center mb-5">Trending topics/Forums</h3>
+            <div className="rounded-2xl bg-white border border-slate-200 p-5">
+              <h3 className="text-sm font-semibold text-amber-800 text-center mb-5">Trending topics/Forums</h3>
 
               {/* Build a list of up to 4 items: threads first, then categories to fill */}
               {(() => {
@@ -294,9 +294,9 @@ export default async function CommunityPage() {
                 if (items.length === 0) {
                   return (
                     <div className="text-center py-8">
-                      <Flame className="w-8 h-8 mx-auto mb-2 text-gray-700" />
-                      <p className="text-sm text-gray-600">No trending topics yet.</p>
-                      <Link href="/forum/new" className="text-xs text-teal-400 hover:underline mt-2 block">Start the first →</Link>
+                      <Flame className="w-8 h-8 mx-auto mb-2 text-slate-600" />
+                      <p className="text-sm text-slate-600">No trending topics yet.</p>
+                      <Link href="/forum/new" className="text-xs text-teal-800 hover:underline mt-2 block">Start the first →</Link>
                     </div>
                   );
                 }
@@ -309,23 +309,23 @@ export default async function CommunityPage() {
                         href={item.href}
                         className={`group block p-3.5 rounded-xl border transition-all ${
                           item.accent === 'teal'
-                            ? 'bg-[#0a1525] border-teal-500/15 hover:border-teal-400/40'
-                            : 'bg-[#0a1525] border-amber-500/15 hover:border-amber-400/40'
+                            ? 'bg-white border-teal-500/15 hover:border-teal-400/40'
+                            : 'bg-white border-amber-500/15 hover:border-amber-400/40'
                         }`}
                       >
                         <div className="flex items-start gap-2.5">
-                          <span className={`text-xs font-bold shrink-0 mt-0.5 ${item.rank <= 3 ? 'text-amber-400' : 'text-gray-600'}`}>
+                          <span className={`text-xs font-bold shrink-0 mt-0.5 ${item.rank <= 3 ? 'text-amber-800' : 'text-slate-600'}`}>
                             #{item.rank}
                           </span>
                           <div className="flex-1 min-w-0">
                             <p className={`text-sm font-medium line-clamp-2 leading-snug transition-colors ${
                               item.accent === 'teal'
-                                ? 'text-white group-hover:text-teal-400'
-                                : 'text-white group-hover:text-amber-400'
+                                ? 'text-[#15313f] group-hover:text-teal-800'
+                                : 'text-[#15313f] group-hover:text-amber-800'
                             }`}>
                               {item.title}
                             </p>
-                            <p className="text-xs text-gray-600 mt-1">{item.meta}</p>
+                            <p className="text-xs text-slate-600 mt-1">{item.meta}</p>
                           </div>
                         </div>
                       </Link>
@@ -336,7 +336,7 @@ export default async function CommunityPage() {
 
               <Link
                 href="/forum/all"
-                className="mt-5 pt-4 border-t border-white/10 text-xs text-teal-400 hover:text-teal-300 transition-colors flex items-center justify-center gap-1"
+                className="mt-5 pt-4 border-t border-slate-200 text-xs text-teal-800 hover:text-teal-800 transition-colors flex items-center justify-center gap-1"
               >
                 Browse all topics <ArrowRight className="w-3 h-3" />
               </Link>

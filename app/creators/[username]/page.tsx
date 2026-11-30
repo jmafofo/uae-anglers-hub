@@ -132,15 +132,15 @@ export default async function CreatorPage({ params }: { params: Promise<{ userna
   const hasSocials = creator.youtube_channel || creator.tiktok_handle || creator.instagram_handle || creator.facebook_page;
 
   return (
-    <main className="min-h-screen bg-[#050e1f] text-white">
+    <main className="min-h-screen bg-[#f5f8f7] text-[#15313f]">
 
       {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <div className="border-b border-[#12305a] bg-gradient-to-b from-[#0a1628] to-[#050e1f]">
+      <div className="border-b border-slate-200 bg-white pt-14">
         <div className="max-w-4xl mx-auto px-4 py-10">
           <div className="flex items-start gap-5">
 
             {/* Avatar */}
-            <div className="w-20 h-20 rounded-full bg-[#0d1f3c] border-2 border-[#00d4aa] flex items-center justify-center text-3xl flex-shrink-0 overflow-hidden">
+            <div className="w-20 h-20 rounded-full bg-white border-2 border-[#23675e] flex items-center justify-center text-3xl flex-shrink-0 overflow-hidden">
               {creator.avatar_url
                 ? <img src={creator.avatar_url} alt={creator.username} className="w-full h-full object-cover" />
                 : <span>🎣</span>}
@@ -148,17 +148,17 @@ export default async function CreatorPage({ params }: { params: Promise<{ userna
 
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-3 flex-wrap">
-                <h1 className="text-2xl font-black">{creator.display_name ?? creator.username}</h1>
+                <h1 className="text-2xl font-serif tracking-tight">{creator.display_name ?? creator.username}</h1>
                 {creator.is_creator && (
-                  <span className="text-[10px] font-bold tracking-widest text-[#00d4aa] border border-[#00d4aa44] bg-[#00d4aa11] px-2 py-0.5 rounded">
+                  <span className="text-[10px] font-bold tracking-widest text-teal-800 border border-teal-200 bg-teal-50 px-2 py-0.5 rounded">
                     ◆ CREATOR
                   </span>
                 )}
               </div>
-              <p className="text-[#6a9fc0] text-sm mt-0.5">@{creator.username}{creator.emirate ? ` · ${creator.emirate}` : ''}</p>
+              <p className="text-slate-600 text-sm mt-0.5">@{creator.username}{creator.emirate ? ` · ${creator.emirate}` : ''}</p>
 
               {(creator.creator_bio ?? creator.bio) && (
-                <p className="text-[#aac8e0] text-sm mt-3 max-w-xl leading-relaxed">
+                <p className="text-slate-600 text-sm mt-3 max-w-xl leading-relaxed">
                   {creator.creator_bio ?? creator.bio}
                 </p>
               )}
@@ -207,9 +207,9 @@ export default async function CreatorPage({ params }: { params: Promise<{ userna
               { label: 'SPOTS',    value: spotSet.size },
               { label: 'ON VIDEO', value: withVideo.length },
             ].map(s => (
-              <div key={s.label} className="bg-[#0d1f3c] border border-[#12305a] rounded-xl p-4 text-center">
-                <p className="text-2xl font-black text-[#00d4aa]">{s.value}</p>
-                <p className="text-[9px] font-bold tracking-widest text-[#6a9fc0] mt-1">{s.label}</p>
+              <div key={s.label} className="bg-white border border-slate-200 rounded-xl p-4 text-center">
+                <p className="text-2xl font-black text-teal-800">{s.value}</p>
+                <p className="text-[9px] font-bold tracking-widest text-slate-600 mt-1">{s.label}</p>
               </div>
             ))}
           </div>
@@ -219,13 +219,13 @@ export default async function CreatorPage({ params }: { params: Promise<{ userna
       {/* ── Catch feed ───────────────────────────────────────────────── */}
       <div className="max-w-4xl mx-auto px-4 py-8">
         <div className="flex items-center gap-3 mb-6">
-          <span className="text-xs font-bold tracking-widest text-[#00d4aa]">// CATCH_LOG</span>
-          <div className="flex-1 h-px bg-[#12305a]" />
-          <span className="text-xs text-[#6a9fc0]">{catches.length} logged</span>
+          <span className="text-xs font-bold tracking-widest text-teal-800">// CATCH_LOG</span>
+          <div className="flex-1 h-px bg-white" />
+          <span className="text-xs text-slate-600">{catches.length} logged</span>
         </div>
 
         {catches.length === 0 ? (
-          <div className="text-center py-20 text-[#6a9fc0]">
+          <div className="text-center py-20 text-slate-600">
             <p className="text-4xl mb-4">🎣</p>
             <p className="font-semibold">No catches logged yet</p>
             <p className="text-sm mt-2">Download Ocean Sentinel to start logging</p>
@@ -240,18 +240,18 @@ export default async function CreatorPage({ params }: { params: Promise<{ userna
       </div>
 
       {/* ── Ocean Sentinel CTA ────────────────────────────────────────── */}
-      <div className="border-t border-[#12305a] bg-[#0a1628] mt-4">
+      <div className="border-t border-slate-200 bg-white mt-4">
         <div className="max-w-4xl mx-auto px-4 py-10 text-center">
-          <p className="text-[#6a9fc0] text-xs font-bold tracking-widest mb-3">// POWERED BY</p>
+          <p className="text-slate-600 text-xs font-bold tracking-widest mb-3">// POWERED BY</p>
           <h2 className="text-xl font-black mb-2">
-            Log your catches with <span className="text-[#00d4aa]">Ocean Sentinel</span>
+            Log your catches with <span className="text-teal-800">Ocean Sentinel</span>
           </h2>
-          <p className="text-[#6a9fc0] text-sm max-w-md mx-auto mb-6">
+          <p className="text-slate-600 text-sm max-w-md mx-auto mb-6">
             AI fish identification · GPS logging · offline-capable · syncs to your UAE Angler profile
           </p>
           <Link
             href="/ocean-sentinel"
-            className="inline-flex items-center gap-2 bg-[#00d4aa] text-[#050e1f] font-bold text-sm px-6 py-3 rounded-xl hover:bg-[#00bfa0] transition-colors"
+            className="inline-flex items-center gap-2 bg-[#23675e] text-white font-bold text-sm px-6 py-3 rounded-xl hover:bg-[#174e47] transition-colors"
           >
             Get Ocean Sentinel →
           </Link>
@@ -269,16 +269,16 @@ function CatchCard({ catch: c }: { catch: any }) {
   const ytThumb   = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : null;
   const platMeta  = platform ? PLATFORM_META[platform] : null;
   const conf      = c.identify_confidence != null ? Math.round(c.identify_confidence * 100) : null;
-  const confColor = conf == null ? '#6a9fc0' : conf >= 80 ? '#00d4aa' : conf >= 55 ? '#ffb74d' : '#ef5350';
+  const confColor = conf == null ? '#475569' : conf >= 80 ? '#115e59' : conf >= 55 ? '#92400e' : '#b91c1c';
 
   return (
-    <div className="bg-[#0d1f3c] border border-[#12305a] rounded-2xl overflow-hidden hover:border-[#1a4070] transition-colors">
+    <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-teal-700 transition-colors">
       <div className="flex">
 
         {/* Video preview — YouTube gets real thumbnail, others get a styled badge */}
         {c.video_url && (
           <a href={c.video_url} target="_blank" rel="noopener noreferrer"
-            className="relative flex-shrink-0 w-32 group bg-[#050e1f] flex items-center justify-center"
+            className="relative flex-shrink-0 w-32 group bg-white flex items-center justify-center"
           >
             {ytThumb ? (
               <>
@@ -311,7 +311,7 @@ function CatchCard({ catch: c }: { catch: any }) {
             <div className="min-w-0">
               <h3 className="font-bold text-base truncate">{c.species}</h3>
               {c.scientific_name && (
-                <p className="text-xs text-[#6a9fc0] italic truncate">{c.scientific_name}</p>
+                <p className="text-xs text-slate-600 italic truncate">{c.scientific_name}</p>
               )}
             </div>
             {conf != null && (
@@ -320,19 +320,19 @@ function CatchCard({ catch: c }: { catch: any }) {
           </div>
 
           <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2">
-            {c.weight_kg  && <span className="text-xs text-[#aac8e0]">⚖️ {c.weight_kg} kg</span>}
-            {c.length_cm  && <span className="text-xs text-[#aac8e0]">📏 {c.length_cm} cm</span>}
-            {c.bait       && <span className="text-xs text-[#aac8e0]">🪱 {c.bait}</span>}
-            {c.technique  && <span className="text-xs text-[#aac8e0]">🎣 {c.technique}</span>}
+            {c.weight_kg  && <span className="text-xs text-slate-600">⚖️ {c.weight_kg} kg</span>}
+            {c.length_cm  && <span className="text-xs text-slate-600">📏 {c.length_cm} cm</span>}
+            {c.bait       && <span className="text-xs text-slate-600">🪱 {c.bait}</span>}
+            {c.technique  && <span className="text-xs text-slate-600">🎣 {c.technique}</span>}
           </div>
 
           <div className="flex items-center gap-3 mt-2 flex-wrap">
             {(c.location_name || (c.latitude && c.longitude)) && (
-              <span className="text-xs text-[#6a9fc0]">
+              <span className="text-xs text-slate-600">
                 📍 {c.location_name ?? `${Number(c.latitude).toFixed(4)}°N ${Number(c.longitude).toFixed(4)}°E`}
               </span>
             )}
-            <span className="text-xs text-[#2a4a6a]">{timeAgo(c.caught_at)}</span>
+            <span className="text-xs text-slate-600">{timeAgo(c.caught_at)}</span>
             {c.video_url && platMeta && (
               <a href={c.video_url} target="_blank" rel="noopener noreferrer"
                 className="text-xs font-semibold flex items-center gap-1 hover:opacity-80"
@@ -344,7 +344,7 @@ function CatchCard({ catch: c }: { catch: any }) {
           </div>
 
           {c.notes && (
-            <p className="text-xs text-[#6a9fc0] mt-2 line-clamp-2 italic">"{c.notes}"</p>
+            <p className="text-xs text-slate-600 mt-2 line-clamp-2 italic">"{c.notes}"</p>
           )}
         </div>
       </div>

@@ -87,8 +87,8 @@ export default function WeatherWidget({ emirate }: { emirate: Emirate }) {
 
   if (loading) {
     return (
-      <div className="rounded-2xl bg-white/5 border border-white/10 p-8 flex items-center justify-center min-h-[320px]">
-        <div className="flex flex-col items-center gap-3 text-gray-500">
+      <div className="rounded-2xl bg-white border border-slate-200 p-8 flex items-center justify-center min-h-[320px]">
+        <div className="flex flex-col items-center gap-3 text-slate-600">
           <RefreshCw className="w-6 h-6 animate-spin" />
           <span className="text-sm">Loading conditions for {emirate.name}...</span>
         </div>
@@ -98,9 +98,9 @@ export default function WeatherWidget({ emirate }: { emirate: Emirate }) {
 
   if (error || !weather) {
     return (
-      <div className="rounded-2xl bg-white/5 border border-white/10 p-8 text-center text-gray-500">
+      <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center text-slate-600">
         <p className="mb-3">Unable to load weather data.</p>
-        <button onClick={fetchWeather} className="text-teal-400 text-sm hover:underline">
+        <button onClick={fetchWeather} className="text-teal-800 text-sm hover:underline">
           Try again
         </button>
       </div>
@@ -119,23 +119,23 @@ export default function WeatherWidget({ emirate }: { emirate: Emirate }) {
   const { label: sLabel, color: sColor } = scoreLabel(score);
 
   return (
-    <div className="rounded-2xl bg-white/5 border border-white/10 overflow-hidden">
+    <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
       {/* Header */}
-      <div className="p-6 border-b border-white/10 flex items-start justify-between">
+      <div className="p-6 border-b border-slate-200 flex items-start justify-between">
         <div>
           <div className="text-4xl mb-1">{wDesc.emoji}</div>
-          <div className="text-3xl font-bold text-white">{Math.round(c.temperature_2m)}°C</div>
-          <div className="text-gray-400 text-sm mt-1">{wDesc.label}</div>
+          <div className="text-3xl font-bold text-[#15313f]">{Math.round(c.temperature_2m)}°C</div>
+          <div className="text-slate-600 text-sm mt-1">{wDesc.label}</div>
         </div>
         <div className="text-right">
-          <div className="text-xs text-gray-500 mb-1">Fishing Score</div>
+          <div className="text-xs text-slate-600 mb-1">Fishing Score</div>
           <div className={`text-4xl font-extrabold ${sColor}`}>{score}</div>
           <div className={`text-sm font-semibold ${sColor}`}>{sLabel}</div>
         </div>
       </div>
 
       {/* Stats grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-white/5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-white">
         {[
           {
             icon: Wind,
@@ -170,36 +170,36 @@ export default function WeatherWidget({ emirate }: { emirate: Emirate }) {
               : '—',
           },
         ].map(({ icon: Icon, label, value }) => (
-          <div key={label} className="bg-[#0a0f1a] p-4 flex items-center gap-3">
-            <Icon className="w-4 h-4 text-teal-400 shrink-0" />
+          <div key={label} className="bg-white p-4 flex items-center gap-3">
+            <Icon className="w-4 h-4 text-teal-800 shrink-0" />
             <div>
-              <div className="text-xs text-gray-500">{label}</div>
-              <div className="text-sm text-white font-medium">{value}</div>
+              <div className="text-xs text-slate-600">{label}</div>
+              <div className="text-sm text-[#15313f] font-medium">{value}</div>
             </div>
           </div>
         ))}
       </div>
 
       {/* Sunrise / Sunset */}
-      <div className="p-4 flex items-center justify-between border-t border-white/10">
-        <div className="flex items-center gap-2 text-sm text-gray-400">
-          <Sunrise className="w-4 h-4 text-yellow-400" />
+      <div className="p-4 flex items-center justify-between border-t border-slate-200">
+        <div className="flex items-center gap-2 text-sm text-slate-600">
+          <Sunrise className="w-4 h-4 text-yellow-800" />
           <span>Sunrise {formatTime(weather.daily.sunrise[0])}</span>
         </div>
-        <div className="flex items-center gap-2 text-sm text-gray-400">
-          <Sunset className="w-4 h-4 text-orange-400" />
+        <div className="flex items-center gap-2 text-sm text-slate-600">
+          <Sunset className="w-4 h-4 text-orange-700" />
           <span>Sunset {formatTime(weather.daily.sunset[0])}</span>
         </div>
       </div>
 
       {lastUpdated && (
         <div className="px-4 pb-3 flex items-center justify-between">
-          <span className="text-xs text-gray-600">
+          <span className="text-xs text-slate-600">
             Updated {lastUpdated.toLocaleTimeString('en-AE', { hour: '2-digit', minute: '2-digit' })}
           </span>
           <button
             onClick={fetchWeather}
-            className="flex items-center gap-1 text-xs text-gray-500 hover:text-teal-400 transition-colors"
+            className="flex items-center gap-1 text-xs text-slate-600 hover:text-teal-800 transition-colors"
           >
             <RefreshCw className="w-3 h-3" />
             Refresh

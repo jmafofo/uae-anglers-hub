@@ -73,7 +73,7 @@ export default function ResetPasswordPage() {
   if (exchanging) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="text-gray-400 text-sm">Verifying reset link…</div>
+        <div className="text-slate-600 text-sm">Verifying reset link…</div>
       </div>
     );
   }
@@ -83,10 +83,10 @@ export default function ResetPasswordPage() {
       <div className="min-h-screen flex items-center justify-center px-4">
         <div className="text-center">
           <div className="w-16 h-16 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mx-auto mb-5">
-            <CheckCircle className="w-8 h-8 text-teal-400" />
+            <CheckCircle className="w-8 h-8 text-teal-800" />
           </div>
-          <h1 className="text-2xl font-extrabold text-white mb-2">Password updated</h1>
-          <p className="text-gray-400 text-sm">Redirecting you to the home page…</p>
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-2">Password updated</h1>
+          <p className="text-slate-600 text-sm">Redirecting you to the home page…</p>
         </div>
       </div>
     );
@@ -97,16 +97,16 @@ export default function ResetPasswordPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <Anchor className="w-6 h-6 text-teal-400" />
-            <span className="text-white font-bold text-lg">UAE Anglers Hub</span>
+            <Anchor className="w-6 h-6 text-teal-800" />
+            <span className="text-[#15313f] font-bold text-lg">UAE Anglers Hub</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-white">Set a new password</h1>
-          <p className="text-gray-400 text-sm mt-2">Choose something strong and memorable.</p>
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">Set a new password</h1>
+          <p className="text-slate-600 text-sm mt-2">Choose something strong and memorable.</p>
         </div>
 
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
+        <div className="bg-white border border-slate-200 rounded-2xl p-8">
           {error && (
-            <div className="mb-6 p-4 rounded-lg text-sm bg-red-500/10 border border-red-500/30 text-red-400">
+            <div className="mb-6 p-4 rounded-lg text-sm bg-red-500/10 border border-red-500/30 text-red-700">
               {error}
               {error.includes('expired') && (
                 <span>
@@ -118,7 +118,7 @@ export default function ResetPasswordPage() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">New password</label>
+              <label className="block text-sm text-slate-700 mb-1.5">New password</label>
               <div className="relative">
                 <input
                   type={showPass ? 'text' : 'password'}
@@ -127,12 +127,12 @@ export default function ResetPasswordPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Minimum 8 characters"
-                  className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 pr-11 text-white placeholder-gray-500 outline-none transition-colors text-sm"
+                  className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 pr-11 text-[#15313f] placeholder-slate-500 outline-none transition-colors text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPass(v => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-700"
                 >
                   {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -140,14 +140,14 @@ export default function ResetPasswordPage() {
             </div>
 
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">Confirm password</label>
+              <label className="block text-sm text-slate-700 mb-1.5">Confirm password</label>
               <input
                 type={showPass ? 'text' : 'password'}
                 required
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
                 placeholder="Repeat your new password"
-                className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors text-sm"
+                className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none transition-colors text-sm"
               />
             </div>
 
@@ -158,8 +158,8 @@ export default function ResetPasswordPage() {
                     key={i}
                     className={`h-1 flex-1 rounded-full transition-colors ${
                       password.length >= [8, 12, 16, 20][i]
-                        ? ['bg-red-500', 'bg-orange-400', 'bg-yellow-400', 'bg-teal-400'][i]
-                        : 'bg-white/10'
+                        ? ['bg-red-500', 'bg-orange-400', 'bg-yellow-400', 'bg-[#23675e]'][i]
+                        : 'bg-slate-100'
                     }`}
                   />
                 ))}
@@ -169,7 +169,7 @@ export default function ResetPasswordPage() {
             <button
               type="submit"
               disabled={loading || !password || !confirm || !!error?.includes('expired')}
-              className="w-full bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition-colors text-sm"
+              className="w-full bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition-colors text-sm"
             >
               {loading ? 'Updating…' : 'Update Password'}
             </button>

@@ -10,9 +10,9 @@ import {
 } from 'lucide-react';
 
 const COAST_COLOUR: Record<string, string> = {
-  'Persian Gulf': 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-  'Gulf of Oman': 'bg-teal-500/10 text-teal-400 border-teal-500/20',
-  Both: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
+  'Persian Gulf': 'bg-blue-500/10 text-blue-700 border-blue-500/20',
+  'Gulf of Oman': 'bg-teal-500/10 text-teal-800 border-teal-500/20',
+  Both: 'bg-purple-500/10 text-purple-700 border-purple-500/20',
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -47,11 +47,11 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ '@context': 'https://schema.org', '@type': 'Service', name: c.name, serviceType: 'Fishing charter', url: `${SITE_URL}/charters/${encodeURIComponent(slug)}`, areaServed: c.location, provider: { '@type': 'Organization', name: c.name }, image: c.photo_urls?.length ? c.photo_urls : undefined }) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs([{ name: 'UAEAngler', path: '/' }, { name: 'Fishing charters', path: '/charters' }, { name: c.name, path: `/charters/${slug}` }])) }} />
       <div className="max-w-3xl mx-auto">
-        <Link href="/charters" className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-6 transition-colors">
+        <Link href="/charters" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4" /> Charters
         </Link>
 
-        <div className="p-6 rounded-2xl bg-white/5 border border-white/10 mb-6">
+        <div className="p-6 rounded-2xl bg-white border border-slate-200 mb-6">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
@@ -59,25 +59,25 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
                   {c.coast}
                 </span>
                 {c.is_verified && (
-                  <span className="text-xs text-teal-400 bg-teal-500/10 border border-teal-500/20 px-2 py-0.5 rounded-full">
+                  <span className="text-xs text-teal-800 bg-teal-500/10 border border-teal-500/20 px-2 py-0.5 rounded-full">
                     ✓ Verified
                   </span>
                 )}
               </div>
-              <h1 className="text-2xl font-extrabold text-white">{c.name}</h1>
-              <p className="text-sm text-gray-500 flex items-center gap-1 mt-1">
+              <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">{c.name}</h1>
+              <p className="text-sm text-slate-600 flex items-center gap-1 mt-1">
                 <MapPin className="w-3.5 h-3.5" />
                 {c.location}
                 {c.emirate && `, ${c.emirate}`}
               </p>
             </div>
             <div className="text-right shrink-0">
-              <p className="text-xs text-gray-500 mb-0.5">From</p>
-              <p className="text-2xl font-extrabold text-teal-400">AED {c.price_aed?.toLocaleString()}</p>
-              <p className="text-xs text-gray-600">per trip</p>
+              <p className="text-xs text-slate-600 mb-0.5">From</p>
+              <p className="text-2xl font-extrabold text-teal-800">AED {c.price_aed?.toLocaleString()}</p>
+              <p className="text-xs text-slate-600">per trip</p>
               <div className="flex items-center gap-1 justify-end mt-1">
-                <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                <span className="text-sm text-gray-400">{c.rating}</span>
+                <Star className="w-3.5 h-3.5 text-amber-800 fill-amber-400" />
+                <span className="text-sm text-slate-600">{c.rating}</span>
               </div>
             </div>
           </div>
@@ -91,10 +91,10 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
               { icon: Fish, label: 'Type', value: (c.charter_type || []).join(', ') },
             ].map(({ icon: Icon, label, value }) =>
               value ? (
-                <div key={label} className="p-3 rounded-lg bg-white/5 border border-white/5">
-                  <Icon className="w-4 h-4 text-teal-400 mb-1.5" />
-                  <p className="text-xs text-gray-500">{label}</p>
-                  <p className="text-sm text-white font-medium">{value}</p>
+                <div key={label} className="p-3 rounded-lg bg-white border border-slate-200">
+                  <Icon className="w-4 h-4 text-teal-800 mb-1.5" />
+                  <p className="text-xs text-slate-600">{label}</p>
+                  <p className="text-sm text-[#15313f] font-medium">{value}</p>
                 </div>
               ) : null
             )}
@@ -102,10 +102,10 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
 
           {/* Target Species */}
           <div className="mb-5">
-            <p className="text-xs text-gray-600 uppercase tracking-wider mb-2">Target Species</p>
+            <p className="text-xs text-slate-600 uppercase tracking-wider mb-2">Target Species</p>
             <div className="flex flex-wrap gap-1.5">
               {(c.target_species || []).map((s: string) => (
-                <span key={s} className="text-xs text-teal-400 bg-teal-500/10 border border-teal-500/20 px-2.5 py-1 rounded-full flex items-center gap-1">
+                <span key={s} className="text-xs text-teal-800 bg-teal-500/10 border border-teal-500/20 px-2.5 py-1 rounded-full flex items-center gap-1">
                   <Fish className="w-2.5 h-2.5" />
                   {s}
                 </span>
@@ -115,11 +115,11 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
 
           {/* Highlights */}
           <div className="mb-5">
-            <p className="text-xs text-gray-600 uppercase tracking-wider mb-2">Highlights</p>
+            <p className="text-xs text-slate-600 uppercase tracking-wider mb-2">Highlights</p>
             <ul className="space-y-1.5">
               {(c.highlights || []).map((h: string) => (
-                <li key={h} className="text-sm text-gray-400 flex items-start gap-2">
-                  <span className="text-teal-500 mt-0.5 shrink-0">✓</span>
+                <li key={h} className="text-sm text-slate-600 flex items-start gap-2">
+                  <span className="text-teal-800 mt-0.5 shrink-0">✓</span>
                   {h}
                 </li>
               ))}
@@ -133,7 +133,7 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
             {c.contact_email && (
               <a
                 href={`mailto:${c.contact_email}?subject=Charter Enquiry — ${c.name}`}
-                className="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors"
               >
                 <Mail className="w-4 h-4" />
                 Email Enquiry
@@ -142,7 +142,7 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
             {c.phone && (
               <a
                 href={`tel:${c.phone}`}
-                className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 border border-slate-200 text-[#15313f] font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors"
               >
                 <Phone className="w-4 h-4" />
                 {c.phone}
@@ -153,7 +153,7 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
                 href={c.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 border border-slate-200 text-[#15313f] font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors"
               >
                 <Globe className="w-4 h-4" />
                 Website
@@ -162,7 +162,7 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
             {!c.contact_email && !c.phone && (
               <a
                 href={`mailto:info@uaeangler.com?subject=Charter Enquiry — ${c.name}`}
-                className="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors"
               >
                 <Phone className="w-4 h-4" />
                 Enquire via UAE Anglers Hub
@@ -172,11 +172,11 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
         </div>
 
         {/* Related charters */}
-        <div className="rounded-2xl bg-white/5 border border-white/10 p-6">
-          <h2 className="text-lg font-bold text-white mb-4">More Charters</h2>
+        <div className="rounded-2xl bg-white border border-slate-200 p-6">
+          <h2 className="text-lg font-bold text-[#15313f] mb-4">More Charters</h2>
           <Link
             href="/charters"
-            className="inline-flex items-center gap-2 text-teal-400 hover:text-teal-300 text-sm transition-colors"
+            className="inline-flex items-center gap-2 text-teal-800 hover:text-teal-800 text-sm transition-colors"
           >
             <Anchor className="w-4 h-4" />
             Browse all charters

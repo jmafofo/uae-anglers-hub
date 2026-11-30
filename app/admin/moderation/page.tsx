@@ -111,7 +111,7 @@ export default function AdminModerationPage() {
 
   if (gate === 'loading') {
     return (
-      <div className="min-h-screen pt-20 flex items-center justify-center text-gray-500">
+      <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">
         <Loader2 className="w-5 h-5 animate-spin" />
       </div>
     );
@@ -140,17 +140,17 @@ export default function AdminModerationPage() {
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-4xl mx-auto">
-        <Link href="/" className="inline-flex items-center gap-1 text-gray-400 hover:text-white text-sm mb-4">
+        <Link href="/" className="inline-flex items-center gap-1 text-slate-600 hover:text-[#15313f] text-sm mb-4">
           <ChevronLeft className="w-4 h-4" /> Home
         </Link>
 
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-teal-400 text-sm font-medium mb-1">
+          <div className="flex items-center gap-2 text-teal-800 text-sm font-medium mb-1">
             <Shield className="w-4 h-4" />
             Admin
           </div>
-          <h1 className="text-3xl font-extrabold text-white mb-1">Moderation queue</h1>
-          <p className="text-gray-400">Review reports on threads and replies.</p>
+          <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Moderation queue</h1>
+          <p className="text-slate-600">Review reports on threads and replies.</p>
         </div>
 
         <div className="flex gap-2 mb-6">
@@ -161,8 +161,8 @@ export default function AdminModerationPage() {
               className={
                 'px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors capitalize ' +
                 (tab === s
-                  ? 'bg-teal-500 text-white border-teal-500'
-                  : 'bg-white/5 text-gray-300 border-white/10 hover:bg-white/10')
+                  ? 'bg-[#23675e] text-white border-teal-700'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100')
               }
             >
               {s}
@@ -171,13 +171,13 @@ export default function AdminModerationPage() {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-sm">
             {error}
           </div>
         )}
 
         {reports.length === 0 ? (
-          <div className="text-center py-20 text-gray-500 border border-dashed border-white/10 rounded-2xl">
+          <div className="text-center py-20 text-slate-600 border border-dashed border-slate-200 rounded-2xl">
             <p className="text-lg">No {tab} reports.</p>
           </div>
         ) : (
@@ -218,15 +218,15 @@ function ReportCard({
   const alreadyHidden = Boolean(r.target?.deleted_at);
 
   return (
-    <li className="p-4 rounded-2xl border border-white/10 bg-white/[0.02]">
+    <li className="p-4 rounded-2xl border border-slate-200 bg-white">
       <div className="flex items-start justify-between gap-3 mb-2 flex-wrap">
         <div className="flex items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/30">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-500/10 text-red-700 border border-red-500/30">
             <Flag className="w-3 h-3" /> {CATEGORY_LABEL[r.category]}
           </span>
-          <span className="text-gray-500 capitalize">{r.target_type}</span>
+          <span className="text-slate-600 capitalize">{r.target_type}</span>
           {alreadyHidden && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-800 border border-amber-500/30">
               <AlertTriangle className="w-3 h-3" /> auto-hidden
             </span>
           )}
@@ -236,24 +236,24 @@ function ReportCard({
             href={`/forum/thread/${threadId}`}
             target="_blank" rel="noopener noreferrer"
             
-            className="inline-flex items-center gap-1 text-teal-400 hover:text-teal-300 text-xs"
+            className="inline-flex items-center gap-1 text-teal-800 hover:text-teal-800 text-xs"
           >
             View in context <ExternalLink className="w-3 h-3" />
           </Link>
         )}
       </div>
 
-      <h3 className="text-white font-semibold text-sm mb-1 line-clamp-1">{targetTitle}</h3>
-      <p className="text-gray-400 text-xs mb-2">
+      <h3 className="text-[#15313f] font-semibold text-sm mb-1 line-clamp-1">{targetTitle}</h3>
+      <p className="text-slate-600 text-xs mb-2">
         by {targetAuthor} · reported by {reporter} · {new Date(r.created_at).toLocaleString()}
       </p>
 
-      <div className="p-3 rounded-lg bg-black/40 border border-white/5 text-sm text-gray-300 whitespace-pre-wrap mb-3 line-clamp-6">
-        {targetBody || <span className="italic text-gray-600">[content not available]</span>}
+      <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-sm text-slate-700 whitespace-pre-wrap mb-3 line-clamp-6">
+        {targetBody || <span className="italic text-slate-600">[content not available]</span>}
       </div>
 
       {r.reason && (
-        <p className="text-xs text-gray-400 italic mb-3">
+        <p className="text-xs text-slate-600 italic mb-3">
           Reporter note: &ldquo;{r.reason}&rdquo;
         </p>
       )}
@@ -263,7 +263,7 @@ function ReportCard({
           <button
             onClick={onUphold}
             disabled={disabled}
-            className="inline-flex items-center gap-1.5 bg-red-500 hover:bg-red-400 disabled:opacity-40 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 bg-red-700 hover:bg-red-800 disabled:opacity-40 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors"
           >
             {disabled ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
             Uphold (remove)
@@ -271,7 +271,7 @@ function ReportCard({
           <button
             onClick={onDismiss}
             disabled={disabled}
-            className="inline-flex items-center gap-1.5 bg-white/5 hover:bg-white/10 disabled:opacity-40 text-gray-300 border border-white/10 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 disabled:opacity-40 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors"
           >
             <X className="w-3.5 h-3.5" />
             Dismiss
@@ -288,12 +288,12 @@ function GateMessage({
   return (
     <div className="min-h-screen pt-20 px-4 flex items-center justify-center">
       <div className="text-center max-w-md">
-        <Shield className="w-12 h-12 mx-auto mb-4 text-gray-600" />
-        <h1 className="text-2xl font-extrabold text-white mb-2">{title}</h1>
-        <p className="text-gray-400 mb-6">{body}</p>
+        <Shield className="w-12 h-12 mx-auto mb-4 text-slate-600" />
+        <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-2">{title}</h1>
+        <p className="text-slate-600 mb-6">{body}</p>
         <Link
           href={cta.href}
-          className="inline-block bg-teal-500 hover:bg-teal-400 text-white px-5 py-2.5 rounded-lg font-semibold transition-colors"
+          className="inline-block bg-[#23675e] hover:bg-[#174e47] text-white px-5 py-2.5 rounded-lg font-semibold transition-colors"
         >
           {cta.label}
         </Link>

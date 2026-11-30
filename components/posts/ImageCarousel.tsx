@@ -25,7 +25,7 @@ export default function ImageCarousel({ media, className = '', aspectRatio = 'as
 
   return (
     <div className={`relative group ${className}`}>
-      <div className={`relative overflow-hidden bg-black/20 ${aspectRatio}`}>
+      <div className={`relative overflow-hidden bg-slate-50 ${aspectRatio}`}>
         {media.map((m, i) => (
           <div
             key={m.id ?? i}

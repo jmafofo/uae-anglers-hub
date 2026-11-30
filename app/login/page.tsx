@@ -113,37 +113,37 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <Anchor className="w-6 h-6 text-teal-400" />
-            <span className="text-white font-bold text-lg">UAE Anglers Hub</span>
+            <Anchor className="w-6 h-6 text-teal-800" />
+            <span className="text-[#15313f] font-bold text-lg">UAE Anglers Hub</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-white">Welcome back</h1>
-          <p className="text-gray-400 text-sm mt-2">Sign in to your account</p>
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">Welcome back</h1>
+          <p className="text-slate-600 text-sm mt-2">Sign in to your account</p>
         </div>
 
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
+        <div className="bg-white border border-slate-200 rounded-2xl p-8">
           {error && (
-            <div className="mb-6 p-4 rounded-lg text-sm bg-red-500/10 border border-red-500/30 text-red-400">
+            <div className="mb-6 p-4 rounded-lg text-sm bg-red-500/10 border border-red-500/30 text-red-700">
               {error}
             </div>
           )}
 
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">Email</label>
+              <label className="block text-sm text-slate-700 mb-1.5">Email</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors text-sm"
+                className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none transition-colors text-sm"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-sm text-gray-300">Password</label>
-                <Link href="/forgot-password" className="text-xs text-teal-400 hover:underline">
+                <label className="text-sm text-slate-700">Password</label>
+                <Link href="/forgot-password" className="text-xs text-teal-800 hover:underline">
                   Forgot password?
                 </Link>
               </div>
@@ -154,12 +154,12 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Your password"
-                  className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 pr-11 text-white placeholder-gray-500 outline-none transition-colors text-sm"
+                  className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 pr-11 text-[#15313f] placeholder-slate-500 outline-none transition-colors text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-700"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -169,7 +169,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition-colors text-sm"
+              className="w-full bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition-colors text-sm"
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
@@ -177,10 +177,10 @@ export default function LoginPage() {
 
           <div className="relative my-5">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-white/10" />
+              <div className="w-full border-t border-slate-200" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="bg-[#131c2e] px-3 text-gray-500">or</span>
+              <span className="bg-white px-3 text-slate-600">or</span>
             </div>
           </div>
 
@@ -188,15 +188,15 @@ export default function LoginPage() {
             type="button"
             onClick={signInWithGoogle}
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 bg-white hover:bg-gray-100 disabled:bg-gray-300 disabled:cursor-not-allowed text-gray-800 font-semibold py-3 rounded-lg transition-colors text-sm"
+            className="w-full flex items-center justify-center gap-2 bg-white hover:bg-gray-100 disabled:bg-gray-300 disabled:cursor-not-allowed text-slate-600 font-semibold py-3 rounded-lg transition-colors text-sm"
           >
             <GoogleIcon className="w-4 h-4" />
             {loading ? 'Redirecting...' : 'Sign in with Google'}
           </button>
 
-          <p className="text-center text-gray-500 text-sm mt-6">
+          <p className="text-center text-slate-600 text-sm mt-6">
             No account yet?{' '}
-            <Link href="/signup" className="text-teal-400 hover:underline">
+            <Link href="/signup" className="text-teal-800 hover:underline">
               Create one free
             </Link>
           </p>

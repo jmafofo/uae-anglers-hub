@@ -54,15 +54,15 @@ export async function MarqueeAdSlot({
         >
           <div className="flex overflow-hidden">
             <div className="whitespace-nowrap animate-marquee flex items-center gap-8 text-sm">
-              <span className="text-amber-200 font-medium">{text}</span>
-              <ExternalLink className="w-3 h-3 text-amber-400 shrink-0" />
-              <span className="text-amber-200/50">•</span>
-              <span className="text-amber-200 font-medium">{text}</span>
-              <ExternalLink className="w-3 h-3 text-amber-400 shrink-0" />
-              <span className="text-amber-200/50">•</span>
-              <span className="text-amber-200 font-medium">{text}</span>
-              <ExternalLink className="w-3 h-3 text-amber-400 shrink-0" />
-              <span className="text-amber-200/50">•</span>
+              <span className="text-amber-800 font-medium">{text}</span>
+              <ExternalLink className="w-3 h-3 text-amber-800 shrink-0" />
+              <span className="text-amber-800">•</span>
+              <span className="text-amber-800 font-medium">{text}</span>
+              <ExternalLink className="w-3 h-3 text-amber-800 shrink-0" />
+              <span className="text-amber-800">•</span>
+              <span className="text-amber-800 font-medium">{text}</span>
+              <ExternalLink className="w-3 h-3 text-amber-800 shrink-0" />
+              <span className="text-amber-800">•</span>
             </div>
           </div>
         </a>
@@ -78,11 +78,11 @@ export async function MarqueeAdSlot({
         href="/advertise#marquee-bids"
         className="flex items-center justify-center gap-2 py-2.5 px-4 group hover:bg-amber-500/[0.06] transition-colors"
       >
-        <Megaphone className="w-4 h-4 text-amber-500/40 group-hover:text-amber-400 transition-colors" />
-        <span className="text-xs font-bold uppercase tracking-wider text-amber-500/40 group-hover:text-amber-300 transition-colors">
+        <Megaphone className="w-4 h-4 text-amber-800 group-hover:text-amber-800 transition-colors" />
+        <span className="text-xs font-bold uppercase tracking-wider text-amber-800 group-hover:text-amber-800 transition-colors">
           Marquee Ad Available — Scroll Your Message Here
         </span>
-        <span className="text-[10px] text-amber-500/30 ml-1">1200×60px</span>
+        <span className="text-[10px] text-amber-800 ml-1">1200×60px</span>
       </Link>
     </div>
   );

@@ -105,13 +105,13 @@ export default function CreatePostModal({ onClose, onCreated }: CreatePostModalP
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg rounded-2xl bg-[#0a0f1a] border border-white/10 overflow-hidden"
+        className="relative w-full max-w-lg rounded-2xl bg-white border border-slate-200 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-white/10">
-          <h2 className="text-white font-bold">New Post</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors" aria-label="Close">
+        <div className="flex items-center justify-between p-4 border-b border-slate-200">
+          <h2 className="text-[#15313f] font-bold">New Post</h2>
+          <button onClick={onClose} className="text-slate-600 hover:text-[#15313f] transition-colors" aria-label="Close">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -123,15 +123,15 @@ export default function CreatePostModal({ onClose, onCreated }: CreatePostModalP
             onChange={(e) => setCaption(e.target.value.slice(0, 2200))}
             placeholder="Write a caption..."
             rows={3}
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-teal-500/40 resize-none"
+            className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-[#15313f] placeholder:text-slate-600 focus:outline-none focus:border-teal-500/40 resize-none"
           />
-          <p className="text-[10px] text-gray-600 text-right">{caption.length}/2200</p>
+          <p className="text-[10px] text-slate-600 text-right">{caption.length}/2200</p>
 
           {/* Image previews */}
           {files.length > 0 && (
             <div className="grid grid-cols-3 gap-2">
               {files.map((f, i) => (
-                <div key={i} className="relative aspect-square rounded-lg overflow-hidden bg-white/5">
+                <div key={i} className="relative aspect-square rounded-lg overflow-hidden bg-white">
                   <img src={f.preview} alt="" className="w-full h-full object-cover" />
                   {f.uploading && (
                     <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
@@ -160,11 +160,11 @@ export default function CreatePostModal({ onClose, onCreated }: CreatePostModalP
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="w-full py-6 rounded-xl border border-dashed border-white/20 hover:border-teal-500/40 flex flex-col items-center gap-2 text-gray-500 hover:text-teal-400 transition-colors"
+              className="w-full py-6 rounded-xl border border-dashed border-slate-300 hover:border-teal-500/40 flex flex-col items-center gap-2 text-slate-600 hover:text-teal-800 transition-colors"
             >
               <ImagePlus className="w-6 h-6" />
               <span className="text-sm font-medium">Add photos</span>
-              <span className="text-xs text-gray-600">Up to 10 images, 5MB each</span>
+              <span className="text-xs text-slate-600">Up to 10 images, 5MB each</span>
             </button>
           )}
           <input
@@ -180,7 +180,7 @@ export default function CreatePostModal({ onClose, onCreated }: CreatePostModalP
           <button
             type="submit"
             disabled={!canSubmit || submitting}
-            className="w-full flex items-center justify-center gap-2 bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl transition-colors"
+            className="w-full flex items-center justify-center gap-2 bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl transition-colors"
           >
             {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
             Share

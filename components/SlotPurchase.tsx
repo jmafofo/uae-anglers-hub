@@ -13,26 +13,26 @@ export default function SlotPurchase() {
       <div className="flex items-center gap-2">
         <button
           onClick={() => setQty((q) => Math.max(1, q - 1))}
-          className="w-8 h-8 rounded-lg border border-white/20 flex items-center justify-center text-gray-400 hover:text-white hover:border-white/40 transition-colors"
+          className="w-8 h-8 rounded-lg border border-slate-300 flex items-center justify-center text-slate-600 hover:text-[#15313f] hover:border-slate-300 transition-colors"
         >
           <Minus className="w-3.5 h-3.5" />
         </button>
-        <span className="w-12 text-center text-white font-semibold text-sm">{qty}</span>
+        <span className="w-12 text-center text-[#15313f] font-semibold text-sm">{qty}</span>
         <button
           onClick={() => setQty((q) => Math.min(50, q + 1))}
-          className="w-8 h-8 rounded-lg border border-white/20 flex items-center justify-center text-gray-400 hover:text-white hover:border-white/40 transition-colors"
+          className="w-8 h-8 rounded-lg border border-slate-300 flex items-center justify-center text-slate-600 hover:text-[#15313f] hover:border-slate-300 transition-colors"
         >
           <Plus className="w-3.5 h-3.5" />
         </button>
-        <span className="text-xs text-gray-500 ml-1">
-          slot{qty !== 1 ? 's' : ''} · <span className="text-amber-400 font-semibold">AED {qty * 5}</span>
+        <span className="text-xs text-slate-600 ml-1">
+          slot{qty !== 1 ? 's' : ''} · <span className="text-amber-800 font-semibold">AED {qty * 5}</span>
         </span>
       </div>
 
       <StripeCTA
         type="slots"
         qty={qty}
-        className="shrink-0 text-xs font-bold bg-amber-500 hover:bg-amber-400 disabled:bg-amber-700 text-white px-4 py-2.5 rounded-lg transition-colors"
+        className="shrink-0 text-xs font-bold bg-amber-700 hover:bg-amber-800 disabled:bg-amber-700 text-white px-4 py-2.5 rounded-lg transition-colors"
         loadingText="Redirecting…"
       >
         Buy {qty} Slot{qty !== 1 ? 's' : ''}

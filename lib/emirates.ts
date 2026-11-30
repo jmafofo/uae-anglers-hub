@@ -71,8 +71,8 @@ export function calcFishingScore({
 }
 
 export function scoreLabel(score: number): { label: string; color: string } {
-  if (score >= 80) return { label: 'Excellent', color: 'text-teal-400' };
-  if (score >= 60) return { label: 'Good', color: 'text-green-400' };
-  if (score >= 40) return { label: 'Fair', color: 'text-yellow-400' };
-  return { label: 'Poor', color: 'text-red-400' };
+  if (score >= 80) return { label: 'Excellent', color: 'text-teal-800' };
+  if (score >= 60) return { label: 'Good', color: 'text-green-800' };
+  if (score >= 40) return { label: 'Fair', color: 'text-yellow-800' };
+  return { label: 'Poor', color: 'text-red-700' };
 }

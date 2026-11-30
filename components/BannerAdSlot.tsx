@@ -100,12 +100,12 @@ export async function BannerAdSlot({
           minHeight: Math.min(ph.h, 300),
         }}
       >
-        <Megaphone className="w-6 h-6 text-amber-500/40 mb-3 group-hover:text-amber-400 transition-colors" />
-        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-500/40 group-hover:text-amber-300 transition-colors">
+        <Megaphone className="w-6 h-6 text-amber-800 mb-3 group-hover:text-amber-800 transition-colors" />
+        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 group-hover:text-amber-800 transition-colors">
           Advertise Here
         </span>
-        <span className="text-[10px] text-amber-500/30 mt-1">{ph.label}</span>
-        <span className="text-[10px] text-amber-500/30">{ph.w}×{ph.h}px</span>
+        <span className="text-[10px] text-amber-800 mt-1">{ph.label}</span>
+        <span className="text-[10px] text-amber-800">{ph.w}×{ph.h}px</span>
       </Link>
     </aside>
   );

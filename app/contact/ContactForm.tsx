@@ -53,11 +53,11 @@ export default function ContactForm() {
 
   return (
     <form
-      className="bg-white/5 border border-white/10 rounded-xl p-6 space-y-5"
+      className="bg-white border border-slate-200 rounded-xl p-6 space-y-5"
       onSubmit={handleSubmit}
     >
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-1">
+        <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">
           Name
         </label>
         <input
@@ -66,12 +66,12 @@ export default function ContactForm() {
           type="text"
           required
           minLength={2}
-          className="w-full rounded-lg bg-white/5 border border-white/10 px-4 py-2.5 text-white placeholder-gray-500 focus:border-teal-400 focus:ring-1 focus:ring-teal-400 outline-none transition-colors"
+          className="w-full rounded-lg bg-white border border-slate-200 px-4 py-2.5 text-[#15313f] placeholder-slate-500 focus:border-teal-700 focus:ring-1 focus:ring-teal-700 outline-none transition-colors"
           placeholder="Your name"
         />
       </div>
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-1">
+        <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
           Email
         </label>
         <input
@@ -79,32 +79,32 @@ export default function ContactForm() {
           name="email"
           type="email"
           required
-          className="w-full rounded-lg bg-white/5 border border-white/10 px-4 py-2.5 text-white placeholder-gray-500 focus:border-teal-400 focus:ring-1 focus:ring-teal-400 outline-none transition-colors"
+          className="w-full rounded-lg bg-white border border-slate-200 px-4 py-2.5 text-[#15313f] placeholder-slate-500 focus:border-teal-700 focus:ring-1 focus:ring-teal-700 outline-none transition-colors"
           placeholder="you@example.com"
         />
       </div>
       <div>
-        <label htmlFor="subject" className="block text-sm font-medium text-gray-300 mb-1">
+        <label htmlFor="subject" className="block text-sm font-medium text-slate-700 mb-1">
           Subject
         </label>
         <select
           id="subject"
           name="subject"
           required
-          className="w-full rounded-lg bg-white/5 border border-white/10 px-4 py-2.5 text-white focus:border-teal-400 focus:ring-1 focus:ring-teal-400 outline-none transition-colors"
+          className="w-full rounded-lg bg-white border border-slate-200 px-4 py-2.5 text-[#15313f] focus:border-teal-700 focus:ring-1 focus:ring-teal-700 outline-none transition-colors"
         >
-          <option value="" className="bg-[#0a0f1a]">
+          <option value="" className="bg-white">
             Select a topic
           </option>
           {subjects.map((subject) => (
-            <option key={subject} value={subject} className="bg-[#0a0f1a]">
+            <option key={subject} value={subject} className="bg-white">
               {subject}
             </option>
           ))}
         </select>
       </div>
       <div>
-        <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-1">
+        <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-1">
           Message
         </label>
         <textarea
@@ -113,26 +113,26 @@ export default function ContactForm() {
           rows={5}
           required
           minLength={20}
-          className="w-full rounded-lg bg-white/5 border border-white/10 px-4 py-2.5 text-white placeholder-gray-500 focus:border-teal-400 focus:ring-1 focus:ring-teal-400 outline-none transition-colors resize-y"
+          className="w-full rounded-lg bg-white border border-slate-200 px-4 py-2.5 text-[#15313f] placeholder-slate-500 focus:border-teal-700 focus:ring-1 focus:ring-teal-700 outline-none transition-colors resize-y"
           placeholder="How can we help?"
         />
       </div>
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 disabled:cursor-not-allowed text-[#0a0f1a] font-semibold px-6 py-2.5 transition-colors"
+        className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold px-6 py-2.5 transition-colors"
       >
         {status === 'sending' && <Loader2 className="w-4 h-4 animate-spin" />}
         Send message
       </button>
       {status === 'sent' && (
-        <p className="inline-flex items-center gap-2 text-emerald-400 text-sm">
+        <p className="inline-flex items-center gap-2 text-emerald-700 text-sm">
           <CheckCircle2 className="w-4 h-4" />
           Message sent. We will reply by email.
         </p>
       )}
       {status === 'error' && (
-        <p className="text-red-400 text-sm">{error}</p>
+        <p className="text-red-700 text-sm">{error}</p>
       )}
     </form>
   );

@@ -12,7 +12,7 @@ import { getSupabase, getAuthHeaders } from '@/lib/supabase';
 export default function SuggestionsPageWrapper() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen pt-14 flex items-center justify-center text-gray-500">
+      <div className="min-h-screen pt-14 flex items-center justify-center text-slate-600">
         <Loader2 className="w-5 h-5 animate-spin" />
       </div>
     }>
@@ -34,19 +34,19 @@ interface Suggestion {
 }
 
 const STATUS_CONFIG: Record<string, { label: string; icon: React.ReactNode; color: string; bg: string }> = {
-  pending:       { label: 'Pending',       icon: <Clock className="w-3 h-3" />,       color: 'text-gray-400',     bg: 'bg-gray-500/10' },
-  under_review:  { label: 'Under Review',  icon: <Eye className="w-3 h-3" />,         color: 'text-amber-400',    bg: 'bg-amber-500/10' },
-  planned:       { label: 'Planned',       icon: <ClipboardList className="w-3 h-3" />, color: 'text-indigo-400',   bg: 'bg-indigo-500/10' },
-  implemented:   { label: 'Implemented',   icon: <CheckCircle2 className="w-3 h-3" />,  color: 'text-emerald-400',  bg: 'bg-emerald-500/10' },
-  declined:      { label: 'Declined',      icon: <XCircle className="w-3 h-3" />,       color: 'text-red-400',      bg: 'bg-red-500/10' },
+  pending:       { label: 'Pending',       icon: <Clock className="w-3 h-3" />,       color: 'text-slate-600',     bg: 'bg-gray-500/10' },
+  under_review:  { label: 'Under Review',  icon: <Eye className="w-3 h-3" />,         color: 'text-amber-800',    bg: 'bg-amber-500/10' },
+  planned:       { label: 'Planned',       icon: <ClipboardList className="w-3 h-3" />, color: 'text-indigo-700',   bg: 'bg-indigo-500/10' },
+  implemented:   { label: 'Implemented',   icon: <CheckCircle2 className="w-3 h-3" />,  color: 'text-emerald-700',  bg: 'bg-emerald-500/10' },
+  declined:      { label: 'Declined',      icon: <XCircle className="w-3 h-3" />,       color: 'text-red-700',      bg: 'bg-red-500/10' },
 };
 
 const CATEGORY_CONFIG: Record<string, { label: string; color: string; bg: string }> = {
-  feature:     { label: 'Feature',     color: 'text-blue-400',    bg: 'bg-blue-500/10' },
-  bug:         { label: 'Bug',         color: 'text-red-400',     bg: 'bg-red-500/10' },
-  improvement: { label: 'Improvement', color: 'text-teal-400',    bg: 'bg-teal-500/10' },
-  content:     { label: 'Content',     color: 'text-amber-400',   bg: 'bg-amber-500/10' },
-  other:       { label: 'Other',       color: 'text-gray-400',    bg: 'bg-gray-500/10' },
+  feature:     { label: 'Feature',     color: 'text-blue-700',    bg: 'bg-blue-500/10' },
+  bug:         { label: 'Bug',         color: 'text-red-700',     bg: 'bg-red-500/10' },
+  improvement: { label: 'Improvement', color: 'text-teal-800',    bg: 'bg-teal-500/10' },
+  content:     { label: 'Content',     color: 'text-amber-800',   bg: 'bg-amber-500/10' },
+  other:       { label: 'Other',       color: 'text-slate-600',    bg: 'bg-gray-500/10' },
 };
 
 function SuggestionsPage() {
@@ -162,21 +162,21 @@ function SuggestionsPage() {
   return (
     <div className="min-h-screen pt-14">
       {/* Header */}
-      <div className="border-b border-white/10 bg-[#0a0f1a]/90 backdrop-blur-md">
+      <div className="border-b border-slate-200 bg-white backdrop-blur-md">
         <div className="max-w-4xl mx-auto px-4 py-8">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-                <Sparkles className="w-6 h-6 text-amber-400" />
+              <h1 className="text-2xl font-serif tracking-tight text-[#15313f] flex items-center gap-2">
+                <Sparkles className="w-6 h-6 text-amber-800" />
                 Suggestions & Feedback
               </h1>
-              <p className="text-gray-400 text-sm mt-1 max-w-lg">
+              <p className="text-slate-600 text-sm mt-1 max-w-lg">
                 Have an idea to make UAE Anglers Hub better? Submit it here and vote on what matters most to the community.
               </p>
             </div>
             <Link
               href="/suggestions/new"
-              className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold transition-colors"
+              className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold transition-colors"
             >
               <Plus className="w-4 h-4" />
               Submit idea
@@ -188,12 +188,12 @@ function SuggestionsPage() {
       <div className="max-w-4xl mx-auto px-4 py-6">
         {/* Filters */}
         <div className="flex flex-wrap items-center gap-3 mb-6">
-          <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
-            <Filter className="w-3.5 h-3.5 text-gray-500" />
+          <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-3 py-2">
+            <Filter className="w-3.5 h-3.5 text-slate-600" />
             <select
               value={activeStatus}
               onChange={(e) => setFilter('status', e.target.value)}
-              className="bg-transparent text-sm text-gray-300 focus:outline-none cursor-pointer"
+              className="bg-transparent text-sm text-slate-700 focus:outline-none cursor-pointer"
             >
               <option value="all">All statuses</option>
               {Object.entries(STATUS_CONFIG).map(([k, v]) => (
@@ -201,12 +201,12 @@ function SuggestionsPage() {
               ))}
             </select>
           </div>
-          <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
-            <Filter className="w-3.5 h-3.5 text-gray-500" />
+          <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-3 py-2">
+            <Filter className="w-3.5 h-3.5 text-slate-600" />
             <select
               value={activeCategory}
               onChange={(e) => setFilter('category', e.target.value)}
-              className="bg-transparent text-sm text-gray-300 focus:outline-none cursor-pointer"
+              className="bg-transparent text-sm text-slate-700 focus:outline-none cursor-pointer"
             >
               <option value="all">All categories</option>
               {Object.entries(CATEGORY_CONFIG).map(([k, v]) => (
@@ -216,7 +216,7 @@ function SuggestionsPage() {
           </div>
           <button
             onClick={() => setFilter('sort', activeSort === 'votes' ? 'newest' : 'votes')}
-            className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-gray-300 hover:text-white transition-colors"
+            className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-700 hover:text-[#15313f] transition-colors"
           >
             <ArrowUpDown className="w-3.5 h-3.5" />
             {activeSort === 'votes' ? 'Most Popular' : 'Newest'}
@@ -225,22 +225,22 @@ function SuggestionsPage() {
 
         {/* List */}
         {loadError && (
-          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-sm">
             {loadError}
           </div>
         )}
         {loading ? (
-          <div className="py-20 text-center text-gray-500">
+          <div className="py-20 text-center text-slate-600">
             <Loader2 className="w-5 h-5 animate-spin inline" />
           </div>
         ) : suggestions.length === 0 ? (
           <div className="py-20 text-center">
-            <Lightbulb className="w-12 h-12 mx-auto mb-4 text-gray-700" />
-            <p className="text-white font-semibold text-lg">No suggestions yet</p>
-            <p className="text-gray-500 text-sm mt-1">Be the first to share an idea!</p>
+            <Lightbulb className="w-12 h-12 mx-auto mb-4 text-slate-600" />
+            <p className="text-[#15313f] font-semibold text-lg">No suggestions yet</p>
+            <p className="text-slate-600 text-sm mt-1">Be the first to share an idea!</p>
             <Link
               href="/suggestions/new"
-              className="inline-flex items-center gap-1.5 mt-4 px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 mt-4 px-4 py-2 rounded-xl bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold transition-colors"
             >
               <Plus className="w-4 h-4" />
               Submit idea
@@ -255,7 +255,7 @@ function SuggestionsPage() {
               return (
                 <div
                   key={s.id}
-                  className="flex items-start gap-4 p-4 rounded-2xl bg-[#0d1f33]/60 border border-white/5 hover:border-white/10 transition-colors"
+                  className="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200 hover:border-teal-700 transition-colors"
                 >
                   {/* Vote column */}
                   <button
@@ -263,8 +263,8 @@ function SuggestionsPage() {
                     disabled={votingId === s.id}
                     className={`shrink-0 flex flex-col items-center gap-1 w-14 py-2 rounded-xl border transition-colors ${
                       voted
-                        ? 'bg-teal-500/10 border-teal-500/30 text-teal-400'
-                        : 'bg-white/5 border-white/10 text-gray-400 hover:text-white hover:bg-white/10'
+                        ? 'bg-teal-500/10 border-teal-500/30 text-teal-800'
+                        : 'bg-white border-slate-200 text-slate-600 hover:text-[#15313f] hover:bg-slate-100'
                     }`}
                   >
                     {votingId === s.id ? (
@@ -286,19 +286,19 @@ function SuggestionsPage() {
                         {statusCfg.label}
                       </span>
                     </div>
-                    <h3 className="text-white font-semibold text-sm">{s.title}</h3>
+                    <h3 className="text-[#15313f] font-semibold text-sm">{s.title}</h3>
                     {s.body && (
-                      <p className="text-gray-400 text-sm mt-1 line-clamp-2">{s.body}</p>
+                      <p className="text-slate-600 text-sm mt-1 line-clamp-2">{s.body}</p>
                     )}
                     <div className="flex items-center gap-3 mt-2">
-                      <span className="text-[11px] text-gray-600">
+                      <span className="text-[11px] text-slate-600">
                         by {s.profiles?.display_name ?? s.profiles?.username ?? 'angler'} · {timeAgo(s.created_at)}
                       </span>
                       {(isAdmin || s.user_id === userId) && (
                         <button
                           onClick={() => deleteSuggestion(s.id)}
                           disabled={deletingId === s.id}
-                          className="text-[11px] text-gray-500 hover:text-red-400 flex items-center gap-1 transition-colors"
+                          className="text-[11px] text-slate-600 hover:text-red-700 flex items-center gap-1 transition-colors"
                         >
                           {deletingId === s.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Trash2 className="w-3 h-3" />}
                           Delete
@@ -308,7 +308,7 @@ function SuggestionsPage() {
                         <select
                           value={s.status}
                           onChange={(e) => updateStatus(s.id, e.target.value)}
-                          className="bg-white/5 border border-white/10 rounded-md px-2 py-0.5 text-[11px] text-gray-400 focus:outline-none cursor-pointer"
+                          className="bg-white border border-slate-200 rounded-md px-2 py-0.5 text-[11px] text-slate-600 focus:outline-none cursor-pointer"
                         >
                           {Object.entries(STATUS_CONFIG).map(([k, v]) => (
                             <option key={k} value={k}>{v.label}</option>

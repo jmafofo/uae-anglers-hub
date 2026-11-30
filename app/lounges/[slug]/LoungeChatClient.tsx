@@ -390,7 +390,7 @@ export default function LoungeChatClient({ slug }: { slug: string }) {
               disabled={!user || sending}
               rows={1}
               maxLength={4000}
-              className="max-h-32 min-h-11 flex-1 resize-none rounded-xl border border-[#d4dfe4] bg-white px-3.5 py-2.5 text-sm text-[#18333f] placeholder:text-[#7a8891] focus:border-[#45a99b] focus:outline-none"
+              className="max-h-32 min-h-11 flex-1 resize-none rounded-xl border border-[#d4dfe4] bg-white px-3.5 py-2.5 text-sm text-[#18333f] placeholder:text-[#5f6f7a] focus:border-[#45a99b] focus:outline-none"
             />
             <button
               type="button"

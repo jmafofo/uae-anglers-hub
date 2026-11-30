@@ -16,7 +16,7 @@ export default function PostGrid({ posts, emptyMessage = 'No posts yet' }: PostG
 
   if (posts.length === 0) {
     return (
-      <div className="text-center py-16 text-gray-500">
+      <div className="text-center py-16 text-slate-600">
         <p>{emptyMessage}</p>
       </div>
     );
@@ -29,7 +29,7 @@ export default function PostGrid({ posts, emptyMessage = 'No posts yet' }: PostG
           <button
             key={post.id}
             onClick={() => setSelectedPostId(post.id)}
-            className="relative aspect-square group overflow-hidden rounded-lg bg-white/5"
+            className="relative aspect-square group overflow-hidden rounded-lg bg-white"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -49,7 +49,7 @@ export default function PostGrid({ posts, emptyMessage = 'No posts yet' }: PostG
             </div>
             {/* Multiple media indicator */}
             {post.media.length > 1 && (
-              <div className="absolute top-2 right-2 text-white">
+              <div className="absolute top-2 right-2 text-[#15313f]">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <rect x="3" y="3" width="18" height="18" rx="2" />
                   <rect x="7" y="7" width="18" height="18" rx="2" />

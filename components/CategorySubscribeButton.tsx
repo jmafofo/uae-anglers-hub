@@ -56,7 +56,7 @@ export default function CategorySubscribeButton({ categoryId }: { categoryId: st
 
   if (loading) {
     return (
-      <button disabled className="flex items-center gap-2 bg-white/5 text-gray-500 px-4 py-2.5 rounded-lg text-sm transition-colors">
+      <button disabled className="flex items-center gap-2 bg-white text-slate-600 px-4 py-2.5 rounded-lg text-sm transition-colors">
         <Loader2 className="w-4 h-4 animate-spin" />
         Loading…
       </button>
@@ -69,8 +69,8 @@ export default function CategorySubscribeButton({ categoryId }: { categoryId: st
       disabled={actionLoading}
       className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
         subscribed
-          ? 'bg-teal-500/10 text-teal-400 border border-teal-500/30 hover:bg-teal-500/20'
-          : 'bg-white/5 text-gray-400 border border-white/10 hover:border-white/20 hover:text-white'
+          ? 'bg-teal-500/10 text-teal-800 border border-teal-500/30 hover:bg-teal-500/20'
+          : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-[#15313f]'
       }`}
     >
       {actionLoading ? (

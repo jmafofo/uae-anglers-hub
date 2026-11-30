@@ -57,9 +57,9 @@ async function mergeReplyProfiles(
 type VoteValue = 1 | -1;
 
 const VISIBILITY_LABEL: Record<string, { label: string; icon: React.ReactNode; color: string }> = {
-  public: { label: 'Public', icon: <Eye className="w-3.5 h-3.5" />, color: 'text-gray-500' },
-  followers: { label: 'Followers only', icon: <UserCheck className="w-3.5 h-3.5" />, color: 'text-amber-400' },
-  private: { label: 'Private', icon: <Lock className="w-3.5 h-3.5" />, color: 'text-rose-400' },
+  public: { label: 'Public', icon: <Eye className="w-3.5 h-3.5" />, color: 'text-slate-600' },
+  followers: { label: 'Followers only', icon: <UserCheck className="w-3.5 h-3.5" />, color: 'text-amber-800' },
+  private: { label: 'Private', icon: <Lock className="w-3.5 h-3.5" />, color: 'text-rose-700' },
 };
 
 export default function ThreadPage() {
@@ -415,22 +415,22 @@ export default function ThreadPage() {
     setReplies((rs) => rs.filter((r) => r.id !== replyId));
   }
 
-  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-gray-500">Loading thread...</div>;
+  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Loading thread...</div>;
 
   if (error || !thread) {
     return (
       <div className="min-h-screen pt-20 px-4 pb-16">
         <div className="max-w-3xl mx-auto">
-          <Link href="/forum" className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-6 transition-colors">
+          <Link href="/forum" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
             <ArrowLeft className="w-4 h-4" /> Back to Forum
           </Link>
-          <div className="p-10 text-center rounded-2xl bg-white/5 border border-white/10">
-            <Lock className="w-10 h-10 mx-auto mb-3 text-gray-600" />
-            <h1 className="text-lg font-bold text-white mb-1">{error ?? 'Thread not found'}</h1>
-            <p className="text-sm text-gray-500 mb-4">
+          <div className="p-10 text-center rounded-2xl bg-white border border-slate-200">
+            <Lock className="w-10 h-10 mx-auto mb-3 text-slate-600" />
+            <h1 className="text-lg font-serif tracking-tight text-[#15313f] mb-1">{error ?? 'Thread not found'}</h1>
+            <p className="text-sm text-slate-600 mb-4">
               This thread may be private, restricted to followers, or may not exist.
             </p>
-            <Link href="/forum" className="text-teal-400 hover:underline text-sm">
+            <Link href="/forum" className="text-teal-800 hover:underline text-sm">
               Browse all threads
             </Link>
           </div>
@@ -448,27 +448,27 @@ export default function ThreadPage() {
     if (isAdmin || row.user_id === userId) {
       return (
         <>
-          <span className="block text-xs italic text-red-400 mb-2">
+          <span className="block text-xs italic text-red-700 mb-2">
             [Removed by moderator — visible to you only]
           </span>
           {renderBodyWithMentions(row.body)}
         </>
       );
     }
-    return <span className="italic text-gray-500">[This content was removed by a moderator]</span>;
+    return <span className="italic text-slate-600">[This content was removed by a moderator]</span>;
   }
 
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-3xl mx-auto">
-        <Link href={`/forum/${thread.forum_categories?.slug}`} className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-6 transition-colors">
+        <Link href={`/forum/${thread.forum_categories?.slug}`} className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4" /> {thread.forum_categories?.name}
         </Link>
 
         {/* Thread */}
-        <article className="p-6 rounded-2xl bg-white/5 border border-white/10 mb-6" aria-label="Thread">
+        <article className="p-6 rounded-2xl bg-white border border-slate-200 mb-6" aria-label="Thread">
           <div className="flex items-center justify-between gap-2 mb-3">
-            <span className={`flex items-center gap-1 text-xs ${vis.color} bg-white/5 border border-white/10 px-2 py-0.5 rounded-full`}>
+            <span className={`flex items-center gap-1 text-xs ${vis.color} bg-white border border-slate-200 px-2 py-0.5 rounded-full`}>
               {vis.icon} {vis.label}
             </span>
             <div className="flex items-center gap-2">
@@ -477,14 +477,14 @@ export default function ThreadPage() {
                   <button
                     onClick={startEditThread}
                     aria-label="Edit thread"
-                    className="p-1.5 rounded-md text-gray-500 hover:text-teal-400 hover:bg-white/5 transition-colors"
+                    className="p-1.5 rounded-md text-slate-600 hover:text-teal-800 hover:bg-slate-100 transition-colors"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={deleteThread}
                     aria-label="Delete thread"
-                    className="p-1.5 rounded-md text-gray-500 hover:text-red-400 hover:bg-white/5 transition-colors"
+                    className="p-1.5 rounded-md text-slate-600 hover:text-red-700 hover:bg-slate-100 transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -494,14 +494,14 @@ export default function ThreadPage() {
                 <ReportButton
                   targetType="thread"
                   targetId={thread.id}
-                  className="p-1.5 rounded-md text-gray-500 hover:text-red-400 hover:bg-white/5 transition-colors"
+                  className="p-1.5 rounded-md text-slate-600 hover:text-red-700 hover:bg-slate-100 transition-colors"
                 />
               )}
             </div>
           </div>
-          <h1 className="text-2xl font-extrabold text-white mb-3">{thread.title}</h1>
-          <div className="flex items-center gap-3 text-xs text-gray-500 mb-5">
-            <span>by <Link href={`/profile/${thread.profiles?.username}`} className="text-teal-400 hover:underline">{thread.profiles?.display_name}</Link></span>
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-3">{thread.title}</h1>
+          <div className="flex items-center gap-3 text-xs text-slate-600 mb-5">
+            <span>by <Link href={`/profile/${thread.profiles?.username}`} className="text-teal-800 hover:underline">{thread.profiles?.display_name}</Link></span>
             <span>{new Date(thread.created_at).toLocaleDateString('en-AE', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
             {thread.edited_at && (
               <span className="italic" title={new Date(thread.edited_at).toLocaleString()}>edited</span>
@@ -515,27 +515,27 @@ export default function ThreadPage() {
                 onChange={(e) => setThreadDraft(e.target.value)}
                 rows={8}
                 aria-label="Edit thread body"
-                className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white outline-none text-sm resize-none"
+                className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] outline-none text-sm resize-none"
               />
               <div className="flex justify-end gap-2">
                 <button
                   onClick={() => setEditingThread(false)}
                   disabled={saveBusy}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 text-gray-400 hover:text-white text-sm"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-[#15313f] text-sm"
                 >
                   <X className="w-3.5 h-3.5" /> Cancel
                 </button>
                 <button
                   onClick={saveThreadEdit}
                   disabled={saveBusy || !threadDraft.trim()}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 text-white text-sm font-semibold"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 text-white text-sm font-semibold"
                 >
                   <Check className="w-3.5 h-3.5" /> Save
                 </button>
               </div>
             </div>
           ) : (
-            <p className="text-gray-300 leading-relaxed whitespace-pre-wrap">
+            <p className="text-slate-700 leading-relaxed whitespace-pre-wrap">
               {bodyOrTombstone(thread)}
             </p>
           )}
@@ -543,11 +543,11 @@ export default function ThreadPage() {
           {thread.tags?.length > 0 && (
             <div className="flex flex-wrap gap-2 mt-4">
               {thread.tags.map((tag) => (
-                <span key={tag} className="text-xs bg-white/5 text-gray-400 border border-white/10 px-2.5 py-1 rounded-full">#{tag}</span>
+                <span key={tag} className="text-xs bg-white text-slate-600 border border-slate-200 px-2.5 py-1 rounded-full">#{tag}</span>
               ))}
             </div>
           )}
-          <div className="flex items-center gap-4 mt-5 pt-4 border-t border-white/10">
+          <div className="flex items-center gap-4 mt-5 pt-4 border-t border-slate-200">
             {(() => {
               const v = votes.get(`thread:${thread.id}`);
               return (
@@ -557,7 +557,7 @@ export default function ThreadPage() {
                     aria-pressed={v === 1}
                     aria-label={v === 1 ? 'Remove upvote' : 'Upvote thread'}
                     className={`flex items-center gap-1.5 transition-colors text-sm ${
-                      v === 1 ? 'text-teal-400' : 'text-gray-500 hover:text-teal-400'
+                      v === 1 ? 'text-teal-800' : 'text-slate-600 hover:text-teal-800'
                     }`}
                   >
                     <ThumbsUp className={`w-4 h-4 ${v === 1 ? 'fill-current' : ''}`} /> {thread.upvotes}
@@ -567,7 +567,7 @@ export default function ThreadPage() {
                     aria-pressed={v === -1}
                     aria-label={v === -1 ? 'Remove downvote' : 'Downvote thread'}
                     className={`flex items-center gap-1.5 transition-colors text-sm ${
-                      v === -1 ? 'text-rose-400' : 'text-gray-500 hover:text-rose-400'
+                      v === -1 ? 'text-rose-700' : 'text-slate-600 hover:text-rose-700'
                     }`}
                   >
                     <ThumbsDown className={`w-4 h-4 ${v === -1 ? 'fill-current' : ''}`} /> {thread.downvotes}
@@ -575,7 +575,7 @@ export default function ThreadPage() {
                 </>
               );
             })()}
-            <span className="flex items-center gap-1.5 text-gray-600 text-sm ml-auto">
+            <span className="flex items-center gap-1.5 text-slate-600 text-sm ml-auto">
               <MessageSquare className="w-4 h-4" /> {replies.length} replies
             </span>
           </div>
@@ -591,9 +591,9 @@ export default function ThreadPage() {
                 <article
                   key={r.id}
                   aria-label={`Reply ${i + 1} by ${r.profiles?.display_name ?? 'anonymous'}`}
-                  className={`p-5 rounded-xl border transition-colors ${r.is_helpful ? 'bg-teal-500/5 border-teal-500/30' : 'bg-white/5 border-white/10'}`}
+                  className={`p-5 rounded-xl border transition-colors ${r.is_helpful ? 'bg-teal-500/5 border-teal-500/30' : 'bg-white border-slate-200'}`}
                 >
-                  {r.is_helpful && <div className="text-xs text-teal-400 font-semibold mb-2">✓ Marked as helpful</div>}
+                  {r.is_helpful && <div className="text-xs text-teal-800 font-semibold mb-2">✓ Marked as helpful</div>}
                   {isEditing ? (
                     <div className="space-y-3">
                       <textarea
@@ -601,44 +601,44 @@ export default function ThreadPage() {
                         onChange={(e) => setReplyDraft(e.target.value)}
                         rows={4}
                         aria-label="Edit reply body"
-                        className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-2.5 text-white outline-none text-sm resize-none"
+                        className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-2.5 text-[#15313f] outline-none text-sm resize-none"
                       />
                       <div className="flex justify-end gap-2">
                         <button
                           onClick={() => setEditingReplyId(null)}
                           disabled={saveBusy}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 text-gray-400 hover:text-white text-xs"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-[#15313f] text-xs"
                         >
                           <X className="w-3 h-3" /> Cancel
                         </button>
                         <button
                           onClick={() => saveReplyEdit(r.id)}
                           disabled={saveBusy || !replyDraft.trim()}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 text-white text-xs font-semibold"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 text-white text-xs font-semibold"
                         >
                           <Check className="w-3 h-3" /> Save
                         </button>
                       </div>
                     </div>
                   ) : blockedIds.has(r.user_id) && !revealedReplies.has(r.id) ? (
-                    <div className="flex items-center justify-between gap-3 text-xs italic text-gray-500 py-1">
+                    <div className="flex items-center justify-between gap-3 text-xs italic text-slate-600 py-1">
                       <span>Reply from a blocked user is hidden.</span>
                       <button
                         onClick={() => setRevealedReplies((s) => new Set(s).add(r.id))}
-                        className="text-teal-400 hover:underline not-italic"
+                        className="text-teal-800 hover:underline not-italic"
                       >
                         Show anyway
                       </button>
                     </div>
                   ) : (
-                    <p className="text-gray-300 leading-relaxed whitespace-pre-wrap">
+                    <p className="text-slate-700 leading-relaxed whitespace-pre-wrap">
                       {bodyOrTombstone(r)}
                     </p>
                   )}
-                  <div className="flex items-center justify-between mt-3 text-xs text-gray-600">
+                  <div className="flex items-center justify-between mt-3 text-xs text-slate-600">
                     <span>
                       #{i + 1} ·{' '}
-                      <Link href={`/profile/${r.profiles?.username}`} className="text-teal-400 hover:underline">
+                      <Link href={`/profile/${r.profiles?.username}`} className="text-teal-800 hover:underline">
                         {r.profiles?.display_name}
                       </Link>{' '}
                       · {new Date(r.created_at).toLocaleDateString('en-AE', { day: 'numeric', month: 'short' })}
@@ -652,14 +652,14 @@ export default function ThreadPage() {
                           <button
                             onClick={() => startEditReply(r)}
                             aria-label="Edit reply"
-                            className="text-gray-500 hover:text-teal-400 transition-colors"
+                            className="text-slate-600 hover:text-teal-800 transition-colors"
                           >
                             <Pencil className="w-3 h-3" />
                           </button>
                           <button
                             onClick={() => deleteReply(r.id)}
                             aria-label="Delete reply"
-                            className="text-gray-500 hover:text-red-400 transition-colors"
+                            className="text-slate-600 hover:text-red-700 transition-colors"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -669,7 +669,7 @@ export default function ThreadPage() {
                         <ReportButton
                           targetType="reply"
                           targetId={r.id}
-                          className="text-gray-500 hover:text-red-400 transition-colors"
+                          className="text-slate-600 hover:text-red-700 transition-colors"
                         />
                       )}
                       {(() => {
@@ -681,7 +681,7 @@ export default function ThreadPage() {
                               aria-pressed={v === 1}
                               aria-label={v === 1 ? 'Remove upvote' : 'Upvote reply'}
                               className={`flex items-center gap-1 transition-colors ${
-                                v === 1 ? 'text-teal-400' : 'hover:text-teal-400'
+                                v === 1 ? 'text-teal-800' : 'hover:text-teal-800'
                               }`}
                             >
                               <ThumbsUp className={`w-3 h-3 ${v === 1 ? 'fill-current' : ''}`} /> {r.upvotes}
@@ -691,7 +691,7 @@ export default function ThreadPage() {
                               aria-pressed={v === -1}
                               aria-label={v === -1 ? 'Remove downvote' : 'Downvote reply'}
                               className={`flex items-center gap-1 transition-colors ${
-                                v === -1 ? 'text-rose-400' : 'hover:text-rose-400'
+                                v === -1 ? 'text-rose-700' : 'hover:text-rose-700'
                               }`}
                             >
                               <ThumbsDown className={`w-3 h-3 ${v === -1 ? 'fill-current' : ''}`} /> {r.downvotes}
@@ -710,7 +710,7 @@ export default function ThreadPage() {
                 <button
                   onClick={loadMoreReplies}
                   disabled={loadingMore}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white/5 border border-white/10 hover:border-teal-500/40 text-sm text-gray-300 hover:text-white transition-colors disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-slate-200 hover:border-teal-500/40 text-sm text-slate-700 hover:text-[#15313f] transition-colors disabled:opacity-50"
                 >
                   <ChevronDown className={`w-3.5 h-3.5 ${loadingMore ? 'animate-bounce' : ''}`} />
                   {loadingMore ? 'Loading…' : `Load ${REPLIES_PAGE_SIZE} more replies`}
@@ -722,14 +722,14 @@ export default function ThreadPage() {
 
         {/* Reply form */}
         {thread.is_locked ? (
-          <div className="flex items-center gap-2 p-4 rounded-xl bg-white/5 border border-white/10 text-gray-500 text-sm">
+          <div className="flex items-center gap-2 p-4 rounded-xl bg-white border border-slate-200 text-slate-600 text-sm">
             <Lock className="w-4 h-4" /> This thread is locked.
           </div>
         ) : (
-          <form onSubmit={submitReply} className="p-5 rounded-xl bg-white/5 border border-white/10">
-            <h3 className="font-semibold text-white mb-3">Leave a Reply</h3>
+          <form onSubmit={submitReply} className="p-5 rounded-xl bg-white border border-slate-200">
+            <h3 className="font-semibold text-[#15313f] mb-3">Leave a Reply</h3>
             {replyError && (
-              <div className="mb-3 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs">
+              <div className="mb-3 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-xs">
                 {replyError}
               </div>
             )}
@@ -740,15 +740,15 @@ export default function ThreadPage() {
               placeholder={userId ? 'Share your thoughts… use @username to tag someone' : 'Sign in to reply'}
               disabled={!userId}
               aria-label="Reply body"
-              className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white placeholder-gray-500 outline-none text-sm resize-none disabled:opacity-50"
+              className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm resize-none disabled:opacity-50"
             />
             <div className="flex justify-end mt-3">
               {userId ? (
-                <button type="submit" disabled={posting || !newReply.trim()} className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors">
+                <button type="submit" disabled={posting || !newReply.trim()} className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors">
                   <Send className="w-4 h-4" /> {posting ? 'Posting...' : 'Post Reply'}
                 </button>
               ) : (
-                <Link href="/login" className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white px-5 py-2.5 rounded-lg text-sm font-semibold">
+                <Link href="/login" className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-5 py-2.5 rounded-lg text-sm font-semibold">
                   Sign in to reply
                 </Link>
               )}

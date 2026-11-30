@@ -117,7 +117,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
               <figure className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 {heroPhoto ? <a href={heroPhoto} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size photo of ${species.name} in a new tab`} className="relative block aspect-[4/3] sm:aspect-[3/2] focus-visible:outline-4 focus-visible:outline-teal-700">
                   <Image src={heroPhoto} alt={species.name} fill preload sizes="(max-width:1024px) 100vw, 780px" className="object-contain p-4 sm:p-6" />
-                </a> : <div className="flex aspect-[3/2] flex-col items-center justify-center gap-4 p-8 text-center text-slate-500"><Fish size={72} strokeWidth={1} /><p>A verified identification photo is not yet available.</p></div>}
+                </a> : <div className="flex aspect-[3/2] flex-col items-center justify-center gap-4 p-8 text-center text-slate-600"><Fish size={72} strokeWidth={1} /><p>A verified identification photo is not yet available.</p></div>}
                 <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-5 py-4 text-sm text-slate-600">
                   <span>{heroPhoto ? 'Identification photo · shown without cropping' : 'Species reference photo'}</span>
                   {heroPhoto && <a href={heroPhoto} target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-800 underline underline-offset-4">View full-size ↗</a>}
@@ -152,61 +152,61 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
 
               {/* Description */}
               <section>
-                <p className="text-gray-300 text-lg leading-relaxed">{species.description}</p>
+                <p className="text-slate-700 text-lg leading-relaxed">{species.description}</p>
               </section>
 
               {/* Stats grid */}
               <section>
-                <h2 className="text-lg font-semibold text-white mb-4">Species Stats</h2>
+                <h2 className="text-lg font-semibold text-[#15313f] mb-4">Species Stats</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-                    <Ruler className="w-4 h-4 text-teal-400 mb-2" />
-                    <p className="text-xs text-gray-500 mb-1">Max Length</p>
-                    <p className="text-white font-semibold">{species.maxSizeCm === null ? 'Not verified' : `${species.maxSizeCm} cm`}</p>
+                  <div className="p-4 rounded-xl bg-white border border-slate-200">
+                    <Ruler className="w-4 h-4 text-teal-800 mb-2" />
+                    <p className="text-xs text-slate-600 mb-1">Max Length</p>
+                    <p className="text-[#15313f] font-semibold">{species.maxSizeCm === null ? 'Not verified' : `${species.maxSizeCm} cm`}</p>
                   </div>
-                  <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-                    <Weight className="w-4 h-4 text-teal-400 mb-2" />
-                    <p className="text-xs text-gray-500 mb-1">Max Weight</p>
-                    <p className="text-white font-semibold">{species.maxWeightKg === null ? 'Not verified' : `${species.maxWeightKg} kg`}</p>
+                  <div className="p-4 rounded-xl bg-white border border-slate-200">
+                    <Weight className="w-4 h-4 text-teal-800 mb-2" />
+                    <p className="text-xs text-slate-600 mb-1">Max Weight</p>
+                    <p className="text-[#15313f] font-semibold">{species.maxWeightKg === null ? 'Not verified' : `${species.maxWeightKg} kg`}</p>
                   </div>
-                  <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-                    <Layers className="w-4 h-4 text-teal-400 mb-2" />
-                    <p className="text-xs text-gray-500 mb-1">Depth Range</p>
-                    <p className="text-white font-semibold">{species.depth}</p>
+                  <div className="p-4 rounded-xl bg-white border border-slate-200">
+                    <Layers className="w-4 h-4 text-teal-800 mb-2" />
+                    <p className="text-xs text-slate-600 mb-1">Depth Range</p>
+                    <p className="text-[#15313f] font-semibold">{species.depth}</p>
                   </div>
                 </div>
               </section>
 
               {/* Diet */}
               <section>
-                <h2 className="text-lg font-semibold text-white mb-2">Diet</h2>
-                <p className="text-gray-400">{species.diet}</p>
+                <h2 className="text-lg font-semibold text-[#15313f] mb-2">Diet</h2>
+                <p className="text-slate-600">{species.diet}</p>
               </section>
 
               {/* Habitat */}
               <section>
-                <h2 className="text-lg font-semibold text-white mb-2">Habitat</h2>
-                <p className="text-gray-400">{species.habitat}</p>
+                <h2 className="text-lg font-semibold text-[#15313f] mb-2">Habitat</h2>
+                <p className="text-slate-600">{species.habitat}</p>
               </section>
 
               {/* Local name */}
               {species.localName && (
                 <section>
-                  <h2 className="text-lg font-semibold text-white mb-2">Local Name (Arabic)</h2>
-                  <p className="text-gray-400 text-xl">{species.localName}</p>
+                  <h2 className="text-lg font-semibold text-[#15313f] mb-2">Local Name (Arabic)</h2>
+                  <p className="text-slate-600 text-xl">{species.localName}</p>
                 </section>
               )}
 
               {/* Fun facts */}
               {species.funFacts.length > 0 && <section>
-                <h2 className="text-lg font-semibold text-white mb-4">Fun Facts</h2>
+                <h2 className="text-lg font-semibold text-[#15313f] mb-4">Fun Facts</h2>
                 <ul className="space-y-3">
                   {species.funFacts.map((fact, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400 text-xs font-bold shrink-0 mt-0.5">
+                      <span className="w-6 h-6 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-800 text-xs font-bold shrink-0 mt-0.5">
                         {i + 1}
                       </span>
-                      <p className="text-gray-300 text-sm leading-relaxed">{fact}</p>
+                      <p className="text-slate-700 text-sm leading-relaxed">{fact}</p>
                     </li>
                   ))}
                 </ul>
@@ -217,14 +217,14 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
 
               {/* Regions */}
               <section>
-                <h2 className="text-lg font-semibold text-white mb-3">Found In</h2>
+                <h2 className="text-lg font-semibold text-[#15313f] mb-3">Found In</h2>
                 <div className="flex flex-wrap gap-2">
                   {species.regions.map((r) => (
                     <span
                       key={r}
-                      className="flex items-center gap-1.5 text-sm text-gray-300 bg-white/5 border border-white/10 px-3 py-1 rounded-full"
+                      className="flex items-center gap-1.5 text-sm text-slate-700 bg-white border border-slate-200 px-3 py-1 rounded-full"
                     >
-                      <MapPin className="w-3 h-3 text-teal-400" />
+                      <MapPin className="w-3 h-3 text-teal-800" />
                       {r}
                     </span>
                   ))}
@@ -235,33 +235,33 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
             {/* Sidebar */}
             <div className="space-y-6">
               {/* Quick info */}
-              <div className="p-5 rounded-xl bg-white/5 border border-white/10 space-y-4">
-                <h3 className="font-semibold text-white">Quick Info</h3>
+              <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-4">
+                <h3 className="font-semibold text-[#15313f]">Quick Info</h3>
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-500">Family</span>
-                    <span className="text-gray-300">{species.family}</span>
+                    <span className="text-slate-600">Family</span>
+                    <span className="text-slate-700">{species.family}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-500">Habitat</span>
-                    <span className="text-gray-300">{species.habitatCategory}</span>
+                    <span className="text-slate-600">Habitat</span>
+                    <span className="text-slate-700">{species.habitatCategory}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-500">Edibility</span>
+                    <span className="text-slate-600">Edibility</span>
                     <span className={`font-medium ${
-                      species.edibility === 'Excellent' ? 'text-teal-400' :
-                      species.edibility === 'Good' ? 'text-green-400' :
-                      species.edibility === 'Fair' ? 'text-yellow-400' :
-                      'text-red-400'
+                      species.edibility === 'Excellent' ? 'text-teal-800' :
+                      species.edibility === 'Good' ? 'text-green-800' :
+                      species.edibility === 'Fair' ? 'text-yellow-800' :
+                      'text-red-700'
                     }`}>{species.edibility}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-500">Coast</span>
-                    <span className="text-gray-300">{species.coast}</span>
+                    <span className="text-slate-600">Coast</span>
+                    <span className="text-slate-700">{species.coast}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-500">Danger</span>
-                    <span className={`font-medium capitalize ${species.dangerLevel === 'none' ? 'text-gray-400' : 'text-orange-400'}`}>
+                    <span className="text-slate-600">Danger</span>
+                    <span className={`font-medium capitalize ${species.dangerLevel === 'none' ? 'text-slate-600' : 'text-orange-700'}`}>
                       {species.dangerLevel}
                     </span>
                   </div>
@@ -270,12 +270,12 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
 
               {/* CTA */}
               <div className="p-5 rounded-xl bg-teal-500/5 border border-teal-500/20">
-                <Fish className="w-6 h-6 text-teal-400 mb-3" />
-                <h3 className="font-semibold text-white mb-1">Caught a {species.name}?</h3>
-                <p className="text-gray-400 text-sm mb-4">Log your catch and contribute to UAE marine research.</p>
+                <Fish className="w-6 h-6 text-teal-800 mb-3" />
+                <h3 className="font-semibold text-[#15313f] mb-1">Caught a {species.name}?</h3>
+                <p className="text-slate-600 text-sm mb-4">Log your catch and contribute to UAE marine research.</p>
                 <Link
                   href="/log-catch"
-                  className="block text-center bg-teal-500 hover:bg-teal-400 text-white font-semibold text-sm px-4 py-2.5 rounded-lg transition-colors"
+                  className="block text-center bg-[#23675e] hover:bg-[#174e47] text-white font-semibold text-sm px-4 py-2.5 rounded-lg transition-colors"
                 >
                   Log This Catch
                 </Link>
@@ -286,28 +286,28 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
           {/* Related species */}
           {related.length > 0 && (
             <section className="mt-12">
-              <h2 className="text-xl font-bold text-white mb-6">Related Species ({species.family})</h2>
+              <h2 className="text-xl font-bold text-[#15313f] mb-6">Related Species ({species.family})</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {related.map((r) => (
                   <Link
                     key={r.slug}
                     href={`/species/${r.slug}`}
-                    className="group p-4 rounded-xl bg-white/5 border border-white/10 hover:border-teal-500/40 transition-all"
+                    className="group p-4 rounded-xl bg-white border border-slate-200 hover:border-teal-500/40 transition-all"
                   >
-                    <h3 className="font-medium text-white group-hover:text-teal-400 transition-colors text-sm">
+                    <h3 className="font-medium text-[#15313f] group-hover:text-teal-800 transition-colors text-sm">
                       {r.name}
                     </h3>
-                    <p className="text-gray-500 text-xs italic">{r.scientificName}</p>
+                    <p className="text-slate-600 text-xs italic">{r.scientificName}</p>
                   </Link>
                 ))}
               </div>
             </section>
           )}
 
-          {species.sources && <section className="mb-6 rounded-xl border border-white/10 p-5">
-            <h2 className="font-semibold text-white mb-3">References</h2>
-            <ul className="space-y-2">{species.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="text-sm text-teal-300 underline underline-offset-4">{source.title}</a></li>)}</ul>
-            <p className="mt-3 text-xs text-gray-400">Local names vary between fishing communities and may refer to more than one species. Unverified details are marked explicitly.</p>
+          {species.sources && <section className="mb-6 rounded-xl border border-slate-200 p-5">
+            <h2 className="font-semibold text-[#15313f] mb-3">References</h2>
+            <ul className="space-y-2">{species.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="text-sm text-teal-800 underline underline-offset-4">{source.title}</a></li>)}</ul>
+            <p className="mt-3 text-xs text-slate-600">Local names vary between fishing communities and may refer to more than one species. Unverified details are marked explicitly.</p>
           </section>}
           <Byline sources={species.sources ? 'See linked references above' : 'MOCCAE, EAD, FAO species profiles'} reviewedAt={species.reviewedAt ?? 'June 2026'} />
         </div>

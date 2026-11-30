@@ -40,7 +40,7 @@ export default function PhotoCredits() {
                 return (
                   <article key={slug} className="rounded-xl border border-slate-200 bg-white p-5">
                     <Link href={href} className="font-semibold text-teal-900">{name}</Link>
-                    <span className="ml-2 text-xs uppercase tracking-wide text-slate-400">{credit.kind}</span>
+                    <span className="ml-2 text-xs uppercase tracking-wide text-slate-600">{credit.kind}</span>
                     <p className="mt-3 text-sm">{credit.author}</p>
                     <p className="mt-3 text-sm"><a href={credit.licenseUrl} className="text-teal-800 underline">Source &amp; license</a> · {credit.license}</p>
                   </article>

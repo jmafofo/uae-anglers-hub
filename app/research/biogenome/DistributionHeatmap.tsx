@@ -99,15 +99,15 @@ export default function DistributionHeatmap() {
     <div>
       {/* Mode toggle */}
       <div className="flex items-center gap-2 mb-4">
-        <span className="text-xs text-gray-500">Show:</span>
+        <span className="text-xs text-slate-600">Show:</span>
         {(['species', 'families'] as HeatmapMode[]).map((m) => (
           <button
             key={m}
             onClick={() => setMode(m)}
             className={`text-xs px-3 py-1 rounded-full border transition-colors ${
               mode === m
-                ? 'bg-teal-500 border-teal-500 text-white'
-                : 'border-white/20 text-gray-400 hover:border-teal-500/40'
+                ? 'bg-[#23675e] border-teal-700 text-white'
+                : 'border-slate-300 text-slate-600 hover:border-teal-500/40'
             }`}
           >
             {m === 'species' ? 'Species Richness' : 'Family Diversity'}
@@ -117,14 +117,14 @@ export default function DistributionHeatmap() {
 
       {/* Colour scale bar */}
       <div className="flex items-center gap-3 mb-4">
-        <span className="text-xs text-gray-600">{minVal}</span>
+        <span className="text-xs text-slate-600">{minVal}</span>
         <div
           className="flex-1 h-2.5 rounded-full"
           style={{
             background: 'linear-gradient(to right, rgb(15,76,92), rgb(0,212,170), rgb(207,248,239))',
           }}
         />
-        <span className="text-xs text-gray-600">{maxVal}</span>
+        <span className="text-xs text-slate-600">{maxVal}</span>
       </div>
 
       <div className="overflow-x-auto">
@@ -213,22 +213,22 @@ export default function DistributionHeatmap() {
       {hovered && (() => {
         const r = UAE_REGIONS.find((x) => x.id === hovered)!;
         return (
-          <div className="mt-3 p-3 rounded-xl bg-white/5 border border-white/10 text-sm flex items-center gap-4">
+          <div className="mt-3 p-3 rounded-xl bg-white border border-slate-200 text-sm flex items-center gap-4">
             <div>
-              <span className="text-gray-400 text-xs">Region</span>
-              <p className="text-white font-semibold">{r.label} — {r.sub}</p>
+              <span className="text-slate-600 text-xs">Region</span>
+              <p className="text-[#15313f] font-semibold">{r.label} — {r.sub}</p>
             </div>
             <div>
-              <span className="text-gray-400 text-xs">Species</span>
-              <p className="text-teal-400 font-bold">{REGION_SPECIES_COUNTS[r.id]}</p>
+              <span className="text-slate-600 text-xs">Species</span>
+              <p className="text-teal-800 font-bold">{REGION_SPECIES_COUNTS[r.id]}</p>
             </div>
             <div>
-              <span className="text-gray-400 text-xs">Families</span>
-              <p className="text-sky-400 font-bold">{REGION_FAMILIES[r.id]}</p>
+              <span className="text-slate-600 text-xs">Families</span>
+              <p className="text-sky-700 font-bold">{REGION_FAMILIES[r.id]}</p>
             </div>
             <div>
-              <span className="text-gray-400 text-xs">Water Body</span>
-              <p className="text-gray-300 capitalize">{r.waterBody.replace('-', ' ')}</p>
+              <span className="text-slate-600 text-xs">Water Body</span>
+              <p className="text-slate-700 capitalize">{r.waterBody.replace('-', ' ')}</p>
             </div>
           </div>
         );

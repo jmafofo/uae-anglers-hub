@@ -34,25 +34,25 @@ export default function ForgotPasswordPage() {
       <div className="min-h-screen flex items-center justify-center px-4 pt-14">
         <div className="w-full max-w-md text-center">
           <div className="w-16 h-16 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mx-auto mb-5">
-            <CheckCircle className="w-8 h-8 text-teal-400" />
+            <CheckCircle className="w-8 h-8 text-teal-800" />
           </div>
-          <h1 className="text-2xl font-extrabold text-white mb-3">Check your inbox</h1>
-          <p className="text-gray-400 text-sm leading-relaxed mb-8">
-            We sent a password reset link to <span className="text-white font-medium">{email}</span>.
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-3">Check your inbox</h1>
+          <p className="text-slate-600 text-sm leading-relaxed mb-8">
+            We sent a password reset link to <span className="text-[#15313f] font-medium">{email}</span>.
             Click the link in the email to set a new password.
           </p>
-          <p className="text-gray-500 text-xs mb-6">
+          <p className="text-slate-600 text-xs mb-6">
             Didn't receive it? Check your spam folder or{' '}
             <button
               onClick={() => setSent(false)}
-              className="text-teal-400 hover:underline"
+              className="text-teal-800 hover:underline"
             >
               try again
             </button>.
           </p>
           <Link
             href="/login"
-            className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-[#15313f] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> Back to sign in
           </Link>
@@ -67,34 +67,34 @@ export default function ForgotPasswordPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <Anchor className="w-6 h-6 text-teal-400" />
-            <span className="text-white font-bold text-lg">UAE Anglers Hub</span>
+            <Anchor className="w-6 h-6 text-teal-800" />
+            <span className="text-[#15313f] font-bold text-lg">UAE Anglers Hub</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-white">Reset your password</h1>
-          <p className="text-gray-400 text-sm mt-2">
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">Reset your password</h1>
+          <p className="text-slate-600 text-sm mt-2">
             Enter your email and we&apos;ll send you a reset link.
           </p>
         </div>
 
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
+        <div className="bg-white border border-slate-200 rounded-2xl p-8">
           {error && (
-            <div className="mb-6 p-4 rounded-lg text-sm bg-red-500/10 border border-red-500/30 text-red-400">
+            <div className="mb-6 p-4 rounded-lg text-sm bg-red-500/10 border border-red-500/30 text-red-700">
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">Email address</label>
+              <label className="block text-sm text-slate-700 mb-1.5">Email address</label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg pl-10 pr-4 py-3 text-white placeholder-gray-500 outline-none transition-colors text-sm"
+                  className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg pl-10 pr-4 py-3 text-[#15313f] placeholder-slate-500 outline-none transition-colors text-sm"
                 />
               </div>
             </div>
@@ -102,7 +102,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading || !email}
-              className="w-full bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition-colors text-sm"
+              className="w-full bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition-colors text-sm"
             >
               {loading ? 'Sending...' : 'Send Reset Link'}
             </button>
@@ -111,7 +111,7 @@ export default function ForgotPasswordPage() {
           <div className="mt-6 text-center">
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-[#15313f] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" /> Back to sign in
             </Link>

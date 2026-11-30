@@ -126,18 +126,18 @@ export default function AdminNewsPage() {
   }
 
   if (gate === 'loading') {
-    return <div className="min-h-screen pt-20 flex items-center justify-center text-gray-500"><Loader2 className="w-5 h-5 animate-spin" /></div>;
+    return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600"><Loader2 className="w-5 h-5 animate-spin" /></div>;
   }
   if (gate !== 'admin') {
     return (
       <div className="min-h-screen pt-20 px-4 flex items-center justify-center">
         <div className="text-center max-w-md">
-          <Shield className="w-12 h-12 mx-auto mb-4 text-gray-600" />
-          <h1 className="text-2xl font-extrabold text-white mb-2">
+          <Shield className="w-12 h-12 mx-auto mb-4 text-slate-600" />
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-2">
             {gate === 'signed-out' ? 'Sign in required' : 'Admins only'}
           </h1>
           <Link href={gate === 'signed-out' ? '/login?next=/admin/news' : '/'}
-            className="inline-block bg-teal-500 hover:bg-teal-400 text-white px-5 py-2.5 rounded-lg font-semibold">
+            className="inline-block bg-[#23675e] hover:bg-[#174e47] text-white px-5 py-2.5 rounded-lg font-semibold">
             {gate === 'signed-out' ? 'Sign in' : 'Home'}
           </Link>
         </div>
@@ -148,22 +148,22 @@ export default function AdminNewsPage() {
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-4xl mx-auto">
-        <Link href="/" className="inline-flex items-center gap-1 text-gray-400 hover:text-white text-sm mb-4">
+        <Link href="/" className="inline-flex items-center gap-1 text-slate-600 hover:text-[#15313f] text-sm mb-4">
           <ChevronLeft className="w-4 h-4" /> Home
         </Link>
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-teal-400 text-sm font-medium mb-1">
+          <div className="flex items-center gap-2 text-teal-800 text-sm font-medium mb-1">
             <Newspaper className="w-4 h-4" /> Admin
           </div>
-          <h1 className="text-3xl font-extrabold text-white mb-1">Trending news</h1>
-          <p className="text-gray-400">Post updates that appear on the landing page.</p>
+          <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Trending news</h1>
+          <p className="text-slate-600">Post updates that appear on the landing page.</p>
         </div>
 
-        <form onSubmit={submit} className="space-y-4 bg-white/[0.02] border border-white/10 rounded-2xl p-6 mb-10">
+        <form onSubmit={submit} className="space-y-4 bg-white border border-slate-200 rounded-2xl p-6 mb-10">
           <div className="flex items-center justify-between">
-            <h2 className="text-white font-bold">New item</h2>
-            <label className="inline-flex items-center gap-2 text-sm text-gray-300">
-              <input type="checkbox" checked={isFeatured} onChange={e => setIsFeatured(e.target.checked)} className="accent-teal-500" />
+            <h2 className="text-[#15313f] font-bold">New item</h2>
+            <label className="inline-flex items-center gap-2 text-sm text-slate-700">
+              <input type="checkbox" checked={isFeatured} onChange={e => setIsFeatured(e.target.checked)} className="accent-teal-800" />
               Featured
             </label>
           </div>
@@ -194,55 +194,55 @@ export default function AdminNewsPage() {
               <input value={sourceUrl} onChange={e => setSourceUrl(e.target.value)} type="url" placeholder="https://…" className={inputClass} />
             </Field>
           </div>
-          {error && <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm">{error}</div>}
-          <button type="submit" disabled={submitting} className="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-400 disabled:opacity-40 text-white px-4 py-2 rounded-lg font-semibold">
+          {error && <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-sm">{error}</div>}
+          <button type="submit" disabled={submitting} className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] disabled:opacity-40 text-white px-4 py-2 rounded-lg font-semibold">
             {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />} Publish
           </button>
         </form>
 
-        <h2 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3">Published</h2>
+        <h2 className="text-sm font-bold text-slate-600 uppercase tracking-wider mb-3">Published</h2>
         {items.length === 0 ? (
-          <p className="text-gray-500 text-sm">No items yet.</p>
+          <p className="text-slate-600 text-sm">No items yet.</p>
         ) : (
           <ul className="space-y-2">
             {items.map(item => (
-              <li key={item.id} className="flex gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/10">
+              <li key={item.id} className="flex gap-3 p-3 rounded-xl bg-white border border-slate-200">
                 {item.hero_image_url ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img src={item.hero_image_url} alt="" className="w-20 h-20 rounded-lg object-cover shrink-0" />
                 ) : (
-                  <div className="w-20 h-20 rounded-lg bg-white/5 border border-white/10 shrink-0" />
+                  <div className="w-20 h-20 rounded-lg bg-white border border-slate-200 shrink-0" />
                 )}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start gap-2 flex-wrap">
-                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20 capitalize">
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-800 border border-teal-500/20 capitalize">
                       {item.category.replace('_', ' ')}
                     </span>
                     {item.is_featured && (
-                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-800 border border-amber-500/30">
                         Featured
                       </span>
                     )}
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-slate-600">
                       {new Date(item.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                     </span>
                   </div>
-                  <h3 className="text-white font-semibold mt-0.5 truncate">{item.headline}</h3>
-                  {item.excerpt && <p className="text-gray-400 text-sm line-clamp-2">{item.excerpt}</p>}
+                  <h3 className="text-[#15313f] font-semibold mt-0.5 truncate">{item.headline}</h3>
+                  {item.excerpt && <p className="text-slate-600 text-sm line-clamp-2">{item.excerpt}</p>}
                   {item.source_url && (
-                    <a href={item.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-teal-400 hover:text-teal-300 mt-1">
+                    <a href={item.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-teal-800 hover:text-teal-800 mt-1">
                       {item.source_name ?? 'Source'} <ExternalLink className="w-3 h-3" />
                     </a>
                   )}
                 </div>
                 <div className="flex flex-col gap-1 shrink-0">
                   <button onClick={() => toggleFeatured(item)} disabled={busyId === item.id}
-                    className={`p-1.5 rounded-lg border text-xs ${item.is_featured ? 'border-amber-500/40 text-amber-300 bg-amber-500/10' : 'border-white/10 text-gray-400 hover:text-white'}`}
+                    className={`p-1.5 rounded-lg border text-xs ${item.is_featured ? 'border-amber-500/40 text-amber-800 bg-amber-500/10' : 'border-slate-200 text-slate-600 hover:text-[#15313f]'}`}
                     title={item.is_featured ? 'Unfeature' : 'Feature'}>
                     <Star className="w-3.5 h-3.5" />
                   </button>
                   <button onClick={() => remove(item.id)} disabled={busyId === item.id}
-                    className="p-1.5 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 text-xs" title="Delete">
+                    className="p-1.5 rounded-lg border border-red-500/30 text-red-700 hover:bg-red-500/10 text-xs" title="Delete">
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -255,12 +255,12 @@ export default function AdminNewsPage() {
   );
 }
 
-const inputClass = 'w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-teal-400';
+const inputClass = 'w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[#15313f] text-sm placeholder:text-slate-600 focus:outline-none focus:border-teal-700';
 
 function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="block text-sm text-gray-300 mb-1.5">{label}{required && <span className="text-teal-400 ml-0.5">*</span>}</span>
+      <span className="block text-sm text-slate-700 mb-1.5">{label}{required && <span className="text-teal-800 ml-0.5">*</span>}</span>
       {children}
     </label>
   );

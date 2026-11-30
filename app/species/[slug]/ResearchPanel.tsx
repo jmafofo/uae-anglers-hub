@@ -25,18 +25,18 @@ const SOURCE_ICONS: Record<string, React.ReactNode> = {
 };
 
 const SOURCE_COLORS: Record<string, string> = {
-  journal: 'text-teal-400 bg-teal-500/10 border-teal-500/30',
-  report: 'text-blue-400 bg-blue-500/10 border-blue-500/30',
-  dataset: 'text-purple-400 bg-purple-500/10 border-purple-500/30',
-  book: 'text-amber-400 bg-amber-500/10 border-amber-500/30',
+  journal: 'text-teal-800 bg-teal-500/10 border-teal-500/30',
+  report: 'text-blue-700 bg-blue-500/10 border-blue-500/30',
+  dataset: 'text-purple-700 bg-purple-500/10 border-purple-500/30',
+  book: 'text-amber-800 bg-amber-500/10 border-amber-500/30',
 };
 
 const TAG_COLORS = [
-  'text-sky-400 bg-sky-500/10',
-  'text-emerald-400 bg-emerald-500/10',
-  'text-violet-400 bg-violet-500/10',
-  'text-rose-400 bg-rose-500/10',
-  'text-amber-400 bg-amber-500/10',
+  'text-sky-700 bg-sky-500/10',
+  'text-emerald-700 bg-emerald-500/10',
+  'text-violet-700 bg-violet-500/10',
+  'text-rose-700 bg-rose-500/10',
+  'text-amber-800 bg-amber-500/10',
 ];
 
 export default function ResearchPanel({ slug }: { slug: string }) {
@@ -55,10 +55,10 @@ export default function ResearchPanel({ slug }: { slug: string }) {
   if (loading) {
     return (
       <section>
-        <h2 className="text-lg font-semibold text-white mb-4">Research Papers</h2>
+        <h2 className="text-lg font-semibold text-[#15313f] mb-4">Research Papers</h2>
         <div className="space-y-3">
           {[1, 2].map((i) => (
-            <div key={i} className="h-24 rounded-xl bg-white/5 border border-white/10 animate-pulse" />
+            <div key={i} className="h-24 rounded-xl bg-white border border-slate-200 animate-pulse" />
           ))}
         </div>
       </section>
@@ -68,11 +68,11 @@ export default function ResearchPanel({ slug }: { slug: string }) {
   if (papers.length === 0) {
     return (
       <section>
-        <h2 className="text-lg font-semibold text-white mb-4">Research Papers</h2>
-        <div className="p-5 rounded-xl bg-white/5 border border-white/10 text-center">
-          <BookOpen className="w-8 h-8 text-gray-600 mx-auto mb-2" />
-          <p className="text-gray-500 text-sm">No indexed research papers yet for this species.</p>
-          <p className="text-gray-600 text-xs mt-1">Research papers are added continuously.</p>
+        <h2 className="text-lg font-semibold text-[#15313f] mb-4">Research Papers</h2>
+        <div className="p-5 rounded-xl bg-white border border-slate-200 text-center">
+          <BookOpen className="w-8 h-8 text-slate-600 mx-auto mb-2" />
+          <p className="text-slate-600 text-sm">No indexed research papers yet for this species.</p>
+          <p className="text-slate-600 text-xs mt-1">Research papers are added continuously.</p>
         </div>
       </section>
     );
@@ -81,8 +81,8 @@ export default function ResearchPanel({ slug }: { slug: string }) {
   return (
     <section>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-white">Research Papers</h2>
-        <span className="text-xs text-gray-500 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
+        <h2 className="text-lg font-semibold text-[#15313f]">Research Papers</h2>
+        <span className="text-xs text-slate-600 bg-white border border-slate-200 px-2.5 py-1 rounded-full">
           {papers.length} {papers.length === 1 ? 'study' : 'studies'}
         </span>
       </div>
@@ -96,7 +96,7 @@ export default function ResearchPanel({ slug }: { slug: string }) {
           return (
             <div
               key={paper.id}
-              className="rounded-xl border border-white/10 bg-white/5 overflow-hidden hover:border-teal-500/30 transition-colors"
+              className="rounded-xl border border-slate-200 bg-white overflow-hidden hover:border-teal-500/30 transition-colors"
             >
               <button
                 onClick={() => setExpanded(isOpen ? null : paper.id)}
@@ -111,18 +111,18 @@ export default function ResearchPanel({ slug }: { slug: string }) {
                         <span className="capitalize">{paper.source_type}</span>
                       </span>
                       {paper.year && (
-                        <span className="text-xs text-gray-500">{paper.year}</span>
+                        <span className="text-xs text-slate-600">{paper.year}</span>
                       )}
                     </div>
 
                     {/* Title */}
-                    <p className="text-sm font-medium text-white leading-snug mb-1.5">
+                    <p className="text-sm font-medium text-[#15313f] leading-snug mb-1.5">
                       {paper.title}
                     </p>
 
                     {/* Authors + Journal */}
                     {(paper.authors || paper.journal) && (
-                      <p className="text-xs text-gray-500 leading-relaxed">
+                      <p className="text-xs text-slate-600 leading-relaxed">
                         {paper.authors}
                         {paper.authors && paper.journal && ' · '}
                         {paper.journal && <em>{paper.journal}</em>}
@@ -131,7 +131,7 @@ export default function ResearchPanel({ slug }: { slug: string }) {
                   </div>
 
                   {/* Expand indicator */}
-                  <span className={`text-gray-500 shrink-0 mt-0.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>
+                  <span className={`text-slate-600 shrink-0 mt-0.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>
                     ▾
                   </span>
                 </div>
@@ -154,9 +154,9 @@ export default function ResearchPanel({ slug }: { slug: string }) {
 
               {/* Expanded: abstract + DOI link */}
               {isOpen && (
-                <div className="px-4 pb-4 border-t border-white/10 pt-3">
+                <div className="px-4 pb-4 border-t border-slate-200 pt-3">
                   {paper.abstract && (
-                    <p className="text-gray-400 text-sm leading-relaxed mb-3">
+                    <p className="text-slate-600 text-sm leading-relaxed mb-3">
                       {paper.abstract}
                     </p>
                   )}
@@ -165,7 +165,7 @@ export default function ResearchPanel({ slug }: { slug: string }) {
                       href={paper.url ?? `https://doi.org/${paper.doi}`}
                       target="_blank" rel="noopener noreferrer"
                       
-                      className="inline-flex items-center gap-1.5 text-xs text-teal-400 hover:text-teal-300 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs text-teal-800 hover:text-teal-800 transition-colors"
                     >
                       <ExternalLink className="w-3 h-3" />
                       {paper.doi ? `DOI: ${paper.doi}` : 'View Source'}

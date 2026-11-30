@@ -149,27 +149,27 @@ export default function CatchDetailPage() {
     if (isAdmin || row.user_id === userId) {
       return (
         <>
-          <span className="block text-xs italic text-red-400 mb-2">
+          <span className="block text-xs italic text-red-700 mb-2">
             [Removed by moderator — visible to you only]
           </span>
           {renderBodyWithMentions(row.body)}
         </>
       );
     }
-    return <span className="italic text-gray-500">[This comment was removed by a moderator]</span>;
+    return <span className="italic text-slate-600">[This comment was removed by a moderator]</span>;
   }
 
-  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-gray-500">Loading catch…</div>;
+  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Loading catch…</div>;
   if (error || !c) {
     return (
       <div className="min-h-screen pt-20 px-4 pb-16">
         <div className="max-w-3xl mx-auto">
-          <Link href="/catches" className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-6 transition-colors">
+          <Link href="/catches" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
             <ArrowLeft className="w-4 h-4" /> Back to Catches
           </Link>
-          <div className="p-10 text-center rounded-2xl bg-white/5 border border-white/10">
-            <Fish className="w-10 h-10 mx-auto mb-3 text-gray-600" />
-            <p className="text-white">{error ?? 'Catch not found'}</p>
+          <div className="p-10 text-center rounded-2xl bg-white border border-slate-200">
+            <Fish className="w-10 h-10 mx-auto mb-3 text-slate-600" />
+            <p className="text-[#15313f]">{error ?? 'Catch not found'}</p>
           </div>
         </div>
       </div>
@@ -179,13 +179,13 @@ export default function CatchDetailPage() {
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-3xl mx-auto">
-        <Link href="/catches" className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-6 transition-colors">
+        <Link href="/catches" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back to Catches
         </Link>
 
-        <article className="rounded-2xl bg-white/5 border border-white/10 overflow-hidden mb-6" aria-label="Catch">
+        <article className="rounded-2xl bg-white border border-slate-200 overflow-hidden mb-6" aria-label="Catch">
           {(c.photo_urls?.length ? c.photo_urls : c.photo_url ? [c.photo_url] : []).length > 0 && (
-            <div className="bg-white/10 overflow-hidden">
+            <div className="bg-slate-100 overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={(c.photo_urls?.[0] ?? c.photo_url)!}
@@ -196,9 +196,9 @@ export default function CatchDetailPage() {
                   target.style.display = 'none';
                   const wrapper = target.parentElement;
                   if (wrapper) {
-                    wrapper.classList.add('flex', 'items-center', 'justify-center', 'h-72', 'bg-white/5');
+                    wrapper.classList.add('flex', 'items-center', 'justify-center', 'h-72', 'bg-white');
                     const fallback = document.createElement('div');
-                    fallback.className = 'text-center text-gray-500';
+                    fallback.className = 'text-center text-slate-600';
                     fallback.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mx-auto mb-2 opacity-30"><path d="M6.5 12h.01M12 12h.01M17.5 12h.01M3 12c0-4.97 4.03-9 9-9s9 4.03 9 9-4.03 9-9 9-9-4.03-9-9Z"/><path d="M9 15l2 2 4-4"/></svg><p class="text-sm">Photo unavailable</p>';
                     wrapper.appendChild(fallback);
                   }
@@ -207,7 +207,7 @@ export default function CatchDetailPage() {
               {(c.photo_urls?.length ?? 0) > 1 && (
                 <div className="grid grid-cols-4 gap-1 p-1">
                   {c.photo_urls!.slice(1).map((url, i) => (
-                    <div key={url} className="aspect-square overflow-hidden rounded-lg bg-white/5">
+                    <div key={url} className="aspect-square overflow-hidden rounded-lg bg-white">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={url}
@@ -224,29 +224,29 @@ export default function CatchDetailPage() {
           <div className="p-5">
             <div className="flex items-start justify-between gap-3 mb-2">
               <div>
-                <h1 className="text-xl font-extrabold text-white">{c.species}</h1>
-                {c.weight_kg && <p className="text-teal-400 text-sm font-medium">{c.weight_kg} kg</p>}
+                <h1 className="text-xl font-serif tracking-tight text-[#15313f]">{c.species}</h1>
+                {c.weight_kg && <p className="text-teal-800 text-sm font-medium">{c.weight_kg} kg</p>}
               </div>
-              <span className="text-xs text-gray-500 shrink-0">
+              <span className="text-xs text-slate-600 shrink-0">
                 {new Date(c.caught_at).toLocaleDateString('en-AE', { day: 'numeric', month: 'long', year: 'numeric' })}
               </span>
             </div>
             {c.location_name && (
-              <p className="text-sm text-gray-400 flex items-center gap-1 mb-1">
+              <p className="text-sm text-slate-600 flex items-center gap-1 mb-1">
                 <MapPin className="w-3.5 h-3.5" />
                 {c.location_name}{c.emirate && `, ${c.emirate}`}
               </p>
             )}
-            {c.bait && <p className="text-xs text-gray-500">Bait: {c.bait}</p>}
+            {c.bait && <p className="text-xs text-slate-600">Bait: {c.bait}</p>}
             {c.notes && (
-              <p className="text-sm text-gray-300 mt-3 whitespace-pre-wrap leading-relaxed">{c.notes}</p>
+              <p className="text-sm text-slate-700 mt-3 whitespace-pre-wrap leading-relaxed">{c.notes}</p>
             )}
             {c.profiles && (
               <Link
                 href={`/profile/${c.profiles.username}`}
-                className="mt-4 pt-4 border-t border-white/10 inline-flex items-center gap-2 text-xs text-gray-500 hover:text-teal-400 transition-colors"
+                className="mt-4 pt-4 border-t border-slate-200 inline-flex items-center gap-2 text-xs text-slate-600 hover:text-teal-800 transition-colors"
               >
-                <div className="w-6 h-6 rounded-full bg-teal-600 flex items-center justify-center text-white text-[10px] font-bold">
+                <div className="w-6 h-6 rounded-full bg-teal-700 flex items-center justify-center text-white text-[10px] font-bold">
                   {c.profiles.display_name?.[0]?.toUpperCase()}
                 </div>
                 by {c.profiles.display_name}
@@ -257,13 +257,13 @@ export default function CatchDetailPage() {
 
         {/* Comments */}
         <section aria-label="Comments" className="space-y-4 mb-6">
-          <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-            <MessageSquare className="w-4 h-4 text-teal-400" />
+          <h2 className="text-sm font-semibold text-[#15313f] flex items-center gap-2">
+            <MessageSquare className="w-4 h-4 text-teal-800" />
             {c.comment_count} {c.comment_count === 1 ? 'comment' : 'comments'}
           </h2>
 
           {comments.length === 0 ? (
-            <p className="text-sm text-gray-500 italic">No comments yet — be the first.</p>
+            <p className="text-sm text-slate-600 italic">No comments yet — be the first.</p>
           ) : (
             comments.map((cm) => {
               const isAuthor = userId && cm.user_id === userId;
@@ -272,7 +272,7 @@ export default function CatchDetailPage() {
               return (
                 <article
                   key={cm.id}
-                  className="p-4 rounded-xl bg-white/5 border border-white/10"
+                  className="p-4 rounded-xl bg-white border border-slate-200"
                   aria-label={`Comment by ${cm.profiles?.display_name ?? 'anonymous'}`}
                 >
                   {isEditing ? (
@@ -282,32 +282,32 @@ export default function CatchDetailPage() {
                         onChange={(e) => setEditDraft(e.target.value)}
                         rows={3}
                         aria-label="Edit comment"
-                        className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-3 py-2 text-white outline-none text-sm resize-none"
+                        className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] outline-none text-sm resize-none"
                       />
                       <div className="flex justify-end gap-2">
-                        <button onClick={() => setEditingId(null)} disabled={saveBusy} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 text-gray-400 hover:text-white text-xs">
+                        <button onClick={() => setEditingId(null)} disabled={saveBusy} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-[#15313f] text-xs">
                           <X className="w-3 h-3" /> Cancel
                         </button>
-                        <button onClick={() => saveEdit(cm.id)} disabled={saveBusy || !editDraft.trim()} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 text-white text-xs font-semibold">
+                        <button onClick={() => saveEdit(cm.id)} disabled={saveBusy || !editDraft.trim()} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 text-white text-xs font-semibold">
                           <Check className="w-3 h-3" /> Save
                         </button>
                       </div>
                     </div>
                   ) : isBlocked ? (
-                    <div className="flex items-center justify-between gap-3 text-xs italic text-gray-500 py-1">
+                    <div className="flex items-center justify-between gap-3 text-xs italic text-slate-600 py-1">
                       <span>Comment from a blocked user is hidden.</span>
-                      <button onClick={() => setRevealed((s) => new Set(s).add(cm.id))} className="text-teal-400 hover:underline not-italic">
+                      <button onClick={() => setRevealed((s) => new Set(s).add(cm.id))} className="text-teal-800 hover:underline not-italic">
                         Show anyway
                       </button>
                     </div>
                   ) : (
-                    <p className="text-gray-300 text-sm leading-relaxed whitespace-pre-wrap">
+                    <p className="text-slate-700 text-sm leading-relaxed whitespace-pre-wrap">
                       {bodyOrTombstone(cm)}
                     </p>
                   )}
-                  <div className="flex items-center justify-between mt-3 text-xs text-gray-600">
+                  <div className="flex items-center justify-between mt-3 text-xs text-slate-600">
                     <span>
-                      <Link href={`/profile/${cm.profiles?.username}`} className="text-teal-400 hover:underline">
+                      <Link href={`/profile/${cm.profiles?.username}`} className="text-teal-800 hover:underline">
                         {cm.profiles?.display_name}
                       </Link>{' '}
                       · {new Date(cm.created_at).toLocaleDateString('en-AE', { day: 'numeric', month: 'short' })}
@@ -318,10 +318,10 @@ export default function CatchDetailPage() {
                     <div className="flex items-center gap-3">
                       {isAuthor && !isEditing && !cm.deleted_at && (
                         <>
-                          <button onClick={() => { setEditingId(cm.id); setEditDraft(cm.body); }} aria-label="Edit comment" className="text-gray-500 hover:text-teal-400 transition-colors">
+                          <button onClick={() => { setEditingId(cm.id); setEditDraft(cm.body); }} aria-label="Edit comment" className="text-slate-600 hover:text-teal-800 transition-colors">
                             <Pencil className="w-3 h-3" />
                           </button>
-                          <button onClick={() => deleteComment(cm.id)} aria-label="Delete comment" className="text-gray-500 hover:text-red-400 transition-colors">
+                          <button onClick={() => deleteComment(cm.id)} aria-label="Delete comment" className="text-slate-600 hover:text-red-700 transition-colors">
                             <Trash2 className="w-3 h-3" />
                           </button>
                         </>
@@ -330,7 +330,7 @@ export default function CatchDetailPage() {
                         <ReportButton
                           targetType="catch_comment"
                           targetId={cm.id}
-                          className="text-gray-500 hover:text-red-400 transition-colors"
+                          className="text-slate-600 hover:text-red-700 transition-colors"
                         />
                       )}
                     </div>
@@ -342,10 +342,10 @@ export default function CatchDetailPage() {
         </section>
 
         {/* Comment form */}
-        <form onSubmit={submitComment} className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <h3 className="font-semibold text-white mb-3 text-sm">Leave a comment</h3>
+        <form onSubmit={submitComment} className="p-4 rounded-xl bg-white border border-slate-200">
+          <h3 className="font-semibold text-[#15313f] mb-3 text-sm">Leave a comment</h3>
           {commentError && (
-            <div className="mb-3 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs">
+            <div className="mb-3 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-xs">
               {commentError}
             </div>
           )}
@@ -357,15 +357,15 @@ export default function CatchDetailPage() {
             placeholder={userId ? 'Use @username to tag someone' : 'Sign in to comment'}
             disabled={!userId}
             aria-label="Comment body"
-            className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-3 py-2.5 text-white placeholder-gray-500 outline-none text-sm resize-none disabled:opacity-50"
+            className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2.5 text-[#15313f] placeholder-slate-500 outline-none text-sm resize-none disabled:opacity-50"
           />
           <div className="flex justify-end mt-3">
             {userId ? (
-              <button type="submit" disabled={posting || !newComment.trim()} className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg text-sm font-semibold">
+              <button type="submit" disabled={posting || !newComment.trim()} className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg text-sm font-semibold">
                 <Send className="w-3.5 h-3.5" /> {posting ? 'Posting…' : 'Post comment'}
               </button>
             ) : (
-              <Link href="/login" className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white px-4 py-2 rounded-lg text-sm font-semibold">
+              <Link href="/login" className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-4 py-2 rounded-lg text-sm font-semibold">
                 Sign in to comment
               </Link>
             )}

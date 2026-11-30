@@ -14,7 +14,7 @@ const GOOGLE_ADS_CLIENT = process.env.NEXT_PUBLIC_GOOGLE_ADS_CLIENT;
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0a0f1a',
+  themeColor: '#f5f8f7',
 };
 
 export const metadata: Metadata = {
@@ -95,7 +95,7 @@ export default function RootLayout({
           />
         )}
       </head>
-      <body className={`${inter.className} bg-[#0a0f1a] text-white antialiased`}>
+      <body className={`${inter.className} bg-[#f5f8f7] text-[#15313f] antialiased`}>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <Navbar />
         <main id="main-content">{children}</main>

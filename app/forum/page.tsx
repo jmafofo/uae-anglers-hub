@@ -46,8 +46,8 @@ export default async function ForumPage() {
       <div className="max-w-3xl mx-auto">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-extrabold text-white mb-1">Community Forum</h1>
-            <p className="text-gray-400">Discuss spots, share catches, ask questions</p>
+            <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Community Forum</h1>
+            <p className="text-slate-600">Discuss spots, share catches, ask questions</p>
           </div>
           <div className="flex items-center gap-2">
             <div className="hidden sm:block max-w-[300px]">
@@ -55,14 +55,14 @@ export default async function ForumPage() {
             </div>
             <Link
               href="/forum/all"
-              className="flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+              className="flex items-center gap-2 bg-white hover:bg-slate-100 border border-slate-200 text-[#15313f] px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
             >
-              <Flame className="w-4 h-4 text-amber-400" />
+              <Flame className="w-4 h-4 text-amber-800" />
               All Threads
             </Link>
             <Link
               href="/forum/new"
-              className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+              className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
             >
               <Plus className="w-4 h-4" />
               New Thread
@@ -75,26 +75,26 @@ export default async function ForumPage() {
             <Link
               key={cat.id}
               href={`/forum/${cat.slug}`}
-              className="group flex items-center gap-4 p-5 rounded-xl bg-white/5 border border-white/10 hover:border-teal-500/40 transition-all"
+              className="group flex items-center gap-4 p-5 rounded-xl bg-white border border-slate-200 hover:border-teal-500/40 transition-all"
             >
               <div className="text-3xl w-12 text-center shrink-0">{cat.icon}</div>
               <div className="flex-1 min-w-0">
-                <h2 className="font-semibold text-white group-hover:text-teal-400 transition-colors">
+                <h2 className="font-semibold text-[#15313f] group-hover:text-teal-800 transition-colors">
                   {cat.name}
                 </h2>
-                <p className="text-gray-500 text-sm mt-0.5">{cat.description}</p>
+                <p className="text-slate-600 text-sm mt-0.5">{cat.description}</p>
               </div>
               <div className="text-right shrink-0">
-                <div className="text-white font-semibold">{cat.thread_count}</div>
-                <div className="text-gray-600 text-xs">threads</div>
+                <div className="text-[#15313f] font-semibold">{cat.thread_count}</div>
+                <div className="text-slate-600 text-xs">threads</div>
               </div>
-              <ChevronRight className="w-4 h-4 text-gray-600 group-hover:text-teal-400 transition-colors shrink-0" />
+              <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-teal-800 transition-colors shrink-0" />
             </Link>
           ))}
         </div>
 
         {(!categories || categories.length === 0) && (
-          <div className="text-center py-16 text-gray-500">
+          <div className="text-center py-16 text-slate-600">
             <MessageSquare className="w-10 h-10 mx-auto mb-3 opacity-30" />
             <p>Forum is being set up. Run the schema in Supabase first.</p>
           </div>

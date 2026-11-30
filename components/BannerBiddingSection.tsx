@@ -84,28 +84,28 @@ function SlotCard({ slot, onBid }: { slot: Slot; onBid: (s: Slot) => void }) {
     <div
       className={`relative rounded-2xl border p-5 flex flex-col ${
         slot.has_active_bid
-          ? 'border-white/5 bg-white/[0.02] opacity-60'
-          : 'border-white/10 bg-white/5 hover:border-amber-500/30 transition-colors'
+          ? 'border-slate-200 bg-white opacity-60'
+          : 'border-slate-200 bg-white hover:border-amber-500/30 transition-colors'
       }`}
     >
       {slot.has_active_bid && (
-        <span className="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-500/20 text-gray-400 border border-gray-500/30">
+        <span className="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-500/20 text-slate-600 border border-gray-500/30">
           Occupied
         </span>
       )}
       <div className="flex items-center gap-2 mb-3">
         <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
-          <Icon className="w-4 h-4 text-amber-400" />
+          <Icon className="w-4 h-4 text-amber-800" />
         </div>
         <div>
-          <h3 className="text-white font-bold text-sm">{slot.label}</h3>
-          <span className="text-[10px] uppercase tracking-wider text-gray-500">{slotTypeLabel(slot.slot_type)}</span>
+          <h3 className="text-[#15313f] font-bold text-sm">{slot.label}</h3>
+          <span className="text-[10px] uppercase tracking-wider text-slate-600">{slotTypeLabel(slot.slot_type)}</span>
         </div>
       </div>
 
-      <p className="text-xs text-gray-500 mb-3 flex-1">{slot.description}</p>
+      <p className="text-xs text-slate-600 mb-3 flex-1">{slot.description}</p>
 
-      <div className="flex items-center gap-3 text-xs text-gray-400 mb-4">
+      <div className="flex items-center gap-3 text-xs text-slate-600 mb-4">
         <span className="flex items-center gap-1">
           <Monitor className="w-3 h-3" /> {slot.width_px}×{slot.height_px}
         </span>
@@ -119,8 +119,8 @@ function SlotCard({ slot, onBid }: { slot: Slot; onBid: (s: Slot) => void }) {
         disabled={slot.has_active_bid}
         className={`w-full text-center py-2.5 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-1 ${
           slot.has_active_bid
-            ? 'bg-white/5 text-gray-600 cursor-not-allowed'
-            : 'bg-amber-500 hover:bg-amber-400 text-white'
+            ? 'bg-white text-slate-600 cursor-not-allowed'
+            : 'bg-amber-700 hover:bg-amber-800 text-white'
         }`}
       >
         {slot.has_active_bid ? 'Currently Booked' : 'Place Bid'}
@@ -271,17 +271,17 @@ export default function BannerBiddingSection() {
       {marqueeSlots.length > 0 && (
         <div id="marquee-bids" className="mb-14">
           <div className="text-center mb-8">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 rounded-full px-3 py-1 mb-3">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 bg-amber-500/10 border border-amber-500/20 rounded-full px-3 py-1 mb-3">
               <Monitor className="w-3 h-3" /> Scrolling
             </span>
-            <h2 className="text-2xl font-extrabold text-white mb-2">Marquee Advertising</h2>
-            <p className="text-gray-400 max-w-xl mx-auto text-sm">
+            <h2 className="text-2xl font-extrabold text-[#15313f] mb-2">Marquee Advertising</h2>
+            <p className="text-slate-600 max-w-xl mx-auto text-sm">
               A scrolling message at the top of every page. High visibility, fixed position.
             </p>
           </div>
 
           {loading ? (
-            <div className="flex items-center justify-center py-8 text-gray-500">
+            <div className="flex items-center justify-center py-8 text-slate-600">
               <Loader2 className="w-5 h-5 animate-spin" />
             </div>
           ) : (
@@ -298,17 +298,17 @@ export default function BannerBiddingSection() {
       {bannerSlots.length > 0 && (
         <div id="banner-bids" className="mb-14">
           <div className="text-center mb-8">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 rounded-full px-3 py-1 mb-3">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 bg-amber-500/10 border border-amber-500/20 rounded-full px-3 py-1 mb-3">
               <LayoutTemplate className="w-3 h-3" /> Fixed Placements
             </span>
-            <h2 className="text-2xl font-extrabold text-white mb-2">Banner Advertising</h2>
-            <p className="text-gray-400 max-w-xl mx-auto text-sm">
+            <h2 className="text-2xl font-extrabold text-[#15313f] mb-2">Banner Advertising</h2>
+            <p className="text-slate-600 max-w-xl mx-auto text-sm">
               Vertical and leaderboard banner positions on the homepage, community, and spots pages.
             </p>
           </div>
 
           {loading ? (
-            <div className="flex items-center justify-center py-8 text-gray-500">
+            <div className="flex items-center justify-center py-8 text-slate-600">
               <Loader2 className="w-5 h-5 animate-spin" />
             </div>
           ) : (
@@ -325,17 +325,17 @@ export default function BannerBiddingSection() {
       {advancedSlots.length > 0 && (
         <div id="advanced-bids" className="mb-14">
           <div className="text-center mb-8">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 rounded-full px-3 py-1 mb-3">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 bg-amber-500/10 border border-amber-500/20 rounded-full px-3 py-1 mb-3">
               <Layers className="w-3 h-3" /> High Impact
             </span>
-            <h2 className="text-2xl font-extrabold text-white mb-2">Advanced Ad Formats</h2>
-            <p className="text-gray-400 max-w-xl mx-auto text-sm">
+            <h2 className="text-2xl font-extrabold text-[#15313f] mb-2">Advanced Ad Formats</h2>
+            <p className="text-slate-600 max-w-xl mx-auto text-sm">
               Maximum visibility with sticky banners, inline content ads, modal popups, and full-screen interstitials.
             </p>
           </div>
 
           {loading ? (
-            <div className="flex items-center justify-center py-8 text-gray-500">
+            <div className="flex items-center justify-center py-8 text-slate-600">
               <Loader2 className="w-5 h-5 animate-spin" />
             </div>
           ) : (
@@ -351,17 +351,17 @@ export default function BannerBiddingSection() {
       {/* ── Bid Modal ── */}
       {selectedSlot && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-[#0d1f33] border border-white/10 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between p-5 border-b border-white/10">
+          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between p-5 border-b border-slate-200">
               <div>
-                <h3 className="text-white font-bold">Place Bid — {selectedSlot.label}</h3>
-                <p className="text-xs text-gray-400">
+                <h3 className="text-[#15313f] font-bold">Place Bid — {selectedSlot.label}</h3>
+                <p className="text-xs text-slate-600">
                   {selectedSlot.width_px}×{selectedSlot.height_px} • AED {selectedSlot.base_price_per_day}/day
                 </p>
               </div>
               <button
                 onClick={() => setSelectedSlot(null)}
-                className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
+                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-[#15313f] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -369,36 +369,36 @@ export default function BannerBiddingSection() {
 
             <form onSubmit={submitForm} className="p-5 space-y-4">
               {formError && (
-                <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm flex items-center gap-2">
+                <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-sm flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" /> {formError}
                 </div>
               )}
 
               <div className="grid grid-cols-2 gap-3">
                 <label className="block">
-                  <span className="block text-xs text-gray-400 mb-1">Business name *</span>
+                  <span className="block text-xs text-slate-600 mb-1">Business name *</span>
                   <div className="relative">
-                    <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-600" />
+                    <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-600" />
                     <input
                       type="text"
                       value={form.business_name}
                       onChange={(e) => setForm((f) => ({ ...f, business_name: e.target.value }))}
                       required
-                      className="w-full bg-black/30 border border-white/10 rounded-lg pl-9 pr-3 py-2 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-amber-400"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-[#15313f] text-sm placeholder:text-slate-600 focus:outline-none focus:border-amber-400"
                       placeholder="Your business"
                     />
                   </div>
                 </label>
                 <label className="block">
-                  <span className="block text-xs text-gray-400 mb-1">Email *</span>
+                  <span className="block text-xs text-slate-600 mb-1">Email *</span>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-600" />
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-600" />
                     <input
                       type="email"
                       value={form.business_email}
                       onChange={(e) => setForm((f) => ({ ...f, business_email: e.target.value }))}
                       required
-                      className="w-full bg-black/30 border border-white/10 rounded-lg pl-9 pr-3 py-2 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-amber-400"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-[#15313f] text-sm placeholder:text-slate-600 focus:outline-none focus:border-amber-400"
                       placeholder="you@company.com"
                     />
                   </div>
@@ -407,58 +407,58 @@ export default function BannerBiddingSection() {
 
               {isMarquee ? (
                 <label className="block">
-                  <span className="block text-xs text-gray-400 mb-1">Marquee text *</span>
+                  <span className="block text-xs text-slate-600 mb-1">Marquee text *</span>
                   <div className="relative">
-                    <Type className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-600" />
+                    <Type className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-600" />
                     <input
                       type="text"
                       value={form.marquee_text}
                       onChange={(e) => setForm((f) => ({ ...f, marquee_text: e.target.value }))}
                       required
                       maxLength={120}
-                      className="w-full bg-black/30 border border-white/10 rounded-lg pl-9 pr-3 py-2 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-amber-400"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-[#15313f] text-sm placeholder:text-slate-600 focus:outline-none focus:border-amber-400"
                       placeholder="Your scrolling message (max 120 chars)"
                     />
                   </div>
-                  <p className="text-[10px] text-gray-600 mt-0.5">Max 120 characters. This text will scroll across the top of the page.</p>
+                  <p className="text-[10px] text-slate-600 mt-0.5">Max 120 characters. This text will scroll across the top of the page.</p>
                 </label>
               ) : (
                 <label className="block">
-                  <span className="block text-xs text-gray-400 mb-1">{slotLabel} image URL *</span>
+                  <span className="block text-xs text-slate-600 mb-1">{slotLabel} image URL *</span>
                   <div className="relative">
-                    <ImageIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-600" />
+                    <ImageIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-600" />
                     <input
                       type="url"
                       value={form.image_url}
                       onChange={(e) => setForm((f) => ({ ...f, image_url: e.target.value }))}
                       required
-                      className="w-full bg-black/30 border border-white/10 rounded-lg pl-9 pr-3 py-2 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-amber-400"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-[#15313f] text-sm placeholder:text-slate-600 focus:outline-none focus:border-amber-400"
                       placeholder="https://example.com/banner.jpg"
                     />
                   </div>
-                  <p className="text-[10px] text-gray-600 mt-0.5">
+                  <p className="text-[10px] text-slate-600 mt-0.5">
                     Must be exactly {selectedSlot.width_px}×{selectedSlot.height_px}px
                   </p>
                 </label>
               )}
 
               <label className="block">
-                <span className="block text-xs text-gray-400 mb-1">Target URL *</span>
+                <span className="block text-xs text-slate-600 mb-1">Target URL *</span>
                 <div className="relative">
-                  <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-600" />
+                  <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-600" />
                   <input
                     type="url"
                     value={form.target_url}
                     onChange={(e) => setForm((f) => ({ ...f, target_url: e.target.value }))}
                     required
-                    className="w-full bg-black/30 border border-white/10 rounded-lg pl-9 pr-3 py-2 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-amber-400"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-[#15313f] text-sm placeholder:text-slate-600 focus:outline-none focus:border-amber-400"
                     placeholder="https://your-website.com"
                   />
                 </div>
               </label>
 
               <label className="block">
-                <span className="block text-xs text-gray-400 mb-1">Duration (days) *</span>
+                <span className="block text-xs text-slate-600 mb-1">Duration (days) *</span>
                 <div className="flex items-center gap-3">
                   <input
                     type="range"
@@ -468,16 +468,16 @@ export default function BannerBiddingSection() {
                     onChange={(e) => setForm((f) => ({ ...f, duration_days: e.target.value }))}
                     className="flex-1 accent-amber-500"
                   />
-                  <span className="text-white font-bold text-sm w-12 text-right">{form.duration_days}d</span>
+                  <span className="text-[#15313f] font-bold text-sm w-12 text-right">{form.duration_days}d</span>
                 </div>
               </label>
 
               <div className="rounded-xl bg-amber-500/5 border border-amber-500/20 p-4">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-400">{selectedSlot.base_price_per_day} AED/day × {Math.max(1, Number(form.duration_days) || 7)} days</span>
-                  <span className="text-white font-bold">AED {totalPrice.toFixed(2)}</span>
+                  <span className="text-slate-600">{selectedSlot.base_price_per_day} AED/day × {Math.max(1, Number(form.duration_days) || 7)} days</span>
+                  <span className="text-[#15313f] font-bold">AED {totalPrice.toFixed(2)}</span>
                 </div>
-                <p className="text-[10px] text-gray-500 mt-1">
+                <p className="text-[10px] text-slate-600 mt-1">
                   Payment is authorized now and only captured when your bid is approved.
                 </p>
               </div>
@@ -485,7 +485,7 @@ export default function BannerBiddingSection() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-white font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-2"
+                className="w-full bg-amber-700 hover:bg-amber-800 disabled:opacity-40 text-white font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-2"
               >
                 {submitting ? (
                   <>

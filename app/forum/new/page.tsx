@@ -79,70 +79,70 @@ function NewThreadForm() {
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-2xl mx-auto">
-        <Link href="/forum" className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-6 transition-colors">
+        <Link href="/forum" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back to Forum
         </Link>
-        <h1 className="text-2xl font-extrabold text-white mb-8">Start a New Thread</h1>
+        <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-8">Start a New Thread</h1>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {error && (
-            <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+            <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-sm">
               {error}
             </div>
           )}
 
           <div>
-            <label className="block text-sm text-gray-300 mb-1.5">Category *</label>
+            <label className="block text-sm text-slate-700 mb-1.5">Category *</label>
             <select
               value={form.category_id}
               onChange={(e) => setForm({ ...form, category_id: e.target.value })}
               required
-              className="w-full bg-[#0a0f1a] border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white outline-none text-sm"
+              className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] outline-none text-sm"
             >
               {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </div>
 
           <div>
-            <label className="block text-sm text-gray-300 mb-1.5">Title *</label>
+            <label className="block text-sm text-slate-700 mb-1.5">Title *</label>
             <input
               type="text"
               required
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
               placeholder="What's your thread about?"
-              className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white placeholder-gray-500 outline-none text-sm"
+              className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-300 mb-1.5">Body *</label>
+            <label className="block text-sm text-slate-700 mb-1.5">Body *</label>
             <textarea
               required
               rows={8}
               value={form.body}
               onChange={(e) => setForm({ ...form, body: e.target.value })}
               placeholder="Share your knowledge, question or experience..."
-              className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white placeholder-gray-500 outline-none text-sm resize-none"
+              className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm resize-none"
             />
           </div>
 
           <div>
-            <label className="block text-sm text-gray-300 mb-1.5">Tags (comma separated)</label>
+            <label className="block text-sm text-slate-700 mb-1.5">Tags (comma separated)</label>
             <input
               type="text"
               value={form.tags}
               onChange={(e) => setForm({ ...form, tags: e.target.value })}
               placeholder="e.g. kingfish, dubai, night-fishing"
-              className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white placeholder-gray-500 outline-none text-sm"
+              className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
             />
-            <p className="text-xs text-gray-500 mt-1.5">
+            <p className="text-xs text-slate-600 mt-1.5">
               Up to {TAG_MAX_COUNT} tags · {TAG_MAX_LENGTH} chars each · lowercase, digits and hyphens only
             </p>
           </div>
 
           <div>
-            <label className="block text-sm text-gray-300 mb-2">Who can see this thread?</label>
+            <label className="block text-sm text-slate-700 mb-2">Who can see this thread?</label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {VISIBILITY_OPTIONS.map((opt) => {
                 const Icon = opt.icon;
@@ -154,14 +154,14 @@ function NewThreadForm() {
                     onClick={() => setForm({ ...form, visibility: opt.value })}
                     className={`flex flex-col items-center gap-2 p-4 rounded-xl border text-left transition-all ${
                       active
-                        ? 'border-teal-500 bg-teal-500/10'
-                        : 'border-white/10 bg-white/5 hover:border-white/20'
+                        ? 'border-teal-700 bg-teal-500/10'
+                        : 'border-slate-200 bg-white hover:border-slate-300'
                     }`}
                   >
-                    <Icon className={`w-5 h-5 ${active ? 'text-teal-400' : 'text-gray-500'}`} />
+                    <Icon className={`w-5 h-5 ${active ? 'text-teal-800' : 'text-slate-600'}`} />
                     <div className="text-center">
-                      <p className={`text-sm font-semibold ${active ? 'text-teal-400' : 'text-white'}`}>{opt.label}</p>
-                      <p className="text-xs text-gray-500 mt-0.5">{opt.desc}</p>
+                      <p className={`text-sm font-semibold ${active ? 'text-teal-800' : 'text-[#15313f]'}`}>{opt.label}</p>
+                      <p className="text-xs text-slate-600 mt-0.5">{opt.desc}</p>
                     </div>
                   </button>
                 );
@@ -172,7 +172,7 @@ function NewThreadForm() {
           <button
             type="submit"
             disabled={posting || !form.title.trim() || !form.body.trim()}
-            className="w-full flex items-center justify-center gap-2 py-4 rounded-xl bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 disabled:cursor-not-allowed text-white font-bold transition-colors"
+            className="w-full flex items-center justify-center gap-2 py-4 rounded-xl bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold transition-colors"
           >
             <Send className="w-4 h-4" />
             {posting ? 'Posting...' : 'Post Thread'}
@@ -185,7 +185,7 @@ function NewThreadForm() {
 
 export default function NewThreadPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen pt-20 flex items-center justify-center text-gray-500">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Loading...</div>}>
       <NewThreadForm />
     </Suspense>
   );

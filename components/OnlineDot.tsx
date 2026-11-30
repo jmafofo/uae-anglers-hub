@@ -42,7 +42,7 @@ export default function OnlineDot({
         }`} />
       </span>
       {showLabel && (
-        <span className={`text-xs ${online ? 'text-emerald-400' : 'text-gray-500'}`}>
+        <span className={`text-xs ${online ? 'text-emerald-700' : 'text-slate-600'}`}>
           {online ? 'Online' : 'Offline'}
         </span>
       )}

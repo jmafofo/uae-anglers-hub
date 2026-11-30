@@ -145,17 +145,17 @@ export default function AssistantPage() {
   if (authChecked && !token) {
     return (
       <div className="min-h-screen pt-14 flex items-center justify-center px-4">
-        <div className="max-w-md w-full text-center bg-white/5 border border-white/10 rounded-2xl p-8">
+        <div className="max-w-md w-full text-center bg-white border border-slate-200 rounded-2xl p-8">
           <div className="w-12 h-12 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mx-auto mb-4">
-            <Bot className="w-6 h-6 text-teal-400" />
+            <Bot className="w-6 h-6 text-teal-800" />
           </div>
-          <h1 className="text-white font-bold text-lg mb-2">Sign in to chat</h1>
-          <p className="text-gray-400 text-sm mb-6">
+          <h1 className="text-[#15313f] font-serif tracking-tight text-lg mb-2">Sign in to chat</h1>
+          <p className="text-slate-600 text-sm mb-6">
             The AI Fishing Assistant is for registered anglers — sign in to ask about spots, species and conditions.
           </p>
           <Link
             href="/login"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold transition-colors"
           >
             <LogIn className="w-4 h-4" />
             Sign in
@@ -168,22 +168,22 @@ export default function AssistantPage() {
   return (
     <div className="min-h-screen pt-14 flex flex-col">
       {/* Header */}
-      <div className="border-b border-white/10 bg-[#0a0f1a] px-4 py-4">
+      <div className="border-b border-slate-200 bg-white px-4 py-4">
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center">
-                <Bot className="w-4 h-4 text-teal-400" />
+                <Bot className="w-4 h-4 text-teal-800" />
               </div>
               <div>
-                <h1 className="font-bold text-white text-sm">AI Fishing Assistant</h1>
-                <p className="text-gray-500 text-xs">Powered by Claude · UAE fishing expert</p>
+                <h1 className="font-serif tracking-tight text-[#15313f] text-sm">AI Fishing Assistant</h1>
+                <p className="text-slate-600 text-xs">Powered by Claude · UAE fishing expert</p>
               </div>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {EMIRATES.map((em) => (
                 <button key={em.slug} onClick={() => setSelectedEmirate(em)}
-                  className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${selectedEmirate.slug === em.slug ? 'bg-teal-500 border-teal-500 text-white' : 'border-white/20 text-gray-500 hover:border-teal-500/40 hover:text-white'}`}>
+                  className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${selectedEmirate.slug === em.slug ? 'bg-[#23675e] border-teal-700 text-white' : 'border-slate-300 text-slate-600 hover:border-teal-500/40 hover:text-[#15313f]'}`}>
                   {em.name.split(' ')[0]}
                 </button>
               ))}
@@ -192,18 +192,18 @@ export default function AssistantPage() {
 
           {/* Weather context bar */}
           {weather && (
-            <div className="flex items-center gap-4 p-2.5 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-400">
-              <span className="font-medium text-white">{selectedEmirate.name}</span>
-              <span className="flex items-center gap-1"><Thermometer className="w-3 h-3 text-teal-400" />{weather.temp}°C</span>
-              <span className="flex items-center gap-1"><Wind className="w-3 h-3 text-teal-400" />{weather.wind} km/h</span>
-              <span className="flex items-center gap-1"><Waves className="w-3 h-3 text-teal-400" />{weather.wave}m</span>
-              <span className={`ml-auto font-bold ${weather.score >= 70 ? 'text-teal-400' : weather.score >= 50 ? 'text-yellow-400' : 'text-red-400'}`}>
+            <div className="flex items-center gap-4 p-2.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-600">
+              <span className="font-medium text-[#15313f]">{selectedEmirate.name}</span>
+              <span className="flex items-center gap-1"><Thermometer className="w-3 h-3 text-teal-800" />{weather.temp}°C</span>
+              <span className="flex items-center gap-1"><Wind className="w-3 h-3 text-teal-800" />{weather.wind} km/h</span>
+              <span className="flex items-center gap-1"><Waves className="w-3 h-3 text-teal-800" />{weather.wave}m</span>
+              <span className={`ml-auto font-bold ${weather.score >= 70 ? 'text-teal-800' : weather.score >= 50 ? 'text-yellow-800' : 'text-red-700'}`}>
                 Score: {weather.score}/100
               </span>
             </div>
           )}
           {weatherError && !weather && (
-            <div className="p-2.5 rounded-lg bg-yellow-500/10 border border-yellow-500/20 text-xs text-yellow-400">
+            <div className="p-2.5 rounded-lg bg-yellow-500/10 border border-yellow-500/20 text-xs text-yellow-800">
               Couldn&apos;t load current conditions — chat still works without them.
             </div>
           )}
@@ -220,13 +220,13 @@ export default function AssistantPage() {
         >
           {messages.length === 0 && (
             <div className="text-center py-8">
-              <Fish className="w-12 h-12 text-teal-400/30 mx-auto mb-4" />
-              <p className="text-white font-semibold mb-1">Ask me anything about fishing in the UAE</p>
-              <p className="text-gray-500 text-sm mb-8">I know the spots, species, conditions and regulations</p>
+              <Fish className="w-12 h-12 text-teal-800 mx-auto mb-4" />
+              <p className="text-[#15313f] font-semibold mb-1">Ask me anything about fishing in the UAE</p>
+              <p className="text-slate-600 text-sm mb-8">I know the spots, species, conditions and regulations</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {SUGGESTIONS.map((s) => (
                   <button key={s} onClick={() => sendMessage(s)}
-                    className="text-left px-4 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-teal-500/40 text-gray-300 hover:text-white text-sm transition-all">
+                    className="text-left px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500/40 text-slate-700 hover:text-[#15313f] text-sm transition-all">
                     {s}
                   </button>
                 ))}
@@ -238,13 +238,13 @@ export default function AssistantPage() {
             <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
               {m.role === 'assistant' && (
                 <div className="w-7 h-7 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mr-2 mt-1 shrink-0">
-                  <Bot className="w-3.5 h-3.5 text-teal-400" />
+                  <Bot className="w-3.5 h-3.5 text-teal-800" />
                 </div>
               )}
               <div className={`max-w-[80%] px-4 py-3 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap ${
                 m.role === 'user'
-                  ? 'bg-teal-500 text-white rounded-br-sm'
-                  : 'bg-white/5 border border-white/10 text-gray-200 rounded-bl-sm'
+                  ? 'bg-[#23675e] text-white rounded-br-sm'
+                  : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'
               }`}>
                 {m.content}
               </div>
@@ -254,10 +254,10 @@ export default function AssistantPage() {
           {loading && (
             <div className="flex justify-start" aria-label="Assistant is typing">
               <div className="w-7 h-7 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mr-2 shrink-0">
-                <Bot className="w-3.5 h-3.5 text-teal-400" />
+                <Bot className="w-3.5 h-3.5 text-teal-800" />
               </div>
-              <div className="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 rounded-bl-sm">
-                <RefreshCw className="w-4 h-4 text-teal-400 animate-spin" />
+              <div className="px-4 py-3 rounded-2xl bg-white border border-slate-200 rounded-bl-sm">
+                <RefreshCw className="w-4 h-4 text-teal-800 animate-spin" />
               </div>
             </div>
           )}
@@ -266,7 +266,7 @@ export default function AssistantPage() {
       </div>
 
       {/* Input */}
-      <div className="border-t border-white/10 bg-[#0a0f1a] px-4 py-4">
+      <div className="border-t border-slate-200 bg-white px-4 py-4">
         <div className="max-w-3xl mx-auto flex gap-3 items-end">
           <textarea
             ref={inputRef}
@@ -277,19 +277,19 @@ export default function AssistantPage() {
             maxLength={MAX_INPUT_CHARS}
             aria-label="Ask the fishing assistant"
             placeholder="Ask about spots, species, conditions, regulations..."
-            className="flex-1 bg-white/5 border border-white/20 focus:border-teal-500 rounded-xl px-4 py-3 text-white placeholder-gray-500 outline-none text-sm resize-none"
+            className="flex-1 bg-white border border-slate-300 focus:border-teal-700 rounded-xl px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm resize-none"
             style={{ maxHeight: '120px' }}
           />
           <button
             onClick={() => sendMessage(input)}
             disabled={loading || !input.trim() || !token}
             aria-label="Send message"
-            className="w-11 h-11 rounded-xl bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 disabled:cursor-not-allowed flex items-center justify-center transition-colors shrink-0"
+            className="w-11 h-11 rounded-xl bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center transition-colors shrink-0"
           >
             <Send className="w-4 h-4 text-white" />
           </button>
         </div>
-        <p className="text-center text-gray-600 text-xs mt-2">Press Enter to send · Shift+Enter for new line</p>
+        <p className="text-center text-slate-600 text-xs mt-2">Press Enter to send · Shift+Enter for new line</p>
       </div>
     </div>
   );

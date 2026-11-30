@@ -54,7 +54,7 @@ export async function AdSlot({
           <img
             src={ad.image_url}
             alt=""
-            className="w-full sm:w-32 sm:h-32 h-40 object-cover rounded-xl border border-white/10 shrink-0 group-hover:scale-[1.02] transition-transform duration-500"
+            className="w-full sm:w-32 sm:h-32 h-40 object-cover rounded-xl border border-slate-200 shrink-0 group-hover:scale-[1.02] transition-transform duration-500"
           />
         )}
 
@@ -64,18 +64,18 @@ export async function AdSlot({
               /* eslint-disable-next-line @next/next/no-img-element */
               <img src={ad.sponsor_logo} alt={ad.sponsor_name} className="w-5 h-5 rounded object-cover" />
             )}
-            <span className="text-xs text-amber-200/80 font-medium">{ad.sponsor_name}</span>
+            <span className="text-xs text-amber-800 font-medium">{ad.sponsor_name}</span>
           </div>
 
-          <h3 className="text-white font-bold text-lg leading-snug group-hover:text-amber-200 transition-colors">
+          <h3 className="text-[#15313f] font-bold text-lg leading-snug group-hover:text-amber-800 transition-colors">
             {ad.headline}
           </h3>
 
           {ad.body && (
-            <p className="text-gray-300 text-sm mt-1 line-clamp-2">{ad.body}</p>
+            <p className="text-slate-700 text-sm mt-1 line-clamp-2">{ad.body}</p>
           )}
 
-          <div className="mt-3 inline-flex items-center gap-1 text-amber-300 group-hover:text-amber-200 text-sm font-semibold">
+          <div className="mt-3 inline-flex items-center gap-1 text-amber-800 group-hover:text-amber-800 text-sm font-semibold">
             {ad.cta_text}
             <ExternalLink className="w-3.5 h-3.5" />
           </div>

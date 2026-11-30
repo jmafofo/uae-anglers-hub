@@ -117,11 +117,11 @@ export default function PostCard({ post }: PostCardProps) {
   const displayName = post.profile.display_name || post.profile.username;
 
   return (
-    <div className="bg-white/5 rounded-2xl border border-white/5 overflow-hidden">
+    <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
       {/* Header */}
       <div className="flex items-center gap-3 p-3 sm:p-4">
         <Link href={`/profile/${post.profile.username}`}>
-          <div className="w-9 h-9 rounded-full bg-teal-500/20 flex items-center justify-center text-sm font-bold text-teal-400 overflow-hidden">
+          <div className="w-9 h-9 rounded-full bg-teal-500/20 flex items-center justify-center text-sm font-bold text-teal-800 overflow-hidden">
             {post.profile.avatar_url ? (
               <img src={post.profile.avatar_url} alt="" className="w-full h-full object-cover" />
             ) : (
@@ -130,10 +130,10 @@ export default function PostCard({ post }: PostCardProps) {
           </div>
         </Link>
         <div className="flex-1 min-w-0">
-          <Link href={`/profile/${post.profile.username}`} className="text-sm font-semibold text-white hover:text-teal-400 transition-colors truncate">
+          <Link href={`/profile/${post.profile.username}`} className="text-sm font-semibold text-[#15313f] hover:text-teal-800 transition-colors truncate">
             {displayName}
           </Link>
-          <p className="text-[11px] text-gray-500">{timeAgo(post.created_at)}</p>
+          <p className="text-[11px] text-slate-600">{timeAgo(post.created_at)}</p>
         </div>
       </div>
 
@@ -147,13 +147,13 @@ export default function PostCard({ post }: PostCardProps) {
             <button
               onClick={toggleLike}
               disabled={savingLike}
-              className={`transition-colors ${liked ? 'text-red-400' : 'text-white hover:text-red-400'}`}
+              className={`transition-colors ${liked ? 'text-red-700' : 'text-[#15313f] hover:text-red-700'}`}
             >
               <Heart className={`w-5 h-5 ${liked ? 'fill-current' : ''}`} />
             </button>
             <button
               onClick={loadComments}
-              className="text-white hover:text-teal-400 transition-colors"
+              className="text-[#15313f] hover:text-teal-800 transition-colors"
             >
               <MessageCircle className="w-5 h-5" />
             </button>
@@ -161,27 +161,27 @@ export default function PostCard({ post }: PostCardProps) {
               onClick={() => {
                 navigator.clipboard.writeText(`${window.location.origin}/feed?post=${post.id}`);
               }}
-              className="text-white hover:text-teal-400 transition-colors"
+              className="text-[#15313f] hover:text-teal-800 transition-colors"
             >
               <Share2 className="w-5 h-5" />
             </button>
           </div>
           <button
             onClick={() => setSaved((s) => !s)}
-            className={`transition-colors ${saved ? 'text-amber-400' : 'text-white hover:text-amber-400'}`}
+            className={`transition-colors ${saved ? 'text-amber-800' : 'text-[#15313f] hover:text-amber-800'}`}
           >
             <Bookmark className={`w-5 h-5 ${saved ? 'fill-current' : ''}`} />
           </button>
         </div>
 
         {likesCount > 0 && (
-          <p className="text-sm font-semibold text-white mt-2">{likesCount.toLocaleString()} like{likesCount !== 1 ? 's' : ''}</p>
+          <p className="text-sm font-semibold text-[#15313f] mt-2">{likesCount.toLocaleString()} like{likesCount !== 1 ? 's' : ''}</p>
         )}
 
         {/* Caption */}
         {post.caption && (
-          <p className="text-sm text-gray-300 mt-2">
-            <Link href={`/profile/${post.profile.username}`} className="font-semibold text-white hover:text-teal-400 transition-colors mr-1">
+          <p className="text-sm text-slate-700 mt-2">
+            <Link href={`/profile/${post.profile.username}`} className="font-semibold text-[#15313f] hover:text-teal-800 transition-colors mr-1">
               {displayName}
             </Link>
             {post.caption}
@@ -192,7 +192,7 @@ export default function PostCard({ post }: PostCardProps) {
         {post.comments_count > 0 && !showComments && (
           <button
             onClick={loadComments}
-            className="text-sm text-gray-500 hover:text-gray-400 mt-2 transition-colors"
+            className="text-sm text-slate-600 hover:text-slate-600 mt-2 transition-colors"
           >
             View all {post.comments_count} comment{post.comments_count !== 1 ? 's' : ''}
           </button>
@@ -202,14 +202,14 @@ export default function PostCard({ post }: PostCardProps) {
         {showComments && (
           <div className="mt-3 space-y-2">
             {loadingComments ? (
-              <Loader2 className="w-4 h-4 text-gray-500 animate-spin" />
+              <Loader2 className="w-4 h-4 text-slate-600 animate-spin" />
             ) : (
               comments.map((c) => (
                 <div key={c.id} className="flex gap-2 text-sm">
-                  <Link href={`/profile/${c.profiles.username}`} className="font-semibold text-white hover:text-teal-400 transition-colors shrink-0">
+                  <Link href={`/profile/${c.profiles.username}`} className="font-semibold text-[#15313f] hover:text-teal-800 transition-colors shrink-0">
                     {c.profiles.display_name || c.profiles.username}
                   </Link>
-                  <span className="text-gray-300">{c.body}</span>
+                  <span className="text-slate-700">{c.body}</span>
                 </div>
               ))
             )}
@@ -224,12 +224,12 @@ export default function PostCard({ post }: PostCardProps) {
             onChange={(e) => setCommentText(e.target.value)}
             placeholder="Add a comment..."
             maxLength={1000}
-            className="flex-1 bg-transparent text-sm text-white placeholder:text-gray-600 focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-[#15313f] placeholder:text-slate-600 focus:outline-none"
           />
           <button
             type="submit"
             disabled={sendingComment || !commentText.trim()}
-            className="text-teal-400 hover:text-teal-300 disabled:text-gray-700 transition-colors"
+            className="text-teal-800 hover:text-teal-800 disabled:text-slate-600 transition-colors"
           >
             {sendingComment ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
           </button>

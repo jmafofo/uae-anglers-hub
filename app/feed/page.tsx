@@ -48,15 +48,15 @@ export default function FeedPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0a0f1a]">
+    <main className="min-h-screen bg-[#f5f8f7]">
       <div className="max-w-xl mx-auto py-4">
         {/* Header */}
         <div className="flex items-center justify-between px-4 mb-4">
-          <h1 className="text-xl font-bold text-white">Feed</h1>
+          <h1 className="text-xl font-serif tracking-tight text-[#15313f]">Feed</h1>
           {isAuth && (
             <button
               onClick={() => setShowCreate(true)}
-              className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold px-4 py-2 rounded-full transition-colors"
+              className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold px-4 py-2 rounded-full transition-colors"
             >
               <Plus className="w-4 h-4" /> New Post
             </button>
@@ -65,23 +65,23 @@ export default function FeedPage() {
 
         {loading ? (
           <div className="text-center py-20">
-            <Loader2 className="w-6 h-6 text-teal-400 animate-spin mx-auto" />
+            <Loader2 className="w-6 h-6 text-teal-800 animate-spin mx-auto" />
           </div>
         ) : posts.length === 0 ? (
           <div className="text-center py-20 px-4">
-            <p className="text-gray-500 text-lg mb-2">Your feed is empty</p>
-            <p className="text-gray-600 text-sm mb-6">Follow other anglers to see their posts here.</p>
+            <p className="text-slate-600 text-lg mb-2">Your feed is empty</p>
+            <p className="text-slate-600 text-sm mb-6">Follow other anglers to see their posts here.</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
                 href="/community"
-                className="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-colors"
+                className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-colors"
               >
                 Explore Community
               </a>
               {isAuth && (
                 <button
                   onClick={() => setShowCreate(true)}
-                  className="inline-flex items-center gap-2 border border-white/20 hover:border-teal-500/50 text-gray-300 hover:text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-colors"
+                  className="inline-flex items-center gap-2 border border-slate-300 hover:border-teal-500/50 text-slate-700 hover:text-[#15313f] text-sm font-semibold px-6 py-2.5 rounded-full transition-colors"
                 >
                   <Plus className="w-4 h-4" /> Create Post
                 </button>

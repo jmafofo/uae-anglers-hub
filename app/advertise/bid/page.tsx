@@ -140,7 +140,7 @@ function BidFormContent() {
   if (loadingSlot) {
     return (
       <div className="text-center py-20">
-        <Loader2 className="w-6 h-6 text-teal-400 animate-spin mx-auto" />
+        <Loader2 className="w-6 h-6 text-teal-800 animate-spin mx-auto" />
       </div>
     );
   }
@@ -148,10 +148,10 @@ function BidFormContent() {
   if (!slot) {
     return (
       <div className="text-center py-20">
-        <AlertCircle className="w-10 h-10 text-red-400 mx-auto mb-3" />
-        <h1 className="text-xl font-bold text-white mb-2">Slot not found</h1>
-        <p className="text-gray-400 text-sm mb-4">This ad placement does not exist or is no longer available.</p>
-        <Link href="/advertise" className="text-teal-400 hover:text-teal-300 text-sm font-semibold">
+        <AlertCircle className="w-10 h-10 text-red-700 mx-auto mb-3" />
+        <h1 className="text-xl font-serif tracking-tight text-[#15313f] mb-2">Slot not found</h1>
+        <p className="text-slate-600 text-sm mb-4">This ad placement does not exist or is no longer available.</p>
+        <Link href="/advertise" className="text-teal-800 hover:text-teal-800 text-sm font-semibold">
           ← Back to Advertising
         </Link>
       </div>
@@ -162,19 +162,19 @@ function BidFormContent() {
     <div className="max-w-lg mx-auto">
       <Link
         href="/advertise"
-        className="inline-flex items-center gap-1 text-gray-400 hover:text-white text-sm mb-6 transition-colors"
+        className="inline-flex items-center gap-1 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors"
       >
         <ArrowLeft className="w-4 h-4" /> Back
       </Link>
 
-      <div className="rounded-2xl bg-white/5 border border-white/10 p-6 mb-6">
-        <h1 className="text-xl font-bold text-white mb-1">Bid on {slot.label}</h1>
-        <p className="text-sm text-gray-400 mb-4">{slot.description}</p>
+      <div className="rounded-2xl bg-white border border-slate-200 p-6 mb-6">
+        <h1 className="text-xl font-serif tracking-tight text-[#15313f] mb-1">Bid on {slot.label}</h1>
+        <p className="text-sm text-slate-600 mb-4">{slot.description}</p>
         <div className="flex items-center gap-2 text-xs">
-          <span className="px-2 py-1 rounded-md bg-white/5 text-gray-400 border border-white/10">
+          <span className="px-2 py-1 rounded-md bg-white text-slate-600 border border-slate-200">
             {slot.width_px}×{slot.height_px}px
           </span>
-          <span className="px-2 py-1 rounded-md bg-white/5 text-teal-400 border border-teal-500/20">
+          <span className="px-2 py-1 rounded-md bg-white text-teal-800 border border-teal-500/20">
             {formatPrice(slot.base_price_per_day)}/day
           </span>
         </div>
@@ -188,7 +188,7 @@ function BidFormContent() {
             value={form.business_name}
             onChange={(e) => setForm({ ...form, business_name: e.target.value })}
             placeholder="e.g. Abu Dhabi Fishing Tours"
-            className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-2.5 text-white outline-none text-sm"
+            className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-2.5 text-[#15313f] outline-none text-sm"
           />
         </Field>
 
@@ -199,7 +199,7 @@ function BidFormContent() {
             value={form.business_email}
             onChange={(e) => setForm({ ...form, business_email: e.target.value })}
             placeholder="contact@yourbusiness.com"
-            className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-2.5 text-white outline-none text-sm"
+            className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-2.5 text-[#15313f] outline-none text-sm"
           />
         </Field>
 
@@ -211,9 +211,9 @@ function BidFormContent() {
               value={form.image_url}
               onChange={(e) => setForm({ ...form, image_url: e.target.value })}
               placeholder="https://your-site.com/banner.jpg"
-              className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-2.5 text-white outline-none text-sm"
+              className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-2.5 text-[#15313f] outline-none text-sm"
             />
-            <p className="text-[10px] text-gray-600 mt-1">
+            <p className="text-[10px] text-slate-600 mt-1">
               Image must be exactly {slot.width_px}×{slot.height_px}px
             </p>
           </Field>
@@ -228,7 +228,7 @@ function BidFormContent() {
               value={form.marquee_text}
               onChange={(e) => setForm({ ...form, marquee_text: e.target.value })}
               placeholder="Your scrolling message…"
-              className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-2.5 text-white outline-none text-sm"
+              className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-2.5 text-[#15313f] outline-none text-sm"
             />
           </Field>
         )}
@@ -240,7 +240,7 @@ function BidFormContent() {
             value={form.target_url}
             onChange={(e) => setForm({ ...form, target_url: e.target.value })}
             placeholder="https://your-site.com/landing-page"
-            className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-2.5 text-white outline-none text-sm"
+            className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-2.5 text-[#15313f] outline-none text-sm"
           />
         </Field>
 
@@ -252,9 +252,9 @@ function BidFormContent() {
               max={90}
               value={form.duration_days}
               onChange={(e) => setForm({ ...form, duration_days: Number(e.target.value) })}
-              className="flex-1 accent-teal-500"
+              className="flex-1 accent-teal-800"
             />
-            <span className="text-sm text-white font-semibold w-16 text-right">
+            <span className="text-sm text-[#15313f] font-semibold w-16 text-right">
               {form.duration_days} day{form.duration_days !== 1 ? 's' : ''}
             </span>
           </div>
@@ -263,16 +263,16 @@ function BidFormContent() {
         {/* Total */}
         <div className="rounded-xl bg-teal-500/5 border border-teal-500/15 p-4">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-gray-400">Total</span>
-            <span className="text-xl font-extrabold text-teal-400">{formatPrice(total)}</span>
+            <span className="text-sm text-slate-600">Total</span>
+            <span className="text-xl font-extrabold text-teal-800">{formatPrice(total)}</span>
           </div>
-          <p className="text-[10px] text-gray-600 mt-1">
+          <p className="text-[10px] text-slate-600 mt-1">
             Payment authorized on checkout. Charged only after admin approval.
           </p>
         </div>
 
         {error && (
-          <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs flex items-start gap-2">
+          <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-xs flex items-start gap-2">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             {error}
           </div>
@@ -281,7 +281,7 @@ function BidFormContent() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full flex items-center justify-center gap-2 bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 text-white font-bold py-3 rounded-xl transition-colors"
+          className="w-full flex items-center justify-center gap-2 bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 text-white font-bold py-3 rounded-xl transition-colors"
         >
           {submitting ? (
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -308,10 +308,10 @@ function Field({
 }) {
   return (
     <div>
-      <label className="flex items-center gap-1.5 text-sm text-gray-300 mb-1.5">
-        <span className="text-gray-500">{icon}</span>
+      <label className="flex items-center gap-1.5 text-sm text-slate-700 mb-1.5">
+        <span className="text-slate-600">{icon}</span>
         {label}
-        {required && <span className="text-red-400">*</span>}
+        {required && <span className="text-red-700">*</span>}
       </label>
       {children}
     </div>
@@ -324,7 +324,7 @@ export default function BidPage() {
       <Suspense
         fallback={
           <div className="text-center py-20">
-            <Loader2 className="w-6 h-6 text-teal-400 animate-spin mx-auto" />
+            <Loader2 className="w-6 h-6 text-teal-800 animate-spin mx-auto" />
           </div>
         }
       >

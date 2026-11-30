@@ -54,14 +54,14 @@ export default function PhotoCropModal({ src, fileName, onClose, onSave }: Photo
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-      <div className="w-full max-w-2xl bg-[#0a0f1a] border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+      <div className="w-full max-w-2xl bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-          <h3 className="text-sm font-semibold text-white">Crop Photo</h3>
+        <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200">
+          <h3 className="text-sm font-semibold text-[#15313f]">Crop Photo</h3>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10"
+            className="p-1.5 rounded-lg text-slate-600 hover:text-[#15313f] hover:bg-slate-100"
           >
             <X className="w-4 h-4" />
           </button>
@@ -90,36 +90,36 @@ export default function PhotoCropModal({ src, fileName, onClose, onSave }: Photo
         </div>
 
         {/* Toolbar */}
-        <div className="flex items-center justify-center gap-2 px-4 py-3 border-t border-white/10">
+        <div className="flex items-center justify-center gap-2 px-4 py-3 border-t border-slate-200">
           <button
             type="button"
             onClick={() => cropperRef.current?.cropper?.zoom(-0.1)}
-            className="p-2 rounded-lg bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white"
+            className="p-2 rounded-lg bg-white text-slate-700 hover:bg-slate-100 hover:text-[#15313f]"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
           <button
             type="button"
             onClick={() => cropperRef.current?.cropper?.zoom(0.1)}
-            className="p-2 rounded-lg bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white"
+            className="p-2 rounded-lg bg-white text-slate-700 hover:bg-slate-100 hover:text-[#15313f]"
           >
             <ZoomIn className="w-4 h-4" />
           </button>
           <button
             type="button"
             onClick={() => cropperRef.current?.cropper?.reset()}
-            className="p-2 rounded-lg bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white"
+            className="p-2 rounded-lg bg-white text-slate-700 hover:bg-slate-100 hover:text-[#15313f]"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
         </div>
 
         {/* Actions */}
-        <div className="flex items-center justify-end gap-2 px-4 py-3 border-t border-white/10 bg-white/5">
+        <div className="flex items-center justify-end gap-2 px-4 py-3 border-t border-slate-200 bg-white">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg text-sm text-gray-300 hover:text-white"
+            className="px-4 py-2 rounded-lg text-sm text-slate-700 hover:text-[#15313f]"
           >
             Cancel
           </button>
@@ -127,7 +127,7 @@ export default function PhotoCropModal({ src, fileName, onClose, onSave }: Photo
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 text-white text-sm font-semibold"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 text-white text-sm font-semibold"
           >
             <Check className="w-4 h-4" />
             {saving ? 'Saving...' : 'Save Crop'}

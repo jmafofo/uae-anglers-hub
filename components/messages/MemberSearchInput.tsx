@@ -62,20 +62,20 @@ export default function MemberSearchInput({
 
   return (
     <div>
-      {label && <label className="block text-xs font-medium text-gray-400 mb-1">{label}</label>}
+      {label && <label className="block text-xs font-medium text-slate-600 mb-1">{label}</label>}
 
       {selected.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mb-2">
           {selected.map((m) => (
             <span
               key={m.id}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 text-xs"
             >
               {m.display_name ?? m.username}
               <button
                 type="button"
                 onClick={() => removeUser(m.id)}
-                className="hover:text-white"
+                className="hover:text-[#15313f]"
                 aria-label={`Remove ${m.display_name ?? m.username}`}
               >
                 <X className="w-3 h-3" />
@@ -93,27 +93,27 @@ export default function MemberSearchInput({
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => { if (suggestions.length) setOpen(true); }}
           placeholder={placeholder}
-          className="w-full bg-white/5 border border-white/10 focus:border-teal-500 rounded-lg px-3 py-2 text-white placeholder-gray-600 outline-none text-sm"
+          className="w-full bg-white border border-slate-200 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] placeholder-slate-500 outline-none text-sm"
         />
         {searching && (
-          <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-500 animate-spin" />
+          <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-600 animate-spin" />
         )}
 
         {open && suggestions.length > 0 && (
-          <div className="absolute z-10 left-0 right-0 mt-1 max-h-48 overflow-y-auto rounded-lg border border-white/10 bg-[#0f1724] shadow-xl">
+          <div className="absolute z-10 left-0 right-0 mt-1 max-h-48 overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-xl">
             {suggestions.map((u) => (
               <button
                 key={u.id}
                 type="button"
                 onClick={() => addUser(u)}
-                className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-white/5 transition-colors"
+                className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-slate-100 transition-colors"
               >
-                <div className="w-7 h-7 rounded-full bg-teal-500/10 flex items-center justify-center text-[10px] font-bold text-teal-400 shrink-0">
+                <div className="w-7 h-7 rounded-full bg-teal-500/10 flex items-center justify-center text-[10px] font-bold text-teal-800 shrink-0">
                   {(u.display_name ?? u.username)[0]?.toUpperCase()}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm text-white truncate">{u.display_name ?? u.username}</p>
-                  <p className="text-[10px] text-gray-500">@{u.username}</p>
+                  <p className="text-sm text-[#15313f] truncate">{u.display_name ?? u.username}</p>
+                  <p className="text-[10px] text-slate-600">@{u.username}</p>
                 </div>
               </button>
             ))}
@@ -121,7 +121,7 @@ export default function MemberSearchInput({
         )}
 
         {open && query.trim().length >= 2 && !searching && suggestions.length === 0 && (
-          <div className="absolute z-10 left-0 right-0 mt-1 rounded-lg border border-white/10 bg-[#0f1724] shadow-xl px-3 py-2 text-xs text-gray-500">
+          <div className="absolute z-10 left-0 right-0 mt-1 rounded-lg border border-slate-200 bg-white shadow-xl px-3 py-2 text-xs text-slate-600">
             No anglers found
           </div>
         )}

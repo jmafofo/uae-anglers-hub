@@ -83,20 +83,20 @@ export default async function AllThreadsPage({
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-4xl mx-auto">
-        <Link href="/forum" className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-6 transition-colors">
+        <Link href="/forum" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back to Forum
         </Link>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl font-extrabold text-white mb-1">All Threads</h1>
-            <p className="text-gray-400 text-sm">
+            <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-1">All Threads</h1>
+            <p className="text-slate-600 text-sm">
               {threads?.length ?? 0} active discussions across all categories
             </p>
           </div>
           <Link
             href="/forum/new"
-            className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors self-start"
+            className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors self-start"
           >
             <Plus className="w-4 h-4" />
             New Thread
@@ -105,22 +105,22 @@ export default async function AllThreadsPage({
 
         {/* Filters */}
         <div className="flex flex-wrap items-center gap-3 mb-6">
-          <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-3 py-2">
-            <Filter className="w-4 h-4 text-gray-500" />
-            <span className="text-sm text-gray-400">Sort:</span>
+          <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2">
+            <Filter className="w-4 h-4 text-slate-600" />
+            <span className="text-sm text-slate-600">Sort:</span>
             <div className="relative group">
-              <button className="flex items-center gap-1 text-sm text-white font-medium">
-                <activeSort.icon className="w-3.5 h-3.5 text-teal-400" />
+              <button className="flex items-center gap-1 text-sm text-[#15313f] font-medium">
+                <activeSort.icon className="w-3.5 h-3.5 text-teal-800" />
                 {activeSort.label}
-                <ChevronDown className="w-3 h-3 text-gray-500" />
+                <ChevronDown className="w-3 h-3 text-slate-600" />
               </button>
-              <div className="absolute top-full left-0 mt-1 w-40 bg-[#0f1724] border border-white/10 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
+              <div className="absolute top-full left-0 mt-1 w-40 bg-white border border-slate-200 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
                 {SORT_OPTIONS.map((opt) => (
                   <Link
                     key={opt.value}
                     href={`/forum/all?sort=${opt.value}${category ? `&category=${category}` : ''}`}
-                    className={`flex items-center gap-2 px-3 py-2 text-sm hover:bg-white/5 transition-colors ${
-                      sort === opt.value ? 'text-teal-400' : 'text-gray-300'
+                    className={`flex items-center gap-2 px-3 py-2 text-sm hover:bg-slate-100 transition-colors ${
+                      sort === opt.value ? 'text-teal-800' : 'text-slate-700'
                     }`}
                   >
                     <opt.icon className="w-3.5 h-3.5" />
@@ -136,8 +136,8 @@ export default async function AllThreadsPage({
               href={`/forum/all?sort=${sort}`}
               className={`text-xs px-3 py-1.5 rounded-full border transition-colors whitespace-nowrap ${
                 !category
-                  ? 'bg-teal-500/10 text-teal-400 border-teal-500/30'
-                  : 'bg-white/5 text-gray-400 border-white/10 hover:border-white/20'
+                  ? 'bg-teal-500/10 text-teal-800 border-teal-500/30'
+                  : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
               }`}
             >
               All Categories
@@ -148,13 +148,13 @@ export default async function AllThreadsPage({
                 href={`/forum/all?sort=${sort}&category=${cat.slug}`}
                 className={`text-xs px-3 py-1.5 rounded-full border transition-colors whitespace-nowrap ${
                   category === cat.slug
-                    ? 'bg-teal-500/10 text-teal-400 border-teal-500/30'
-                    : 'bg-white/5 text-gray-400 border-white/10 hover:border-white/20'
+                    ? 'bg-teal-500/10 text-teal-800 border-teal-500/30'
+                    : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
                 }`}
               >
                 <span className="mr-1">{cat.icon}</span>
                 {cat.name}
-                <span className="ml-1 text-gray-600">{cat.thread_count}</span>
+                <span className="ml-1 text-slate-600">{cat.thread_count}</span>
               </Link>
             ))}
           </div>
@@ -169,24 +169,24 @@ export default async function AllThreadsPage({
               <Link
                 key={t.id}
                 href={`/forum/thread/${t.id}`}
-                className="group flex items-start gap-4 p-5 rounded-xl bg-white/5 border border-white/10 hover:border-teal-500/40 transition-all"
+                className="group flex items-start gap-4 p-5 rounded-xl bg-white border border-slate-200 hover:border-teal-500/40 transition-all"
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
                     {t.is_pinned && (
-                      <span className="text-xs bg-teal-500/10 text-teal-400 border border-teal-500/20 px-2 py-0.5 rounded-full">
+                      <span className="text-xs bg-teal-500/10 text-teal-800 border border-teal-500/20 px-2 py-0.5 rounded-full">
                         Pinned
                       </span>
                     )}
-                    <span className="text-xs text-gray-600 flex items-center gap-1">
+                    <span className="text-xs text-slate-600 flex items-center gap-1">
                       {cat?.icon} {cat?.name}
                     </span>
                   </div>
-                  <h2 className="font-semibold text-white group-hover:text-teal-400 transition-colors truncate">
+                  <h2 className="font-semibold text-[#15313f] group-hover:text-teal-800 transition-colors truncate">
                     {t.title}
                   </h2>
-                  <p className="text-gray-500 text-sm truncate mt-0.5">{t.body.slice(0, 120)}...</p>
-                  <div className="flex items-center gap-4 mt-2 text-xs text-gray-600">
+                  <p className="text-slate-600 text-sm truncate mt-0.5">{t.body.slice(0, 120)}...</p>
+                  <div className="flex items-center gap-4 mt-2 text-xs text-slate-600">
                     <span>by {profile?.display_name ?? 'Angler'}</span>
                     <span className="flex items-center gap-1">
                       <Clock className="w-3 h-3" />
@@ -194,7 +194,7 @@ export default async function AllThreadsPage({
                     </span>
                   </div>
                 </div>
-                <div className="flex flex-col items-end gap-2 shrink-0 text-xs text-gray-500">
+                <div className="flex flex-col items-end gap-2 shrink-0 text-xs text-slate-600">
                   <span className="flex items-center gap-1">
                     <MessageSquare className="w-3.5 h-3.5" /> {t.reply_count}
                   </span>
@@ -207,11 +207,11 @@ export default async function AllThreadsPage({
           })}
 
           {(!threads || threads.length === 0) && (
-            <div className="text-center py-16 text-gray-500">
+            <div className="text-center py-16 text-slate-600">
               <MessageSquare className="w-10 h-10 mx-auto mb-3 opacity-30" />
               <p className="mb-4">{page > 1 ? 'No more threads on this page.' : 'No threads found.'}</p>
               {page === 1 && (
-                <Link href="/forum/new" className="text-teal-400 hover:underline text-sm">
+                <Link href="/forum/new" className="text-teal-800 hover:underline text-sm">
                   Start the first discussion
                 </Link>
               )}
@@ -227,21 +227,21 @@ export default async function AllThreadsPage({
               tabIndex={hasPrev ? 0 : -1}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm border transition-colors ${
                 hasPrev
-                  ? 'border-white/10 text-gray-300 hover:border-teal-500/40 hover:text-white'
-                  : 'border-white/5 text-gray-700 cursor-not-allowed'
+                  ? 'border-slate-200 text-slate-700 hover:border-teal-500/40 hover:text-[#15313f]'
+                  : 'border-slate-200 text-slate-600 cursor-not-allowed'
               }`}
             >
               <ChevronLeft className="w-3.5 h-3.5" /> Previous
             </Link>
-            <span className="text-xs text-gray-500">Page {page}</span>
+            <span className="text-xs text-slate-600">Page {page}</span>
             <Link
               href={hasNext ? pageHref(page + 1) : '#'}
               aria-disabled={!hasNext}
               tabIndex={hasNext ? 0 : -1}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm border transition-colors ${
                 hasNext
-                  ? 'border-white/10 text-gray-300 hover:border-teal-500/40 hover:text-white'
-                  : 'border-white/5 text-gray-700 cursor-not-allowed'
+                  ? 'border-slate-200 text-slate-700 hover:border-teal-500/40 hover:text-[#15313f]'
+                  : 'border-slate-200 text-slate-600 cursor-not-allowed'
               }`}
             >
               Next <ChevronRight className="w-3.5 h-3.5" />

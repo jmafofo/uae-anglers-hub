@@ -85,7 +85,7 @@ export default function GoogleAd({
   };
 
   return (
-    <div className={`overflow-hidden rounded-xl border border-white/5 bg-white/[0.02] ${className}`}>
+    <div className={`overflow-hidden rounded-xl border border-slate-200 bg-white ${className}`}>
       <ins
         ref={ref}
         className={`adsbygoogle ${responsive ? 'w-full' : ''}`}

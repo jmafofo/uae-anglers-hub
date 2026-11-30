@@ -62,12 +62,12 @@ export default async function CatchesPage() {
       <div className="max-w-5xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-extrabold text-white mb-1">Community Catches</h1>
-            <p className="text-gray-400">Latest catches from UAE anglers</p>
+            <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Community Catches</h1>
+            <p className="text-slate-600">Latest catches from UAE anglers</p>
           </div>
           <Link
             href="/log-catch"
-            className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+            className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
           >
             <Fish className="w-4 h-4" />
             Log Yours
@@ -80,13 +80,13 @@ export default async function CatchesPage() {
         </div>
 
         {!catches || catches.length === 0 ? (
-          <div className="text-center py-24 text-gray-500">
+          <div className="text-center py-24 text-slate-600">
             <Fish className="w-12 h-12 mx-auto mb-4 opacity-20" />
             <p className="text-lg mb-2">No catches yet.</p>
             <p className="text-sm mb-6">Be the first to log a catch!</p>
             <Link
               href="/log-catch"
-              className="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white px-5 py-3 rounded-lg font-semibold text-sm"
+              className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-5 py-3 rounded-lg font-semibold text-sm"
             >
               Log a Catch
             </Link>
@@ -97,10 +97,10 @@ export default async function CatchesPage() {
               <Link
                 key={c.id}
                 href={`/catches/${c.id}`}
-                className="block rounded-xl bg-white/5 border border-white/10 hover:border-teal-500/30 transition-colors overflow-hidden"
+                className="block rounded-xl bg-white border border-slate-200 hover:border-teal-500/30 transition-colors overflow-hidden"
               >
                 {(c.photo_urls?.[0] ?? c.photo_url) && (
-                  <div className="w-full h-44 bg-white/10 overflow-hidden relative">
+                  <div className="w-full h-44 bg-slate-100 overflow-hidden relative">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={c.photo_urls?.[0] ?? c.photo_url!}
@@ -117,12 +117,12 @@ export default async function CatchesPage() {
                 <div className="p-4">
                   <div className="flex items-start justify-between mb-2">
                     <div>
-                      <p className="font-semibold text-white">{c.species}</p>
+                      <p className="font-semibold text-[#15313f]">{c.species}</p>
                       {c.weight_kg && (
-                        <p className="text-teal-400 text-sm font-medium">{c.weight_kg} kg</p>
+                        <p className="text-teal-800 text-sm font-medium">{c.weight_kg} kg</p>
                       )}
                     </div>
-                    <span className="text-xs text-gray-500 shrink-0 ml-2">
+                    <span className="text-xs text-slate-600 shrink-0 ml-2">
                       {new Date(c.caught_at).toLocaleDateString('en-AE', {
                         day: 'numeric',
                         month: 'short',
@@ -131,28 +131,28 @@ export default async function CatchesPage() {
                   </div>
 
                   {c.location_name && (
-                    <p className="text-xs text-gray-500 flex items-center gap-1 mb-1">
+                    <p className="text-xs text-slate-600 flex items-center gap-1 mb-1">
                       <MapPin className="w-3 h-3" />
                       {c.location_name}
                       {c.emirate && `, ${c.emirate}`}
                     </p>
                   )}
                   {c.bait && (
-                    <p className="text-xs text-gray-600">Bait: {c.bait}</p>
+                    <p className="text-xs text-slate-600">Bait: {c.bait}</p>
                   )}
 
-                  <div className="mt-3 pt-3 border-t border-white/5 flex items-center justify-between gap-2">
+                  <div className="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
                     {c.profiles ? (
                       <span className="flex items-center gap-2 group">
-                        <div className="w-6 h-6 rounded-full bg-teal-600 flex items-center justify-center text-white text-xs font-bold shrink-0">
+                        <div className="w-6 h-6 rounded-full bg-teal-700 flex items-center justify-center text-white text-xs font-bold shrink-0">
                           {c.profiles.display_name?.[0]?.toUpperCase()}
                         </div>
-                        <span className="text-xs text-gray-500 group-hover:text-teal-400 transition-colors">
+                        <span className="text-xs text-slate-600 group-hover:text-teal-800 transition-colors">
                           {c.profiles.display_name}
                         </span>
                       </span>
                     ) : <span />}
-                    <span className="inline-flex items-center gap-1 text-xs text-gray-500">
+                    <span className="inline-flex items-center gap-1 text-xs text-slate-600">
                       <MessageSquare className="w-3 h-3" /> {c.comment_count ?? 0}
                     </span>
                   </div>

@@ -34,7 +34,7 @@ export default function NewSuggestionPage() {
   }, []);
 
   if (!authChecked) return (
-    <div className="min-h-screen pt-14 flex items-center justify-center text-gray-500">
+    <div className="min-h-screen pt-14 flex items-center justify-center text-slate-600">
       <Loader2 className="w-5 h-5 animate-spin" />
     </div>
   );
@@ -42,11 +42,11 @@ export default function NewSuggestionPage() {
   if (!userId) {
     return (
       <div className="min-h-screen pt-14 flex items-center justify-center px-4">
-        <div className="max-w-md text-center bg-white/5 border border-white/10 rounded-2xl p-8">
-          <Lightbulb className="w-10 h-10 text-amber-400 mx-auto mb-3" />
-          <h1 className="text-white font-bold text-lg mb-2">Sign in to suggest</h1>
-          <p className="text-gray-400 text-sm mb-5">Submit ideas and vote on features.</p>
-          <Link href="/login?next=/suggestions/new" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold">
+        <div className="max-w-md text-center bg-white border border-slate-200 rounded-2xl p-8">
+          <Lightbulb className="w-10 h-10 text-amber-800 mx-auto mb-3" />
+          <h1 className="text-[#15313f] font-serif tracking-tight text-lg mb-2">Sign in to suggest</h1>
+          <p className="text-slate-600 text-sm mb-5">Submit ideas and vote on features.</p>
+          <Link href="/login?next=/suggestions/new" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold">
             Sign in
           </Link>
         </div>
@@ -87,14 +87,14 @@ export default function NewSuggestionPage() {
 
   return (
     <div className="min-h-screen pt-14">
-      <div className="border-b border-white/10 bg-[#0a0f1a]/90 backdrop-blur-md">
+      <div className="border-b border-slate-200 bg-white backdrop-blur-md">
         <div className="max-w-2xl mx-auto px-4 py-6">
-          <Link href="/suggestions" className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm transition-colors mb-4">
+          <Link href="/suggestions" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm transition-colors mb-4">
             <ArrowLeft className="w-4 h-4" />
             Back to suggestions
           </Link>
-          <h1 className="text-xl font-bold text-white flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-amber-400" />
+          <h1 className="text-xl font-serif tracking-tight text-[#15313f] flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-amber-800" />
             Submit an idea
           </h1>
         </div>
@@ -103,14 +103,14 @@ export default function NewSuggestionPage() {
       <div className="max-w-2xl mx-auto px-4 py-8">
         <form onSubmit={submit} className="space-y-5">
           {error && (
-            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-sm">
               {error}
             </div>
           )}
 
           {/* Category */}
           <div>
-            <label className="block text-xs font-medium text-gray-400 mb-2">Category</label>
+            <label className="block text-xs font-medium text-slate-600 mb-2">Category</label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {CATEGORIES.map((c) => (
                 <button
@@ -120,13 +120,13 @@ export default function NewSuggestionPage() {
                   className={`text-left p-3 rounded-xl border transition-all ${
                     category === c.value
                       ? 'bg-teal-500/10 border-teal-500/30'
-                      : 'bg-white/5 border-white/10 hover:border-white/20'
+                      : 'bg-white border-slate-200 hover:border-slate-300'
                   }`}
                 >
-                  <p className={`text-sm font-semibold ${category === c.value ? 'text-teal-400' : 'text-white'}`}>
+                  <p className={`text-sm font-semibold ${category === c.value ? 'text-teal-800' : 'text-[#15313f]'}`}>
                     {c.label}
                   </p>
-                  <p className="text-[11px] text-gray-500 mt-0.5">{c.desc}</p>
+                  <p className="text-[11px] text-slate-600 mt-0.5">{c.desc}</p>
                 </button>
               ))}
             </div>
@@ -134,44 +134,44 @@ export default function NewSuggestionPage() {
 
           {/* Title */}
           <div>
-            <label htmlFor="title" className="block text-xs font-medium text-gray-400 mb-1">Title</label>
+            <label htmlFor="title" className="block text-xs font-medium text-slate-600 mb-1">Title</label>
             <input
               id="title"
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value.slice(0, 200))}
               placeholder="e.g. Add a photo wall to user profiles"
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-teal-500/40"
+              className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-[#15313f] placeholder:text-slate-600 focus:outline-none focus:border-teal-500/40"
             />
-            <p className="text-[11px] text-gray-600 mt-1">{title.length}/200</p>
+            <p className="text-[11px] text-slate-600 mt-1">{title.length}/200</p>
           </div>
 
           {/* Body */}
           <div>
-            <label htmlFor="body" className="block text-xs font-medium text-gray-400 mb-1">Description</label>
+            <label htmlFor="body" className="block text-xs font-medium text-slate-600 mb-1">Description</label>
             <textarea
               id="body"
               value={body}
               onChange={(e) => setBody(e.target.value.slice(0, 2000))}
               placeholder="Describe your idea in detail. What problem does it solve? How would it work?"
               rows={5}
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-teal-500/40 resize-none"
+              className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-[#15313f] placeholder:text-slate-600 focus:outline-none focus:border-teal-500/40 resize-none"
             />
-            <p className="text-[11px] text-gray-600 mt-1">{body.length}/2000</p>
+            <p className="text-[11px] text-slate-600 mt-1">{body.length}/2000</p>
           </div>
 
           {/* Submit */}
           <div className="flex items-center justify-end gap-3 pt-2">
             <Link
               href="/suggestions"
-              className="px-4 py-2 rounded-xl border border-white/10 text-gray-400 hover:text-white text-sm font-medium transition-colors"
+              className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:text-[#15313f] text-sm font-medium transition-colors"
             >
               Cancel
             </Link>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 text-white text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 text-white text-sm font-semibold transition-colors"
             >
               {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
               Submit idea

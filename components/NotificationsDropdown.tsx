@@ -26,12 +26,12 @@ interface Notification {
 }
 
 const TYPE_ICON: Record<string, React.ReactNode> = {
-  new_thread:    <MessageSquare className="w-4 h-4 text-teal-400" />,
-  new_reply:     <Reply         className="w-4 h-4 text-blue-400" />,
-  mention:       <AtSign        className="w-4 h-4 text-amber-400" />,
-  catch_comment: <Fish          className="w-4 h-4 text-teal-400" />,
+  new_thread:    <MessageSquare className="w-4 h-4 text-teal-800" />,
+  new_reply:     <Reply         className="w-4 h-4 text-blue-700" />,
+  mention:       <AtSign        className="w-4 h-4 text-amber-800" />,
+  catch_comment: <Fish          className="w-4 h-4 text-teal-800" />,
   suggestion_status: <Lightbulb className="w-4 h-4 text-amber-700" />,
-  new_message:   <MessageCircle className="w-4 h-4 text-emerald-400" />,
+  new_message:   <MessageCircle className="w-4 h-4 text-emerald-700" />,
 };
 
 function timeAgo(iso: string) {
@@ -143,20 +143,20 @@ export default function NotificationsDropdown() {
       >
         <Bell className="w-5 h-5" />
         {unreadCount > 0 && (
-          <span className="absolute top-0.5 right-0.5 w-4 h-4 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+          <span className="absolute top-0.5 right-0.5 w-4 h-4 bg-rose-700 text-white text-[10px] font-bold rounded-full flex items-center justify-center">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-[#0f1724] border border-white/10 rounded-xl shadow-2xl z-50 overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-            <h3 className="text-sm font-semibold text-white">Notifications</h3>
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-slate-200 rounded-xl shadow-2xl z-50 overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200">
+            <h3 className="text-sm font-semibold text-[#15313f]">Notifications</h3>
             {unreadCount > 0 && (
               <button
                 onClick={markAllRead}
-                className="text-xs text-teal-400 hover:text-teal-300 flex items-center gap-1 transition-colors"
+                className="text-xs text-teal-800 hover:text-teal-800 flex items-center gap-1 transition-colors"
               >
                 <CheckCheck className="w-3.5 h-3.5" />
                 Mark all read
@@ -166,11 +166,11 @@ export default function NotificationsDropdown() {
 
           <div className="max-h-80 overflow-y-auto">
             {loading ? (
-              <div className="py-8 text-center text-gray-500 text-sm">Loading…</div>
+              <div className="py-8 text-center text-slate-600 text-sm">Loading…</div>
             ) : notifications.length === 0 ? (
               <div className="py-8 text-center">
-                <Bell className="w-8 h-8 mx-auto mb-2 text-gray-700" />
-                <p className="text-sm text-gray-500">No new notifications</p>
+                <Bell className="w-8 h-8 mx-auto mb-2 text-slate-600" />
+                <p className="text-sm text-slate-600">No new notifications</p>
               </div>
             ) : (
               notifications.map((n) => {
@@ -183,20 +183,20 @@ export default function NotificationsDropdown() {
                       if (!n.is_read) markRead(n.id);
                       setOpen(false);
                     }}
-                    className={`flex items-start gap-3 px-4 py-3 hover:bg-white/5 transition-colors border-b border-white/5 last:border-0 ${
-                      n.is_read ? 'opacity-60' : ''
+                    className={`flex items-start gap-3 px-4 py-3 hover:bg-slate-100 transition-colors border-b border-slate-200 last:border-0 ${
+                      n.is_read ? 'opacity-80' : ''
                     }`}
                   >
                     <div className="mt-0.5 shrink-0">{TYPE_ICON[n.type] ?? <Bell className="w-4 h-4" />}</div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm text-white truncate">{n.title}</p>
+                      <p className="text-sm text-[#15313f] truncate">{n.title}</p>
                       {n.body && (
-                        <p className="text-xs text-gray-500 line-clamp-1 mt-0.5">{n.body}</p>
+                        <p className="text-xs text-slate-600 line-clamp-1 mt-0.5">{n.body}</p>
                       )}
-                      <p className="text-[10px] text-gray-600 mt-1">{timeAgo(n.created_at)}</p>
+                      <p className="text-[10px] text-slate-600 mt-1">{timeAgo(n.created_at)}</p>
                     </div>
                     {!n.is_read && (
-                      <div className="w-2 h-2 bg-teal-400 rounded-full shrink-0 mt-1.5" />
+                      <div className="w-2 h-2 bg-[#23675e] rounded-full shrink-0 mt-1.5" />
                     )}
                   </Link>
                 );
@@ -204,11 +204,11 @@ export default function NotificationsDropdown() {
             )}
           </div>
 
-          <div className="px-4 py-2 border-t border-white/10 text-center">
+          <div className="px-4 py-2 border-t border-slate-200 text-center">
             <Link
               href="/notifications"
               onClick={() => setOpen(false)}
-              className="text-xs text-teal-400 hover:text-teal-300 transition-colors"
+              className="text-xs text-teal-800 hover:text-teal-800 transition-colors"
             >
               View all notifications
             </Link>

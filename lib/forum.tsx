@@ -27,7 +27,7 @@ export function renderBodyWithMentions(body: string): ReactNode[] {
       <Link
         key={`m-${m.index}`}
         href={`/profile/${username}`}
-        className="text-teal-400 hover:underline"
+        className="text-teal-800 hover:underline"
       >
         @{m[1]}
       </Link>,

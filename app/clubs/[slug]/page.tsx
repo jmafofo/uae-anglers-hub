@@ -111,9 +111,9 @@ export default function ClubDetailPage() {
     }
   }
 
-  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-gray-500">Loading club...</div>;
-  if (error && !club) return <div className="min-h-screen pt-20 flex items-center justify-center text-red-400">{error}</div>;
-  if (!club) return <div className="min-h-screen pt-20 flex items-center justify-center text-gray-500">Club not found.</div>;
+  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Loading club...</div>;
+  if (error && !club) return <div className="min-h-screen pt-20 flex items-center justify-center text-red-700">{error}</div>;
+  if (!club) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Club not found.</div>;
 
   const isMember = me?.status === 'active';
   const isOwner = me?.role === 'owner';
@@ -122,25 +122,25 @@ export default function ClubDetailPage() {
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-3xl mx-auto">
-        <Link href="/clubs" className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-6 transition-colors">
+        <Link href="/clubs" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4" /> Clubs
         </Link>
 
         {/* Club Header */}
-        <div className="p-6 rounded-2xl bg-white/5 border border-white/10 mb-6">
+        <div className="p-6 rounded-2xl bg-white border border-slate-200 mb-6">
           <div className="flex items-start gap-4">
             <div className="w-16 h-16 rounded-2xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center shrink-0">
               {club.logo_url ? (
                 <img src={club.logo_url} alt="" className="w-full h-full object-cover rounded-2xl" />
               ) : (
-                <Anchor className="w-7 h-7 text-teal-400" />
+                <Anchor className="w-7 h-7 text-teal-800" />
               )}
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h1 className="text-2xl font-extrabold text-white">{club.name}</h1>
-                  <div className="flex items-center gap-3 text-sm text-gray-500 mt-1">
+                  <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">{club.name}</h1>
+                  <div className="flex items-center gap-3 text-sm text-slate-600 mt-1">
                     <span className="flex items-center gap-1">
                       <Users className="w-3.5 h-3.5" />
                       {club.member_count} member{club.member_count !== 1 ? 's' : ''}
@@ -152,7 +152,7 @@ export default function ClubDetailPage() {
                   {isAdmin && (
                     <Link
                       href={`/clubs/${club.slug}/settings`}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-teal-500/40 text-gray-300 hover:text-white text-sm transition-colors"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-teal-500/40 text-slate-700 hover:text-[#15313f] text-sm transition-colors"
                     >
                       <Settings className="w-3.5 h-3.5" />
                       Settings
@@ -161,7 +161,7 @@ export default function ClubDetailPage() {
                 </div>
               </div>
               {club.description && (
-                <p className="text-gray-300 text-sm mt-3 leading-relaxed">{club.description}</p>
+                <p className="text-slate-700 text-sm mt-3 leading-relaxed">{club.description}</p>
               )}
 
               {/* Join/Invite status */}
@@ -169,7 +169,7 @@ export default function ClubDetailPage() {
                 <div className="mt-4 flex items-center gap-3">
                   <button
                     onClick={handleJoin}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold transition-colors"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold transition-colors"
                   >
                     <Check className="w-3.5 h-3.5" />
                     Accept Invite
@@ -177,7 +177,7 @@ export default function ClubDetailPage() {
                 </div>
               )}
               {!isMember && !me && (
-                <div className="mt-4 p-3 rounded-lg bg-white/5 border border-white/10 text-sm text-gray-400">
+                <div className="mt-4 p-3 rounded-lg bg-white border border-slate-200 text-sm text-slate-600">
                   This is a private club. You need an invite to join.
                 </div>
               )}
@@ -187,24 +187,24 @@ export default function ClubDetailPage() {
 
         {/* Members */}
         <div className="mb-8">
-          <h2 className="text-lg font-bold text-white mb-3">Members</h2>
+          <h2 className="text-lg font-bold text-[#15313f] mb-3">Members</h2>
           <div className="flex flex-wrap gap-2">
             {members.map((m) => (
               <Link
                 key={m.id}
                 href={`/profile/${m.username}`}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-teal-500/40 transition-colors"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-teal-500/40 transition-colors"
               >
                 {m.avatar_url ? (
                   <img src={m.avatar_url} alt="" className="w-5 h-5 rounded-full object-cover" />
                 ) : (
-                  <div className="w-5 h-5 rounded-full bg-teal-500/20 flex items-center justify-center text-[10px] text-teal-400 font-bold">
+                  <div className="w-5 h-5 rounded-full bg-teal-500/20 flex items-center justify-center text-[10px] text-teal-800 font-bold">
                     {(m.display_name || m.username)?.charAt(0).toUpperCase()}
                   </div>
                 )}
-                <span className="text-sm text-gray-300">{m.display_name || m.username}</span>
+                <span className="text-sm text-slate-700">{m.display_name || m.username}</span>
                 {m.role !== 'member' && (
-                  <span className="text-[10px] uppercase tracking-wider text-teal-400 bg-teal-500/10 px-1.5 py-0.5 rounded">
+                  <span className="text-[10px] uppercase tracking-wider text-teal-800 bg-teal-500/10 px-1.5 py-0.5 rounded">
                     {m.role}
                   </span>
                 )}
@@ -216,11 +216,11 @@ export default function ClubDetailPage() {
         {/* Trip Posts */}
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-white">Trips</h2>
+            <h2 className="text-lg font-bold text-[#15313f]">Trips</h2>
             {isMember && (
               <button
                 onClick={() => router.push(`/feed?create=trip&club=${club.id}`)}
-                className="flex items-center gap-1.5 text-sm text-teal-400 hover:text-teal-300 transition-colors"
+                className="flex items-center gap-1.5 text-sm text-teal-800 hover:text-teal-800 transition-colors"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 Plan a trip
@@ -229,60 +229,60 @@ export default function ClubDetailPage() {
           </div>
 
           {posts.length === 0 ? (
-            <div className="text-center py-12 rounded-xl bg-white/5 border border-white/10">
-              <Calendar className="w-8 h-8 text-gray-600 mx-auto mb-3" />
-              <p className="text-gray-500 text-sm">No trips planned yet.</p>
+            <div className="text-center py-12 rounded-xl bg-white border border-slate-200">
+              <Calendar className="w-8 h-8 text-slate-600 mx-auto mb-3" />
+              <p className="text-slate-600 text-sm">No trips planned yet.</p>
               {isMember && (
-                <p className="text-gray-600 text-xs mt-1">Create a post to plan your first trip.</p>
+                <p className="text-slate-600 text-xs mt-1">Create a post to plan your first trip.</p>
               )}
             </div>
           ) : (
             <div className="space-y-4">
               {posts.map((post) => (
-                <div key={post.id} className="p-5 rounded-xl bg-white/5 border border-white/10 hover:border-teal-500/30 transition-all">
+                <div key={post.id} className="p-5 rounded-xl bg-white border border-slate-200 hover:border-teal-500/30 transition-all">
                   {/* Post header */}
                   <div className="flex items-center gap-3 mb-3">
                     {post.profile?.avatar_url ? (
                       <img src={post.profile.avatar_url} alt="" className="w-8 h-8 rounded-full object-cover" />
                     ) : (
-                      <div className="w-8 h-8 rounded-full bg-teal-500/20 flex items-center justify-center text-xs text-teal-400 font-bold">
+                      <div className="w-8 h-8 rounded-full bg-teal-500/20 flex items-center justify-center text-xs text-teal-800 font-bold">
                         {(post.profile?.display_name || post.profile?.username)?.charAt(0).toUpperCase()}
                       </div>
                     )}
                     <div>
-                      <Link href={`/profile/${post.profile?.username}`} className="text-sm font-medium text-white hover:text-teal-400 transition-colors">
+                      <Link href={`/profile/${post.profile?.username}`} className="text-sm font-medium text-[#15313f] hover:text-teal-800 transition-colors">
                         {post.profile?.display_name || post.profile?.username}
                       </Link>
-                      <p className="text-xs text-gray-600">{new Date(post.created_at).toLocaleDateString('en-AE')}</p>
+                      <p className="text-xs text-slate-600">{new Date(post.created_at).toLocaleDateString('en-AE')}</p>
                     </div>
                   </div>
 
                   {/* Trip details */}
                   <div className="mb-3 p-3 rounded-lg bg-teal-500/5 border border-teal-500/10">
                     <div className="flex items-center gap-2 mb-1">
-                      <MapPin className="w-3.5 h-3.5 text-teal-400" />
-                      <span className="text-white font-semibold text-sm">
+                      <MapPin className="w-3.5 h-3.5 text-teal-800" />
+                      <span className="text-[#15313f] font-semibold text-sm">
                         {post.trip.destination}
                         {post.trip.country !== 'UAE' && `, ${post.trip.country}`}
                       </span>
                       <span className={`text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded ${
-                        post.trip.status === 'open' ? 'bg-green-500/10 text-green-400' :
-                        post.trip.status === 'full' ? 'bg-amber-500/10 text-amber-400' :
-                        post.trip.status === 'cancelled' ? 'bg-red-500/10 text-red-400' :
-                        'bg-white/5 text-gray-500'
+                        post.trip.status === 'open' ? 'bg-green-500/10 text-green-800' :
+                        post.trip.status === 'full' ? 'bg-amber-500/10 text-amber-800' :
+                        post.trip.status === 'cancelled' ? 'bg-red-500/10 text-red-700' :
+                        'bg-white text-slate-600'
                       }`}>
                         {post.trip.status}
                       </span>
                     </div>
                     {(post.trip.start_date || post.trip.end_date) && (
-                      <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-1">
+                      <div className="flex items-center gap-1.5 text-xs text-slate-600 mb-1">
                         <Calendar className="w-3 h-3" />
                         {post.trip.start_date && new Date(post.trip.start_date).toLocaleDateString('en-AE', { day: 'numeric', month: 'short' })}
                         {post.trip.start_date && post.trip.end_date && ' — '}
                         {post.trip.end_date && new Date(post.trip.end_date).toLocaleDateString('en-AE', { day: 'numeric', month: 'short', year: 'numeric' })}
                       </div>
                     )}
-                    <div className="flex items-center gap-4 text-xs text-gray-500">
+                    <div className="flex items-center gap-4 text-xs text-slate-600">
                       <span className="flex items-center gap-1">
                         <Users className="w-3 h-3" />
                         {post.trip.rsvp_count} going
@@ -296,7 +296,7 @@ export default function ClubDetailPage() {
 
                   {/* Caption */}
                   {post.caption && (
-                    <p className="text-gray-300 text-sm mb-3">{post.caption}</p>
+                    <p className="text-slate-700 text-sm mb-3">{post.caption}</p>
                   )}
 
                   {/* RSVP buttons */}
@@ -307,8 +307,8 @@ export default function ClubDetailPage() {
                         disabled={rsvpLoading[post.trip_id] || post.trip.my_rsvp === 'confirmed'}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                           post.trip.my_rsvp === 'confirmed'
-                            ? 'bg-teal-500 text-white'
-                            : 'bg-teal-500/10 text-teal-400 hover:bg-teal-500/20 border border-teal-500/30'
+                            ? 'bg-[#23675e] text-white'
+                            : 'bg-teal-500/10 text-teal-800 hover:bg-teal-500/20 border border-teal-500/30'
                         }`}
                       >
                         {post.trip.my_rsvp === 'confirmed' ? <Check className="w-3 h-3" /> : <Circle className="w-3 h-3" />}
@@ -319,8 +319,8 @@ export default function ClubDetailPage() {
                         disabled={rsvpLoading[post.trip_id] || post.trip.my_rsvp === 'interested'}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                           post.trip.my_rsvp === 'interested'
-                            ? 'bg-blue-500 text-white'
-                            : 'bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/30'
+                            ? 'bg-blue-700 text-white'
+                            : 'bg-blue-500/10 text-blue-700 hover:bg-blue-500/20 border border-blue-500/30'
                         }`}
                       >
                         {post.trip.my_rsvp === 'interested' ? <CircleDot className="w-3 h-3" /> : <Circle className="w-3 h-3" />}
@@ -331,8 +331,8 @@ export default function ClubDetailPage() {
                         disabled={rsvpLoading[post.trip_id] || post.trip.my_rsvp === 'declined'}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                           post.trip.my_rsvp === 'declined'
-                            ? 'bg-gray-500 text-white'
-                            : 'bg-white/5 text-gray-400 hover:bg-white/10 border border-white/10'
+                            ? 'bg-gray-500 text-[#15313f]'
+                            : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
                         }`}
                       >
                         {post.trip.my_rsvp === 'declined' ? <X className="w-3 h-3" /> : <Circle className="w-3 h-3" />}

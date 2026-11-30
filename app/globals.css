@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a1828;
-  --foreground: #ffffff;
+  --background: #f5f8f7;
+  --foreground: #15313f;
   --teal: #00c9a7;
 
-  --color-bg-primary: #0a0f1a;
-  --color-bg-secondary: #0d1f33;
-  --color-accent: #00d4aa;
-  --color-accent-hover: #00b894;
-  --color-text-primary: #ffffff;
-  --color-text-secondary: #9ca3af;
-  --color-border: rgba(255,255,255,0.1);
+  --color-bg-primary: #f5f8f7;
+  --color-bg-secondary: #ffffff;
+  --color-accent: #23675e;
+  --color-accent-hover: #174e47;
+  --color-text-primary: #15313f;
+  --color-text-secondary: #526572;
+  --color-border: #e2e8f0;
 }
 
 body {
@@ -57,8 +57,7 @@ body {
   animation: waveSlide 7s linear infinite;
 }
 
-/* Coastal design system: scoped so existing account and editorial pages retain
-   their contrast while discovery pages adopt the new light surface palette. */
+/* Coastal design system: the light surface palette shared by every page. */
 .coastal-page { background: #f7f9fa; color: #182e3c; padding-top: 56px; }
 .coastal-wrap { width: min(100% - 3rem, 1200px); margin-inline: auto; }
 .coastal-section { padding-block: 5.5rem; }
@@ -82,7 +81,7 @@ body {
 .coastal-search-panel { display: flex; align-items: center; gap: 2rem; padding: 1.6rem 2rem; background: white; border: 1px solid #e0e7ea; border-radius: 1rem; box-shadow: 0 10px 35px #173b4a08; }
 .coastal-label { display: block; font-size: .75rem; font-weight: 600; color: #586b76; letter-spacing: .03em; }
 .coastal-input { width: 100%; min-height: 48px; border: 1px solid #d4dfe4; border-radius: .65rem; padding: .75rem 1rem; background: white; color: #18333f; font-size: 1rem; }
-.coastal-input::placeholder { color: #7a8891; }
+.coastal-input::placeholder { color: #5f6f7a; }
 .coastal-page select, .coastal-nav select { color-scheme: light; }
 :where(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid #45a99b; outline-offset: 4px; }
 .skip-link { position: fixed; z-index: 100; left: 1rem; top: -100px; padding: .75rem 1.25rem; border-radius: .5rem; background: white; color: #18333f; }
@@ -107,3 +106,5 @@ body {
 .coastal-cinematic .coastal-button.secondary { background: rgb(255 255 255 / .85); border-color: #aebfbe; color: #15313f; }
 .coastal-cinematic button:focus-visible { outline: 2px solid #276c63; outline-offset: 3px; }
 @media (max-width: 639px) { .coastal-hero-wide { width: calc(100% - 2rem); } }
+
+@layer base { ::placeholder { color: #5f6f7a; opacity: 1; } }

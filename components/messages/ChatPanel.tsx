@@ -84,22 +84,22 @@ export default function ChatPanel({
   }
 
   return (
-    <div className="flex flex-col flex-1 rounded-2xl border border-white/10 bg-white/5 overflow-hidden">
+    <div className="flex flex-col flex-1 rounded-2xl border border-slate-200 bg-white overflow-hidden">
       {/* Header */}
-      <div className="flex items-center gap-3 px-5 py-3.5 border-b border-white/10">
-        <button onClick={onBack} className="sm:hidden text-gray-400 hover:text-white mr-1">
+      <div className="flex items-center gap-3 px-5 py-3.5 border-b border-slate-200">
+        <button onClick={onBack} className="sm:hidden text-slate-600 hover:text-[#15313f] mr-1">
           <ArrowLeft className="w-4 h-4" />
         </button>
         <div
           className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${
-            isGroup ? 'bg-indigo-500/20 text-indigo-400' : 'bg-teal-500/20 text-teal-400'
+            isGroup ? 'bg-indigo-500/20 text-indigo-700' : 'bg-teal-500/20 text-teal-800'
           }`}
         >
           {isGroup ? <Users className="w-4 h-4" /> : conversation.display_name[0]?.toUpperCase()}
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-bold text-white truncate">{conversation.display_name}</p>
-          <p className="text-xs text-gray-500">
+          <p className="text-sm font-bold text-[#15313f] truncate">{conversation.display_name}</p>
+          <p className="text-xs text-slate-600">
             {isGroup
               ? `${groupMembers.length > 0 ? groupMembers.length : ''} Group chat`
               : 'Direct message'}
@@ -110,7 +110,7 @@ export default function ChatPanel({
         {isAdmin && (
           <button
             onClick={() => setShowAddMembers(true)}
-            className="px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 hover:bg-indigo-500/20 text-xs font-semibold transition-colors"
+            className="px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 hover:bg-indigo-500/20 text-xs font-semibold transition-colors"
           >
             + Add
           </button>
@@ -121,7 +121,7 @@ export default function ChatPanel({
           disabled={deletingId === conversation.id}
           aria-label={isAdmin ? 'Delete group' : 'Leave conversation'}
           title={isAdmin ? 'Delete group' : 'Leave conversation'}
-          className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-red-400 hover:bg-red-500/10 transition-colors shrink-0"
+          className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-600 hover:text-red-700 hover:bg-red-500/10 transition-colors shrink-0"
         >
           {deletingId === conversation.id ? <Loader2 className="w-4 h-4 animate-spin" /> : isAdmin ? <Trash2 className="w-4 h-4" /> : <LogOut className="w-4 h-4" />}
         </button>
@@ -135,11 +135,11 @@ export default function ChatPanel({
         aria-label="Messages"
       >
         {loadingMessages ? (
-          <div className="py-8 text-center text-gray-500 text-sm">
+          <div className="py-8 text-center text-slate-600 text-sm">
             <Loader2 className="w-4 h-4 inline animate-spin" />
           </div>
         ) : messages.length === 0 ? (
-          <div className="py-8 text-center text-gray-500 text-sm italic">No messages yet — say hi 👋</div>
+          <div className="py-8 text-center text-slate-600 text-sm italic">No messages yet — say hi 👋</div>
         ) : (
           messages.map((m) => {
             const mine = m.sender_id === userId;
@@ -163,9 +163,9 @@ export default function ChatPanel({
       </div>
 
       {/* Input */}
-      <form onSubmit={handleSend} className="px-4 py-3 border-t border-white/10">
+      <form onSubmit={handleSend} className="px-4 py-3 border-t border-slate-200">
         {sendError && (
-          <div className="mb-2 p-2 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 text-[11px]">
+          <div className="mb-2 p-2 rounded-md bg-red-500/10 border border-red-500/30 text-red-700 text-[11px]">
             {sendError}
           </div>
         )}
@@ -183,13 +183,13 @@ export default function ChatPanel({
             maxLength={4000}
             rows={1}
             aria-label="Message body"
-            className="flex-1 min-h-10 max-h-32 resize-y bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-teal-500/40"
+            className="flex-1 min-h-10 max-h-32 resize-y bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-[#15313f] placeholder:text-slate-600 focus:outline-none focus:border-teal-500/40"
           />
           <button
             type="submit"
             disabled={sending || !draft.trim()}
             aria-label="Send message"
-            className="w-10 h-10 rounded-xl bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 disabled:cursor-not-allowed flex items-center justify-center text-white transition-colors"
+            className="w-10 h-10 rounded-xl bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center text-white transition-colors"
           >
             {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
           </button>

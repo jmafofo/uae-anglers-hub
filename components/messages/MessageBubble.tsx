@@ -59,8 +59,8 @@ export default function MessageBubble({
         <div
           className={`px-3.5 py-2 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap ${
             isMine
-              ? 'bg-teal-500 text-white rounded-br-sm'
-              : 'bg-white/5 border border-white/10 text-gray-200 rounded-bl-sm'
+              ? 'bg-[#23675e] text-white rounded-br-sm'
+              : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'
           }`}
         >
           {isGroup && !isMine && (
@@ -75,19 +75,19 @@ export default function MessageBubble({
                 onChange={(e) => setEditDraft(e.target.value.slice(0, 4000))}
                 maxLength={4000}
                 autoFocus
-                className="bg-white/10 border border-white/20 rounded-lg px-2 py-1 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-white/40 min-w-0"
+                className="bg-slate-100 border border-slate-300 rounded-lg px-2 py-1 text-sm text-[#15313f] placeholder:text-slate-600 focus:outline-none focus:border-slate-300 min-w-0"
               />
               <button
                 type="submit"
                 disabled={editSaving || !editDraft.trim()}
-                className="w-7 h-7 rounded-md bg-white/20 hover:bg-white/30 flex items-center justify-center text-white"
+                className="w-7 h-7 rounded-md bg-slate-100 hover:bg-white/30 flex items-center justify-center text-[#15313f]"
               >
                 {editSaving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
               </button>
               <button
                 type="button"
                 onClick={() => { setIsEditing(false); setEditDraft(''); }}
-                className="w-7 h-7 rounded-md bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/70"
+                className="w-7 h-7 rounded-md bg-slate-100 hover:bg-slate-100 flex items-center justify-center text-slate-600"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -100,7 +100,7 @@ export default function MessageBubble({
             message.body
           )}
 
-          <p className={`text-[10px] mt-1 ${isMine ? 'text-white/70' : 'text-gray-500'}`}>
+          <p className={`text-[10px] mt-1 ${isMine ? 'text-white/90' : 'text-slate-600'}`}>
             {new Date(message.created_at).toLocaleTimeString('en-AE', { hour: 'numeric', minute: '2-digit' })}
             {message.edited_at && !message.deleted_at && !isFlagged && ' · edited'}
           </p>
@@ -112,22 +112,22 @@ export default function MessageBubble({
             <div className="relative">
               <button
                 onClick={() => setMenuOpen((o) => !o)}
-                className="w-6 h-6 rounded-full bg-[#0f1724] border border-white/10 flex items-center justify-center text-gray-400 hover:text-white"
+                className="w-6 h-6 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-[#15313f]"
               >
                 <MoreVertical className="w-3 h-3" />
               </button>
               {menuOpen && (
                 <>
-                  <div className="absolute right-0 mt-1 w-24 rounded-lg border border-white/10 bg-[#0f1724] shadow-xl overflow-hidden z-10">
+                  <div className="absolute right-0 mt-1 w-24 rounded-lg border border-slate-200 bg-white shadow-xl overflow-hidden z-10">
                     <button
                       onClick={startEdit}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-left text-xs text-gray-300 hover:bg-white/5 hover:text-white"
+                      className="w-full flex items-center gap-2 px-3 py-2 text-left text-xs text-slate-700 hover:bg-slate-100 hover:text-[#15313f]"
                     >
                       <Pencil className="w-3 h-3" /> Edit
                     </button>
                     <button
                       onClick={handleDelete}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-left text-xs text-red-400 hover:bg-red-500/10"
+                      className="w-full flex items-center gap-2 px-3 py-2 text-left text-xs text-red-700 hover:bg-red-500/10"
                     >
                       <Trash2 className="w-3 h-3" /> Delete
                     </button>

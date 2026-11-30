@@ -52,7 +52,7 @@ export default function LocaleSwitcher() {
       {open && (
         <div
           role="listbox"
-          className="absolute right-0 mt-1 w-32 bg-[#0a0f1a] border border-white/10 rounded-md shadow-lg overflow-hidden z-50"
+          className="absolute right-0 mt-1 w-32 bg-white border border-slate-200 rounded-md shadow-lg overflow-hidden z-50"
         >
           {locales.map((locale) => (
             <button
@@ -62,8 +62,8 @@ export default function LocaleSwitcher() {
               onClick={() => switchLocale(locale)}
               className={`w-full text-left px-3 py-2 text-sm transition-colors ${
                 locale === current
-                  ? 'text-teal-400 bg-teal-500/10'
-                  : 'text-gray-300 hover:text-white hover:bg-white/5'
+                  ? 'text-teal-800 bg-teal-500/10'
+                  : 'text-slate-700 hover:text-[#15313f] hover:bg-slate-100'
               }`}
             >
               {localeLabels[locale]}

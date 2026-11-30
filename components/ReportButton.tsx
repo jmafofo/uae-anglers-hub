@@ -94,7 +94,7 @@ export default function ReportButton({
         aria-label={`Report ${TARGET_LABEL[targetType]}`}
         className={
           className ??
-          'inline-flex items-center gap-1 text-gray-500 hover:text-red-400 transition-colors'
+          'inline-flex items-center gap-1 text-slate-600 hover:text-red-700 transition-colors'
         }
       >
         <Flag className="w-3.5 h-3.5" />
@@ -110,17 +110,17 @@ export default function ReportButton({
           onClick={close}
         >
           <div
-            className="w-full max-w-md rounded-2xl bg-[#0a0f1a] border border-white/10 p-5"
+            className="w-full max-w-md rounded-2xl bg-white border border-slate-200 p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-4">
-              <h2 id="report-modal-title" className="text-white font-bold text-base">
+              <h2 id="report-modal-title" className="text-[#15313f] font-bold text-base">
                 {done ? 'Report submitted' : `Report this ${TARGET_LABEL[targetType]}`}
               </h2>
               <button
                 onClick={close}
                 aria-label="Close"
-                className="text-gray-400 hover:text-white transition-colors"
+                className="text-slate-600 hover:text-[#15313f] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -129,14 +129,14 @@ export default function ReportButton({
             {done ? (
               <div className="text-center py-6">
                 <div className="w-12 h-12 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mx-auto mb-3">
-                  <Check className="w-5 h-5 text-teal-400" />
+                  <Check className="w-5 h-5 text-teal-800" />
                 </div>
-                <p className="text-gray-300 text-sm">
+                <p className="text-slate-700 text-sm">
                   Thanks — a moderator will review this shortly.
                 </p>
                 <button
                   onClick={close}
-                  className="mt-5 px-4 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold"
+                  className="mt-5 px-4 py-2 rounded-lg bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold"
                 >
                   Close
                 </button>
@@ -144,20 +144,20 @@ export default function ReportButton({
             ) : (
               <div className="space-y-4">
                 {error && (
-                  <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs">
+                  <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-xs">
                     {error}
                   </div>
                 )}
 
                 <fieldset className="space-y-2">
-                  <legend className="text-xs font-medium text-gray-400 mb-1">Reason</legend>
+                  <legend className="text-xs font-medium text-slate-600 mb-1">Reason</legend>
                   {CATEGORIES.map((c) => (
                     <label
                       key={c.value}
                       className={`flex items-center gap-2 p-2.5 rounded-lg border text-sm cursor-pointer transition-colors ${
                         category === c.value
-                          ? 'border-teal-500/40 bg-teal-500/5 text-white'
-                          : 'border-white/10 bg-white/[0.02] text-gray-300 hover:border-white/20'
+                          ? 'border-teal-500/40 bg-teal-500/5 text-[#15313f]'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                       }`}
                     >
                       <input
@@ -166,7 +166,7 @@ export default function ReportButton({
                         value={c.value}
                         checked={category === c.value}
                         onChange={() => setCategory(c.value)}
-                        className="accent-teal-500"
+                        className="accent-teal-800"
                       />
                       {c.label}
                     </label>
@@ -174,7 +174,7 @@ export default function ReportButton({
                 </fieldset>
 
                 <div>
-                  <label htmlFor="report-reason" className="block text-xs font-medium text-gray-400 mb-1">
+                  <label htmlFor="report-reason" className="block text-xs font-medium text-slate-600 mb-1">
                     Additional context (optional)
                   </label>
                   <textarea
@@ -184,9 +184,9 @@ export default function ReportButton({
                     rows={3}
                     maxLength={REASON_MAX}
                     placeholder="What should the moderator know?"
-                    className="w-full bg-white/5 border border-white/10 focus:border-teal-500 rounded-lg px-3 py-2 text-white placeholder-gray-500 outline-none text-sm resize-none"
+                    className="w-full bg-white border border-slate-200 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] placeholder-slate-500 outline-none text-sm resize-none"
                   />
-                  <p className="text-[10px] text-gray-600 mt-1 text-right">
+                  <p className="text-[10px] text-slate-600 mt-1 text-right">
                     {reason.length}/{REASON_MAX}
                   </p>
                 </div>
@@ -195,14 +195,14 @@ export default function ReportButton({
                   <button
                     onClick={close}
                     disabled={submitting}
-                    className="px-3 py-1.5 rounded-lg border border-white/10 text-gray-400 hover:text-white text-sm"
+                    className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-[#15313f] text-sm"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={submit}
                     disabled={submitting}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-red-500 hover:bg-red-400 disabled:bg-red-700 text-white text-sm font-semibold"
+                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 disabled:bg-red-700 text-white text-sm font-semibold"
                   >
                     {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Flag className="w-3.5 h-3.5" />}
                     Submit report

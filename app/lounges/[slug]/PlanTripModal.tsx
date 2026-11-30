@@ -63,7 +63,7 @@ export default function PlanTripModal({
   }
 
   const inputCls =
-    'w-full rounded-lg border border-[#d4dfe4] bg-white px-3 py-2.5 text-sm text-[#18333f] placeholder:text-[#7a8891] focus:border-[#45a99b] focus:outline-none';
+    'w-full rounded-lg border border-[#d4dfe4] bg-white px-3 py-2.5 text-sm text-[#18333f] placeholder:text-[#5f6f7a] focus:border-[#45a99b] focus:outline-none';
 
   return (
     <div className="fixed inset-0 z-[1000] flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-modal="true" aria-label="Plan a fishing trip">

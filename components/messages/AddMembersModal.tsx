@@ -55,19 +55,19 @@ export default function AddMembersModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-2xl bg-[#0a0f1a] border border-white/10 p-5"
+        className="w-full max-w-md rounded-2xl bg-white border border-slate-200 p-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-white font-bold text-base">Add members</h2>
-          <button onClick={onClose} aria-label="Close" className="text-gray-400 hover:text-white transition-colors">
+          <h2 className="text-[#15313f] font-bold text-base">Add members</h2>
+          <button onClick={onClose} aria-label="Close" className="text-slate-600 hover:text-[#15313f] transition-colors">
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-xs flex items-center gap-2">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {error}
             </div>
           )}
@@ -84,14 +84,14 @@ export default function AddMembersModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-3 py-1.5 rounded-lg border border-white/10 text-gray-400 hover:text-white text-sm"
+              className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-[#15313f] text-sm"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={adding || selected.length === 0}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 disabled:bg-indigo-700 text-white text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 disabled:opacity-60 text-white text-sm font-semibold transition-colors"
             >
               {adding ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Users className="w-3.5 h-3.5" />}
               Add {selected.length > 0 ? `(${selected.length})` : ''}

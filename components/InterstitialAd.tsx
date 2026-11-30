@@ -126,13 +126,13 @@ export default function InterstitialAd() {
         {canSkip ? (
           <button
             onClick={handleClose}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-100 text-[#15313f] text-xs font-semibold transition-colors"
             aria-label="Skip ad"
           >
             <X className="w-3.5 h-3.5" /> Skip Ad
           </button>
         ) : (
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 text-gray-400 text-xs font-semibold">
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-slate-600 text-xs font-semibold">
             <Timer className="w-3.5 h-3.5" /> Skip in {countdown}s
           </div>
         )}
@@ -162,7 +162,7 @@ export default function InterstitialAd() {
             loading="eager"
           />
         </a>
-        <p className="text-center text-xs text-gray-500 mt-3">
+        <p className="text-center text-xs text-slate-600 mt-3">
           Sponsored by {ad.business_name}
         </p>
       </div>

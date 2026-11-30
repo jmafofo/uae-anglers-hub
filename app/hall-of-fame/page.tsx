@@ -120,12 +120,12 @@ export default async function HallOfFamePage({ searchParams }: PageProps) {
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-teal-400 text-sm font-medium mb-1">
+          <div className="flex items-center gap-2 text-teal-800 text-sm font-medium mb-1">
             <Trophy className="w-4 h-4" />
             Hall of Fame
           </div>
-          <h1 className="text-3xl font-extrabold text-white mb-1">Biggest catches</h1>
-          <p className="text-gray-400">
+          <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Biggest catches</h1>
+          <p className="text-slate-600">
             The top angler {periodLabel} wears the crown.
           </p>
         </div>
@@ -138,14 +138,14 @@ export default async function HallOfFamePage({ searchParams }: PageProps) {
               className={
                 'px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors ' +
                 (p.key === period
-                  ? 'bg-teal-500 text-white border-teal-500'
-                  : 'bg-white/5 text-gray-300 border-white/10 hover:bg-white/10')
+                  ? 'bg-[#23675e] text-white border-teal-700'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100')
               }
             >
               {p.label}
             </Link>
           ))}
-          <div className="mx-2 w-px bg-white/10" />
+          <div className="mx-2 w-px bg-slate-100" />
           {(['weight', 'length'] as const).map(m => (
             <Link
               key={m}
@@ -153,8 +153,8 @@ export default async function HallOfFamePage({ searchParams }: PageProps) {
               className={
                 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors ' +
                 (m === metric
-                  ? 'bg-teal-500 text-white border-teal-500'
-                  : 'bg-white/5 text-gray-300 border-white/10 hover:bg-white/10')
+                  ? 'bg-[#23675e] text-white border-teal-700'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100')
               }
             >
               {m === 'weight' ? <Scale className="w-3.5 h-3.5" /> : <Ruler className="w-3.5 h-3.5" />}
@@ -164,7 +164,7 @@ export default async function HallOfFamePage({ searchParams }: PageProps) {
         </div>
 
         {entries.length === 0 ? (
-          <div className="text-center py-24 text-gray-500 border border-dashed border-white/10 rounded-2xl">
+          <div className="text-center py-24 text-slate-600 border border-dashed border-slate-200 rounded-2xl">
             <Fish className="w-12 h-12 mx-auto mb-4 opacity-20" />
             <p className="text-lg mb-1">No eligible catches {periodLabel}.</p>
             <p className="text-sm">Log an identified public catch with a weight to enter the leaderboard.</p>
@@ -186,7 +186,7 @@ export default async function HallOfFamePage({ searchParams }: PageProps) {
               />
             )}
             {rest.length > 0 && (
-              <ol className="mt-6 divide-y divide-white/5 rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
+              <ol className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white overflow-hidden">
                 {rest.map(e => (
                   <RankRow key={e.catch_id} entry={e} metric={metric} />
                 ))}
@@ -225,13 +225,13 @@ function KingPodium({
       <div className="relative flex flex-col md:flex-row items-center gap-6">
         <div className="relative shrink-0">
           <Crown
-            className="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 text-amber-300 drop-shadow-[0_0_12px_rgba(252,211,77,0.6)]"
+            className="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 text-amber-800 drop-shadow-[0_0_12px_rgba(252,211,77,0.6)]"
             strokeWidth={1.5}
             fill="currentColor"
             fillOpacity={0.25}
           />
           <div className="w-28 h-28 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 p-[3px]">
-            <div className="w-full h-full rounded-full overflow-hidden bg-gray-900 flex items-center justify-center">
+            <div className="w-full h-full rounded-full overflow-hidden bg-white flex items-center justify-center">
               {entry.avatar_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={entry.avatar_url} alt={name} className="w-full h-full object-cover" />
@@ -243,32 +243,32 @@ function KingPodium({
         </div>
 
         <div className="flex-1 text-center md:text-left">
-          <div className="text-amber-300 text-xs font-bold tracking-wider mb-1">
+          <div className="text-amber-800 text-xs font-bold tracking-wider mb-1">
             #1 — CROWNED
-            {reign > 1 && <span className="ml-2 rounded-full bg-amber-500/20 px-2 py-0.5 text-amber-200">Reigning · week {reign}</span>}
-            {reign === 1 && <span className="ml-2 rounded-full bg-amber-500/20 px-2 py-0.5 text-amber-200">Newly crowned</span>}
+            {reign > 1 && <span className="ml-2 rounded-full bg-amber-500/20 px-2 py-0.5 text-amber-800">Reigning · week {reign}</span>}
+            {reign === 1 && <span className="ml-2 rounded-full bg-amber-500/20 px-2 py-0.5 text-amber-800">Newly crowned</span>}
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-1">{name}</h2>
-          <div className="text-amber-200/90 text-sm mb-3">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-[#15313f] mb-1">{name}</h2>
+          <div className="text-amber-800 text-sm mb-3">
             {entry.species ?? 'Unknown species'}
             {entry.scientific_name && (
-              <em className="text-gray-400 ml-1">({entry.scientific_name})</em>
+              <em className="text-slate-600 ml-1">({entry.scientific_name})</em>
             )}
           </div>
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 text-sm">
-            <span className="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-200 px-3 py-1.5 rounded-lg font-bold">
+            <span className="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-800 px-3 py-1.5 rounded-lg font-bold">
               {metric === 'length' ? <Ruler className="w-4 h-4" /> : <Scale className="w-4 h-4" />}
               {metricValue(entry, metric)}
             </span>
             {entry.catch_emirate && (
-              <span className="inline-flex items-center gap-1.5 text-gray-400">
+              <span className="inline-flex items-center gap-1.5 text-slate-600">
                 <MapPin className="w-3.5 h-3.5" />
                 {entry.catch_emirate}
               </span>
             )}
             {defenseLeft && (
-              <span className="inline-flex items-center gap-1.5 text-gray-400">
-                <Timer className="w-3.5 h-3.5 text-amber-300" />
+              <span className="inline-flex items-center gap-1.5 text-slate-600">
+                <Timer className="w-3.5 h-3.5 text-amber-800" />
                 Crown defense ends in {defenseLeft}
               </span>
             )}
@@ -294,7 +294,7 @@ function KingPodium({
 function PreviousReigns({ reigns }: { reigns: CrownReign[] }) {
   return (
     <section className="mt-10">
-      <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-wider text-amber-300/90 uppercase">
+      <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-wider text-amber-800 uppercase">
         <Crown className="h-4 w-4" /> Previous reigns
       </h2>
       <div className="flex gap-3 overflow-x-auto pb-2">
@@ -304,7 +304,7 @@ function PreviousReigns({ reigns }: { reigns: CrownReign[] }) {
             href={r.username ? `/profile/${r.username}` : '#'}
             className="group w-44 shrink-0 rounded-xl border border-amber-400/20 bg-gradient-to-b from-amber-500/5 to-transparent p-4 transition-colors hover:border-amber-400/40"
           >
-            <div className="mb-3 flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-amber-500/15 text-sm font-bold text-amber-300">
+            <div className="mb-3 flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-amber-500/15 text-sm font-bold text-amber-800">
               {r.avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={r.avatarUrl} alt={r.name} className="h-full w-full object-cover" />
@@ -312,9 +312,9 @@ function PreviousReigns({ reigns }: { reigns: CrownReign[] }) {
                 initials(r.name)
               )}
             </div>
-            <div className="truncate font-semibold text-white group-hover:text-amber-200">{r.name}</div>
-            <div className="truncate text-xs text-gray-400">{r.species ?? 'Unknown'}{r.weightKg != null ? ` · ${r.weightKg} kg` : ''}</div>
-            <div className="mt-1.5 text-[11px] text-gray-500">{r.weekLabel}</div>
+            <div className="truncate font-semibold text-[#15313f] group-hover:text-amber-800">{r.name}</div>
+            <div className="truncate text-xs text-slate-600">{r.species ?? 'Unknown'}{r.weightKg != null ? ` · ${r.weightKg} kg` : ''}</div>
+            <div className="mt-1.5 text-[11px] text-slate-600">{r.weekLabel}</div>
           </Link>
         ))}
       </div>
@@ -328,26 +328,26 @@ function RankRow({ entry, metric }: { entry: Entry; metric: Metric }) {
     <li>
       <Link
         href={entry.username ? `/profile/${entry.username}` : `#`}
-        className="flex items-center gap-4 p-4 hover:bg-white/[0.03] transition-colors"
+        className="flex items-center gap-4 p-4 hover:bg-slate-100 transition-colors"
       >
-        <div className="w-8 text-center text-gray-500 font-bold text-sm">#{entry.rank}</div>
-        <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-800 flex items-center justify-center shrink-0">
+        <div className="w-8 text-center text-slate-600 font-bold text-sm">#{entry.rank}</div>
+        <div className="w-12 h-12 rounded-full overflow-hidden bg-slate-100 flex items-center justify-center shrink-0">
           {entry.avatar_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={entry.avatar_url} alt={name} className="w-full h-full object-cover" />
           ) : (
-            <span className="text-sm font-bold text-gray-400">{initials(name)}</span>
+            <span className="text-sm font-bold text-slate-700">{initials(name)}</span>
           )}
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-white font-semibold truncate">{name}</div>
-          <div className="text-gray-400 text-sm truncate">
+          <div className="text-[#15313f] font-semibold truncate">{name}</div>
+          <div className="text-slate-600 text-sm truncate">
             {entry.species ?? 'Unknown'}{entry.catch_emirate ? ` · ${entry.catch_emirate}` : ''}
           </div>
         </div>
         <div className="text-right shrink-0">
-          <div className="text-teal-400 font-bold">{metricValue(entry, metric)}</div>
-          <div className="text-gray-500 text-xs">
+          <div className="text-teal-800 font-bold">{metricValue(entry, metric)}</div>
+          <div className="text-slate-600 text-xs">
             {new Date(entry.caught_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
           </div>
         </div>

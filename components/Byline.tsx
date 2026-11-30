@@ -13,7 +13,7 @@ export default function Byline({
 }: BylineProps) {
   return (
     <div
-      className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 border-t border-white/10 pt-4 ${className}`}
+      className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 border-t border-slate-200 pt-4 ${className}`}
     >
       <span className="flex items-center gap-1.5">
         <Calendar className="w-3.5 h-3.5" />

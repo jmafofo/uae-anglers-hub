@@ -47,7 +47,7 @@ export default function FeaturedAdsCarousel({ ads }: { ads: FeaturedAd[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Featured sponsors"
-      className="relative overflow-hidden rounded-2xl border border-[#e1e7eb] bg-[#0a1828] shadow-[0_18px_50px_#173b4a14]"
+      className="relative overflow-hidden rounded-2xl border border-[#e1e7eb] bg-white shadow-[0_18px_50px_#173b4a14]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -90,10 +90,10 @@ export default function FeaturedAdsCarousel({ ads }: { ads: FeaturedAd[] }) {
               </span>
               <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 sm:inset-x-7 sm:bottom-6">
                 <div className="min-w-0">
-                  <p className="font-serif text-[clamp(1.5rem,3vw,2.4rem)] leading-tight tracking-[-0.02em] text-white">
+                  <p className="font-serif text-[clamp(1.5rem,3vw,2.4rem)] leading-tight tracking-[-0.02em] text-[#15313f]">
                     {ad.businessName}
                   </p>
-                  <p className="mt-1 text-sm text-white/70">{ad.slotLabel}</p>
+                  <p className="mt-1 text-sm text-slate-600">{ad.slotLabel}</p>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/95 px-4 py-2.5 text-sm font-semibold text-[#18333f] transition-transform duration-200 group-hover:scale-[1.04]">
                   Visit

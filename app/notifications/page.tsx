@@ -20,12 +20,12 @@ interface Notification {
 }
 
 const TYPE_ICON: Record<string, React.ReactNode> = {
-  new_thread:    <MessageSquare className="w-5 h-5 text-teal-400" />,
-  new_reply:     <Reply         className="w-5 h-5 text-blue-400" />,
-  mention:       <AtSign        className="w-5 h-5 text-amber-400" />,
-  catch_comment: <Fish          className="w-5 h-5 text-teal-400" />,
+  new_thread:    <MessageSquare className="w-5 h-5 text-teal-800" />,
+  new_reply:     <Reply         className="w-5 h-5 text-blue-700" />,
+  mention:       <AtSign        className="w-5 h-5 text-amber-800" />,
+  catch_comment: <Fish          className="w-5 h-5 text-teal-800" />,
   suggestion_status: <Lightbulb className="w-5 h-5 text-amber-700" />,
-  new_message:   <MessageCircle className="w-5 h-5 text-emerald-400" />,
+  new_message:   <MessageCircle className="w-5 h-5 text-emerald-700" />,
 };
 
 function timeAgo(iso: string) {
@@ -87,18 +87,18 @@ export default function NotificationsPage() {
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-2xl mx-auto">
-        <Link href="/community" className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-6 transition-colors">
+        <Link href="/community" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4" /> Community
         </Link>
 
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center">
-              <Bell className="w-5 h-5 text-teal-400" />
+              <Bell className="w-5 h-5 text-teal-800" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-white">Notifications</h1>
-              <p className="text-xs text-gray-500">
+              <h1 className="text-xl font-serif tracking-tight text-[#15313f]">Notifications</h1>
+              <p className="text-xs text-slate-600">
                 {unreadCount} unread · {notifications.length} total
               </p>
             </div>
@@ -106,7 +106,7 @@ export default function NotificationsPage() {
           {unreadCount > 0 && (
             <button
               onClick={markAllRead}
-              className="flex items-center gap-1.5 text-xs text-teal-400 hover:text-teal-300 transition-colors"
+              className="flex items-center gap-1.5 text-xs text-teal-800 hover:text-teal-800 transition-colors"
             >
               <CheckCheck className="w-4 h-4" />
               Mark all read
@@ -120,8 +120,8 @@ export default function NotificationsPage() {
             onClick={() => setFilter('all')}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               filter === 'all'
-                ? 'bg-teal-500/10 text-teal-400 border border-teal-500/30'
-                : 'bg-white/5 text-gray-400 border border-white/10 hover:border-white/20'
+                ? 'bg-teal-500/10 text-teal-800 border border-teal-500/30'
+                : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300'
             }`}
           >
             All
@@ -130,8 +130,8 @@ export default function NotificationsPage() {
             onClick={() => setFilter('unread')}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               filter === 'unread'
-                ? 'bg-teal-500/10 text-teal-400 border border-teal-500/30'
-                : 'bg-white/5 text-gray-400 border border-white/10 hover:border-white/20'
+                ? 'bg-teal-500/10 text-teal-800 border border-teal-500/30'
+                : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300'
             }`}
           >
             Unread
@@ -141,14 +141,14 @@ export default function NotificationsPage() {
         {/* List */}
         <div className="space-y-2">
           {loading ? (
-            <div className="py-12 text-center text-gray-500">
+            <div className="py-12 text-center text-slate-600">
               <Loader2 className="w-6 h-6 mx-auto mb-2 animate-spin" />
               Loading notifications…
             </div>
           ) : notifications.length === 0 ? (
             <div className="py-12 text-center">
-              <Bell className="w-10 h-10 mx-auto mb-3 text-gray-700" />
-              <p className="text-gray-500 text-sm">
+              <Bell className="w-10 h-10 mx-auto mb-3 text-slate-600" />
+              <p className="text-slate-600 text-sm">
                 {filter === 'unread' ? 'No unread notifications' : 'No notifications yet'}
               </p>
             </div>
@@ -160,8 +160,8 @@ export default function NotificationsPage() {
                   key={n.id}
                   className={`flex items-start gap-3 p-4 rounded-xl border transition-colors ${
                     n.is_read
-                      ? 'bg-white/[0.02] border-white/5 opacity-60'
-                      : 'bg-white/5 border-white/10'
+                      ? 'bg-white border-slate-200 opacity-80'
+                      : 'bg-white border-slate-200'
                   }`}
                 >
                   <div className="mt-0.5 shrink-0">{TYPE_ICON[n.type] ?? <Bell className="w-5 h-5" />}</div>
@@ -173,19 +173,19 @@ export default function NotificationsPage() {
                       }}
                       className="block"
                     >
-                      <p className="text-sm font-medium text-white hover:text-teal-400 transition-colors">
+                      <p className="text-sm font-medium text-[#15313f] hover:text-teal-800 transition-colors">
                         {n.title}
                       </p>
                       {n.body && (
-                        <p className="text-xs text-gray-500 mt-0.5">{n.body}</p>
+                        <p className="text-xs text-slate-600 mt-0.5">{n.body}</p>
                       )}
                     </Link>
-                    <p className="text-[10px] text-gray-600 mt-1.5">{timeAgo(n.created_at)}</p>
+                    <p className="text-[10px] text-slate-600 mt-1.5">{timeAgo(n.created_at)}</p>
                   </div>
                   {!n.is_read && (
                     <button
                       onClick={() => markRead(n.id)}
-                      className="shrink-0 text-xs text-teal-400 hover:text-teal-300 transition-colors"
+                      className="shrink-0 text-xs text-teal-800 hover:text-teal-800 transition-colors"
                       title="Mark as read"
                     >
                       <CheckCheck className="w-4 h-4" />

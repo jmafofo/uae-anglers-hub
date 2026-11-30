@@ -155,18 +155,18 @@ export default function LogCatchPage() {
       <div className="min-h-screen pt-20 flex items-center justify-center px-4">
         <div className="text-center">
           <div className="w-16 h-16 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mx-auto mb-5">
-            <Check className="w-8 h-8 text-teal-400" />
+            <Check className="w-8 h-8 text-teal-800" />
           </div>
-          <h1 className="text-2xl font-bold text-white mb-2">Catch Logged!</h1>
-          <p className="text-gray-400 mb-6">Your catch has been saved successfully.</p>
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-2">Catch Logged!</h1>
+          <p className="text-slate-600 mb-6">Your catch has been saved successfully.</p>
           <div className="flex gap-3 justify-center">
             <button
               onClick={() => { setSuccess(false); setPreviews([]); setPhotoFiles([]); setPhotoError(null); setForm({ ...form, species: '', weight_kg: '', length_cm: '', bait: '', notes: '' }); }}
-              className="px-5 py-2.5 rounded-lg border border-white/20 text-gray-300 hover:text-white text-sm"
+              className="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:text-[#15313f] text-sm"
             >
               Log Another
             </button>
-            <button onClick={() => router.push('/dashboard')} className="px-5 py-2.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold">
+            <button onClick={() => router.push('/dashboard')} className="px-5 py-2.5 rounded-lg bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold">
               View Dashboard
             </button>
           </div>
@@ -179,19 +179,19 @@ export default function LogCatchPage() {
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-xl mx-auto">
         <div className="flex items-center gap-2 mb-8">
-          <Fish className="w-5 h-5 text-teal-400" />
-          <h1 className="text-2xl font-extrabold text-white">Log a Catch</h1>
+          <Fish className="w-5 h-5 text-teal-800" />
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">Log a Catch</h1>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Photo upload */}
           <div>
-            <label className="block text-sm text-gray-300 mb-2">
-              Photos <span className="text-teal-400">*</span>{' '}
-              <span className="text-gray-500 text-xs">({photoFiles.length}/5, at least 1 required)</span>
+            <label className="block text-sm text-slate-700 mb-2">
+              Photos <span className="text-teal-800">*</span>{' '}
+              <span className="text-slate-600 text-xs">({photoFiles.length}/5, at least 1 required)</span>
             </label>
             {photoError && (
-              <p className="text-xs text-red-400 mb-2">{photoError}</p>
+              <p className="text-xs text-red-700 mb-2">{photoError}</p>
             )}
             <input
               ref={fileRef}
@@ -211,7 +211,7 @@ export default function LogCatchPage() {
                       <button
                         type="button"
                         onClick={() => setCropIndex(i)}
-                        className="w-6 h-6 rounded-full bg-black/60 flex items-center justify-center text-white hover:bg-teal-600"
+                        className="w-6 h-6 rounded-full bg-black/60 flex items-center justify-center text-white hover:bg-teal-800"
                         title="Crop"
                       >
                         <Crop className="w-3 h-3" />
@@ -231,7 +231,7 @@ export default function LogCatchPage() {
                   <button
                     type="button"
                     onClick={() => fileRef.current?.click()}
-                    className="aspect-square rounded-xl border-2 border-dashed border-white/20 hover:border-teal-500/50 flex flex-col items-center justify-center gap-1 text-gray-500 hover:text-teal-400 transition-colors"
+                    className="aspect-square rounded-xl border-2 border-dashed border-slate-300 hover:border-teal-500/50 flex flex-col items-center justify-center gap-1 text-slate-600 hover:text-teal-800 transition-colors"
                   >
                     <Upload className="w-5 h-5" />
                     <span className="text-xs">Add</span>
@@ -242,18 +242,18 @@ export default function LogCatchPage() {
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="w-full h-32 rounded-xl border-2 border-dashed border-white/20 hover:border-teal-500/50 flex flex-col items-center justify-center gap-2 text-gray-500 hover:text-teal-400 transition-colors"
+                className="w-full h-32 rounded-xl border-2 border-dashed border-slate-300 hover:border-teal-500/50 flex flex-col items-center justify-center gap-2 text-slate-600 hover:text-teal-800 transition-colors"
               >
                 <Upload className="w-6 h-6" />
                 <span className="text-sm">Tap to upload photos</span>
-                <span className="text-xs text-gray-600">At least 1 photo required</span>
+                <span className="text-xs text-slate-600">At least 1 photo required</span>
               </button>
             )}
           </div>
 
           {/* Species */}
           <div>
-            <label className="block text-sm text-gray-300 mb-1.5">Species *</label>
+            <label className="block text-sm text-slate-700 mb-1.5">Species *</label>
             <div className="flex flex-wrap gap-2 mb-2">
               {COMMON_SPECIES.slice(0, 8).map((s) => (
                 <button
@@ -262,8 +262,8 @@ export default function LogCatchPage() {
                   onClick={() => setForm({ ...form, species: s })}
                   className={`px-3 py-1 rounded-full text-xs border transition-colors ${
                     form.species === s
-                      ? 'bg-teal-500 border-teal-500 text-white'
-                      : 'border-white/20 text-gray-400 hover:border-teal-500/40'
+                      ? 'bg-[#23675e] border-teal-700 text-white'
+                      : 'border-slate-300 text-slate-600 hover:border-teal-500/40'
                   }`}
                 >
                   {s}
@@ -276,7 +276,7 @@ export default function LogCatchPage() {
               onChange={(e) => setForm({ ...form, species: e.target.value })}
               list="catch-species"
               placeholder="Search English, Arabic, local or scientific name..."
-              className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white placeholder-gray-500 outline-none text-sm"
+              className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
             />
             <datalist id="catch-species">
               {fishSpecies.flatMap(species => [species.name, species.localName, species.scientificName, ...(species.aliases ?? [])].filter(Boolean).map(name =>
@@ -285,12 +285,12 @@ export default function LogCatchPage() {
             </datalist>
             {/* Scientific name suggestion */}
             {suggestedScientificName && !form.scientific_name && (
-              <p className="mt-1.5 text-xs text-gray-500">
+              <p className="mt-1.5 text-xs text-slate-600">
                 Scientific name:{' '}
                 <button
                   type="button"
                   onClick={() => setForm({ ...form, scientific_name: suggestedScientificName })}
-                  className="italic text-teal-400 hover:text-teal-300 transition-colors"
+                  className="italic text-teal-800 hover:text-teal-800 transition-colors"
                 >
                   {suggestedScientificName}
                 </button>
@@ -299,11 +299,11 @@ export default function LogCatchPage() {
             )}
             {form.scientific_name && (
               <div className="mt-1.5 flex items-center gap-2">
-                <p className="text-xs text-gray-500 italic">{form.scientific_name}</p>
+                <p className="text-xs text-slate-600 italic">{form.scientific_name}</p>
                 <button
                   type="button"
                   onClick={() => setForm({ ...form, scientific_name: '' })}
-                  className="text-xs text-gray-600 hover:text-gray-400"
+                  className="text-xs text-slate-600 hover:text-slate-600"
                 >
                   ×
                 </button>
@@ -314,7 +314,7 @@ export default function LogCatchPage() {
           {/* Weight & Length */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">Weight (kg)</label>
+              <label className="block text-sm text-slate-700 mb-1.5">Weight (kg)</label>
               <input
                 type="number"
                 step="0.1"
@@ -322,11 +322,11 @@ export default function LogCatchPage() {
                 value={form.weight_kg}
                 onChange={(e) => setForm({ ...form, weight_kg: e.target.value })}
                 placeholder="e.g. 2.5"
-                className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white placeholder-gray-500 outline-none text-sm"
+                className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
               />
             </div>
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">Length (cm)</label>
+              <label className="block text-sm text-slate-700 mb-1.5">Length (cm)</label>
               <input
                 type="number"
                 step="1"
@@ -334,14 +334,14 @@ export default function LogCatchPage() {
                 value={form.length_cm}
                 onChange={(e) => setForm({ ...form, length_cm: e.target.value })}
                 placeholder="e.g. 45"
-                className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white placeholder-gray-500 outline-none text-sm"
+                className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
               />
             </div>
           </div>
 
           {/* Bait */}
           <div>
-            <label className="block text-sm text-gray-300 mb-1.5">Bait / Lure</label>
+            <label className="block text-sm text-slate-700 mb-1.5">Bait / Lure</label>
             <div className="flex flex-wrap gap-2 mb-2">
               {COMMON_BAITS.slice(0, 6).map((b) => (
                 <button
@@ -350,8 +350,8 @@ export default function LogCatchPage() {
                   onClick={() => setForm({ ...form, bait: b })}
                   className={`px-3 py-1 rounded-full text-xs border transition-colors ${
                     form.bait === b
-                      ? 'bg-teal-500 border-teal-500 text-white'
-                      : 'border-white/20 text-gray-400 hover:border-teal-500/40'
+                      ? 'bg-[#23675e] border-teal-700 text-white'
+                      : 'border-slate-300 text-slate-600 hover:border-teal-500/40'
                   }`}
                 >
                   {b}
@@ -363,14 +363,14 @@ export default function LogCatchPage() {
               value={form.bait}
               onChange={(e) => setForm({ ...form, bait: e.target.value })}
               placeholder="Or describe your bait..."
-              className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white placeholder-gray-500 outline-none text-sm"
+              className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
             />
           </div>
 
           {/* Location */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">
+              <label className="block text-sm text-slate-700 mb-1.5">
                 <MapPin className="w-3.5 h-3.5 inline mr-1" />
                 Location name
               </label>
@@ -379,15 +379,15 @@ export default function LogCatchPage() {
                 value={form.location_name}
                 onChange={(e) => setForm({ ...form, location_name: e.target.value })}
                 placeholder="e.g. Jumeirah Beach"
-                className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white placeholder-gray-500 outline-none text-sm"
+                className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
               />
             </div>
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">Emirate</label>
+              <label className="block text-sm text-slate-700 mb-1.5">Emirate</label>
               <select
                 value={form.emirate}
                 onChange={(e) => setForm({ ...form, emirate: e.target.value })}
-                className="w-full bg-[#0a0f1a] border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white outline-none text-sm"
+                className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] outline-none text-sm"
               >
                 <option value="">Select...</option>
                 {emirates.map((em) => (
@@ -399,42 +399,42 @@ export default function LogCatchPage() {
 
           {/* Date */}
           <div>
-            <label className="block text-sm text-gray-300 mb-1.5">Date & Time Caught</label>
+            <label className="block text-sm text-slate-700 mb-1.5">Date & Time Caught</label>
             <input
               type="datetime-local"
               value={form.caught_at}
               onChange={(e) => setForm({ ...form, caught_at: e.target.value })}
-              className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white outline-none text-sm"
+              className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] outline-none text-sm"
             />
           </div>
 
           {/* Notes */}
           <div>
-            <label className="block text-sm text-gray-300 mb-1.5">Notes (optional)</label>
+            <label className="block text-sm text-slate-700 mb-1.5">Notes (optional)</label>
             <textarea
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
               rows={3}
               placeholder="Conditions, tips, anything worth remembering..."
-              className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white placeholder-gray-500 outline-none text-sm resize-none"
+              className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm resize-none"
             />
           </div>
 
           {/* Visibility toggle */}
-          <div className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10">
+          <div className="flex items-center justify-between p-4 rounded-xl bg-white border border-slate-200">
             <div>
-              <p className="text-sm font-medium text-white">Make this catch public</p>
-              <p className="text-xs text-gray-500 mt-0.5">Visible to the community on your profile</p>
+              <p className="text-sm font-medium text-[#15313f]">Make this catch public</p>
+              <p className="text-xs text-slate-600 mt-0.5">Visible to the community on your profile</p>
             </div>
             <button
               type="button"
               onClick={() => setForm({ ...form, is_public: !form.is_public })}
               className={`w-11 h-6 rounded-full transition-colors relative ${
-                form.is_public ? 'bg-teal-500' : 'bg-white/20'
+                form.is_public ? 'bg-[#23675e]' : 'bg-slate-400'
               }`}
             >
               <span
-                className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-transform ${
+                className={`absolute left-0 top-0.5 w-5 h-5 rounded-full bg-white transition-transform ${
                   form.is_public ? 'translate-x-5' : 'translate-x-0.5'
                 }`}
               />
@@ -444,7 +444,7 @@ export default function LogCatchPage() {
           <button
             type="submit"
             disabled={loading || !form.species || photoFiles.length === 0}
-            className="w-full py-4 rounded-xl bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 disabled:cursor-not-allowed text-white font-bold text-base transition-colors"
+            className="w-full py-4 rounded-xl bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-base transition-colors"
           >
             {loading ? 'Saving...' : 'Log Catch'}
           </button>

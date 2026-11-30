@@ -42,24 +42,24 @@ export default function FeaturedCatch() {
   }, []);
   const [winner, ...runnersUp] = entries;
   const image = winner?.photo_urls?.[0] || winner?.photo_url;
-  return <section className="w-full overflow-hidden rounded-2xl border border-white/15 bg-[#0b2532] text-white shadow-xl" aria-label="Weekly wall of fame">
-    <div className="border-b border-white/10 p-5">
-      <div className="flex items-center gap-2 text-teal-200"><Trophy size={18} /><h3 className="text-sm font-semibold uppercase tracking-widest">Weekly wall of fame</h3></div>
-      <p className="mt-2 text-sm text-slate-300">{period} · UAE time</p>
-      <p className="mt-1 text-xs text-slate-400">Biggest public catches by recorded weight · resets Monday</p>
+  return <section className="w-full overflow-hidden rounded-2xl border border-slate-200 bg-white text-[#15313f] shadow-xl" aria-label="Weekly wall of fame">
+    <div className="border-b border-slate-200 p-5">
+      <div className="flex items-center gap-2 text-teal-800"><Trophy size={18} /><h3 className="text-sm font-semibold uppercase tracking-widest">Weekly wall of fame</h3></div>
+      <p className="mt-2 text-sm text-slate-600">{period} · UAE time</p>
+      <p className="mt-1 text-xs text-slate-600">Biggest public catches by recorded weight · resets Monday</p>
     </div>
     {winner ? <>
       <Link href={`/catches/${winner.id}`} className="group block">
         {image && !imageError ? <div className="relative aspect-[4/3] overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={image} alt={`${winner.species}, this week's leading catch`} loading="lazy" className="h-full w-full object-cover" onError={() => setImageError(true)} />
-          <span className="absolute left-4 top-4 rounded-full bg-[#0b2532]/90 px-4 py-2 text-sm font-semibold">#1 this week · {winner.weight_kg} kg</span>
-        </div> : <div className="flex h-40 items-center justify-center bg-white/5"><Fish size={48} className="text-teal-200" /></div>}
-        <div className="p-5"><p className="text-xl font-semibold group-hover:text-teal-200">{winner.species} · {winner.weight_kg} kg</p><p className="mt-1 text-sm text-slate-300">Caught by {winner.profiles?.display_name || winner.profiles?.username || 'a community angler'}</p></div>
+          <span className="absolute left-4 top-4 rounded-full bg-white px-4 py-2 text-sm font-semibold">#1 this week · {winner.weight_kg} kg</span>
+        </div> : <div className="flex h-40 items-center justify-center bg-white"><Fish size={48} className="text-teal-800" /></div>}
+        <div className="p-5"><p className="text-xl font-semibold group-hover:text-teal-800">{winner.species} · {winner.weight_kg} kg</p><p className="mt-1 text-sm text-slate-600">Caught by {winner.profiles?.display_name || winner.profiles?.username || 'a community angler'}</p></div>
       </Link>
-      {runnersUp.map((entry, index) => <Link key={entry.id} href={`/catches/${entry.id}`} className="flex items-center gap-3 border-t border-white/10 px-5 py-3 hover:bg-white/5"><span className="text-teal-200">#{index + 2}</span><span className="min-w-0 flex-1"><span className="block truncate text-sm">{entry.species}</span><span className="text-xs text-slate-400">{entry.profiles?.display_name || entry.profiles?.username || 'Community angler'}</span></span><strong className="text-sm">{entry.weight_kg} kg</strong></Link>)}
-    </> : <div className="px-6 py-10 text-center" role="status"><Trophy className="mx-auto mb-4 text-teal-200" size={32} /><p className="font-medium">{status === 'loading' ? 'Finding this week’s biggest catches…' : status === 'error' ? 'The leaderboard is temporarily unavailable.' : 'This week’s crown is waiting.'}</p><p className="mt-2 text-sm text-slate-300">{status === 'ready' ? 'Log a public, identified catch with its weight to join the weekly standings.' : 'Public catches from the UAE fishing community.'}</p><Link href="/log-catch" className="mt-5 inline-block rounded-lg bg-teal-200 px-4 py-2 text-sm font-semibold text-slate-900">Log your catch</Link></div>}
-    <Link href="/catch-of-the-month" className="flex items-center justify-between border-t border-white/10 px-5 py-4 text-sm text-teal-200">Vote for catch of the month<ArrowUpRight size={16} /></Link>
-    <Link href="/hall-of-fame?period=week" className="flex items-center justify-between border-t border-white/10 px-5 py-4 text-sm text-teal-200">Explore the hall of fame<ArrowUpRight size={16} /></Link>
+      {runnersUp.map((entry, index) => <Link key={entry.id} href={`/catches/${entry.id}`} className="flex items-center gap-3 border-t border-slate-200 px-5 py-3 hover:bg-slate-100"><span className="text-teal-800">#{index + 2}</span><span className="min-w-0 flex-1"><span className="block truncate text-sm">{entry.species}</span><span className="text-xs text-slate-600">{entry.profiles?.display_name || entry.profiles?.username || 'Community angler'}</span></span><strong className="text-sm">{entry.weight_kg} kg</strong></Link>)}
+    </> : <div className="px-6 py-10 text-center" role="status"><Trophy className="mx-auto mb-4 text-teal-800" size={32} /><p className="font-medium">{status === 'loading' ? 'Finding this week’s biggest catches…' : status === 'error' ? 'The leaderboard is temporarily unavailable.' : 'This week’s crown is waiting.'}</p><p className="mt-2 text-sm text-slate-600">{status === 'ready' ? 'Log a public, identified catch with its weight to join the weekly standings.' : 'Public catches from the UAE fishing community.'}</p><Link href="/log-catch" className="mt-5 inline-block rounded-lg bg-teal-200 px-4 py-2 text-sm font-semibold text-slate-900">Log your catch</Link></div>}
+    <Link href="/catch-of-the-month" className="flex items-center justify-between border-t border-slate-200 px-5 py-4 text-sm text-teal-800">Vote for catch of the month<ArrowUpRight size={16} /></Link>
+    <Link href="/hall-of-fame?period=week" className="flex items-center justify-between border-t border-slate-200 px-5 py-4 text-sm text-teal-800">Explore the hall of fame<ArrowUpRight size={16} /></Link>
   </section>;
 }

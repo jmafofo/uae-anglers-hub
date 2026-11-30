@@ -55,13 +55,13 @@ function isBanActive(reg: Regulation): boolean {
 }
 
 const TYPE_CONFIG = {
-  seasonal_ban:          { label: 'Seasonal Ban',          icon: Ban,          color: 'text-red-400',    bg: 'bg-red-500/10 border-red-500/30' },
-  size_limit:            { label: 'Size Limit',             icon: Ruler,        color: 'text-amber-400',  bg: 'bg-amber-500/10 border-amber-500/30' },
-  protected_species:     { label: 'Protected Species',      icon: ShieldAlert,  color: 'text-orange-400', bg: 'bg-orange-500/10 border-orange-500/30' },
-  gear_restriction:      { label: 'Gear Restriction',       icon: AlertTriangle,color: 'text-yellow-400', bg: 'bg-yellow-500/10 border-yellow-500/30' },
-  licensing:             { label: 'Licensing',              icon: Key,          color: 'text-sky-400',    bg: 'bg-sky-500/10 border-sky-500/30' },
-  marine_protected_area: { label: 'Marine Protected Area',  icon: MapPinOff,    color: 'text-purple-400', bg: 'bg-purple-500/10 border-purple-500/30' },
-  general:               { label: 'General Rule',           icon: Scale,        color: 'text-blue-400',   bg: 'bg-blue-500/10 border-blue-500/30' },
+  seasonal_ban:          { label: 'Seasonal Ban',          icon: Ban,          color: 'text-red-700',    bg: 'bg-red-500/10 border-red-500/30' },
+  size_limit:            { label: 'Size Limit',             icon: Ruler,        color: 'text-amber-800',  bg: 'bg-amber-500/10 border-amber-500/30' },
+  protected_species:     { label: 'Protected Species',      icon: ShieldAlert,  color: 'text-orange-700', bg: 'bg-orange-500/10 border-orange-500/30' },
+  gear_restriction:      { label: 'Gear Restriction',       icon: AlertTriangle,color: 'text-yellow-800', bg: 'bg-yellow-500/10 border-yellow-500/30' },
+  licensing:             { label: 'Licensing',              icon: Key,          color: 'text-sky-700',    bg: 'bg-sky-500/10 border-sky-500/30' },
+  marine_protected_area: { label: 'Marine Protected Area',  icon: MapPinOff,    color: 'text-purple-700', bg: 'bg-purple-500/10 border-purple-500/30' },
+  general:               { label: 'General Rule',           icon: Scale,        color: 'text-blue-700',   bg: 'bg-blue-500/10 border-blue-500/30' },
 };
 
 const REG_TYPES = Object.keys(TYPE_CONFIG) as (keyof typeof TYPE_CONFIG)[];
@@ -101,20 +101,20 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
     <div>
       {/* Active bans callout */}
       {activeNow.length > 0 && (
-        <div className="mb-8 p-4 rounded-xl bg-red-950/60 border border-red-500/40">
+        <div className="mb-8 p-4 rounded-xl bg-red-50 border border-red-500/40">
           <div className="flex items-center gap-2 mb-2">
-            <Ban className="w-4 h-4 text-red-400" />
-            <span className="text-red-400 font-semibold text-sm">Active Right Now</span>
-            <span className="text-xs bg-red-500 text-white px-2 py-0.5 rounded-full font-bold">
+            <Ban className="w-4 h-4 text-red-700" />
+            <span className="text-red-700 font-semibold text-sm">Active Right Now</span>
+            <span className="text-xs bg-red-700 text-white px-2 py-0.5 rounded-full font-bold">
               {activeNow.length} regulation{activeNow.length > 1 ? 's' : ''}
             </span>
           </div>
           <div className="space-y-1">
             {activeNow.map((r) => (
-              <p key={r.id} className="text-white text-sm">
+              <p key={r.id} className="text-[#15313f] text-sm">
                 <span className="font-medium">{r.title}</span>
                 {r.species_names.length > 0 && (
-                  <span className="text-red-300"> — {r.species_names.join(', ')}</span>
+                  <span className="text-red-700"> — {r.species_names.join(', ')}</span>
                 )}
               </p>
             ))}
@@ -136,8 +136,8 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
             onClick={() => setAuthorityFilter(key)}
             className={`text-xs px-3.5 py-1.5 rounded-full border transition-colors whitespace-nowrap ${
               authorityFilter === key
-                ? 'bg-teal-500 border-teal-500 text-white'
-                : 'border-white/20 text-gray-400 hover:border-teal-500/40'
+                ? 'bg-[#23675e] border-teal-700 text-white'
+                : 'border-slate-300 text-slate-600 hover:border-teal-500/40'
             }`}
           >
             {label}
@@ -147,13 +147,13 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
 
       {/* Search */}
       <div className="relative mb-4">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by species, regulation type, authority, or legal reference..."
-          className="w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-xl pl-11 pr-4 py-3 text-white placeholder-gray-500 outline-none text-sm"
+          className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-xl pl-11 pr-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
         />
       </div>
 
@@ -162,7 +162,7 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
         <button
           onClick={() => setTypeFilter('')}
           className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
-            typeFilter === '' ? 'bg-teal-500 border-teal-500 text-white' : 'border-white/20 text-gray-400 hover:border-teal-500/40'
+            typeFilter === '' ? 'bg-[#23675e] border-teal-700 text-white' : 'border-slate-300 text-slate-600 hover:border-teal-500/40'
           }`}
         >
           All types
@@ -175,7 +175,7 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
               key={type}
               onClick={() => setTypeFilter(typeFilter === type ? '' : type)}
               className={`inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border transition-colors ${
-                typeFilter === type ? 'bg-teal-500 border-teal-500 text-white' : 'border-white/20 text-gray-400 hover:border-teal-500/40'
+                typeFilter === type ? 'bg-[#23675e] border-teal-700 text-white' : 'border-slate-300 text-slate-600 hover:border-teal-500/40'
               }`}
             >
               <Icon className="w-3 h-3" />
@@ -185,7 +185,7 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
         })}
       </div>
 
-      <p className="text-gray-500 text-sm mb-4">
+      <p className="text-slate-600 text-sm mb-4">
         {filtered.length} regulation{filtered.length !== 1 ? 's' : ''}
       </p>
 
@@ -202,7 +202,7 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
           return (
             <div
               key={reg.id}
-              className="rounded-xl border border-white/10 bg-white/5 overflow-hidden hover:border-white/20 transition-colors"
+              className="rounded-xl border border-slate-200 bg-white overflow-hidden hover:border-slate-300 transition-colors"
             >
               <button
                 onClick={() => setExpanded(isOpen ? null : reg.id)}
@@ -219,33 +219,33 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
                         {cfg.label}
                       </span>
                       {activeBan && (
-                        <span className="text-xs bg-red-500 text-white px-2 py-0.5 rounded-full font-bold">
+                        <span className="text-xs bg-red-700 text-white px-2 py-0.5 rounded-full font-bold">
                           ACTIVE NOW
                         </span>
                       )}
                       {banPeriod && (
-                        <span className="text-xs text-gray-500 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full">
+                        <span className="text-xs text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded-full">
                           {banPeriod}
                         </span>
                       )}
                       {isEmirate && reg.emirate && (
-                        <span className="inline-flex items-center gap-1 text-xs text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-xs text-indigo-700 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-full">
                           <Building2 className="w-2.5 h-2.5" />
                           {reg.emirate}
                         </span>
                       )}
                       {reg.applies_to_coast && reg.applies_to_coast !== 'Both' && (
-                        <span className="text-xs text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 rounded-full">
+                        <span className="text-xs text-sky-700 bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 rounded-full">
                           {reg.applies_to_coast}
                         </span>
                       )}
                     </div>
 
-                    <p className="text-white font-semibold text-sm mb-1.5">{reg.title}</p>
+                    <p className="text-[#15313f] font-semibold text-sm mb-1.5">{reg.title}</p>
 
                     {/* Authority line */}
                     {reg.authority && (
-                      <p className="text-xs text-gray-600 mb-1.5 flex items-center gap-1">
+                      <p className="text-xs text-slate-600 mb-1.5 flex items-center gap-1">
                         <Building2 className="w-3 h-3" />
                         {reg.authority}
                       </p>
@@ -257,7 +257,7 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
                         {reg.species_names.map((name) => (
                           <span
                             key={name}
-                            className="inline-flex items-center gap-1 text-xs text-teal-400 bg-teal-500/10 px-2 py-0.5 rounded-full"
+                            className="inline-flex items-center gap-1 text-xs text-teal-800 bg-teal-500/10 px-2 py-0.5 rounded-full"
                           >
                             <Fish className="w-2.5 h-2.5" />
                             {name}
@@ -266,64 +266,64 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
                       </div>
                     )}
                     {reg.applies_to_all_species && reg.species_names.length === 0 && (
-                      <span className="text-xs text-gray-500 italic">Applies to all species</span>
+                      <span className="text-xs text-slate-600 italic">Applies to all species</span>
                     )}
                   </div>
 
-                  <span className={`text-gray-500 shrink-0 transition-transform duration-200 text-lg leading-none ${isOpen ? 'rotate-180' : ''}`}>▾</span>
+                  <span className={`text-slate-600 shrink-0 transition-transform duration-200 text-lg leading-none ${isOpen ? 'rotate-180' : ''}`}>▾</span>
                 </div>
               </button>
 
               {isOpen && (
-                <div className="px-5 pb-5 pt-0 border-t border-white/10">
+                <div className="px-5 pb-5 pt-0 border-t border-slate-200">
                   {reg.description && (
-                    <p className="text-gray-300 text-sm leading-relaxed mt-4 mb-4">{reg.description}</p>
+                    <p className="text-slate-700 text-sm leading-relaxed mt-4 mb-4">{reg.description}</p>
                   )}
 
                   {reg.notes && (
                     <div className="flex items-start gap-2 mb-4 p-3 rounded-lg bg-amber-500/5 border border-amber-500/15">
-                      <AlertTriangle className="w-3.5 h-3.5 text-amber-400 mt-0.5 shrink-0" />
-                      <p className="text-xs text-amber-200/80">{reg.notes}</p>
+                      <AlertTriangle className="w-3.5 h-3.5 text-amber-800 mt-0.5 shrink-0" />
+                      <p className="text-xs text-amber-800">{reg.notes}</p>
                     </div>
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-xs mb-4">
                     {reg.min_size_cm && (
                       <div>
-                        <span className="text-gray-500">Minimum Size</span>
-                        <p className="text-amber-400 font-semibold">{reg.min_size_cm} cm total length</p>
+                        <span className="text-slate-600">Minimum Size</span>
+                        <p className="text-amber-800 font-semibold">{reg.min_size_cm} cm total length</p>
                       </div>
                     )}
                     {reg.ban_scope && reg.regulation_type === 'seasonal_ban' && (
                       <div>
-                        <span className="text-gray-500">Ban Scope</span>
-                        <p className="text-gray-300 capitalize">
+                        <span className="text-slate-600">Ban Scope</span>
+                        <p className="text-slate-700 capitalize">
                           {reg.ban_scope === 'all' ? 'Fishing + Trade (all origins)' : reg.ban_scope}
                         </p>
                       </div>
                     )}
                     {reg.ban_scope && reg.regulation_type === 'marine_protected_area' && (
                       <div>
-                        <span className="text-gray-500">Restriction</span>
-                        <p className="text-gray-300 capitalize">{reg.ban_scope}</p>
+                        <span className="text-slate-600">Restriction</span>
+                        <p className="text-slate-700 capitalize">{reg.ban_scope}</p>
                       </div>
                     )}
                     {reg.authority && (
                       <div>
-                        <span className="text-gray-500">Issuing Authority</span>
-                        <p className="text-gray-300">{reg.authority}</p>
+                        <span className="text-slate-600">Issuing Authority</span>
+                        <p className="text-slate-700">{reg.authority}</p>
                       </div>
                     )}
                     {reg.legal_ref && (
                       <div>
-                        <span className="text-gray-500">Legal Reference</span>
-                        <p className="text-gray-300">{reg.legal_ref}</p>
+                        <span className="text-slate-600">Legal Reference</span>
+                        <p className="text-slate-700">{reg.legal_ref}</p>
                       </div>
                     )}
                     {reg.applies_to_coast && (
                       <div>
-                        <span className="text-gray-500">Applies to</span>
-                        <p className="text-gray-300">{reg.applies_to_coast} coastline</p>
+                        <span className="text-slate-600">Applies to</span>
+                        <p className="text-slate-700">{reg.applies_to_coast} coastline</p>
                       </div>
                     )}
                   </div>
@@ -335,7 +335,7 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
                           <Link
                             key={slug}
                             href={`/species/${slug}`}
-                            className="text-xs text-sky-400 hover:text-sky-300 transition-colors"
+                            className="text-xs text-sky-700 hover:text-sky-700 transition-colors"
                           >
                             → {reg.species_names[idx] ?? slug}
                           </Link>
@@ -347,7 +347,7 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
                         href={reg.source_url}
                         target="_blank" rel="noopener noreferrer"
                         
-                        className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-gray-300 transition-colors ml-auto"
+                        className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-slate-700 transition-colors ml-auto"
                       >
                         <ExternalLink className="w-3 h-3" />
                         Official Source
@@ -362,7 +362,7 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
 
         {filtered.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-gray-500">No regulations match your search.</p>
+            <p className="text-slate-600">No regulations match your search.</p>
           </div>
         )}
       </div>

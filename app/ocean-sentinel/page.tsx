@@ -108,7 +108,7 @@ function PhoneResultScreen() {
   return (
     <div className="w-full h-full flex flex-col" style={{ background: '#0a1628' }}>
       <div className="px-3 pt-3 pb-2 flex items-center gap-2" style={{ borderBottom: '1px solid #142954' }}>
-        <span style={{ fontSize: 10 }}>←</span>
+        <span style={{ fontSize: 10, color: '#e8f4fd' }}>←</span>
         <span style={{ color: '#e8f4fd', fontWeight: 700, fontSize: 9 }}>Identification Result</span>
       </div>
       {/* Fish image placeholder */}
@@ -155,7 +155,7 @@ function PhoneDetailScreen() {
   return (
     <div className="w-full h-full flex flex-col" style={{ background: '#0a1628' }}>
       <div className="px-3 pt-3 pb-2 flex items-center gap-2" style={{ borderBottom: '1px solid #142954' }}>
-        <span style={{ fontSize: 10 }}>←</span>
+        <span style={{ fontSize: 10, color: '#e8f4fd' }}>←</span>
         <span style={{ color: '#e8f4fd', fontWeight: 700, fontSize: 9 }}>Species Detail</span>
       </div>
       <div className="px-3 pt-2">
@@ -216,8 +216,8 @@ function PhoneCatchesScreen() {
               <div style={{ color: c.conf > 60 ? '#00d4aa' : '#ffb74d', fontSize: 7.5, fontWeight: 700 }}>{c.conf}%</div>
             </div>
             <div className="flex gap-2 mt-1">
-              <span style={{ color: '#4a7fa8', fontSize: 6 }}>🕐 {c.time}</span>
-              <span style={{ color: '#4a7fa8', fontSize: 6 }}>📍 {c.loc}</span>
+              <span style={{ color: '#8ab4d4', fontSize: 6 }}>🕐 {c.time}</span>
+              <span style={{ color: '#8ab4d4', fontSize: 6 }}>📍 {c.loc}</span>
             </div>
           </div>
         ))}
@@ -278,7 +278,7 @@ export default function OceanSentinelPage() {
         className="relative pt-28 pb-20 px-4 overflow-hidden"
         style={{
           background:
-            'radial-gradient(ellipse at center top, rgba(0,180,150,0.18) 0%, transparent 65%), #0a0f1a',
+            'radial-gradient(ellipse at center top, rgba(0,180,150,0.18) 0%, transparent 65%), #f5f8f7',
         }}
       >
         {/* Background pattern */}
@@ -292,19 +292,19 @@ export default function OceanSentinelPage() {
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           {justSubscribed && (
-            <div className="inline-flex items-center gap-2 bg-teal-500/20 border border-teal-500/50 rounded-full px-4 py-1.5 text-teal-300 text-sm mb-4">
+            <div className="inline-flex items-center gap-2 bg-teal-500/20 border border-teal-500/50 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-4">
               <Check className="w-4 h-4" /> Premium activated — enjoy an ad-free experience!
             </div>
           )}
-          <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-4 py-1.5 text-teal-400 text-sm mb-6">
+          <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-6">
             <Smartphone className="w-4 h-4" />
             Now Available on Android
           </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-4">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif tracking-tight text-[#15313f] mb-4">
             Ocean Sentinel
           </h1>
-          <p className="text-2xl font-semibold text-teal-400 mb-5">AI Fish Identification App</p>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto mb-8">
+          <p className="text-2xl font-semibold text-teal-800 mb-5">AI Fish Identification App</p>
+          <p className="text-slate-600 text-lg max-w-2xl mx-auto mb-8">
             Photograph a fish, get the species name in seconds — with GPS-matched results filtered
             to your exact UAE coast. Navigate to 30+ fishing spots, follow fellow anglers, and get
             real-time push notifications. Powered by Claude Vision AI, built for the angling community.
@@ -316,28 +316,28 @@ export default function OceanSentinelPage() {
               href={ANDROID_APK_URL}
               target="_blank" rel="noopener noreferrer"
               
-              className="flex items-center gap-3 bg-teal-500/15 border border-teal-500/40 hover:border-teal-400 hover:bg-teal-500/25 rounded-xl px-5 py-3 transition-all group"
+              className="flex items-center gap-3 bg-teal-500/15 border border-teal-500/40 hover:border-teal-700 hover:bg-teal-500/25 rounded-xl px-5 py-3 transition-all group"
             >
               <div className="text-2xl">🤖</div>
               <div className="text-left">
-                <p className="text-xs text-gray-400">Direct download</p>
-                <p className="text-white font-bold text-sm">Android APK</p>
+                <p className="text-xs text-slate-600">Direct download</p>
+                <p className="text-[#15313f] font-bold text-sm">Android APK</p>
               </div>
-              <Download className="ml-auto w-4 h-4 text-teal-400 group-hover:text-teal-300" />
+              <Download className="ml-auto w-4 h-4 text-teal-800 group-hover:text-teal-800" />
             </a>
-            <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-5 py-3 opacity-60 cursor-not-allowed">
+            <div className="flex items-center gap-3 bg-white border border-slate-200 rounded-xl px-5 py-3 opacity-60 cursor-not-allowed">
               <div className="text-2xl">🍎</div>
               <div className="text-left">
-                <p className="text-xs text-gray-500">Download on the</p>
-                <p className="text-white font-bold text-sm">App Store</p>
+                <p className="text-xs text-slate-600">Download on the</p>
+                <p className="text-[#15313f] font-bold text-sm">App Store</p>
               </div>
-              <span className="ml-auto text-xs bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 px-2 py-0.5 rounded-full">Soon</span>
+              <span className="ml-auto text-xs bg-yellow-500/20 text-yellow-800 border border-yellow-500/30 px-2 py-0.5 rounded-full">Soon</span>
             </div>
           </div>
-          <p className="text-gray-600 text-xs mb-2">
-            Android: enable <span className="text-gray-400">Install from unknown sources</span> before installing · iOS coming after App Store review
+          <p className="text-slate-600 text-xs mb-2">
+            Android: enable <span className="text-slate-600">Install from unknown sources</span> before installing · iOS coming after App Store review
           </p>
-          <a href="#pricing" className="text-teal-400 hover:text-teal-300 transition-colors text-sm underline underline-offset-2">
+          <a href="#pricing" className="text-teal-800 hover:text-teal-800 transition-colors text-sm underline underline-offset-2">
             View pricing — free with ads, or AED&nbsp;39/yr ad-free →
           </a>
         </div>
@@ -346,63 +346,63 @@ export default function OceanSentinelPage() {
       <div className="max-w-5xl mx-auto px-4 pb-16 space-y-20">
         {/* Feature Highlights */}
         <section>
-          <h2 className="text-2xl font-bold text-white mb-8 text-center">Why Ocean Sentinel?</h2>
+          <h2 className="text-2xl font-bold text-[#15313f] mb-8 text-center">Why Ocean Sentinel?</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {[
               {
                 icon: Star,
                 title: 'Claude Vision AI',
                 desc: `Anthropic Claude Vision identifies ${speciesCount}+ UAE species from a single photo. Returns top-3 candidates with confidence scores and the visual features that led to each ID.`,
-                color: 'text-teal-400 bg-teal-500/10',
+                color: 'text-teal-800 bg-teal-500/10',
                 badge: null,
               },
               {
                 icon: WifiOff,
                 title: 'GPS-Filtered Results',
                 desc: 'Your GPS position determines which coast you\'re fishing — Persian Gulf or Gulf of Oman. The AI only considers species native to that zone, cutting false matches dramatically.',
-                color: 'text-blue-400 bg-blue-500/10',
+                color: 'text-blue-700 bg-blue-500/10',
                 badge: 'Key Feature',
               },
               {
                 icon: Database,
                 title: 'Full Species Database',
                 desc: `Scientific names, habitat, diet, depth range, conservation status, and fun facts for every species. ${speciesCount} species and growing.`,
-                color: 'text-indigo-400 bg-indigo-500/10',
+                color: 'text-indigo-700 bg-indigo-500/10',
                 badge: null,
               },
               {
                 icon: LinkIcon,
                 title: 'Sync to uaeangler.com',
                 desc: 'Log catches directly from your identification results. Your Ocean Sentinel history syncs seamlessly with your UAE Anglers Hub profile.',
-                color: 'text-green-400 bg-green-500/10',
+                color: 'text-green-800 bg-green-500/10',
                 badge: null,
               },
               {
                 icon: Bell,
                 title: 'Push Notifications',
                 desc: 'Get notified when someone likes your catch, comments on your post, or when new spots are added. Real-time alerts powered by Expo Push + Supabase.',
-                color: 'text-amber-400 bg-amber-500/10',
+                color: 'text-amber-800 bg-amber-500/10',
                 badge: 'New',
               },
               {
                 icon: Database,
                 title: 'Community Feed',
                 desc: 'Follow other anglers, like and comment on their catches, and discover what\'s biting across the UAE. Social fishing, built in.',
-                color: 'text-pink-400 bg-pink-500/10',
+                color: 'text-pink-700 bg-pink-500/10',
                 badge: 'New',
               },
               {
                 icon: WifiOff,
                 title: 'GPS Spot Navigation',
                 desc: 'Browse 30+ UAE fishing spots with live distance, bearing, and ETA. Turn-by-turn navigation with real-time polyline tracking on hybrid maps.',
-                color: 'text-blue-400 bg-blue-500/10',
+                color: 'text-blue-700 bg-blue-500/10',
                 badge: 'New',
               },
             ].map(({ icon: Icon, title, desc, color, badge }) => (
-              <div key={title} className="p-6 rounded-2xl bg-white/5 border border-white/10 relative">
+              <div key={title} className="p-6 rounded-2xl bg-white border border-slate-200 relative">
                 {badge && (
                   <span className={`absolute top-4 right-4 text-xs px-2 py-0.5 rounded-full ${
-                    badge === 'Coming Soon' ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30' : 'bg-teal-500/20 text-teal-400 border border-teal-500/30'
+                    badge === 'Coming Soon' ? 'bg-yellow-500/20 text-yellow-800 border border-yellow-500/30' : 'bg-teal-500/20 text-teal-800 border border-teal-500/30'
                   }`}>
                     {badge}
                   </span>
@@ -410,8 +410,8 @@ export default function OceanSentinelPage() {
                 <div className={`w-10 h-10 rounded-full ${color} flex items-center justify-center mb-4`}>
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-white mb-2">{title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{desc}</p>
+                <h3 className="font-bold text-[#15313f] mb-2">{title}</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
@@ -419,8 +419,8 @@ export default function OceanSentinelPage() {
 
         {/* App Screenshots */}
         <section>
-          <h2 className="text-2xl font-bold text-white mb-3 text-center">App Preview</h2>
-          <p className="text-gray-400 text-center mb-10 text-sm">5 screens designed for use in bright sunlight, one-handed, on a moving boat.</p>
+          <h2 className="text-2xl font-bold text-[#15313f] mb-3 text-center">App Preview</h2>
+          <p className="text-slate-600 text-center mb-10 text-sm">5 screens designed for use in bright sunlight, one-handed, on a moving boat.</p>
           <div className="flex flex-wrap justify-center gap-5">
             {APP_SCREENS.map(({ label, desc, Screen }) => (
               <div key={label} className="flex flex-col items-center gap-3">
@@ -439,16 +439,16 @@ export default function OceanSentinelPage() {
                   <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', zIndex: 10, width: 32, height: 6, background: 'rgba(0,0,0,0.8)', borderRadius: '0 0 8px 8px' }} />
                   <Screen />
                 </div>
-                <p className="text-white text-xs font-semibold">{label}</p>
-                <p className="text-gray-500 text-xs text-center" style={{ maxWidth: 144 }}>{desc}</p>
+                <p className="text-[#15313f] text-xs font-semibold">{label}</p>
+                <p className="text-slate-600 text-xs text-center" style={{ maxWidth: 144 }}>{desc}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Tech specs */}
-        <section className="p-8 rounded-2xl bg-gradient-to-br from-teal-900/20 to-blue-900/20 border border-teal-500/20">
-          <h2 className="text-2xl font-bold text-white mb-6">Technical Details</h2>
+        <section className="p-8 rounded-2xl bg-gradient-to-br from-teal-50 to-blue-50 border border-teal-500/20">
+          <h2 className="text-2xl font-bold text-[#15313f] mb-6">Technical Details</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
             {[
               { label: 'AI Model',          value: 'Claude Vision (Sonnet)' },
@@ -462,8 +462,8 @@ export default function OceanSentinelPage() {
               { label: 'Notifications',     value: 'Expo Push + Supabase realtime' },
             ].map(({ label, value }) => (
               <div key={label}>
-                <p className="text-gray-500 text-xs mb-1">{label}</p>
-                <p className="text-white font-semibold">{value}</p>
+                <p className="text-slate-600 text-xs mb-1">{label}</p>
+                <p className="text-[#15313f] font-semibold">{value}</p>
               </div>
             ))}
           </div>
@@ -471,15 +471,15 @@ export default function OceanSentinelPage() {
 
         {/* Pricing */}
         <section id="pricing">
-          <h2 className="text-2xl font-bold text-white mb-3 text-center">Simple Pricing</h2>
-          <p className="text-gray-400 text-center text-sm mb-10">Use the app for free, go premium to drop the ads.</p>
+          <h2 className="text-2xl font-bold text-[#15313f] mb-3 text-center">Simple Pricing</h2>
+          <p className="text-slate-600 text-center text-sm mb-10">Use the app for free, go premium to drop the ads.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
             {/* Free */}
-            <div className="p-7 rounded-2xl bg-white/5 border border-white/10 flex flex-col">
-              <p className="text-gray-400 text-sm font-semibold mb-1">Free</p>
-              <p className="text-4xl font-extrabold text-white mb-1">AED 0</p>
-              <p className="text-gray-500 text-xs mb-6">Forever free</p>
-              <ul className="space-y-2.5 text-sm text-gray-300 flex-1 mb-8">
+            <div className="p-7 rounded-2xl bg-white border border-slate-200 flex flex-col">
+              <p className="text-slate-600 text-sm font-semibold mb-1">Free</p>
+              <p className="text-4xl font-extrabold text-[#15313f] mb-1">AED 0</p>
+              <p className="text-slate-600 text-xs mb-6">Forever free</p>
+              <ul className="space-y-2.5 text-sm text-slate-700 flex-1 mb-8">
                 {[
                   'Fish identification (Claude Vision AI)',
                   `${speciesCount}+ UAE species database`,
@@ -491,7 +491,7 @@ export default function OceanSentinelPage() {
                   'Banner ads shown',
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-teal-500 mt-0.5 shrink-0" />
+                    <Check className="w-4 h-4 text-teal-800 mt-0.5 shrink-0" />
                     {f}
                   </li>
                 ))}
@@ -500,20 +500,20 @@ export default function OceanSentinelPage() {
                 href={ANDROID_APK_URL}
                 target="_blank" rel="noopener noreferrer"
                 
-                className="block text-center bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold rounded-xl py-3 text-sm transition-all"
+                className="block text-center bg-slate-100 hover:bg-slate-100 border border-slate-200 text-[#15313f] font-semibold rounded-xl py-3 text-sm transition-all"
               >
                 Download Free
               </a>
             </div>
             {/* Premium */}
-            <div className="p-7 rounded-2xl bg-gradient-to-br from-teal-900/40 to-blue-900/30 border border-teal-500/40 flex flex-col relative">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-teal-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+            <div className="p-7 rounded-2xl bg-gradient-to-br from-teal-50 to-blue-50 border border-teal-500/40 flex flex-col relative">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#23675e] text-white text-xs font-bold px-3 py-1 rounded-full">
                 BEST VALUE
               </div>
-              <p className="text-teal-400 text-sm font-semibold mb-1">Premium</p>
-              <p className="text-4xl font-extrabold text-white mb-1">AED 39</p>
-              <p className="text-gray-500 text-xs mb-6">per year · cancel anytime</p>
-              <ul className="space-y-2.5 text-sm text-gray-300 flex-1 mb-8">
+              <p className="text-teal-800 text-sm font-semibold mb-1">Premium</p>
+              <p className="text-4xl font-extrabold text-[#15313f] mb-1">AED 39</p>
+              <p className="text-slate-600 text-xs mb-6">per year · cancel anytime</p>
+              <ul className="space-y-2.5 text-sm text-slate-700 flex-1 mb-8">
                 {[
                   'Everything in Free',
                   'Ad-free experience',
@@ -525,14 +525,14 @@ export default function OceanSentinelPage() {
                   'Early access to new features',
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+                    <Check className="w-4 h-4 text-teal-800 mt-0.5 shrink-0" />
                     {f}
                   </li>
                 ))}
               </ul>
               <button
                 onClick={handleSubscribe}
-                className="flex items-center justify-center gap-2 bg-teal-500 hover:bg-teal-400 text-white font-semibold rounded-xl py-3 text-sm transition-all"
+                className="flex items-center justify-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white font-semibold rounded-xl py-3 text-sm transition-all"
               >
                 <Zap className="w-4 h-4" />
                 Go Ad-Free — AED 39/yr
@@ -543,37 +543,37 @@ export default function OceanSentinelPage() {
 
         {/* Links to related pages */}
         <section>
-          <h2 className="text-2xl font-bold text-white mb-6 text-center">Explore More</h2>
+          <h2 className="text-2xl font-bold text-[#15313f] mb-6 text-center">Explore More</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Link
               href="/species"
-              className="group flex items-center justify-between p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-teal-500/40 transition-all"
+              className="group flex items-center justify-between p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-500/40 transition-all"
             >
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center">
-                  <Fish className="w-5 h-5 text-teal-400" />
+                  <Fish className="w-5 h-5 text-teal-800" />
                 </div>
                 <div>
-                  <p className="text-white font-semibold">Species Guide</p>
-                  <p className="text-gray-400 text-sm">Browse all {speciesCount} species with full details</p>
+                  <p className="text-[#15313f] font-semibold">Species Guide</p>
+                  <p className="text-slate-600 text-sm">Browse all {speciesCount} species with full details</p>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-gray-500 group-hover:text-teal-400 transition-colors" />
+              <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-teal-800 transition-colors" />
             </Link>
             <Link
               href="/research"
-              className="group flex items-center justify-between p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-teal-500/40 transition-all"
+              className="group flex items-center justify-between p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-500/40 transition-all"
             >
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
-                  <Database className="w-5 h-5 text-blue-400" />
+                  <Database className="w-5 h-5 text-blue-700" />
                 </div>
                 <div>
-                  <p className="text-white font-semibold">Research Program</p>
-                  <p className="text-gray-400 text-sm">How your data supports UAE marine science</p>
+                  <p className="text-[#15313f] font-semibold">Research Program</p>
+                  <p className="text-slate-600 text-sm">How your data supports UAE marine science</p>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-gray-500 group-hover:text-teal-400 transition-colors" />
+              <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-teal-800 transition-colors" />
             </Link>
           </div>
         </section>

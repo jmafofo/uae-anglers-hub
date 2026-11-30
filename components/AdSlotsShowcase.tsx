@@ -80,19 +80,19 @@ export default function AdSlotsShowcase() {
   if (loading) {
     return (
       <div className="text-center py-12">
-        <Loader2 className="w-6 h-6 text-teal-400 animate-spin mx-auto" />
-        <p className="text-gray-500 text-sm mt-2">Loading ad placements…</p>
+        <Loader2 className="w-6 h-6 text-teal-800 animate-spin mx-auto" />
+        <p className="text-slate-600 text-sm mt-2">Loading ad placements…</p>
       </div>
     );
   }
 
   if (slots.length === 0) {
     return (
-      <div className="text-center py-12 text-gray-500">
+      <div className="text-center py-12 text-slate-600">
         <p>No ad placements available at the moment.</p>
         <a
           href="mailto:info@uaeangler.com?subject=Ad Placement Enquiry"
-          className="inline-flex items-center gap-2 text-teal-400 hover:text-teal-300 text-sm mt-3"
+          className="inline-flex items-center gap-2 text-teal-800 hover:text-teal-800 text-sm mt-3"
         >
           <Mail className="w-4 h-4" /> Contact us for custom placements
         </a>
@@ -106,14 +106,14 @@ export default function AdSlotsShowcase() {
     <div>
       {/* Header */}
       <div className="text-center mb-10">
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-400 bg-teal-500/10 border border-teal-500/20 rounded-full px-3 py-1 mb-4">
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 bg-teal-500/10 border border-teal-500/20 rounded-full px-3 py-1 mb-4">
           <LayoutTemplate className="w-3 h-3" /> Media Kit
         </span>
-        <h2 className="text-3xl font-extrabold text-white mb-3">Ad Placements</h2>
-        <p className="text-gray-400 max-w-xl mx-auto text-sm">
+        <h2 className="text-3xl font-extrabold text-[#15313f] mb-3">Ad Placements</h2>
+        <p className="text-slate-600 max-w-xl mx-auto text-sm">
           Premium fixed positions across high-traffic pages. Bid on the exact slot that matches your brand.
         </p>
-        <p className="text-xs text-gray-500 mt-2">
+        <p className="text-xs text-slate-600 mt-2">
           {availableCount} of {slots.length} slots currently available
         </p>
       </div>
@@ -126,8 +126,8 @@ export default function AdSlotsShowcase() {
       </div>
 
       {/* How it works */}
-      <div className="max-w-2xl mx-auto rounded-2xl bg-white/[0.02] border border-white/10 p-6">
-        <h3 className="text-sm font-semibold text-white mb-4">How bidding works</h3>
+      <div className="max-w-2xl mx-auto rounded-2xl bg-white border border-slate-200 p-6">
+        <h3 className="text-sm font-semibold text-[#15313f] mb-4">How bidding works</h3>
         <ol className="space-y-3">
           {[
             'Choose an available slot and select your duration (1–90 days).',
@@ -135,8 +135,8 @@ export default function AdSlotsShowcase() {
             'Pay securely via Stripe — your card is authorized but only charged after admin approval.',
             'Your ad goes live within 24 hours of approval.',
           ].map((step, i) => (
-            <li key={i} className="flex items-start gap-3 text-sm text-gray-400">
-              <span className="w-5 h-5 rounded-full bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-[10px] font-bold text-teal-400 shrink-0 mt-0.5">
+            <li key={i} className="flex items-start gap-3 text-sm text-slate-600">
+              <span className="w-5 h-5 rounded-full bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-[10px] font-bold text-teal-800 shrink-0 mt-0.5">
                 {i + 1}
               </span>
               {step}
@@ -168,18 +168,18 @@ function SlotCard({ slot, isAuth }: { slot: AdSlot; isAuth: boolean }) {
       <div
         className={`relative rounded-xl border p-5 transition-all ${
           slot.has_active_bid
-            ? 'bg-white/[0.02] border-white/10 opacity-60'
-            : 'bg-white/5 border-white/10 hover:border-teal-500/30'
+            ? 'bg-white border-slate-200 opacity-60'
+            : 'bg-white border-slate-200 hover:border-teal-500/30'
         }`}
       >
         {/* Availability badge */}
         <div className="absolute top-3 right-3">
           {slot.has_active_bid ? (
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 rounded-full px-2 py-0.5">
+            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-800 bg-amber-500/10 border border-amber-500/20 rounded-full px-2 py-0.5">
               <XCircle className="w-3 h-3" /> Booked
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-2 py-0.5">
+            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-2 py-0.5">
               <CheckCircle2 className="w-3 h-3" /> Available
             </span>
           )}
@@ -187,55 +187,55 @@ function SlotCard({ slot, isAuth }: { slot: AdSlot; isAuth: boolean }) {
 
         {/* Icon + Label */}
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-10 h-10 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400">
+          <div className="w-10 h-10 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-800">
             {positionIcons[slot.position] ?? <LayoutTemplate className="w-5 h-5" />}
           </div>
           <div>
-            <p className="text-sm font-bold text-white">{slot.label}</p>
-            <p className="text-[10px] text-gray-500 uppercase tracking-wider">{slot.slot_type}</p>
+            <p className="text-sm font-bold text-[#15313f]">{slot.label}</p>
+            <p className="text-[10px] text-slate-600 uppercase tracking-wider">{slot.slot_type}</p>
           </div>
         </div>
 
         {/* Description */}
-        <p className="text-xs text-gray-400 mb-4 leading-relaxed">{slot.description}</p>
+        <p className="text-xs text-slate-600 mb-4 leading-relaxed">{slot.description}</p>
 
         {/* Specs */}
         <div className="flex items-center gap-3 mb-4 text-xs">
-          <span className="px-2 py-1 rounded-md bg-white/5 text-gray-400 border border-white/10">
+          <span className="px-2 py-1 rounded-md bg-white text-slate-600 border border-slate-200">
             {slot.width_px}×{slot.height_px}px
           </span>
-          <span className="px-2 py-1 rounded-md bg-white/5 text-gray-400 border border-white/10">
+          <span className="px-2 py-1 rounded-md bg-white text-slate-600 border border-slate-200">
             {slot.slot_type === 'marquee' ? 'Text / HTML' : 'Image'}
           </span>
         </div>
 
         {/* Price */}
         <div className="flex items-baseline gap-1 mb-4">
-          <span className="text-xl font-extrabold text-teal-400">
+          <span className="text-xl font-extrabold text-teal-800">
             {formatPrice(slot.base_price_per_day)}
           </span>
-          <span className="text-xs text-gray-500">/ day</span>
+          <span className="text-xs text-slate-600">/ day</span>
         </div>
 
         {/* CTA */}
         {slot.has_active_bid ? (
           <button
             disabled
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white/5 text-gray-500 text-sm font-semibold cursor-not-allowed"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white text-slate-600 text-sm font-semibold cursor-not-allowed"
           >
             Currently Booked
           </button>
         ) : isAuth ? (
           <Link
             href={`/advertise/bid?slot=${slot.id}`}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-white text-sm font-semibold transition-colors"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold transition-colors"
           >
             Bid on this slot <ArrowRight className="w-4 h-4" />
           </Link>
         ) : (
           <button
             onClick={() => setShowInquire(true)}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-teal-500/30 text-white text-sm font-semibold transition-colors"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 hover:border-teal-500/30 text-[#15313f] text-sm font-semibold transition-colors"
           >
             Inquire <ExternalLink className="w-4 h-4" />
           </button>
@@ -251,30 +251,30 @@ function SlotCard({ slot, isAuth }: { slot: AdSlot; isAuth: boolean }) {
           onClick={() => setShowInquire(false)}
         >
           <div
-            className="relative w-full max-w-sm rounded-2xl bg-[#0a0f1a] border border-white/10 p-6"
+            className="relative w-full max-w-sm rounded-2xl bg-white border border-slate-200 p-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-lg font-bold text-white mb-2">{slot.label}</h3>
-            <p className="text-sm text-gray-400 mb-5">
+            <h3 className="text-lg font-bold text-[#15313f] mb-2">{slot.label}</h3>
+            <p className="text-sm text-slate-600 mb-5">
               Interested in this placement? Get in touch and we&apos;ll send you a booking link.
             </p>
             <div className="space-y-2">
               <a
                 href={`mailto:info@uaeangler.com?subject=${mailtoSubject}&body=${mailtoBody}`}
-                className="flex items-center justify-center gap-2 w-full bg-teal-500 hover:bg-teal-400 text-white font-semibold py-2.5 rounded-xl transition-colors"
+                className="flex items-center justify-center gap-2 w-full bg-[#23675e] hover:bg-[#174e47] text-white font-semibold py-2.5 rounded-xl transition-colors"
               >
                 <Mail className="w-4 h-4" /> Email us
               </a>
               <Link
                 href="/login?next=/advertise"
-                className="flex items-center justify-center gap-2 w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white text-sm font-medium py-2.5 rounded-xl transition-colors"
+                className="flex items-center justify-center gap-2 w-full bg-white hover:bg-slate-100 border border-slate-200 text-[#15313f] text-sm font-medium py-2.5 rounded-xl transition-colors"
               >
                 Sign in to bid instantly
               </Link>
             </div>
             <button
               onClick={() => setShowInquire(false)}
-              className="mt-4 w-full text-xs text-gray-500 hover:text-gray-400 transition-colors"
+              className="mt-4 w-full text-xs text-slate-600 hover:text-slate-600 transition-colors"
             >
               Cancel
             </button>

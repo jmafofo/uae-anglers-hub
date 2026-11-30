@@ -96,7 +96,7 @@ export default function AdminContributionsPage() {
 
   if (gate === 'loading') {
     return (
-      <div className="min-h-screen pt-20 flex items-center justify-center text-gray-500">
+      <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">
         <Loader2 className="w-5 h-5 animate-spin" />
       </div>
     );
@@ -125,17 +125,17 @@ export default function AdminContributionsPage() {
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-4xl mx-auto">
-        <Link href="/" className="inline-flex items-center gap-1 text-gray-400 hover:text-white text-sm mb-4">
+        <Link href="/" className="inline-flex items-center gap-1 text-slate-600 hover:text-[#15313f] text-sm mb-4">
           <ChevronLeft className="w-4 h-4" /> Home
         </Link>
 
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-teal-400 text-sm font-medium mb-1">
+          <div className="flex items-center gap-2 text-teal-800 text-sm font-medium mb-1">
             <Shield className="w-4 h-4" />
             Admin
           </div>
-          <h1 className="text-3xl font-extrabold text-white mb-1">Spot contributions</h1>
-          <p className="text-gray-400">Review and approve community-suggested fishing spots.</p>
+          <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Spot contributions</h1>
+          <p className="text-slate-600">Review and approve community-suggested fishing spots.</p>
         </div>
 
         <div className="flex gap-2 mb-6">
@@ -146,8 +146,8 @@ export default function AdminContributionsPage() {
               className={
                 'px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors capitalize ' +
                 (tab === s
-                  ? 'bg-teal-500 text-white border-teal-500'
-                  : 'bg-white/5 text-gray-300 border-white/10 hover:bg-white/10')
+                  ? 'bg-[#23675e] text-white border-teal-700'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100')
               }
             >
               {s}
@@ -156,13 +156,13 @@ export default function AdminContributionsPage() {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-sm">
             {error}
           </div>
         )}
 
         {items.length === 0 ? (
-          <div className="text-center py-20 text-gray-500 border border-dashed border-white/10 rounded-2xl">
+          <div className="text-center py-20 text-slate-600 border border-dashed border-slate-200 rounded-2xl">
             <p className="text-lg">No {tab} contributions.</p>
           </div>
         ) : (
@@ -197,17 +197,17 @@ function ContributionCard({
   const mapsUrl = `https://www.google.com/maps?q=${c.latitude},${c.longitude}`;
 
   return (
-    <li className="p-4 rounded-2xl border border-white/10 bg-white/[0.02]">
+    <li className="p-4 rounded-2xl border border-slate-200 bg-white">
       <div className="flex gap-4">
         {c.photo_url ? (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
             src={c.photo_url}
             alt={c.name}
-            className="w-24 h-24 md:w-32 md:h-32 object-cover rounded-lg border border-white/10 shrink-0"
+            className="w-24 h-24 md:w-32 md:h-32 object-cover rounded-lg border border-slate-200 shrink-0"
           />
         ) : (
-          <div className="w-24 h-24 md:w-32 md:h-32 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-600 text-xs shrink-0">
+          <div className="w-24 h-24 md:w-32 md:h-32 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-600 text-xs shrink-0">
             No photo
           </div>
         )}
@@ -215,18 +215,18 @@ function ContributionCard({
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2 flex-wrap">
             <div>
-              <h3 className="text-white font-bold text-lg">{c.name}</h3>
-              <div className="text-gray-400 text-sm">
+              <h3 className="text-[#15313f] font-bold text-lg">{c.name}</h3>
+              <div className="text-slate-600 text-sm">
                 by {submitter}
-                {c.emirate && <> · <span className="text-gray-300">{c.emirate}</span></>}
-                {c.access_type && <> · <span className="text-gray-500">{c.access_type}</span></>}
+                {c.emirate && <> · <span className="text-slate-700">{c.emirate}</span></>}
+                {c.access_type && <> · <span className="text-slate-600">{c.access_type}</span></>}
               </div>
             </div>
             <a
               href={mapsUrl}
               target="_blank" rel="noopener noreferrer"
               
-              className="inline-flex items-center gap-1 text-teal-400 hover:text-teal-300 text-sm"
+              className="inline-flex items-center gap-1 text-teal-800 hover:text-teal-800 text-sm"
             >
               <MapPin className="w-3.5 h-3.5" />
               {c.latitude.toFixed(5)}, {c.longitude.toFixed(5)}
@@ -235,13 +235,13 @@ function ContributionCard({
           </div>
 
           {c.description && (
-            <p className="text-gray-300 text-sm mt-2 line-clamp-3">{c.description}</p>
+            <p className="text-slate-700 text-sm mt-2 line-clamp-3">{c.description}</p>
           )}
 
           {c.target_species && c.target_species.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1">
               {c.target_species.map(s => (
-                <span key={s} className="text-xs px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20">
+                <span key={s} className="text-xs px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-800 border border-teal-500/20">
                   {s}
                 </span>
               ))}
@@ -249,7 +249,7 @@ function ContributionCard({
           )}
 
           {c.admin_notes && (
-            <p className="text-xs text-gray-500 mt-2 italic">Admin note: {c.admin_notes}</p>
+            <p className="text-xs text-slate-600 mt-2 italic">Admin note: {c.admin_notes}</p>
           )}
 
           {!readOnly && (
@@ -257,7 +257,7 @@ function ContributionCard({
               <button
                 onClick={onApprove}
                 disabled={disabled}
-                className="inline-flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors"
               >
                 {disabled ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                 Approve
@@ -265,7 +265,7 @@ function ContributionCard({
               <button
                 onClick={onReject}
                 disabled={disabled}
-                className="inline-flex items-center gap-1.5 bg-white/5 hover:bg-white/10 disabled:opacity-40 text-red-400 border border-red-500/30 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 disabled:opacity-40 text-red-700 border border-red-500/30 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors"
               >
                 <X className="w-3.5 h-3.5" />
                 Reject
@@ -284,12 +284,12 @@ function GateMessage({
   return (
     <div className="min-h-screen pt-20 px-4 flex items-center justify-center">
       <div className="text-center max-w-md">
-        <Shield className="w-12 h-12 mx-auto mb-4 text-gray-600" />
-        <h1 className="text-2xl font-extrabold text-white mb-2">{title}</h1>
-        <p className="text-gray-400 mb-6">{body}</p>
+        <Shield className="w-12 h-12 mx-auto mb-4 text-slate-600" />
+        <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-2">{title}</h1>
+        <p className="text-slate-600 mb-6">{body}</p>
         <Link
           href={cta.href}
-          className="inline-block bg-teal-500 hover:bg-teal-400 text-white px-5 py-2.5 rounded-lg font-semibold transition-colors"
+          className="inline-block bg-[#23675e] hover:bg-[#174e47] text-white px-5 py-2.5 rounded-lg font-semibold transition-colors"
         >
           {cta.label}
         </Link>

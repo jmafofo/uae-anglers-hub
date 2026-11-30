@@ -59,8 +59,8 @@ export default function TournamentDetailPage() {
     setJoining(false);
   }
 
-  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-gray-500">Loading tournament...</div>;
-  if (!tournament) return <div className="min-h-screen pt-20 flex items-center justify-center text-gray-500">Tournament not found.</div>;
+  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Loading tournament...</div>;
+  if (!tournament) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Tournament not found.</div>;
 
   const isActive = tournament.status === 'active';
   const isUpcoming = tournament.status === 'upcoming';
@@ -68,20 +68,20 @@ export default function TournamentDetailPage() {
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-3xl mx-auto">
-        <Link href="/tournaments" className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-6 transition-colors">
+        <Link href="/tournaments" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4" /> Tournaments
         </Link>
 
         {/* Header */}
-        <div className="p-6 rounded-2xl bg-white/5 border border-white/10 mb-6">
+        <div className="p-6 rounded-2xl bg-white border border-slate-200 mb-6">
           <div className="flex items-start justify-between mb-4">
-            <h1 className="text-2xl font-extrabold text-white flex-1 pr-4">{tournament.title}</h1>
-            <span className={`text-xs border px-3 py-1 rounded-full capitalize shrink-0 ${isActive ? 'bg-green-500/10 text-green-400 border-green-500/20' : isUpcoming ? 'bg-teal-500/10 text-teal-400 border-teal-500/20' : 'bg-white/5 text-gray-500 border-white/10'}`}>
+            <h1 className="text-2xl font-serif tracking-tight text-[#15313f] flex-1 pr-4">{tournament.title}</h1>
+            <span className={`text-xs border px-3 py-1 rounded-full capitalize shrink-0 ${isActive ? 'bg-green-500/10 text-green-800 border-green-500/20' : isUpcoming ? 'bg-teal-500/10 text-teal-800 border-teal-500/20' : 'bg-white text-slate-600 border-slate-200'}`}>
               {tournament.status}
             </span>
           </div>
 
-          {tournament.description && <p className="text-gray-300 text-sm leading-relaxed mb-5">{tournament.description}</p>}
+          {tournament.description && <p className="text-slate-700 text-sm leading-relaxed mb-5">{tournament.description}</p>}
 
           <div className="grid grid-cols-2 gap-3 text-sm">
             {[
@@ -93,10 +93,10 @@ export default function TournamentDetailPage() {
               { icon: Trophy, label: 'Scoring', value: tournament.scoring_type.replace('_', ' ') },
             ].map(({ icon: Icon, label, value }) => (
               <div key={label} className="flex items-start gap-2">
-                <Icon className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+                <Icon className="w-4 h-4 text-teal-800 mt-0.5 shrink-0" />
                 <div>
-                  <div className="text-gray-500 text-xs">{label}</div>
-                  <div className="text-white capitalize">{value}</div>
+                  <div className="text-slate-600 text-xs">{label}</div>
+                  <div className="text-[#15313f] capitalize">{value}</div>
                 </div>
               </div>
             ))}
@@ -104,8 +104,8 @@ export default function TournamentDetailPage() {
 
           {tournament.prize_description && (
             <div className="mt-5 p-3 rounded-lg bg-yellow-500/5 border border-yellow-500/20 flex items-center gap-2">
-              <Trophy className="w-4 h-4 text-yellow-400 shrink-0" />
-              <span className="text-yellow-400/80 text-sm">{tournament.prize_description}</span>
+              <Trophy className="w-4 h-4 text-yellow-800 shrink-0" />
+              <span className="text-yellow-800 text-sm">{tournament.prize_description}</span>
             </div>
           )}
 
@@ -113,38 +113,38 @@ export default function TournamentDetailPage() {
             <button
               onClick={handleJoin}
               disabled={joining}
-              className="mt-5 w-full py-3 rounded-xl bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 text-white font-bold transition-colors"
+              className="mt-5 w-full py-3 rounded-xl bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 text-white font-bold transition-colors"
             >
               {joining ? 'Joining...' : 'Join Tournament'}
             </button>
           )}
           {joined && (
-            <div className="mt-5 flex items-center justify-center gap-2 py-3 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-400 font-semibold text-sm">
+            <div className="mt-5 flex items-center justify-center gap-2 py-3 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-800 font-semibold text-sm">
               <Check className="w-4 h-4" /> You&apos;re registered
             </div>
           )}
         </div>
 
         {/* Leaderboard */}
-        <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-          <Trophy className="w-5 h-5 text-yellow-400" /> Leaderboard
+        <h2 className="text-xl font-bold text-[#15313f] mb-4 flex items-center gap-2">
+          <Trophy className="w-5 h-5 text-yellow-800" /> Leaderboard
         </h2>
 
         {participants.length === 0 ? (
-          <div className="text-center py-10 text-gray-500 text-sm">No participants yet.</div>
+          <div className="text-center py-10 text-slate-600 text-sm">No participants yet.</div>
         ) : (
           <div className="space-y-2">
             {participants.map((p, i) => (
-              <div key={p.id} className={`flex items-center gap-4 p-4 rounded-xl border ${i === 0 ? 'bg-yellow-500/5 border-yellow-500/20' : i === 1 ? 'bg-gray-400/5 border-gray-400/20' : i === 2 ? 'bg-amber-600/5 border-amber-600/20' : 'bg-white/5 border-white/10'}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shrink-0 ${i === 0 ? 'bg-yellow-400 text-black' : i === 1 ? 'bg-gray-400 text-black' : i === 2 ? 'bg-amber-600 text-white' : 'bg-white/10 text-gray-400'}`}>
+              <div key={p.id} className={`flex items-center gap-4 p-4 rounded-xl border ${i === 0 ? 'bg-yellow-500/5 border-yellow-500/20' : i === 1 ? 'bg-gray-400/5 border-gray-400/20' : i === 2 ? 'bg-amber-600/5 border-amber-600/20' : 'bg-white border-slate-200'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shrink-0 ${i === 0 ? 'bg-yellow-400 text-black' : i === 1 ? 'bg-gray-400 text-black' : i === 2 ? 'bg-amber-700 text-white' : 'bg-slate-100 text-slate-600'}`}>
                   {i + 1}
                 </div>
-                <Link href={`/profile/${(p.profiles as { username: string })?.username}`} className="flex-1 font-semibold text-white hover:text-teal-400 transition-colors">
+                <Link href={`/profile/${(p.profiles as { username: string })?.username}`} className="flex-1 font-semibold text-[#15313f] hover:text-teal-800 transition-colors">
                   {(p.profiles as { display_name: string })?.display_name}
                 </Link>
                 <div className="text-right">
-                  <div className="text-teal-400 font-bold">{p.total_score} kg</div>
-                  <div className="text-gray-600 text-xs">{p.catch_count} catches</div>
+                  <div className="text-teal-800 font-bold">{p.total_score} kg</div>
+                  <div className="text-slate-600 text-xs">{p.catch_count} catches</div>
                 </div>
               </div>
             ))}

@@ -89,16 +89,16 @@ export default function AdminAdsPage() {
   }, [load]);
 
   if (gate === 'loading') {
-    return <div className="min-h-screen pt-20 flex items-center justify-center text-gray-500"><Loader2 className="w-5 h-5 animate-spin" /></div>;
+    return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600"><Loader2 className="w-5 h-5 animate-spin" /></div>;
   }
   if (gate !== 'admin') {
     return (
       <div className="min-h-screen pt-20 px-4 flex items-center justify-center">
         <div className="text-center max-w-md">
-          <Shield className="w-12 h-12 mx-auto mb-4 text-gray-600" />
-          <h1 className="text-2xl font-extrabold text-white mb-2">{gate === 'signed-out' ? 'Sign in required' : 'Admins only'}</h1>
+          <Shield className="w-12 h-12 mx-auto mb-4 text-slate-600" />
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-2">{gate === 'signed-out' ? 'Sign in required' : 'Admins only'}</h1>
           <Link href={gate === 'signed-out' ? '/login?next=/admin/ads' : '/'}
-            className="inline-block bg-teal-500 hover:bg-teal-400 text-white px-5 py-2.5 rounded-lg font-semibold">
+            className="inline-block bg-[#23675e] hover:bg-[#174e47] text-white px-5 py-2.5 rounded-lg font-semibold">
             {gate === 'signed-out' ? 'Sign in' : 'Home'}
           </Link>
         </div>
@@ -109,20 +109,20 @@ export default function AdminAdsPage() {
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-5xl mx-auto">
-        <Link href="/" className="inline-flex items-center gap-1 text-gray-400 hover:text-white text-sm mb-4">
+        <Link href="/" className="inline-flex items-center gap-1 text-slate-600 hover:text-[#15313f] text-sm mb-4">
           <ChevronLeft className="w-4 h-4" /> Home
         </Link>
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-teal-400 text-sm font-medium mb-1">
+          <div className="flex items-center gap-2 text-teal-800 text-sm font-medium mb-1">
             <Megaphone className="w-4 h-4" /> Admin
           </div>
-          <h1 className="text-3xl font-extrabold text-white mb-1">Sponsorships</h1>
-          <p className="text-gray-400">
+          <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Sponsorships</h1>
+          <p className="text-slate-600">
             Native sponsor placements that offset Ocean Sentinel costs. Premium subscribers see no ads.
           </p>
           <Link
             href="/admin/banner-bids"
-            className="inline-flex items-center gap-1.5 mt-3 text-xs text-amber-400 hover:text-amber-300 transition-colors"
+            className="inline-flex items-center gap-1.5 mt-3 text-xs text-amber-800 hover:text-amber-800 transition-colors"
           >
             Manage banner bids →
           </Link>
@@ -136,8 +136,8 @@ export default function AdminAdsPage() {
               className={
                 'px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors capitalize ' +
                 (tab === t
-                  ? 'bg-teal-500 text-white border-teal-500'
-                  : 'bg-white/5 text-gray-300 border-white/10 hover:bg-white/10')
+                  ? 'bg-[#23675e] text-white border-teal-700'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100')
               }
             >
               {t}
@@ -146,7 +146,7 @@ export default function AdminAdsPage() {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm">{error}</div>
+          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-sm">{error}</div>
         )}
 
         {tab === 'sponsors' && (
@@ -241,9 +241,9 @@ function SponsorsTab({
 
   return (
     <>
-      <form onSubmit={submit} className="space-y-3 bg-white/[0.02] border border-white/10 rounded-2xl p-5 mb-8">
-        <h2 className="text-white font-bold flex items-center gap-2">
-          <Building2 className="w-4 h-4 text-teal-400" /> New sponsor
+      <form onSubmit={submit} className="space-y-3 bg-white border border-slate-200 rounded-2xl p-5 mb-8">
+        <h2 className="text-[#15313f] font-bold flex items-center gap-2">
+          <Building2 className="w-4 h-4 text-teal-800" /> New sponsor
         </h2>
         <div className="grid grid-cols-2 gap-3">
           <input value={name} onChange={e => setName(e.target.value)} required maxLength={80} placeholder="Sponsor name *" className={inputClass} />
@@ -257,43 +257,43 @@ function SponsorsTab({
           <input value={website} onChange={e => setWebsite(e.target.value)} type="url" placeholder="Website" className={inputClass} />
           <input value={whatsapp} onChange={e => setWhatsapp(e.target.value)} placeholder="WhatsApp" className={inputClass} />
         </div>
-        <button type="submit" disabled={submitting} className="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-400 disabled:opacity-40 text-white px-4 py-2 rounded-lg font-semibold">
+        <button type="submit" disabled={submitting} className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] disabled:opacity-40 text-white px-4 py-2 rounded-lg font-semibold">
           {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />} Add sponsor
         </button>
       </form>
 
-      <h2 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3">Existing</h2>
+      <h2 className="text-sm font-bold text-slate-600 uppercase tracking-wider mb-3">Existing</h2>
       {sponsors.length === 0 ? (
-        <p className="text-gray-500 text-sm">No sponsors yet.</p>
+        <p className="text-slate-600 text-sm">No sponsors yet.</p>
       ) : (
         <ul className="space-y-2">
           {sponsors.map(s => (
-            <li key={s.id} className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/10">
+            <li key={s.id} className="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200">
               {s.logo_url ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
-                <img src={s.logo_url} alt={s.name} className="w-12 h-12 rounded-lg object-cover bg-white/5 shrink-0" />
+                <img src={s.logo_url} alt={s.name} className="w-12 h-12 rounded-lg object-cover bg-white shrink-0" />
               ) : (
-                <div className="w-12 h-12 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-600 text-xs shrink-0">Logo</div>
+                <div className="w-12 h-12 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-600 text-xs shrink-0">Logo</div>
               )}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="text-white font-semibold truncate">{s.name}</h3>
-                  {!s.is_active && <span className="text-[10px] px-2 py-0.5 rounded-full bg-gray-500/20 text-gray-400 border border-gray-500/30">Inactive</span>}
+                  <h3 className="text-[#15313f] font-semibold truncate">{s.name}</h3>
+                  {!s.is_active && <span className="text-[10px] px-2 py-0.5 rounded-full bg-gray-500/20 text-slate-600 border border-gray-500/30">Inactive</span>}
                 </div>
-                {s.description && <p className="text-gray-400 text-sm line-clamp-2">{s.description}</p>}
-                <div className="text-xs text-gray-500 flex flex-wrap gap-2 mt-0.5">
+                {s.description && <p className="text-slate-600 text-sm line-clamp-2">{s.description}</p>}
+                <div className="text-xs text-slate-600 flex flex-wrap gap-2 mt-0.5">
                   {s.emirate && <span>{s.emirate}</span>}
-                  {s.website && <a href={s.website} target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300">website</a>}
+                  {s.website && <a href={s.website} target="_blank" rel="noopener noreferrer" className="text-teal-800 hover:text-teal-800">website</a>}
                 </div>
               </div>
               <div className="flex gap-1 shrink-0">
                 <button onClick={() => toggle(s)} disabled={busyId === s.id}
-                  className={`p-1.5 rounded-lg border text-xs ${s.is_active ? 'border-teal-500/40 text-teal-300 bg-teal-500/10' : 'border-white/10 text-gray-400 hover:text-white'}`}
+                  className={`p-1.5 rounded-lg border text-xs ${s.is_active ? 'border-teal-500/40 text-teal-800 bg-teal-500/10' : 'border-slate-200 text-slate-600 hover:text-[#15313f]'}`}
                   title={s.is_active ? 'Pause' : 'Resume'}>
                   <Power className="w-3.5 h-3.5" />
                 </button>
                 <button onClick={() => remove(s)} disabled={busyId === s.id}
-                  className="p-1.5 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 text-xs" title="Delete">
+                  className="p-1.5 rounded-lg border border-red-500/30 text-red-700 hover:bg-red-500/10 text-xs" title="Delete">
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -391,7 +391,7 @@ function CampaignsTab({
 
   if (sponsors.length === 0) {
     return (
-      <div className="text-center py-16 text-gray-500 border border-dashed border-white/10 rounded-2xl">
+      <div className="text-center py-16 text-slate-600 border border-dashed border-slate-200 rounded-2xl">
         <Building2 className="w-10 h-10 mx-auto mb-3 opacity-30" />
         <p>Add a sponsor first — campaigns must belong to one.</p>
       </div>
@@ -400,9 +400,9 @@ function CampaignsTab({
 
   return (
     <>
-      <form onSubmit={submit} className="space-y-3 bg-white/[0.02] border border-white/10 rounded-2xl p-5 mb-8">
-        <h2 className="text-white font-bold flex items-center gap-2">
-          <Megaphone className="w-4 h-4 text-teal-400" /> New campaign
+      <form onSubmit={submit} className="space-y-3 bg-white border border-slate-200 rounded-2xl p-5 mb-8">
+        <h2 className="text-[#15313f] font-bold flex items-center gap-2">
+          <Megaphone className="w-4 h-4 text-teal-800" /> New campaign
         </h2>
         <div className="grid grid-cols-2 gap-3">
           <select value={sponsorId} onChange={e => setSponsorId(e.target.value)} required className={inputClass}>
@@ -422,7 +422,7 @@ function CampaignsTab({
         <input value={targetSpecies} onChange={e => setTargetSpecies(e.target.value)}
           placeholder="Target species (comma separated, e.g. hammour, kingfish)" className={inputClass} />
         <div>
-          <p className="text-xs text-gray-400 mb-1.5">Target emirates (leave empty for UAE-wide)</p>
+          <p className="text-xs text-slate-600 mb-1.5">Target emirates (leave empty for UAE-wide)</p>
           <div className="flex flex-wrap gap-1.5">
             {emirates.map(em => {
               const on = targetEmirates.includes(em);
@@ -434,8 +434,8 @@ function CampaignsTab({
                   className={
                     'text-xs px-2.5 py-1 rounded-full border transition-colors ' +
                     (on
-                      ? 'bg-teal-500 border-teal-500 text-white'
-                      : 'bg-white/5 border-white/10 text-gray-300 hover:border-teal-500/40')
+                      ? 'bg-[#23675e] border-teal-700 text-white'
+                      : 'bg-white border-slate-200 text-slate-700 hover:border-teal-500/40')
                   }
                 >
                   {em}
@@ -446,26 +446,26 @@ function CampaignsTab({
         </div>
         <div className="grid grid-cols-3 gap-3">
           <label className="block">
-            <span className="block text-xs text-gray-400 mb-1">CPM (AED per 1000)</span>
+            <span className="block text-xs text-slate-600 mb-1">CPM (AED per 1000)</span>
             <input value={cpm} onChange={e => setCpm(e.target.value)} type="number" step="0.01" min="0" className={inputClass} />
           </label>
           <label className="block">
-            <span className="block text-xs text-gray-400 mb-1">Total budget (AED)</span>
+            <span className="block text-xs text-slate-600 mb-1">Total budget (AED)</span>
             <input value={budget} onChange={e => setBudget(e.target.value)} type="number" step="0.01" min="0" className={inputClass} />
           </label>
           <label className="block">
-            <span className="block text-xs text-gray-400 mb-1">Ends (optional)</span>
+            <span className="block text-xs text-slate-600 mb-1">Ends (optional)</span>
             <input value={endsAt} onChange={e => setEndsAt(e.target.value)} type="datetime-local" className={inputClass} />
           </label>
         </div>
-        <button type="submit" disabled={submitting || !sponsorId} className="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-400 disabled:opacity-40 text-white px-4 py-2 rounded-lg font-semibold">
+        <button type="submit" disabled={submitting || !sponsorId} className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] disabled:opacity-40 text-white px-4 py-2 rounded-lg font-semibold">
           {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />} Launch campaign
         </button>
       </form>
 
-      <h2 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3">Active</h2>
+      <h2 className="text-sm font-bold text-slate-600 uppercase tracking-wider mb-3">Active</h2>
       {campaigns.length === 0 ? (
-        <p className="text-gray-500 text-sm">No campaigns yet.</p>
+        <p className="text-slate-600 text-sm">No campaigns yet.</p>
       ) : (
         <ul className="space-y-3">
           {campaigns.map(c => <CampaignCard key={c.id} c={c} onToggle={() => toggle(c)} onDelete={() => remove(c)} disabled={busyId === c.id} />)}
@@ -478,29 +478,29 @@ function CampaignsTab({
 function CampaignCard({ c, onToggle, onDelete, disabled }: { c: Campaign; onToggle: () => void; onDelete: () => void; disabled: boolean }) {
   const used = c.budget_aed > 0 ? Math.min(100, Math.round((c.spent_aed / c.budget_aed) * 100)) : 0;
   return (
-    <li className="p-4 rounded-xl bg-white/[0.02] border border-white/10">
+    <li className="p-4 rounded-xl bg-white border border-slate-200">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-[11px] px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20 capitalize">
+            <span className="text-[11px] px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-800 border border-teal-500/20 capitalize">
               {(PLACEMENTS.find(p => p.key === c.placement)?.label) ?? c.placement}
             </span>
-            <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-gray-400 border border-white/10">
+            <span className="text-[11px] px-2 py-0.5 rounded-full bg-white text-slate-600 border border-slate-200">
               {c.sponsor?.name ?? 'unknown sponsor'}
             </span>
-            {!c.is_active && <span className="text-[10px] px-2 py-0.5 rounded-full bg-gray-500/20 text-gray-400 border border-gray-500/30">Paused</span>}
+            {!c.is_active && <span className="text-[10px] px-2 py-0.5 rounded-full bg-gray-500/20 text-slate-600 border border-gray-500/30">Paused</span>}
           </div>
-          <h3 className="text-white font-bold mt-1.5">{c.headline}</h3>
-          {c.body && <p className="text-gray-400 text-sm line-clamp-2">{c.body}</p>}
+          <h3 className="text-[#15313f] font-bold mt-1.5">{c.headline}</h3>
+          {c.body && <p className="text-slate-600 text-sm line-clamp-2">{c.body}</p>}
         </div>
         <div className="flex gap-1 shrink-0">
           <button onClick={onToggle} disabled={disabled}
-            className={`p-1.5 rounded-lg border text-xs ${c.is_active ? 'border-teal-500/40 text-teal-300 bg-teal-500/10' : 'border-white/10 text-gray-400 hover:text-white'}`}
+            className={`p-1.5 rounded-lg border text-xs ${c.is_active ? 'border-teal-500/40 text-teal-800 bg-teal-500/10' : 'border-slate-200 text-slate-600 hover:text-[#15313f]'}`}
             title={c.is_active ? 'Pause' : 'Resume'}>
             <Power className="w-3.5 h-3.5" />
           </button>
           <button onClick={onDelete} disabled={disabled}
-            className="p-1.5 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 text-xs" title="Delete">
+            className="p-1.5 rounded-lg border border-red-500/30 text-red-700 hover:bg-red-500/10 text-xs" title="Delete">
             <Trash2 className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -508,37 +508,37 @@ function CampaignCard({ c, onToggle, onDelete, disabled }: { c: Campaign; onTogg
 
       <div className="mt-3 grid grid-cols-3 gap-3 text-xs">
         <div>
-          <p className="text-gray-500 uppercase tracking-wider text-[10px]">Impressions</p>
-          <p className="text-white font-bold">{c.impressions_count.toLocaleString()}</p>
+          <p className="text-slate-600 uppercase tracking-wider text-[10px]">Impressions</p>
+          <p className="text-[#15313f] font-bold">{c.impressions_count.toLocaleString()}</p>
         </div>
         <div>
-          <p className="text-gray-500 uppercase tracking-wider text-[10px]">Clicks</p>
-          <p className="text-white font-bold">{c.clicks_count.toLocaleString()}{' '}
-            <span className="text-gray-500 text-[10px] font-normal">
+          <p className="text-slate-600 uppercase tracking-wider text-[10px]">Clicks</p>
+          <p className="text-[#15313f] font-bold">{c.clicks_count.toLocaleString()}{' '}
+            <span className="text-slate-600 text-[10px] font-normal">
               ({c.impressions_count > 0 ? ((c.clicks_count / c.impressions_count) * 100).toFixed(2) : '0.00'}% CTR)
             </span>
           </p>
         </div>
         <div>
-          <p className="text-gray-500 uppercase tracking-wider text-[10px]">Spent</p>
-          <p className="text-white font-bold">AED {c.spent_aed.toFixed(2)}{' '}
-            <span className="text-gray-500 text-[10px] font-normal">/ {c.budget_aed.toFixed(0)}</span>
+          <p className="text-slate-600 uppercase tracking-wider text-[10px]">Spent</p>
+          <p className="text-[#15313f] font-bold">AED {c.spent_aed.toFixed(2)}{' '}
+            <span className="text-slate-600 text-[10px] font-normal">/ {c.budget_aed.toFixed(0)}</span>
           </p>
         </div>
       </div>
 
-      <div className="mt-2 h-1.5 bg-white/5 rounded-full overflow-hidden">
+      <div className="mt-2 h-1.5 bg-white rounded-full overflow-hidden">
         <div className="h-full bg-gradient-to-r from-teal-500 to-emerald-500" style={{ width: `${used}%` }} />
       </div>
 
       {(c.target_species.length > 0 || c.target_emirates.length > 0) && (
         <div className="mt-3 flex flex-wrap gap-1.5 text-[10px]">
-          {c.target_species.map(s => <span key={s} className="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">🐟 {s}</span>)}
-          {c.target_emirates.map(em => <span key={em} className="px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/30">📍 {em}</span>)}
+          {c.target_species.map(s => <span key={s} className="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-800 border border-amber-500/30">🐟 {s}</span>)}
+          {c.target_emirates.map(em => <span key={em} className="px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-700 border border-sky-500/30">📍 {em}</span>)}
         </div>
       )}
     </li>
   );
 }
 
-const inputClass = 'w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-teal-400';
+const inputClass = 'w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[#15313f] text-sm placeholder:text-slate-600 focus:outline-none focus:border-teal-700';

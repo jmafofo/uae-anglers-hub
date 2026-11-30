@@ -81,11 +81,11 @@ export default function StickyBottomAd() {
       aria-label="Sponsored sticky banner"
     >
       <div className="relative max-w-4xl mx-auto px-4 pb-3">
-        <div className="relative rounded-xl overflow-hidden border border-amber-500/30 bg-[#0d1f33] shadow-2xl shadow-black/60">
+        <div className="relative rounded-xl overflow-hidden border border-amber-500/30 bg-white shadow-2xl shadow-black/60">
           {/* Dismiss button */}
           <button
             onClick={handleDismiss}
-            className="absolute top-1.5 right-1.5 z-20 p-1 rounded-md bg-black/50 hover:bg-black/70 text-gray-400 hover:text-white transition-colors"
+            className="absolute top-1.5 right-1.5 z-20 p-1 rounded-md bg-black/50 hover:bg-black/70 text-slate-200 hover:text-white transition-colors"
             aria-label="Dismiss ad"
           >
             <X className="w-3.5 h-3.5" />

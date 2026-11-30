@@ -102,7 +102,7 @@ export default function ModalAd() {
       />
 
       {/* Modal content */}
-      <div className="relative z-10 w-full max-w-xl rounded-2xl overflow-hidden border border-amber-500/30 bg-[#0d1f33] shadow-2xl shadow-black/80 animate-in fade-in zoom-in-95 duration-300">
+      <div className="relative z-10 w-full max-w-xl rounded-2xl overflow-hidden border border-amber-500/30 bg-white shadow-2xl shadow-black/80 animate-in fade-in zoom-in-95 duration-300">
         {/* Ad label + close */}
         <div className="absolute top-3 right-3 z-20 flex items-center gap-2">
           <span className="text-[9px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded-full bg-black/60 text-amber-300 border border-amber-500/40 backdrop-blur-sm">
@@ -110,7 +110,7 @@ export default function ModalAd() {
           </span>
           <button
             onClick={handleClose}
-            className="p-1.5 rounded-lg bg-black/60 hover:bg-black/80 text-gray-400 hover:text-white transition-colors"
+            className="p-1.5 rounded-lg bg-black/60 hover:bg-black/80 text-slate-200 hover:text-white transition-colors"
             aria-label="Close ad"
           >
             <X className="w-4 h-4" />

@@ -44,12 +44,12 @@ export default async function ClubsPage() {
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-extrabold text-white mb-1">Fishing Clubs</h1>
-            <p className="text-gray-400">Private groups for serious anglers</p>
+            <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Fishing Clubs</h1>
+            <p className="text-slate-600">Private groups for serious anglers</p>
           </div>
           <Link
             href="/clubs/new"
-            className="flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+            className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
           >
             <Plus className="w-4 h-4" />
             Create Club
@@ -59,15 +59,15 @@ export default async function ClubsPage() {
         {(!clubs || clubs.length === 0) ? (
           <div className="text-center py-24">
             <div className="w-16 h-16 rounded-2xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center mx-auto mb-4">
-              <Anchor className="w-8 h-8 text-teal-400" />
+              <Anchor className="w-8 h-8 text-teal-800" />
             </div>
-            <h2 className="text-xl font-bold text-white mb-2">No public clubs yet</h2>
-            <p className="text-gray-400 mb-6 max-w-md mx-auto">
+            <h2 className="text-xl font-bold text-[#15313f] mb-2">No public clubs yet</h2>
+            <p className="text-slate-600 mb-6 max-w-md mx-auto">
               Clubs are private by default. Create your own or get invited to one.
             </p>
             <Link
               href="/clubs/new"
-              className="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
             >
               <Plus className="w-4 h-4" />
               Create a Club
@@ -79,29 +79,29 @@ export default async function ClubsPage() {
               <Link
                 key={c.id}
                 href={`/clubs/${c.slug}`}
-                className="group p-5 rounded-xl bg-white/5 border border-white/10 hover:border-teal-500/40 transition-all"
+                className="group p-5 rounded-xl bg-white border border-slate-200 hover:border-teal-500/40 transition-all"
               >
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center shrink-0">
                     {c.logo_url ? (
                       <img src={c.logo_url} alt="" className="w-full h-full object-cover rounded-xl" />
                     ) : (
-                      <Anchor className="w-5 h-5 text-teal-400" />
+                      <Anchor className="w-5 h-5 text-teal-800" />
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <h2 className="font-semibold text-white group-hover:text-teal-400 transition-colors truncate">
+                      <h2 className="font-semibold text-[#15313f] group-hover:text-teal-800 transition-colors truncate">
                         {c.name}
                       </h2>
                       {c.visibility === 'private' && (
-                        <Lock className="w-3 h-3 text-gray-500 shrink-0" />
+                        <Lock className="w-3 h-3 text-slate-600 shrink-0" />
                       )}
                     </div>
                     {c.description && (
-                      <p className="text-gray-500 text-sm line-clamp-2 mb-2">{c.description}</p>
+                      <p className="text-slate-600 text-sm line-clamp-2 mb-2">{c.description}</p>
                     )}
-                    <div className="flex items-center gap-3 text-xs text-gray-500">
+                    <div className="flex items-center gap-3 text-xs text-slate-600">
                       <span className="flex items-center gap-1">
                         <Users className="w-3 h-3" />
                         {c.member_count} member{c.member_count !== 1 ? 's' : ''}

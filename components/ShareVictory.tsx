@@ -21,11 +21,11 @@ export default function ShareVictory({ text, url }: { text: string; url: string 
   }
 
   const btn =
-    'inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-500/20';
+    'inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-500/20';
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start">
-      <span className="inline-flex items-center gap-1 text-xs text-gray-500"><Share2 className="h-3.5 w-3.5" /> Share the crown</span>
+      <span className="inline-flex items-center gap-1 text-xs text-slate-600"><Share2 className="h-3.5 w-3.5" /> Share the crown</span>
       <a href={`https://wa.me/?text=${encodeURIComponent(payload)}`} target="_blank" rel="noopener noreferrer" className={btn}>
         WhatsApp
       </a>

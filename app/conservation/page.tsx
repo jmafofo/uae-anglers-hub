@@ -20,18 +20,18 @@ export default function ConservationPage() {
       <section
         className="relative pt-28 pb-16 px-4"
         style={{
-          background: 'radial-gradient(ellipse at center top, rgba(0,128,100,0.15) 0%, transparent 60%), #0a0f1a',
+          background: 'radial-gradient(ellipse at center top, rgba(0,128,100,0.15) 0%, transparent 60%), #f5f8f7',
         }}
       >
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-4 py-1.5 text-teal-400 text-sm mb-6">
+          <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-6">
             <ShieldCheck className="w-4 h-4" />
             UAE Fishing Regulations
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">
+          <h1 className="text-4xl sm:text-5xl font-serif tracking-tight text-[#15313f] mb-4">
             Fish UAE Waters Responsibly
           </h1>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          <p className="text-slate-600 text-lg max-w-2xl mx-auto">
             Know the rules, protect the fish, preserve the ocean for future generations.
             UAE fishing regulations are enforced by the Ministry of Climate Change and Environment (MOCCAE).
           </p>
@@ -43,37 +43,37 @@ export default function ConservationPage() {
         <section>
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5 text-teal-400" />
+              <ShieldCheck className="w-5 h-5 text-teal-800" />
             </div>
-            <h2 className="text-2xl font-bold text-white">License Requirements</h2>
+            <h2 className="text-2xl font-bold text-[#15313f]">License Requirements</h2>
           </div>
-          <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
+          <div className="p-6 rounded-2xl bg-white border border-slate-200">
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
+                <CheckCircle className="w-5 h-5 text-teal-800 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-white font-medium">Recreational Fishing License Required</p>
-                  <p className="text-gray-400 text-sm mt-0.5">
+                  <p className="text-[#15313f] font-medium">Recreational Fishing License Required</p>
+                  <p className="text-slate-600 text-sm mt-0.5">
                     All recreational anglers fishing in UAE waters must obtain a license from the Ministry
                     of Climate Change and Environment (MOCCAE). Apply via the MOCCAE website or approved service centres.
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
+                <CheckCircle className="w-5 h-5 text-teal-800 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-white font-medium">UAE Nationals & Residents</p>
-                  <p className="text-gray-400 text-sm mt-0.5">
+                  <p className="text-[#15313f] font-medium">UAE Nationals & Residents</p>
+                  <p className="text-slate-600 text-sm mt-0.5">
                     Both UAE nationals and expatriate residents require a valid recreational fishing permit.
                     Licenses are typically issued annually.
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
+                <CheckCircle className="w-5 h-5 text-teal-800 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-white font-medium">Boat Fishing</p>
-                  <p className="text-gray-400 text-sm mt-0.5">
+                  <p className="text-[#15313f] font-medium">Boat Fishing</p>
+                  <p className="text-slate-600 text-sm mt-0.5">
                     Charter boat fishing requires the operator to hold a commercial fishing license.
                     Always check your charter operator is properly licensed.
                   </p>
@@ -87,35 +87,35 @@ export default function ConservationPage() {
         <section>
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
-              <Fish className="w-5 h-5 text-blue-400" />
+              <Fish className="w-5 h-5 text-blue-700" />
             </div>
-            <h2 className="text-2xl font-bold text-white">Bag & Size Limits</h2>
+            <h2 className="text-2xl font-bold text-[#15313f]">Bag & Size Limits</h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-white/10">
-                  <th className="text-left text-gray-400 font-medium pb-3">Species</th>
-                  <th className="text-left text-gray-400 font-medium pb-3">Daily Bag Limit</th>
-                  <th className="text-left text-gray-400 font-medium pb-3">Min Size</th>
-                  <th className="text-left text-gray-400 font-medium pb-3">Notes</th>
+                <tr className="border-b border-slate-200">
+                  <th className="text-left text-slate-600 font-medium pb-3">Species</th>
+                  <th className="text-left text-slate-600 font-medium pb-3">Daily Bag Limit</th>
+                  <th className="text-left text-slate-600 font-medium pb-3">Min Size</th>
+                  <th className="text-left text-slate-600 font-medium pb-3">Notes</th>
                 </tr>
               </thead>
               <tbody className="space-y-2">
                 {regulations
                   .filter((r) => r.min_size_cm !== null)
                   .map((row) => (
-                    <tr key={row.id} className="border-b border-white/5">
-                      <td className="text-white py-3">{row.species_names[0] ?? row.title}</td>
-                      <td className="text-teal-400 py-3">—</td>
-                      <td className="text-yellow-400 py-3">{row.min_size_cm} cm</td>
-                      <td className="text-gray-400 py-3">{row.notes ?? '—'}</td>
+                    <tr key={row.id} className="border-b border-slate-200">
+                      <td className="text-[#15313f] py-3">{row.species_names[0] ?? row.title}</td>
+                      <td className="text-teal-800 py-3">—</td>
+                      <td className="text-yellow-800 py-3">{row.min_size_cm} cm</td>
+                      <td className="text-slate-600 py-3">{row.notes ?? '—'}</td>
                     </tr>
                   ))}
               </tbody>
             </table>
           </div>
-          <p className="text-gray-500 text-xs mt-3">
+          <p className="text-slate-600 text-xs mt-3">
             * Limits are indicative based on MOCCAE guidelines. Always verify current regulations at moccae.gov.ae
           </p>
         </section>
@@ -124,9 +124,9 @@ export default function ConservationPage() {
         <section>
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center">
-              <XCircle className="w-5 h-5 text-red-400" />
+              <XCircle className="w-5 h-5 text-red-700" />
             </div>
-            <h2 className="text-2xl font-bold text-white">Prohibited Methods & Gear</h2>
+            <h2 className="text-2xl font-bold text-[#15313f]">Prohibited Methods & Gear</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
@@ -138,10 +138,10 @@ export default function ConservationPage() {
               { title: 'Coral Harvesting', desc: 'Collecting, damaging, or possessing coral is illegal throughout UAE waters.' },
             ].map(({ title, desc }) => (
               <div key={title} className="flex items-start gap-3 p-4 rounded-xl bg-red-500/5 border border-red-500/20">
-                <XCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                <XCircle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-white font-medium text-sm">{title}</p>
-                  <p className="text-gray-400 text-xs mt-1">{desc}</p>
+                  <p className="text-[#15313f] font-medium text-sm">{title}</p>
+                  <p className="text-slate-600 text-xs mt-1">{desc}</p>
                 </div>
               </div>
             ))}
@@ -152,28 +152,28 @@ export default function ConservationPage() {
         <section>
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-full bg-yellow-500/10 flex items-center justify-center">
-              <AlertTriangle className="w-5 h-5 text-yellow-400" />
+              <AlertTriangle className="w-5 h-5 text-yellow-800" />
             </div>
-            <h2 className="text-2xl font-bold text-white">Seasonal Closures</h2>
+            <h2 className="text-2xl font-bold text-[#15313f]">Seasonal Closures</h2>
           </div>
           <div className="p-6 rounded-2xl bg-yellow-500/5 border border-yellow-500/20 space-y-4">
             <div>
-              <p className="text-white font-medium">Hammour (Grouper) — Breeding Season</p>
-              <p className="text-gray-400 text-sm mt-1">
+              <p className="text-[#15313f] font-medium">Hammour (Grouper) — Breeding Season</p>
+              <p className="text-slate-600 text-sm mt-1">
                 MOCCAE periodically declares closed seasons for Hammour to protect breeding populations.
                 Closures are typically announced with several weeks&apos; notice. Follow official MOCCAE announcements.
               </p>
             </div>
             <div>
-              <p className="text-white font-medium">Shrimp Trawling Season</p>
-              <p className="text-gray-400 text-sm mt-1">
+              <p className="text-[#15313f] font-medium">Shrimp Trawling Season</p>
+              <p className="text-slate-600 text-sm mt-1">
                 Commercial shrimp trawling has designated season periods to protect juveniles.
                 Recreational anglers catching shrimp by hand-line are generally not affected.
               </p>
             </div>
             <div>
-              <p className="text-white font-medium">Marine Protected Area Closures</p>
-              <p className="text-gray-400 text-sm mt-1">
+              <p className="text-[#15313f] font-medium">Marine Protected Area Closures</p>
+              <p className="text-slate-600 text-sm mt-1">
                 Certain MPA zones may have temporary fishing closures. Check with local authorities
                 before fishing near Sir Bani Yas, Marawah, or Bu Tinnah islands.
               </p>
@@ -185,11 +185,11 @@ export default function ConservationPage() {
         <section>
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5 text-orange-400" />
+              <ShieldCheck className="w-5 h-5 text-orange-700" />
             </div>
-            <h2 className="text-2xl font-bold text-white">Fully Protected Species</h2>
+            <h2 className="text-2xl font-bold text-[#15313f]">Fully Protected Species</h2>
           </div>
-          <p className="text-gray-400 mb-5">
+          <p className="text-slate-600 mb-5">
             The following species are fully protected in UAE waters. It is illegal to catch, harm, possess,
             sell, or trade these species. If caught accidentally, release immediately.
           </p>
@@ -204,11 +204,11 @@ export default function ConservationPage() {
               { name: 'Sawfish', latin: 'Pristis spp.', reason: 'Critically Endangered. Listed under UAE federal law.' },
             ].map(({ name, latin, reason }) => (
               <div key={name} className="flex items-start gap-3 p-4 rounded-xl bg-orange-500/5 border border-orange-500/20">
-                <ShieldCheck className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
+                <ShieldCheck className="w-4 h-4 text-orange-700 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-white font-medium text-sm">{name}</p>
-                  <p className="text-gray-500 text-xs italic mb-1">{latin}</p>
-                  <p className="text-gray-400 text-xs">{reason}</p>
+                  <p className="text-[#15313f] font-medium text-sm">{name}</p>
+                  <p className="text-slate-600 text-xs italic mb-1">{latin}</p>
+                  <p className="text-slate-600 text-xs">{reason}</p>
                 </div>
               </div>
             ))}
@@ -219,9 +219,9 @@ export default function ConservationPage() {
         <section>
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center">
-              <MapPin className="w-5 h-5 text-teal-400" />
+              <MapPin className="w-5 h-5 text-teal-800" />
             </div>
-            <h2 className="text-2xl font-bold text-white">Marine Protected Areas (MPAs)</h2>
+            <h2 className="text-2xl font-bold text-[#15313f]">Marine Protected Areas (MPAs)</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
@@ -256,13 +256,13 @@ export default function ConservationPage() {
                 desc: 'Protected mangrove and lagoon ecosystem near Ajman. Flamingo habitat. No fishing in core zones.',
               },
             ].map(({ name, emirate, desc }) => (
-              <div key={name} className="p-5 rounded-xl bg-white/5 border border-white/10">
+              <div key={name} className="p-5 rounded-xl bg-white border border-slate-200">
                 <div className="flex items-center gap-2 mb-1">
-                  <MapPin className="w-3.5 h-3.5 text-teal-400" />
-                  <span className="text-xs text-teal-400">{emirate}</span>
+                  <MapPin className="w-3.5 h-3.5 text-teal-800" />
+                  <span className="text-xs text-teal-800">{emirate}</span>
                 </div>
-                <h3 className="font-semibold text-white text-sm mb-2">{name}</h3>
-                <p className="text-gray-400 text-xs leading-relaxed">{desc}</p>
+                <h3 className="font-semibold text-[#15313f] text-sm mb-2">{name}</h3>
+                <p className="text-slate-600 text-xs leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
@@ -272,9 +272,9 @@ export default function ConservationPage() {
         <section>
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center">
-              <CheckCircle className="w-5 h-5 text-green-400" />
+              <CheckCircle className="w-5 h-5 text-green-800" />
             </div>
-            <h2 className="text-2xl font-bold text-white">Responsible Fishing Best Practices</h2>
+            <h2 className="text-2xl font-bold text-[#15313f]">Responsible Fishing Best Practices</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
@@ -295,12 +295,12 @@ export default function ConservationPage() {
                 tips: ['Pack out all fishing line and tackle', 'Monofilament takes 600 years to degrade', 'Discard old bait responsibly away from water', 'Never release non-native bait species into UAE waters'],
               },
             ].map(({ title, tips }) => (
-              <div key={title} className="p-5 rounded-xl bg-white/5 border border-white/10">
-                <h3 className="font-semibold text-white mb-3">{title}</h3>
+              <div key={title} className="p-5 rounded-xl bg-white border border-slate-200">
+                <h3 className="font-semibold text-[#15313f] mb-3">{title}</h3>
                 <ul className="space-y-1.5">
                   {tips.map((tip) => (
-                    <li key={tip} className="flex items-start gap-2 text-sm text-gray-400">
-                      <span className="text-teal-400 mt-0.5">·</span>
+                    <li key={tip} className="flex items-start gap-2 text-sm text-slate-600">
+                      <span className="text-teal-800 mt-0.5">·</span>
                       {tip}
                     </li>
                   ))}
@@ -314,60 +314,60 @@ export default function ConservationPage() {
         <section>
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
-              <Phone className="w-5 h-5 text-blue-400" />
+              <Phone className="w-5 h-5 text-blue-700" />
             </div>
-            <h2 className="text-2xl font-bold text-white">Contact & Report</h2>
+            <h2 className="text-2xl font-bold text-[#15313f]">Contact & Report</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
-              <h3 className="font-semibold text-white mb-3">MOCCAE — Ministry of Climate Change and Environment</h3>
-              <div className="space-y-2 text-sm text-gray-400">
-                <p><span className="text-gray-300">Hotline:</span> 800-MOCCAE (800-662223)</p>
-                <p><span className="text-gray-300">Email:</span> info@moccae.gov.ae</p>
-                <p><span className="text-gray-300">Website:</span> moccae.gov.ae</p>
-                <p><span className="text-gray-300">Hours:</span> Sunday–Thursday, 7:30am–3:30pm</p>
+            <div className="p-6 rounded-2xl bg-white border border-slate-200">
+              <h3 className="font-semibold text-[#15313f] mb-3">MOCCAE — Ministry of Climate Change and Environment</h3>
+              <div className="space-y-2 text-sm text-slate-600">
+                <p><span className="text-slate-700">Hotline:</span> 800-MOCCAE (800-662223)</p>
+                <p><span className="text-slate-700">Email:</span> info@moccae.gov.ae</p>
+                <p><span className="text-slate-700">Website:</span> moccae.gov.ae</p>
+                <p><span className="text-slate-700">Hours:</span> Sunday–Thursday, 7:30am–3:30pm</p>
               </div>
               <a
                 href="https://www.moccae.gov.ae"
                 target="_blank" rel="noopener noreferrer"
                 
-                className="inline-flex items-center gap-1.5 mt-4 text-teal-400 hover:text-teal-300 text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 mt-4 text-teal-800 hover:text-teal-800 text-sm font-medium transition-colors"
               >
                 Visit MOCCAE website <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
             <div className="p-6 rounded-2xl bg-red-500/5 border border-red-500/20">
-              <AlertTriangle className="w-6 h-6 text-red-400 mb-3" />
-              <h3 className="font-semibold text-white mb-2">Report Illegal Fishing</h3>
-              <p className="text-gray-400 text-sm mb-4">
+              <AlertTriangle className="w-6 h-6 text-red-700 mb-3" />
+              <h3 className="font-semibold text-[#15313f] mb-2">Report Illegal Fishing</h3>
+              <p className="text-slate-600 text-sm mb-4">
                 Witnessed dynamite fishing, poaching, or illegal nets? Report it immediately.
                 Your tip protects UAE fisheries for everyone.
               </p>
               <div className="space-y-1 text-sm">
-                <p className="text-white font-medium">MOCCAE Hotline: 800-662223</p>
-                <p className="text-gray-400">24/7 emergency environmental reporting</p>
+                <p className="text-[#15313f] font-medium">MOCCAE Hotline: 800-662223</p>
+                <p className="text-slate-600">24/7 emergency environmental reporting</p>
               </div>
             </div>
           </div>
         </section>
 
         {/* CTA */}
-        <section className="text-center py-8 border-t border-white/10">
-          <h2 className="text-2xl font-bold text-white mb-3">Fish Smarter. Fish Sustainably.</h2>
-          <p className="text-gray-400 mb-6">
+        <section className="text-center py-8 border-t border-slate-200">
+          <h2 className="text-2xl font-bold text-[#15313f] mb-3">Fish Smarter. Fish Sustainably.</h2>
+          <p className="text-slate-600 mb-6">
             Join the UAE Anglers Hub community and contribute your catch data to marine conservation.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/species"
-              className="inline-flex items-center gap-2 border border-white/30 hover:border-white text-white px-6 py-3 rounded-lg font-semibold transition-colors text-sm"
+              className="inline-flex items-center gap-2 border border-slate-300 hover:border-teal-700 text-[#15313f] px-6 py-3 rounded-lg font-semibold transition-colors text-sm"
             >
               <Fish className="w-4 h-4" />
               View Species Guide
             </Link>
             <Link
               href="/signup"
-              className="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-white px-6 py-3 rounded-lg font-semibold transition-colors text-sm"
+              className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-6 py-3 rounded-lg font-semibold transition-colors text-sm"
             >
               Join the Community
             </Link>

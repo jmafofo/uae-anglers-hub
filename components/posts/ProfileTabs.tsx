@@ -28,7 +28,7 @@ export default function ProfileTabs({ profile, posts, wallItems }: ProfileTabsPr
   return (
     <div>
       {/* Tab bar */}
-      <div className="flex items-center justify-center gap-1 border-t border-white/10 mb-4">
+      <div className="flex items-center justify-center gap-1 border-t border-slate-200 mb-4">
         {[
           { key: 'posts' as const, label: 'Posts', icon: Grid3X3 },
           { key: 'catches' as const, label: 'Catches', icon: Fish },
@@ -39,8 +39,8 @@ export default function ProfileTabs({ profile, posts, wallItems }: ProfileTabsPr
             onClick={() => setTab(key)}
             className={`flex items-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold border-t-2 transition-colors ${
               tab === key
-                ? 'text-white border-teal-400'
-                : 'text-gray-500 border-transparent hover:text-gray-300'
+                ? 'text-[#15313f] border-teal-700'
+                : 'text-slate-600 border-transparent hover:text-slate-700'
             }`}
           >
             <Icon className="w-4 h-4" /> {label}
@@ -56,7 +56,7 @@ export default function ProfileTabs({ profile, posts, wallItems }: ProfileTabsPr
       {tab === 'catches' && (
         <div>
           {wallItems.filter((i) => i.kind === 'catch').length === 0 ? (
-            <div className="text-center py-16 text-gray-500 rounded-2xl border border-dashed border-white/10">
+            <div className="text-center py-16 text-slate-600 rounded-2xl border border-dashed border-slate-200">
               <Fish className="w-10 h-10 mx-auto mb-3 opacity-30" />
               <p>No catches logged yet.</p>
             </div>
@@ -65,12 +65,12 @@ export default function ProfileTabs({ profile, posts, wallItems }: ProfileTabsPr
               {wallItems
                 .filter((i) => i.kind === 'catch')
                 .map((item) => (
-                  <Link key={item.item_id} href={`/catches/${item.item_id}`} className="relative aspect-square group overflow-hidden rounded-lg bg-white/5">
+                  <Link key={item.item_id} href={`/catches/${item.item_id}`} className="relative aspect-square group overflow-hidden rounded-lg bg-white">
                     {item.photo_url ? (
                       <img src={item.photo_url} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
-                        <Fish className="w-8 h-8 text-gray-600" />
+                        <Fish className="w-8 h-8 text-slate-600" />
                       </div>
                     )}
                   </Link>
@@ -83,7 +83,7 @@ export default function ProfileTabs({ profile, posts, wallItems }: ProfileTabsPr
       {tab === 'activity' && (
         <div>
           {!wallItems || wallItems.length === 0 ? (
-            <div className="text-center py-16 text-gray-500 rounded-2xl border border-dashed border-white/10">
+            <div className="text-center py-16 text-slate-600 rounded-2xl border border-dashed border-slate-200">
               <Trophy className="w-10 h-10 mx-auto mb-3 opacity-30" />
               <p>No public activity yet.</p>
             </div>
@@ -111,25 +111,25 @@ function WallItem({ item }: { item: WallRow }) {
     return (
       <Link
         href={`/catches/${item.item_id}`}
-        className="block rounded-xl bg-white/5 border border-white/10 hover:border-teal-500/30 transition-colors overflow-hidden"
+        className="block rounded-xl bg-white border border-slate-200 hover:border-teal-500/30 transition-colors overflow-hidden"
       >
         {item.photo_url && (
-          <div className="w-full h-44 bg-white/10 overflow-hidden">
+          <div className="w-full h-44 bg-slate-100 overflow-hidden">
             <img src={item.photo_url} alt={item.title} className="w-full h-full object-cover" />
           </div>
         )}
         <div className="p-4 flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
-              <Fish className="w-3.5 h-3.5 text-green-400" />
-              <span className="text-[10px] uppercase tracking-wider text-green-400 font-bold">Catch</span>
+              <Fish className="w-3.5 h-3.5 text-green-800" />
+              <span className="text-[10px] uppercase tracking-wider text-green-800 font-bold">Catch</span>
             </div>
-            <p className="font-semibold text-white">{item.title}</p>
+            <p className="font-semibold text-[#15313f]">{item.title}</p>
             {item.excerpt && (
-              <p className="text-xs text-gray-500 mt-1 line-clamp-2">{item.excerpt}</p>
+              <p className="text-xs text-slate-600 mt-1 line-clamp-2">{item.excerpt}</p>
             )}
           </div>
-          <span className="text-xs text-gray-500 shrink-0">{when}</span>
+          <span className="text-xs text-slate-600 shrink-0">{when}</span>
         </div>
       </Link>
     );
@@ -139,20 +139,20 @@ function WallItem({ item }: { item: WallRow }) {
     return (
       <Link
         href={`/forum/thread/${item.item_id}`}
-        className="block p-4 rounded-xl bg-white/5 border border-white/10 hover:border-teal-500/30 transition-colors"
+        className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-teal-500/30 transition-colors"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
-              <MessageSquare className="w-3.5 h-3.5 text-blue-400" />
-              <span className="text-[10px] uppercase tracking-wider text-blue-400 font-bold">Thread</span>
+              <MessageSquare className="w-3.5 h-3.5 text-blue-700" />
+              <span className="text-[10px] uppercase tracking-wider text-blue-700 font-bold">Thread</span>
             </div>
-            <p className="font-semibold text-white line-clamp-1">{item.title}</p>
+            <p className="font-semibold text-[#15313f] line-clamp-1">{item.title}</p>
             {item.excerpt && (
-              <p className="text-xs text-gray-400 mt-1 line-clamp-2">{item.excerpt}</p>
+              <p className="text-xs text-slate-600 mt-1 line-clamp-2">{item.excerpt}</p>
             )}
           </div>
-          <span className="text-xs text-gray-500 shrink-0">{when}</span>
+          <span className="text-xs text-slate-600 shrink-0">{when}</span>
         </div>
       </Link>
     );
@@ -161,21 +161,21 @@ function WallItem({ item }: { item: WallRow }) {
   return (
     <Link
       href={`/catches/${item.parent_id}`}
-      className="block p-4 rounded-xl bg-white/5 border border-white/10 hover:border-teal-500/30 transition-colors"
+      className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-teal-500/30 transition-colors"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
-            <Reply className="w-3.5 h-3.5 text-teal-400" />
-            <span className="text-[10px] uppercase tracking-wider text-teal-400 font-bold">{item.title}</span>
+            <Reply className="w-3.5 h-3.5 text-teal-800" />
+            <span className="text-[10px] uppercase tracking-wider text-teal-800 font-bold">{item.title}</span>
           </div>
           {item.excerpt && (
-            <p className="text-sm text-gray-300 italic border-l-2 border-white/10 pl-3 mt-1 line-clamp-3">
+            <p className="text-sm text-slate-700 italic border-l-2 border-slate-200 pl-3 mt-1 line-clamp-3">
               &ldquo;{item.excerpt}&rdquo;
             </p>
           )}
         </div>
-        <span className="text-xs text-gray-500 shrink-0">{when}</span>
+        <span className="text-xs text-slate-600 shrink-0">{when}</span>
       </div>
     </Link>
   );

@@ -97,7 +97,7 @@ export default function SpotsMapClient() {
             onChange={(e) => setSpeciesQuery(e.target.value)}
             placeholder="Species — e.g. Kingfish"
             aria-label="Filter by species"
-            className="min-h-10 min-w-40 flex-1 rounded-lg border border-[#d4dfe4] bg-white px-3 text-sm text-[#18333f] placeholder:text-[#7a8891] sm:flex-none sm:w-52"
+            className="min-h-10 min-w-40 flex-1 rounded-lg border border-[#d4dfe4] bg-white px-3 text-sm text-[#18333f] placeholder:text-[#5f6f7a] sm:flex-none sm:w-52"
           />
           {hasFilters && (
             <button

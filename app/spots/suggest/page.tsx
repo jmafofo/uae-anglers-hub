@@ -109,7 +109,7 @@ export default function SuggestSpotPage() {
 
   if (gate === 'loading') {
     return (
-      <div className="min-h-screen pt-20 flex items-center justify-center text-gray-500">
+      <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">
         <Loader2 className="w-5 h-5 animate-spin" />
       </div>
     );
@@ -119,14 +119,14 @@ export default function SuggestSpotPage() {
     return (
       <div className="min-h-screen pt-20 px-4 flex items-center justify-center">
         <div className="text-center max-w-md">
-          <MapPin className="w-12 h-12 mx-auto mb-4 text-gray-600" />
-          <h1 className="text-2xl font-extrabold text-white mb-2">Sign in to suggest a spot</h1>
-          <p className="text-gray-400 mb-6">
+          <MapPin className="w-12 h-12 mx-auto mb-4 text-slate-600" />
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-2">Sign in to suggest a spot</h1>
+          <p className="text-slate-600 mb-6">
             Help us grow the UAE fishing community. Sign in to submit new spots for admin review.
           </p>
           <Link
             href="/login?next=/spots/suggest"
-            className="inline-block bg-teal-500 hover:bg-teal-400 text-white px-5 py-2.5 rounded-lg font-semibold transition-colors"
+            className="inline-block bg-[#23675e] hover:bg-[#174e47] text-white px-5 py-2.5 rounded-lg font-semibold transition-colors"
           >
             Sign in
           </Link>
@@ -138,23 +138,23 @@ export default function SuggestSpotPage() {
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-2xl mx-auto">
-        <Link href="/spots" className="inline-flex items-center gap-1 text-gray-400 hover:text-white text-sm mb-4">
+        <Link href="/spots" className="inline-flex items-center gap-1 text-slate-600 hover:text-[#15313f] text-sm mb-4">
           <ChevronLeft className="w-4 h-4" /> Spots
         </Link>
 
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-teal-400 text-sm font-medium mb-1">
+          <div className="flex items-center gap-2 text-teal-800 text-sm font-medium mb-1">
             <MapPin className="w-4 h-4" />
             Community
           </div>
-          <h1 className="text-3xl font-extrabold text-white mb-1">Suggest a fishing spot</h1>
-          <p className="text-gray-400">
+          <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Suggest a fishing spot</h1>
+          <p className="text-slate-600">
             Know a spot we haven&apos;t catalogued? Submit it for admin review. Approved spots go
             live for the whole community.
           </p>
         </div>
 
-        <form onSubmit={submit} className="space-y-5 bg-white/[0.02] border border-white/10 rounded-2xl p-6">
+        <form onSubmit={submit} className="space-y-5 bg-white border border-slate-200 rounded-2xl p-6">
           <Field label="Spot name" required>
             <input
               value={name}
@@ -213,7 +213,7 @@ export default function SuggestSpotPage() {
               type="button"
               onClick={useMyLocation}
               disabled={locating}
-              className="mt-2 inline-flex items-center gap-1.5 text-xs text-teal-400 hover:text-teal-300 disabled:opacity-40"
+              className="mt-2 inline-flex items-center gap-1.5 text-xs text-teal-800 hover:text-teal-800 disabled:opacity-40"
             >
               {locating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Compass className="w-3.5 h-3.5" />}
               Use my current location
@@ -251,13 +251,13 @@ export default function SuggestSpotPage() {
           </Field>
 
           {error && (
-            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-sm">
               {error}
             </div>
           )}
 
           {submitted && (
-            <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-2">
+            <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-sm flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4" />
               Submitted. An admin will review your suggestion shortly.
             </div>
@@ -266,7 +266,7 @@ export default function SuggestSpotPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-teal-500 hover:bg-teal-400 disabled:opacity-40 text-white py-3 rounded-lg font-semibold transition-colors inline-flex items-center justify-center gap-2"
+            className="w-full bg-[#23675e] hover:bg-[#174e47] disabled:opacity-40 text-white py-3 rounded-lg font-semibold transition-colors inline-flex items-center justify-center gap-2"
           >
             {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
             Submit for review
@@ -275,19 +275,19 @@ export default function SuggestSpotPage() {
 
         {prev.length > 0 && (
           <div className="mt-10">
-            <h2 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3">
+            <h2 className="text-sm font-bold text-slate-600 uppercase tracking-wider mb-3">
               Your previous submissions
             </h2>
             <ul className="space-y-2">
               {prev.map(p => (
                 <li
                   key={p.id}
-                  className="flex items-center justify-between gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/10 text-sm"
+                  className="flex items-center justify-between gap-3 p-3 rounded-lg bg-white border border-slate-200 text-sm"
                 >
                   <div className="min-w-0">
-                    <div className="text-white font-medium truncate">{p.name}</div>
+                    <div className="text-[#15313f] font-medium truncate">{p.name}</div>
                     {p.admin_notes && (
-                      <div className="text-xs text-gray-500 italic truncate">
+                      <div className="text-xs text-slate-600 italic truncate">
                         Admin note: {p.admin_notes}
                       </div>
                     )}
@@ -304,15 +304,15 @@ export default function SuggestSpotPage() {
 }
 
 const inputClass =
-  'w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-white text-sm placeholder:text-gray-600 focus:outline-none focus:border-teal-400 transition-colors';
+  'w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[#15313f] text-sm placeholder:text-slate-600 focus:outline-none focus:border-teal-700 transition-colors';
 
 function Field({
   label, required, children,
 }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="block text-sm text-gray-300 mb-1.5">
-        {label}{required && <span className="text-teal-400 ml-0.5">*</span>}
+      <span className="block text-sm text-slate-700 mb-1.5">
+        {label}{required && <span className="text-teal-800 ml-0.5">*</span>}
       </span>
       {children}
     </label>
@@ -322,10 +322,10 @@ function Field({
 function StatusBadge({ status }: { status: Prev['status'] }) {
   const cls =
     status === 'approved'
-      ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+      ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30'
       : status === 'rejected'
-        ? 'bg-red-500/10 text-red-400 border-red-500/30'
-        : 'bg-amber-500/10 text-amber-300 border-amber-500/30';
+        ? 'bg-red-500/10 text-red-700 border-red-500/30'
+        : 'bg-amber-500/10 text-amber-800 border-amber-500/30';
   return (
     <span className={`shrink-0 text-[11px] px-2 py-0.5 rounded-full border capitalize ${cls}`}>
       {status}

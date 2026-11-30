@@ -38,7 +38,7 @@ export default function CommunityPresence() {
   if (status === 'connecting') {
     return (
       <div
-        className="flex items-center justify-center gap-2 py-3 text-xs text-gray-600"
+        className="flex items-center justify-center gap-2 py-3 text-xs text-slate-600"
         aria-live="polite"
       >
         <span className="relative flex h-2 w-2">
@@ -56,7 +56,7 @@ export default function CommunityPresence() {
         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
         <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
       </span>
-      <span className="text-xs text-emerald-400 font-medium">
+      <span className="text-xs text-emerald-700 font-medium">
         {onlineCount} {onlineCount === 1 ? 'angler' : 'anglers'} online
       </span>
     </div>

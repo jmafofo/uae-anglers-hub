@@ -140,7 +140,7 @@ export default function AdminBannerBidsPage() {
 
   if (gate === 'loading') {
     return (
-      <div className="min-h-screen pt-20 flex items-center justify-center text-gray-500">
+      <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">
         <Loader2 className="w-5 h-5 animate-spin" />
       </div>
     );
@@ -150,13 +150,13 @@ export default function AdminBannerBidsPage() {
     return (
       <div className="min-h-screen pt-20 px-4 flex items-center justify-center">
         <div className="text-center max-w-md">
-          <Shield className="w-12 h-12 mx-auto mb-4 text-gray-600" />
-          <h1 className="text-2xl font-extrabold text-white mb-2">
+          <Shield className="w-12 h-12 mx-auto mb-4 text-slate-600" />
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-2">
             {gate === 'signed-out' ? 'Sign in required' : 'Admins only'}
           </h1>
           <Link
             href={gate === 'signed-out' ? '/login?next=/admin/banner-bids' : '/'}
-            className="inline-block bg-teal-500 hover:bg-teal-400 text-white px-5 py-2.5 rounded-lg font-semibold"
+            className="inline-block bg-[#23675e] hover:bg-[#174e47] text-white px-5 py-2.5 rounded-lg font-semibold"
           >
             {gate === 'signed-out' ? 'Sign in' : 'Home'}
           </Link>
@@ -168,27 +168,27 @@ export default function AdminBannerBidsPage() {
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-5xl mx-auto">
-        <Link href="/" className="inline-flex items-center gap-1 text-gray-400 hover:text-white text-sm mb-4">
+        <Link href="/" className="inline-flex items-center gap-1 text-slate-600 hover:text-[#15313f] text-sm mb-4">
           <ChevronLeft className="w-4 h-4" /> Home
         </Link>
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-teal-400 text-sm font-medium mb-1">
+          <div className="flex items-center gap-2 text-teal-800 text-sm font-medium mb-1">
             <Megaphone className="w-4 h-4" /> Admin
           </div>
-          <h1 className="text-3xl font-extrabold text-white mb-1">Banner Bids</h1>
-          <p className="text-gray-400">
+          <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Banner Bids</h1>
+          <p className="text-slate-600">
             Review and approve banner ad bids. Payment is authorized on checkout and captured on approval.
           </p>
           <Link
             href="/admin/ads"
-            className="inline-flex items-center gap-1.5 mt-3 text-xs text-teal-400 hover:text-teal-300 transition-colors"
+            className="inline-flex items-center gap-1.5 mt-3 text-xs text-teal-800 hover:text-teal-800 transition-colors"
           >
             ← Manage native sponsorships
           </Link>
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-sm">
             {error}
           </div>
         )}
@@ -201,8 +201,8 @@ export default function AdminBannerBidsPage() {
               className={
                 'px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors capitalize ' +
                 (tab === t
-                  ? 'bg-teal-500 text-white border-teal-500'
-                  : 'bg-white/5 text-gray-300 border-white/10 hover:bg-white/10')
+                  ? 'bg-[#23675e] text-white border-teal-700'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100')
               }
             >
               {t.replace('_', ' ')}
@@ -214,7 +214,7 @@ export default function AdminBannerBidsPage() {
         </div>
 
         {filtered.length === 0 ? (
-          <div className="text-center py-16 text-gray-500 border border-dashed border-white/10 rounded-2xl">
+          <div className="text-center py-16 text-slate-600 border border-dashed border-slate-200 rounded-2xl">
             <Megaphone className="w-10 h-10 mx-auto mb-3 opacity-30" />
             <p>No {tab.replace('_', ' ')} bids.</p>
           </div>
@@ -223,25 +223,25 @@ export default function AdminBannerBidsPage() {
             {filtered.map((bid) => (
               <li
                 key={bid.id}
-                className="rounded-xl bg-white/[0.02] border border-white/10 overflow-hidden"
+                className="rounded-xl bg-white border border-slate-200 overflow-hidden"
               >
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-3 flex-wrap">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap mb-1">
                         <StatusBadge status={bid.status} />
-                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-gray-400 border border-white/10 capitalize">
+                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-white text-slate-600 border border-slate-200 capitalize">
                           {(bid.slot?.label) ?? 'Unknown slot'}
                         </span>
-                        <span className="text-[11px] text-gray-500">
+                        <span className="text-[11px] text-slate-600">
                           {bid.duration_days} days
                         </span>
                       </div>
-                      <div className="flex items-center gap-2 text-sm text-white font-semibold">
-                        <Building2 className="w-3.5 h-3.5 text-teal-400" />
+                      <div className="flex items-center gap-2 text-sm text-[#15313f] font-semibold">
+                        <Building2 className="w-3.5 h-3.5 text-teal-800" />
                         {bid.business_name}
                       </div>
-                      <div className="flex items-center gap-3 text-xs text-gray-500 mt-1 flex-wrap">
+                      <div className="flex items-center gap-3 text-xs text-slate-600 mt-1 flex-wrap">
                         <span className="flex items-center gap-1">
                           <Mail className="w-3 h-3" /> {bid.business_email}
                         </span>
@@ -258,14 +258,14 @@ export default function AdminBannerBidsPage() {
                         <>
                           <button
                             onClick={() => setExpandedId(expandedId === bid.id ? null : bid.id)}
-                            className="px-3 py-1.5 rounded-lg border border-teal-500/40 text-teal-300 bg-teal-500/10 text-xs font-medium hover:bg-teal-500/20 transition-colors"
+                            className="px-3 py-1.5 rounded-lg border border-teal-500/40 text-teal-800 bg-teal-500/10 text-xs font-medium hover:bg-teal-500/20 transition-colors"
                           >
                             {expandedId === bid.id ? 'Close' : 'Review'}
                           </button>
                         </>
                       )}
                       {bid.status === 'active' && (
-                        <span className="flex items-center gap-1 text-xs text-green-400">
+                        <span className="flex items-center gap-1 text-xs text-green-800">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Live
                         </span>
                       )}
@@ -278,11 +278,11 @@ export default function AdminBannerBidsPage() {
                       href={bid.target_url}
                       target="_blank" rel="noopener noreferrer"
                       
-                      className="inline-flex items-center gap-1 text-xs text-teal-400 hover:text-teal-300 mb-2"
+                      className="inline-flex items-center gap-1 text-xs text-teal-800 hover:text-teal-800 mb-2"
                     >
                       <ExternalLink className="w-3 h-3" /> {bid.target_url}
                     </a>
-                    <div className="rounded-lg overflow-hidden border border-white/10 bg-black/20 max-w-sm">
+                    <div className="rounded-lg overflow-hidden border border-slate-200 bg-slate-50 max-w-sm">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={bid.image_url}
@@ -301,25 +301,25 @@ export default function AdminBannerBidsPage() {
 
                 {/* Expanded approval / rejection panel */}
                 {expandedId === bid.id && bid.status === 'pending_approval' && (
-                  <div className="border-t border-white/10 p-4 bg-white/[0.01]">
+                  <div className="border-t border-slate-200 p-4 bg-white">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                       <label className="block">
-                        <span className="block text-xs text-gray-400 mb-1">Start date (optional)</span>
+                        <span className="block text-xs text-slate-600 mb-1">Start date (optional)</span>
                         <input
                           type="date"
                           value={startDate}
                           onChange={(e) => setStartDate(e.target.value)}
-                          className="w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-white text-sm"
+                          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[#15313f] text-sm"
                         />
                       </label>
                       <label className="block">
-                        <span className="block text-xs text-gray-400 mb-1">Admin notes (optional)</span>
+                        <span className="block text-xs text-slate-600 mb-1">Admin notes (optional)</span>
                         <input
                           type="text"
                           value={adminNote}
                           onChange={(e) => setAdminNote(e.target.value)}
                           placeholder="Reason or note to business"
-                          className="w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-white text-sm"
+                          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[#15313f] text-sm"
                         />
                       </label>
                     </div>
@@ -327,7 +327,7 @@ export default function AdminBannerBidsPage() {
                       <button
                         onClick={() => approve(bid)}
                         disabled={busyId === bid.id}
-                        className="inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-500 disabled:opacity-40 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
+                        className="inline-flex items-center gap-1.5 bg-green-700 hover:bg-green-800 disabled:opacity-40 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
                       >
                         {busyId === bid.id ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -339,7 +339,7 @@ export default function AdminBannerBidsPage() {
                       <button
                         onClick={() => reject(bid)}
                         disabled={busyId === bid.id}
-                        className="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-500 disabled:opacity-40 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
+                        className="inline-flex items-center gap-1.5 bg-red-700 hover:bg-red-800 disabled:opacity-40 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
                       >
                         {busyId === bid.id ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -362,12 +362,12 @@ export default function AdminBannerBidsPage() {
 
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    draft: 'bg-gray-500/10 text-gray-400 border-gray-500/30',
-    pending_approval: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
-    active: 'bg-green-500/10 text-green-300 border-green-500/30',
-    rejected: 'bg-red-500/10 text-red-300 border-red-500/30',
-    expired: 'bg-gray-500/10 text-gray-400 border-gray-500/30',
-    cancelled: 'bg-gray-500/10 text-gray-400 border-gray-500/30',
+    draft: 'bg-gray-500/10 text-slate-600 border-gray-500/30',
+    pending_approval: 'bg-amber-500/10 text-amber-800 border-amber-500/30',
+    active: 'bg-green-500/10 text-green-800 border-green-500/30',
+    rejected: 'bg-red-500/10 text-red-700 border-red-500/30',
+    expired: 'bg-gray-500/10 text-slate-600 border-gray-500/30',
+    cancelled: 'bg-gray-500/10 text-slate-600 border-gray-500/30',
   };
   return (
     <span className={`text-[10px] px-2 py-0.5 rounded-full border capitalize ${styles[status] ?? styles.draft}`}>

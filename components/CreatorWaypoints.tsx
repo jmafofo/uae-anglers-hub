@@ -24,13 +24,13 @@ type Waypoint = {
 };
 
 const KIND_STYLES: Record<Waypoint['kind'], { label: string; color: string; icon: React.ComponentType<{ className?: string }> }> = {
-  productive: { label: 'Productive', color: 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30', icon: Flame },
-  rocky:      { label: 'Rocky',      color: 'text-amber-300 bg-amber-500/10 border-amber-500/30',    icon: AlertTriangle },
-  snag:       { label: 'Snag',       color: 'text-red-300 bg-red-500/10 border-red-500/30',          icon: AlertTriangle },
-  dead:       { label: 'Dead',       color: 'text-gray-400 bg-white/5 border-white/10',              icon: MapPin },
-  launch:     { label: 'Launch',     color: 'text-sky-300 bg-sky-500/10 border-sky-500/30',          icon: Anchor },
-  parking:    { label: 'Parking',    color: 'text-gray-300 bg-white/5 border-white/10',              icon: MapPin },
-  mixed:      { label: 'Mixed',      color: 'text-teal-300 bg-teal-500/10 border-teal-500/30',       icon: MapPin },
+  productive: { label: 'Productive', color: 'text-emerald-700 bg-emerald-500/10 border-emerald-500/30', icon: Flame },
+  rocky:      { label: 'Rocky',      color: 'text-amber-800 bg-amber-500/10 border-amber-500/30',    icon: AlertTriangle },
+  snag:       { label: 'Snag',       color: 'text-red-700 bg-red-500/10 border-red-500/30',          icon: AlertTriangle },
+  dead:       { label: 'Dead',       color: 'text-slate-600 bg-white border-slate-200',              icon: MapPin },
+  launch:     { label: 'Launch',     color: 'text-sky-700 bg-sky-500/10 border-sky-500/30',          icon: Anchor },
+  parking:    { label: 'Parking',    color: 'text-slate-700 bg-white border-slate-200',              icon: MapPin },
+  mixed:      { label: 'Mixed',      color: 'text-teal-800 bg-teal-500/10 border-teal-500/30',       icon: MapPin },
 };
 
 export async function CreatorWaypoints({ slug }: { slug: string }) {
@@ -64,14 +64,14 @@ export async function CreatorWaypoints({ slug }: { slug: string }) {
   const creatorCount = waypoints.filter(w => w.author?.is_creator).length;
 
   return (
-    <section className="mt-10 pt-8 border-t border-white/10">
+    <section className="mt-10 pt-8 border-t border-slate-200">
       <div className="flex items-start justify-between mb-4 flex-wrap gap-2">
         <div>
-          <h2 className="text-2xl font-extrabold text-white">Community pins</h2>
-          <p className="text-gray-400 text-sm">
+          <h2 className="text-2xl font-extrabold text-[#15313f]">Community pins</h2>
+          <p className="text-slate-600 text-sm">
             Spots dropped by anglers along this stretch.
             {creatorCount > 0 && (
-              <> <span className="text-teal-400">{creatorCount}</span> from verified creators.</>
+              <> <span className="text-teal-800">{creatorCount}</span> from verified creators.</>
             )}
           </p>
         </div>
@@ -94,14 +94,14 @@ function WaypointCard({ w }: { w: Waypoint }) {
       'relative flex gap-3 p-3 rounded-xl border ' +
       (isCreator
         ? 'bg-gradient-to-br from-teal-500/[0.06] to-transparent border-teal-500/25'
-        : 'bg-white/[0.02] border-white/10')
+        : 'bg-white border-slate-200')
     }>
       {w.photo_url ? (
         /* eslint-disable-next-line @next/next/no-img-element */
         <img src={w.photo_url} alt={w.label ?? 'Waypoint'} className="w-20 h-20 rounded-lg object-cover shrink-0" />
       ) : (
-        <div className="w-20 h-20 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
-          <MapPin className="w-6 h-6 text-white/20" />
+        <div className="w-20 h-20 rounded-lg bg-white flex items-center justify-center shrink-0">
+          <MapPin className="w-6 h-6 text-slate-600" />
         </div>
       )}
 
@@ -114,29 +114,29 @@ function WaypointCard({ w }: { w: Waypoint }) {
           {isCreator && <CreatorChip author={w.author!} />}
         </div>
 
-        {w.label && <p className="text-white text-sm mt-1 line-clamp-2">{w.label}</p>}
+        {w.label && <p className="text-[#15313f] text-sm mt-1 line-clamp-2">{w.label}</p>}
 
         {w.target_species && w.target_species.length > 0 && (
-          <p className="text-gray-400 text-xs mt-1 line-clamp-1">
+          <p className="text-slate-600 text-xs mt-1 line-clamp-1">
             {w.target_species.slice(0, 3).join(', ')}
-            {w.target_species.length > 3 && <span className="text-gray-600"> +{w.target_species.length - 3}</span>}
+            {w.target_species.length > 3 && <span className="text-slate-600"> +{w.target_species.length - 3}</span>}
           </p>
         )}
 
         <div className="flex items-center gap-3 mt-1.5 text-xs">
-          <span className="text-gray-500">
+          <span className="text-slate-600">
             {w.latitude.toFixed(4)}, {w.longitude.toFixed(4)}
           </span>
-          <span className="text-gray-600">·</span>
-          <span className="text-gray-500">{w.confirm_count} confirm{w.confirm_count === 1 ? '' : 's'}</span>
+          <span className="text-slate-600">·</span>
+          <span className="text-slate-600">{w.confirm_count} confirm{w.confirm_count === 1 ? '' : 's'}</span>
           {w.video_url && (
             <>
-              <span className="text-gray-600">·</span>
+              <span className="text-slate-600">·</span>
               <a
                 href={w.video_url}
                 target="_blank" rel="noopener noreferrer"
                 
-                className="inline-flex items-center gap-1 text-red-400 hover:text-red-300"
+                className="inline-flex items-center gap-1 text-red-700 hover:text-red-700"
               >
                 <CirclePlay className="w-3.5 h-3.5" />
                 Watch
@@ -157,7 +157,7 @@ function CreatorChip({ author }: { author: NonNullable<Waypoint['author']> }) {
   return (
     <Link
       href={`/creators/${username}`}
-      className="inline-flex items-center gap-1.5 text-[11px] px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-200 border border-teal-500/40 font-medium hover:bg-teal-500/25 transition-colors"
+      className="inline-flex items-center gap-1.5 text-[11px] px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-800 border border-teal-500/40 font-medium hover:bg-teal-500/25 transition-colors"
     >
       <CheckCircle2 className="w-3 h-3" />
       <PlatformIcon className="w-3 h-3" />
