@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import { safeNext, takeNext } from '@/lib/safe-next';
 
 const FRIENDLY_ERRORS: Record<string, string> = {
   provider_not_enabled: 'Google sign-in is not available right now. Please use email and password.',
@@ -46,7 +47,7 @@ export default function ConfirmPage() {
     const token_hash = searchParams.get('token_hash');
     const code = searchParams.get('code');
     const type = searchParams.get('type') ?? 'email';
-    const next = searchParams.get('next') ?? '/';
+    const next = safeNext(searchParams.get('next'));
     const errorParam = searchParams.get('error');
     const errorDesc = searchParams.get('error_description');
 
@@ -99,8 +100,8 @@ export default function ConfirmPage() {
         }
 
         console.log('[auth/confirm] success, redirecting to:', next);
-        const redirectTo = next.startsWith('/') ? next : '/';
-        router.replace(redirectTo);
+        const remembered = takeNext();
+        router.replace(next === '/' ? remembered : next);
       } catch (err) {
         const msg = err instanceof Error ? friendlyError(err.message) : 'Confirmation failed.';
         console.error('[auth/confirm] confirmation error:', msg, err);

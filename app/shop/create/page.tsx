@@ -39,7 +39,7 @@ export default function CreateListingPage() {
 
   useEffect(() => {
     getSupabase().auth.getUser().then(async ({ data: { user } }) => {
-      if (!user) { router.push('/login'); return; }
+      if (!user) { router.push('/login?next=/shop/create'); return; }
       setUserId(user.id);
 
       // Check listing slot availability (graceful — columns may not exist before migration)

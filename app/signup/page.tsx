@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Anchor, Eye, EyeOff } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { rememberNext, safeNext } from '@/lib/safe-next';
 
 function GoogleIcon({ className }: { className?: string }) {
   return (
@@ -32,7 +33,7 @@ export default function SignUpPage() {
     const code = params.get('code');
     const token_hash = params.get('token_hash');
     if (code || token_hash) {
-      const next = params.get('next') ?? '/';
+      const next = safeNext(params.get('next'));
       const p = new URLSearchParams();
       if (code) p.set('code', code);
       if (token_hash) p.set('token_hash', token_hash);
@@ -103,6 +104,7 @@ export default function SignUpPage() {
     setLoading(true);
     setMessage(null);
     try {
+      rememberNext(safeNext(new URLSearchParams(window.location.search).get('next')));
       const redirectTo = `${window.location.origin}/auth/confirm`;
       console.log('[signup] initiating Google OAuth, redirectTo:', redirectTo);
       const { data, error } = await supabase.auth.signInWithOAuth({

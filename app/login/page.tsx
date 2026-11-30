@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Anchor, Eye, EyeOff } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { rememberNext, safeNext } from '@/lib/safe-next';
 
 function GoogleIcon({ className }: { className?: string }) {
   return (
@@ -48,7 +49,7 @@ export default function LoginPage() {
 
     if (err) setError(err);
     if (code || token_hash) {
-      const next = params.get('next') ?? '/';
+      const next = safeNext(params.get('next'));
       const p = new URLSearchParams();
       if (code) p.set('code', code);
       if (token_hash) p.set('token_hash', token_hash);
@@ -56,6 +57,8 @@ export default function LoginPage() {
       router.replace(`/auth/confirm?${p.toString()}`);
     }
   }, [router]);
+
+  const destination = () => safeNext(new URLSearchParams(window.location.search).get('next'));
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -68,7 +71,7 @@ export default function LoginPage() {
       setError(error.message);
       setLoading(false);
     } else {
-      router.push('/');
+      router.push(destination());
     }
   }
 
@@ -76,6 +79,7 @@ export default function LoginPage() {
     setLoading(true);
     setError(null);
     try {
+      rememberNext(destination());
       logStorage('before signInWithOAuth');
       const redirectTo = `${window.location.origin}/auth/confirm`;
       console.log('[login] initiating Google OAuth, redirectTo:', redirectTo);
