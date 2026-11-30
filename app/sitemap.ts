@@ -7,7 +7,7 @@ import { SITE_URL } from '@/lib/seo';
 export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = ['', '/about', '/contact', '/spots', '/species', '/weather', '/regulations',
-    '/beginners-guide', '/charters', '/shop', '/dealers/join', '/community', '/advertise', '/assistant',
+    '/beginners-guide', '/charters', '/shop', '/dealers/join', '/videos', '/videos/submit', '/community', '/advertise', '/assistant',
     '/conservation', '/research', '/research/biogenome', '/ocean-sentinel',
     '/privacy-policy', '/terms-of-service', '/editorial-policy', '/species/photo-credits'];
   const entries: MetadataRoute.Sitemap = [

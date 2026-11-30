@@ -1,9 +1,13 @@
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { isCurrentPaidBooking, isHttpsUrl, type FilmBrand, type PaidBooking } from '@/lib/home-advertising';
+import { getVideoRanking } from '@/lib/videos';
+import type { RankedVideo } from '@/lib/video-month';
 import FishingShowcase from './FishingShowcase';
 
 export default async function SponsoredFilms() {
   const brands: FilmBrand[] = [];
+  let videos: RankedVideo[] = [];
+  try { videos = (await getVideoRanking()).slice(0, 8); } catch { /* The curated films are shown instead. */ }
   try {
     const db = getSupabaseAdmin();
     const [placements, bookings] = await Promise.all([
@@ -17,5 +21,5 @@ export default async function SponsoredFilms() {
       if (paid.has(row.advertiser_id) && isHttpsUrl(row.target_url)) brands.push({ videoId: row.video_id, name: row.brand_name, logo: row.logo_url && isHttpsUrl(row.logo_url) ? row.logo_url : null, url: row.target_url });
     }
   } catch { /* Fail closed: never substitute an unverified association. */ }
-  return <FishingShowcase brands={brands} />;
+  return <FishingShowcase brands={brands} videos={videos} />;
 }
