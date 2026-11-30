@@ -11,10 +11,11 @@
  * trigger → /api/push/deliver pipeline turns them into Expo pushes.
  *
  * Auth: Authorization: Bearer $CRON_SECRET (Vercel sends it automatically
- * when CRON_SECRET is set in env).
+ * when CRON_SECRET is set in env). Refuses every request when it is not set.
  */
 
 import { NextRequest, NextResponse } from 'next/server';
+import { isCronRequest } from '@/lib/cron-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { getWeeklyKings } from '@/lib/crowns';
 import { eventDateLabel } from '@/lib/events';
@@ -30,8 +31,8 @@ interface EventRow {
 }
 
 export async function GET(req: NextRequest) {
-  const secret = process.env.CRON_SECRET;
-  if (secret && req.headers.get('authorization') !== `Bearer ${secret}`) {
+  // No secret configured means nobody may run this, not everybody.
+  if (!isCronRequest(req.headers.get('authorization'), process.env.CRON_SECRET)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
