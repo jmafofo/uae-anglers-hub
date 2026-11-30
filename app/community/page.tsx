@@ -95,7 +95,7 @@ export default async function CommunityPage() {
   // Fetch recent forum threads (public + own private/followers)
   const { data: recentThreads } = await supabase
     .from('forum_threads')
-    .select('id, title, created_at, visibility, profiles(display_name)')
+    .select('id, title, created_at, visibility, profiles!forum_threads_user_id_fkey(display_name)')
     .order('created_at', { ascending: false })
     .limit(4);
 
@@ -103,7 +103,7 @@ export default async function CommunityPage() {
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
   let { data: trendingThreads } = await supabase
     .from('forum_threads')
-    .select('id, title, upvotes, reply_count, created_at, profiles(display_name)')
+    .select('id, title, upvotes, reply_count, created_at, profiles!forum_threads_user_id_fkey(display_name)')
     .gte('created_at', sevenDaysAgo)
     .order('upvotes', { ascending: false })
     .order('reply_count', { ascending: false })
@@ -113,7 +113,7 @@ export default async function CommunityPage() {
   if (!trendingThreads || trendingThreads.length === 0) {
     const { data: recentFallback } = await supabase
       .from('forum_threads')
-      .select('id, title, upvotes, reply_count, created_at, profiles(display_name)')
+      .select('id, title, upvotes, reply_count, created_at, profiles!forum_threads_user_id_fkey(display_name)')
       .order('created_at', { ascending: false })
       .limit(4);
     trendingThreads = recentFallback;

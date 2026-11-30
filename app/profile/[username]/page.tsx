@@ -127,7 +127,7 @@ export default async function ProfilePage({ params }: PageProps) {
             <p className="text-gray-400 text-sm mb-4">@{profile.username}</p>
 
             {/* Stats row */}
-            <div className="flex items-center gap-6 mb-4">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-4">
               <div className="text-center">
                 <span className="block text-base sm:text-lg font-bold text-white">{postItems.length}</span>
                 <span className="text-xs text-gray-500">posts</span>

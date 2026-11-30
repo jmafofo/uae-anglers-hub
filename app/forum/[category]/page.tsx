@@ -98,15 +98,15 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
           <ArrowLeft className="w-4 h-4" /> Back to Forum
         </Link>
 
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div className="flex min-w-0 items-center gap-3">
             <span className="text-3xl">{cat.icon}</span>
             <div>
               <h1 className="text-2xl font-extrabold text-white">{cat.name}</h1>
               <p className="text-gray-400 text-sm">{cat.description}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <CategorySubscribeButton categoryId={cat.id} />
             <Link
               href={`/forum/new?category=${cat.id}`}

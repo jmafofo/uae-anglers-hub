@@ -41,7 +41,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
     .from('trip_posts')
     .select(`
       id, destination, country, start_date, end_date, max_participants, price_estimate, status, rsvp_count, created_at,
-      posts!inner(id, user_id, caption, created_at, profiles!inner(id, username, display_name, avatar_url)),
+      posts!inner(id, user_id, caption, created_at, profiles!posts_user_id_fkey!inner(id, username, display_name, avatar_url)),
       post_media(post_id, media_url, media_type, sort_order)
     `)
     .eq('club_id', club.id)

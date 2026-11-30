@@ -17,7 +17,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     .from('posts')
     .select(`
       id, user_id, caption, created_at,
-      profiles!inner(id, username, display_name, avatar_url),
+      profiles!posts_user_id_fkey!inner(id, username, display_name, avatar_url),
       post_media(id, media_url, media_type, sort_order)
     `)
     .eq('id', id)
@@ -96,9 +96,6 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   if (error) {
     return NextResponse.json({ error: 'Failed to delete post' }, { status: 500 });
   }
-
-  // Decrement posts_count
-  await admin.rpc('decrement_posts_count', { p_user_id: post.user_id });
 
   return NextResponse.json({ success: true });
 }

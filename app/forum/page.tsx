@@ -44,7 +44,7 @@ export default async function ForumPage() {
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-3xl mx-auto">
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div>
             <h1 className="text-3xl font-extrabold text-white mb-1">Community Forum</h1>
             <p className="text-gray-400">Discuss spots, share catches, ask questions</p>

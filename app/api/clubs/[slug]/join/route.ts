@@ -15,7 +15,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ slu
 
   const { data: club } = await admin
     .from('clubs')
-    .select('id, visibility, member_count, max_participants')
+    .select('id, visibility, member_count')
     .eq('slug', slug)
     .maybeSingle();
 

@@ -86,7 +86,7 @@ export default function CatchDetailPage() {
 
       const { data: comments } = await sb
         .from('catch_comments')
-        .select('*, profiles(display_name, username)')
+        .select('*, profiles!catch_comments_user_id_fkey(display_name, username)')
         .eq('catch_id', id)
         .order('created_at');
       setComments((comments ?? []) as Comment[]);
@@ -103,7 +103,7 @@ export default function CatchDetailPage() {
     const sb = getSupabase();
     const { data, error: insertErr } = await sb.from('catch_comments')
       .insert({ catch_id: id, user_id: userId, body: newComment.trim() })
-      .select('*, profiles(display_name, username)').single();
+      .select('*, profiles!catch_comments_user_id_fkey(display_name, username)').single();
     setPosting(false);
     if (insertErr) {
       setCommentError(friendlyForumError(insertErr) ?? insertErr.message ?? 'Could not post comment.');

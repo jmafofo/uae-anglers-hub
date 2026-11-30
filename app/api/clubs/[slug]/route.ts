@@ -48,7 +48,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
   // Get members
   const { data: members, error: membersErr } = await admin
     .from('club_members')
-    .select('id, role, status, joined_at, profiles(id, display_name, username, avatar_url)')
+    .select('id, role, status, joined_at, profiles!club_members_user_id_fkey(id, display_name, username, avatar_url)')
     .eq('club_id', club.id)
     .eq('status', 'active')
     .order('joined_at', { ascending: false });

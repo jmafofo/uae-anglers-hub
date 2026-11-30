@@ -243,9 +243,9 @@ export default function SignUpPage() {
 
         <p className="text-center text-gray-600 text-xs mt-6">
           By signing up you agree to our{' '}
-          <Link href="/terms" className="text-gray-400 hover:underline">Terms</Link>
+          <Link href="/terms-of-service" className="text-gray-400 hover:underline">Terms</Link>
           {' '}and{' '}
-          <Link href="/privacy" className="text-gray-400 hover:underline">Privacy Policy</Link>
+          <Link href="/privacy-policy" className="text-gray-400 hover:underline">Privacy Policy</Link>
         </p>
       </div>
     </div>

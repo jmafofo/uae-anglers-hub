@@ -47,7 +47,7 @@ export default async function AllThreadsPage({
   // Build thread query
   let query = supabase
     .from('forum_threads')
-    .select('*, profiles(display_name, username), forum_categories(name, slug, icon)')
+    .select('*, profiles!forum_threads_user_id_fkey(display_name, username), forum_categories(name, slug, icon)')
     .eq('visibility', 'public'); // Only public threads on the all-threads wall
 
   if (category) {

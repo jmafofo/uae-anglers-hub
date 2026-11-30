@@ -27,7 +27,7 @@ const SPOT_IMAGES: Record<string, string> = {
   'Shore/Marina':          'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&h=400&fit=crop&auto=format',
   'Shore/Port':            'https://images.unsplash.com/photo-1565008576549-57569a49371d?w=600&h=400&fit=crop&auto=format',
   'Shore/Bay':             'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop&auto=format',
-  'Shore/Historical':      'https://images.unsplash.com/photo-1548625149-720094d48f4b?w=600&h=400&fit=crop&auto=format',
+  'Shore/Historical':      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=400&fit=crop&auto=format',
   'Shore/Fishing Village': 'https://images.unsplash.com/photo-1572702273633-5f6b95a2b62b?w=600&h=400&fit=crop&auto=format',
   'Shore/Artificial Island':'https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=600&h=400&fit=crop&auto=format',
   'Shore/Boat Charter':    'https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=600&h=400&fit=crop&auto=format',

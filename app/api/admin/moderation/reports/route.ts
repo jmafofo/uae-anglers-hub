@@ -66,12 +66,12 @@ export async function GET(req: NextRequest) {
   const [threadsRes, repliesRes] = await Promise.all([
     threadIds.length
       ? sb.from('forum_threads')
-          .select('id, title, body, user_id, deleted_at, profiles(username, display_name)')
+          .select('id, title, body, user_id, deleted_at, profiles!forum_threads_user_id_fkey(username, display_name)')
           .in('id', threadIds)
       : Promise.resolve({ data: [], error: null }),
     replyIds.length
       ? sb.from('forum_replies')
-          .select('id, body, thread_id, user_id, deleted_at, profiles(username, display_name)')
+          .select('id, body, thread_id, user_id, deleted_at, profiles!forum_replies_user_id_fkey(username, display_name)')
           .in('id', replyIds)
       : Promise.resolve({ data: [], error: null }),
   ]);

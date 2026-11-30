@@ -161,5 +161,6 @@ export async function GET(req: NextRequest) {
     results.errors.push(`crown: ${(e as Error).message}`);
   }
 
+  console.log('[cron] retention finished', JSON.stringify(results).slice(0, 300));
   return NextResponse.json({ ok: results.errors.length === 0, ...results });
 }

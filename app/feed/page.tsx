@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Loader2, Plus } from 'lucide-react';
 import PostCard, { type PostItem } from '@/components/posts/PostCard';
 import CreatePostModal from '@/components/posts/CreatePostModal';
-import { getSupabase } from '@/lib/supabase';
+import { getAuthHeaders, getSupabase } from '@/lib/supabase';
 
 export default function FeedPage() {
   const [posts, setPosts] = useState<PostItem[]>([]);
@@ -35,7 +35,7 @@ export default function FeedPage() {
   async function loadPosts() {
     setLoading(true);
     try {
-      const res = await fetch('/api/posts?feed=following&limit=12');
+      const res = await fetch('/api/posts?feed=following&limit=12', { headers: await getAuthHeaders() });
       if (res.ok) {
         const data = await res.json();
         setPosts(data.posts ?? []);

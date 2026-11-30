@@ -26,10 +26,10 @@ export async function GET(req: NextRequest) {
     .from('posts')
     .select(`
       id, user_id, caption, created_at,
-      profiles!inner(id, username, display_name, avatar_url),
+      profiles!posts_user_id_fkey!inner(id, username, display_name, avatar_url),
       post_media(id, media_url, media_type, sort_order),
       post_likes(count),
-      post_comments!inner(count)
+      post_comments(count)
     `)
     .is('deleted_at', null)
     .order('created_at', { ascending: false })

@@ -32,7 +32,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
 
   const { data: members, error } = await admin
     .from('club_members')
-    .select('id, role, status, joined_at, invited_by, profiles(id, display_name, username, avatar_url)')
+    .select('id, role, status, joined_at, invited_by, profiles!club_members_user_id_fkey(id, display_name, username, avatar_url)')
     .eq('club_id', club.id)
     .order('joined_at', { ascending: false });
 
