@@ -18,7 +18,7 @@ export function CTASection() {
           <span className="text-teal-400">Leave a record that matters.</span>
         </h2>
         <p className="text-gray-400 mb-10 text-lg max-w-lg mx-auto">
-          Free premium access for the first 500 members. Every catch you log
+          Join free. Every catch you log
           helps build the UAE&apos;s marine future.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

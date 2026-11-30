@@ -141,7 +141,7 @@ export default function SignUpPage() {
           </div>
           <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">Create your account</h1>
           <p className="text-slate-600 text-sm mt-2">
-            Free premium for the first 500 members
+            Join free to log catches, follow anglers and chat
           </p>
         </div>
 

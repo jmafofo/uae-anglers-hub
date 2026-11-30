@@ -200,7 +200,7 @@ export async function sendSuggestionToSupport(params: {
       <p style="color: #555;">${escapeHtml(params.category)} · from ${escapeHtml(params.author)} · ${escapeHtml(sent)} UAE time</p>
       <p style="white-space: pre-wrap; line-height: 1.6;">${escapeHtml(params.body || 'No further details were given.')}</p>
       <p style="margin-top: 24px;"><a href="https://uaeangler.com/suggestions?sort=newest" style="display: inline-block; background: #23675e; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">Set its status</a></p>
-      <p style="color: #555; font-size: 12px;">${params.replyTo ? 'Replying to this email writes to the member directly.' : 'This member has no confirmed email address, so replies will not reach them.'}</p>
+      <p style="color: #555; font-size: 12px;">${params.replyTo ? `To answer, write to <a href="mailto:${escapeHtml(params.replyTo)}">${escapeHtml(params.replyTo)}</a>. Some mail apps reply to the website instead, so check the address.` : 'This member has no confirmed email address, so replies will not reach them.'}</p>
     </div>`,
   }, { idempotencyKey: `suggestion-${params.id}` });
   if (error) throw new Error(error.message);
