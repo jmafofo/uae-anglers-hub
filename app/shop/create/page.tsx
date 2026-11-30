@@ -305,10 +305,9 @@ export default function CreateListingPage() {
           <div className="flex items-start gap-2.5 rounded-xl border border-[#e1e7eb] bg-white px-4 py-3">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#5b6b77]" />
             <p className="text-xs leading-relaxed text-[#5b6b77]">
-              A <span className="font-semibold text-[#18333f]">5% platform fee</span> applies to completed sales on your Free account.
-              Upgrade to{' '}
-              <Link href="/advertise" className="font-medium text-[#23675e] hover:underline">Pro Retailer (3%) or Business (0%)</Link>{' '}
-              to reduce or eliminate your commission. Listing is always free.
+              Individual sellers pay a <span className="font-semibold text-[#18333f]">5% commission</span> on the item price, only when a sale is completed.
+              Dealers on a monthly subscription pay <span className="font-semibold text-[#18333f]">no commission</span>.{' '}
+              <Link href="/contact" className="font-medium text-[#23675e] hover:underline">Ask about a dealer account</Link>.
             </p>
           </div>
 

@@ -191,13 +191,14 @@ export default async function ListingPage({ params }: PageProps) {
                     Ships within {merchant.delivery_days} day{merchant.delivery_days === 1 ? '' : 's'}
                   </p>
                 )}
+                {/* Do not promise held payments here until checkout actually holds them: it currently pays the seller at once. */}
                 <p className="flex items-center gap-2.5">
                   <ShieldCheck size={15} className="shrink-0 text-[#23675e]" />
-                  Secure checkout — payment held until delivery confirmed
+                  {process.env.COMMERCE_CHECKOUT_ENABLED === 'true' ? 'Secure card payment' : 'Online payment is not open yet. Check the item before paying a seller directly.'}
                 </p>
                 <p className="flex items-center gap-2.5">
                   <Package size={15} className="shrink-0 text-[#23675e]" />
-                  Real photos from the seller, reviewed before publishing
+                  Photos provided by the seller
                 </p>
               </div>
             </div>
