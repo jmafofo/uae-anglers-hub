@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
     // A failed count is null, never zero.
     const count = async (q: PromiseLike<{ count: number | null; error: unknown }>) => { const r = await q; if (r.error) console.error('[admin overview]', r.error); return r.error ? null : r.count; };
     const c = (table: string) => db.from(table).select('*', { count: 'exact', head: true });
-    const [videos, reports, spots, bids, suspended, overdue, refunds, ideas, failures, visitsToday, visitsWeek, subs, slots, boosts, paidAds, orders] = await Promise.all([
+    const [videos, reports, spots, bids, suspended, overdue, refunds, ideas, unsent, failures, visitsToday, visitsWeek, subs, slots, boosts, paidAds, orders] = await Promise.all([
       count(c('featured_videos').eq('status', 'pending')),
       count(c('moderation_reports').eq('status', 'pending')),
       count(c('spot_contributions').eq('status', 'pending')),
@@ -47,6 +47,7 @@ export async function GET(req: NextRequest) {
       count(c('commerce_orders').eq('kind', 'gear').in('status', ['paid', 'preparing', 'shipped']).lt('deliver_by', iso(now))),
       count(c('commerce_orders').eq('status', 'refund_pending')),
       count(c('suggestions').in('status', ['pending', 'under_review'])),
+      count(db.from('suggestions').select('id,suggestion_deliveries(suggestion_id)', { count: 'exact', head: true }).is('suggestion_deliveries', null).lt('created_at', iso(now - 3600000))),
       count(c('signup_errors').gte('created_at', iso(now - 7 * 86400000))),
       count(c('site_visits').gte('visited_at', iso(uaeDayStart(now)))),
       count(c('site_visits').gte('visited_at', iso(now - 7 * 86400000))),
@@ -79,6 +80,7 @@ export async function GET(req: NextRequest) {
         { key: 'bids', label: 'Adverts waiting for approval', count: bids, href: '/admin/banner-bids' },
         { key: 'spots', label: 'Suggested fishing spots', count: spots, href: '/admin/contributions' },
         { key: 'ideas', label: 'Member suggestions still open', count: ideas, href: '/suggestions' },
+        { key: 'unsent', label: 'Suggestions that have not reached support@', count: unsent, href: '/suggestions?sort=newest' },
         { key: 'refunds', label: 'Refunds in progress', count: refunds },
         { key: 'overdue', label: 'Shop orders past their delivery date', count: overdue },
         { key: 'suspended', label: 'Business plans with failed payments', count: suspended },

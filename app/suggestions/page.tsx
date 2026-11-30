@@ -60,7 +60,6 @@ function SuggestionsPage() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [votingId, setVotingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [debugInfo, setDebugInfo] = useState<string | null>(null);
 
   const activeStatus = searchParams.get('status') ?? 'all';
   const activeCategory = searchParams.get('category') ?? 'all';
@@ -74,7 +73,7 @@ function SuggestionsPage() {
     if (activeCategory !== 'all') params.set('category', activeCategory);
     params.set('sort', activeSort);
 
-    const res = await fetch(`/api/suggestions?${params.toString()}`);
+    const res = await fetch(`/api/suggestions?${params.toString()}`, { headers: await getAuthHeaders() });
     if (res.ok) {
       const json = await res.json();
       setSuggestions(json.suggestions ?? []);
@@ -148,6 +147,8 @@ function SuggestionsPage() {
     });
     if (res.ok) {
       setSuggestions((prev) => prev.map((s) => s.id === id ? { ...s, status: status as Suggestion['status'] } : s));
+    } else {
+      alert('The status could not be saved. Please try again.');
     }
   }
 
@@ -219,22 +220,7 @@ function SuggestionsPage() {
             <ArrowUpDown className="w-3.5 h-3.5" />
             {activeSort === 'votes' ? 'Most Popular' : 'Newest'}
           </button>
-          <button
-            onClick={async () => {
-              const res = await fetch('/api/suggestions/debug');
-              const json = await res.json();
-              setDebugInfo(JSON.stringify(json, null, 2));
-            }}
-            className="text-xs text-gray-500 hover:text-gray-300 underline"
-          >
-            Check DB
-          </button>
         </div>
-        {debugInfo && (
-          <pre className="mb-4 p-3 rounded-xl bg-black/30 border border-white/10 text-[11px] text-gray-400 overflow-x-auto">
-            {debugInfo}
-          </pre>
-        )}
 
         {/* List */}
         {loadError && (

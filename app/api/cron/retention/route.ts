@@ -7,6 +7,8 @@
  *   B. Crown watch — detects when the weekly Hall of Fame king changes and
  *      notifies the new king (crowned) and the previous one (dethroned).
  *
+ *   C. Suggestions: emails support any that were not delivered when sent.
+ *
  * Notifications are inserted into public.notifications; the existing DB
  * trigger → /api/push/deliver pipeline turns them into Expo pushes.
  *
@@ -19,6 +21,7 @@ import { isCronRequest } from '@/lib/cron-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { getWeeklyKings } from '@/lib/crowns';
 import { eventDateLabel } from '@/lib/events';
+import { deliverSuggestions } from '@/lib/suggestion-delivery';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,7 +40,7 @@ export async function GET(req: NextRequest) {
   }
 
   const admin = getSupabaseAdmin();
-  const results = { reminders24h: 0, reminders1h: 0, crownEvents: 0, errors: [] as string[] };
+  const results = { reminders24h: 0, reminders1h: 0, crownEvents: 0, suggestions: 0, errors: [] as string[] };
 
   /** Insert a notification if this exact trigger hasn't been sent before. */
   async function notifyOnce(
@@ -159,6 +162,15 @@ export async function GET(req: NextRequest) {
     }
   } catch (e) {
     results.errors.push(`crown: ${(e as Error).message}`);
+  }
+
+  // ── C. Undelivered suggestions ─────────────────────────────────────────
+  try {
+    const { sent, errors } = await deliverSuggestions();
+    results.suggestions = sent;
+    results.errors.push(...errors.map((e) => `suggestion ${e}`));
+  } catch (e) {
+    results.errors.push(`suggestions: ${(e as Error).message}`);
   }
 
   console.log('[cron] retention finished', JSON.stringify(results).slice(0, 300));

@@ -1,11 +1,12 @@
 /**
  * Email utility using Resend.
- * Sends transactional emails for banner bid notifications.
+ * Sends banner bid, contact and member suggestion emails.
  */
 
 import { Resend } from 'resend';
 
 const ADMIN_EMAIL = 'info@uaeangler.com';
+const SUPPORT_EMAIL = 'support@uaeangler.com';
 // Keep automated notifications distinct from the connected support mailbox so
 // inbound contact submissions are not classified as the mailbox's sent mail.
 const FROM_EMAIL = 'UAEAngler Website <notifications@uaeangler.com>';
@@ -172,6 +173,37 @@ export async function sendContactMessage(params: {
     console.error('[email] Failed to send contact message:', error);
     throw new Error('Failed to send contact message');
   }
+}
+
+/** Throws unless the mail service accepted it, so the caller can try again later. */
+export async function sendSuggestionToSupport(params: {
+  id: string;
+  title: string;
+  body: string | null;
+  category: string;
+  createdAt: string;
+  author: string;
+  replyTo?: string;
+}): Promise<void> {
+  const resend = getResend();
+  if (!resend) throw new Error('RESEND_API_KEY is not configured');
+  const title = params.title.replace(/\s+/g, ' ').trim();
+  const sent = new Date(params.createdAt).toLocaleString('en-GB', { timeZone: 'Asia/Dubai', dateStyle: 'medium', timeStyle: 'short' });
+  const { error } = await resend.emails.send({
+    from: FROM_EMAIL,
+    to: SUPPORT_EMAIL,
+    replyTo: params.replyTo,
+    subject: `Member suggestion: ${title}`,
+    html: `
+    <div style="font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 24px; color: #1a1a1a;">
+      <h2 style="color: #15313f;">${escapeHtml(title)}</h2>
+      <p style="color: #555;">${escapeHtml(params.category)} · from ${escapeHtml(params.author)} · ${escapeHtml(sent)} UAE time</p>
+      <p style="white-space: pre-wrap; line-height: 1.6;">${escapeHtml(params.body || 'No further details were given.')}</p>
+      <p style="margin-top: 24px;"><a href="https://uaeangler.com/suggestions?sort=newest" style="display: inline-block; background: #23675e; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">Set its status</a></p>
+      <p style="color: #555; font-size: 12px;">${params.replyTo ? 'Replying to this email writes to the member directly.' : 'This member has no confirmed email address, so replies will not reach them.'}</p>
+    </div>`,
+  }, { idempotencyKey: `suggestion-${params.id}` });
+  if (error) throw new Error(error.message);
 }
 
 function escapeHtml(text: string): string {

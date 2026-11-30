@@ -5,9 +5,12 @@
  * Public feedback board.
  */
 
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { requireAuthUniversal } from '@/lib/api-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
+import { deliverSuggestions } from '@/lib/suggestion-delivery';
+
+const MAX_PER_DAY = 5;
 
 const VALID_STATUS = ['pending', 'under_review', 'planned', 'implemented', 'declined'];
 const VALID_CATEGORY = ['feature', 'bug', 'improvement', 'content', 'other'];
@@ -98,13 +101,14 @@ export async function POST(req: NextRequest) {
   try {
     const admin = getSupabaseAdmin();
 
-    // Verify table exists first
-    const { error: probeErr } = await admin.from('suggestions').select('id', { head: true }).limit(1);
-    if (probeErr && probeErr.message.includes('does not exist')) {
-      return NextResponse.json(
-        { error: 'Database table "suggestions" does not exist. Please run the SQL migration in Supabase Dashboard → SQL Editor.' },
-        { status: 500 }
-      );
+    // Every suggestion is emailed to support, so cap how many one member can send.
+    const { count } = await admin
+      .from('suggestions')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', auth.user.id)
+      .gte('created_at', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
+    if ((count ?? 0) >= MAX_PER_DAY) {
+      return NextResponse.json({ error: `You can send up to ${MAX_PER_DAY} suggestions a day. Please try again tomorrow.` }, { status: 429 });
     }
 
     // Prevent duplicate submissions (same title within 24h)
@@ -129,18 +133,14 @@ export async function POST(req: NextRequest) {
 
     if (error) {
       console.error('[suggestions] create', JSON.stringify(error));
-      return NextResponse.json(
-        { error: error.message, code: error.code, hint: error.hint, details: error.details },
-        { status: 500 }
-      );
+      return NextResponse.json({ error: 'Your suggestion could not be saved. Please try again.' }, { status: 500 });
     }
 
+    // Already saved; if this fails the scheduled job sends it within the hour.
+    after(() => deliverSuggestions().catch((e) => console.error('[suggestions] delivery', e)));
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error('[suggestions] create exception', err);
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Unknown error', raw: String(err) },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Your suggestion could not be saved. Please try again.' }, { status: 500 });
   }
 }
