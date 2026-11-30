@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, Plus, ChevronDown, Compass, Fish, Users, CloudSun, Anchor, BookOpen, ShieldCheck, ShoppingBag, FlaskConical, Smartphone, Info, BadgeCheck, Newspaper, MessagesSquare, Store, Clapperboard } from 'lucide-react';
+import { Menu, X, Plus, ChevronDown, Compass, Fish, Users, CloudSun, Anchor, BookOpen, ShieldCheck, ShoppingBag, FlaskConical, Smartphone, Info, BadgeCheck, Newspaper, MessagesSquare, Store, Clapperboard, Trophy } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
 import NotificationsDropdown from './NotificationsDropdown';
 import LocaleSwitcher from './LocaleSwitcher';
@@ -21,6 +21,7 @@ const primaryLinks = [
 const moreLinks = [
   { href: '/clubs', label: 'Local clubs', icon: Users },
   { href: '/videos', label: 'Video of the month', icon: Clapperboard },
+  { href: '/catch-of-the-month', label: 'Catch of the month', icon: Trophy },
   { href: '/feed', label: 'Following feed', icon: Newspaper },
   { href: '/beginners-guide', label: 'Beginner’s guide', icon: BookOpen },
   { href: '/regulations', label: 'Fishing regulations', icon: ShieldCheck },

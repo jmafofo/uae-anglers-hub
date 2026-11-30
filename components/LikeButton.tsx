@@ -3,15 +3,15 @@ import { useState } from 'react';
 import { Heart } from 'lucide-react';
 import { getAuthHeaders } from '@/lib/supabase';
 
-export default function VideoLike({ id, title, likes, liked, onChange }: { id: string; title: string; likes: number; liked: boolean; onChange: (likes: number, liked: boolean) => void }) {
+export default function LikeButton({ endpoint, next, title, likes, liked, onChange }: { endpoint: string; next: string; title: string; likes: number; liked: boolean; onChange: (likes: number, liked: boolean) => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   async function toggle() {
     setBusy(true); setError('');
     try {
       const headers = await getAuthHeaders();
-      if (!headers.Authorization) { location.href = '/login?next=/videos'; return; }
-      const r = await fetch(`/api/videos/${id}/like`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify({ liked: !liked }) });
+      if (!headers.Authorization) { location.href = `/login?next=${next}`; return; }
+      const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify({ liked: !liked }) });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error);
       onChange(d.likes, !liked);
