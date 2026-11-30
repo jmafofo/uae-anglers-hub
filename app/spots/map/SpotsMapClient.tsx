@@ -3,7 +3,8 @@
 import dynamic from 'next/dynamic';
 import { useMemo, useState } from 'react';
 import { LocateFixed, MapPin, X } from 'lucide-react';
-import { fishingSpots as allSpots, isConfirmed, emirates, getSpotPhoto, satelliteImage, type FishingSpot } from '@/lib/spots';
+import SpotPhoto from '@/components/SpotPhoto';
+import { fishingSpots as allSpots, isConfirmed, emirates, type FishingSpot } from '@/lib/spots';
 
 const LeafletSpotsMap = dynamic(() => import('@/components/map/LeafletSpotsMap'), {
   ssr: false,
@@ -141,13 +142,7 @@ export default function SpotsMapClient() {
             >
               <X size={16} />
             </button>
-            {/* eslint-disable-next-line @next/next/no-img-element -- mixed local/remote sources */}
-            <img
-              src={getSpotPhoto(selected.slug) ?? satelliteImage(selected)}
-              alt={selected.name}
-              className="mb-3 h-36 w-full rounded-xl object-cover"
-              loading="lazy"
-            />
+            <div className="relative mb-3 h-36 overflow-hidden rounded-xl bg-slate-100"><SpotPhoto spot={selected} sizes="384px" /></div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#27685f]">
               {selected.emirate} · {selected.accessType}
             </p>

@@ -4,14 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 
 export type Clip = { src: string; poster: string };
 
-// Every clip is real footage. Add new ones here; they need a poster frame beside them.
-export const UNDERWATER: Clip[] = [
-  { src: '/videos/hero-fish-school.mp4', poster: '/videos/hero-fish-school.jpg' },
-  { src: '/videos/hero-reef-life.mp4', poster: '/videos/hero-reef-life.jpg' },
-];
-export const HERO_CLIPS: Clip[] = [...UNDERWATER, { src: '/videos/hero-golden-hour.mp4', poster: '/videos/hero-golden-hour.jpg' }];
+const clip = (name: string): Clip => ({ src: `/videos/${name}.mp4`, poster: `/videos/${name}.jpg` });
 
-const ROTATE_MS = 14000, RATE = 0.75, FADE_MS = 2800;
+// Real footage under free licences only; each clip is credited on /species/photo-credits.
+export const UNDERWATER: Clip[] = [clip('jacks-cruising'), clip('trevally'), clip('jack-school')];
+export const HERO_CLIPS: Clip[] = [clip('jack-school'), clip('trevally'), clip('jacks-cruising')];
+
+const ROTATE_MS = 7000, RATE = 0.7, FADE_MS = 2200;
 
 /** Muted, slowed film that crossfades between clips. Reduced-motion and data-saver visitors get the still frame. */
 export default function LiveWater({ clips = UNDERWATER, children }: { clips?: Clip[]; children?: React.ReactNode }) {
@@ -36,12 +35,16 @@ export default function LiveWater({ clips = UNDERWATER, children }: { clips?: Cl
     return () => seen.disconnect();
   }, []);
   useEffect(() => {
+    const resting: number[] = [];
     refs.current.forEach((video, i) => {
       if (!video) return;
       video.playbackRate = RATE;
-      if (motionOk && visible && i === active) void video.play().catch(() => {});
+      if (motionOk && visible && i === active) { video.currentTime = 0; void video.play().catch(() => {}); }
+      // Keep the outgoing clip moving until it has faded away.
+      else if (visible) resting.push(window.setTimeout(() => video.pause(), FADE_MS));
       else video.pause();
     });
+    return () => resting.forEach(id => window.clearTimeout(id));
   }, [motionOk, visible, active]);
   useEffect(() => {
     if (!motionOk || !visible || clips.length < 2) return;

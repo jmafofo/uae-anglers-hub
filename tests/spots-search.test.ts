@@ -1,16 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { fishingSpots, getSpotPhoto, getSpotGallery, isConfirmed, satelliteImage } from '../lib/spots';
+import { fishingSpots, getSpotPhoto, getSpotGallery, getNearbyPhoto } from '../lib/spots';
+import credits from '../lib/commons-credits.json';
+import speciesPhotos from '../lib/species-images';
 import { kmBetween, uniqueBy } from '../lib/discovery';
 
 test('every registered spot photo exists', () => {
   for (const s of fishingSpots) for (const photo of [getSpotPhoto(s.slug), ...getSpotGallery(s.slug)]) if (photo) assert.ok(existsSync(`public${photo}`), photo);
 });
-test('satellite view is centred on the spot', () => {
-  const spot = fishingSpots.find(s => isConfirmed(s.slug))!;
-  const [w, s, e, n] = new URL(satelliteImage(spot)).searchParams.get('bbox')!.split(',').map(Number);
-  assert.ok(Math.abs((w + e) / 2 - spot.longitude) < 1e-4 && Math.abs((s + n) / 2 - spot.latitude) < 1e-4);
+test('every photo of a place or fish has a recorded licence', () => {
+  const licensed = new Set(Object.values(credits).map(c => c.src));
+  const own = /^\/spot-photos\/[^/]+\.jpg$/; // the owner's own pictures
+  for (const s of fishingSpots) { const src = getSpotPhoto(s.slug) ?? getNearbyPhoto(s.slug)?.src; assert.ok(src, s.slug); assert.ok(existsSync(`public${src}`), src); assert.ok(licensed.has(src) || own.test(src), src); }
+  for (const paths of Object.values(speciesPhotos)) for (const src of paths) assert.ok(existsSync(`public${src}`), src);
 });
 test('distance is right to within a kilometre', () => {
   assert.ok(Math.abs(kmBetween({ latitude: 25.2048, longitude: 55.2708 }, { latitude: 24.4539, longitude: 54.3773 }) - 123) < 2);

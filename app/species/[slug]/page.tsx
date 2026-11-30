@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
+import commonsCredits from '@/lib/commons-credits.json';
 import { notFound } from 'next/navigation';
 import { Fish, ChevronRight, MapPin, Ruler, Weight, Layers, AlertTriangle, BookOpen } from 'lucide-react';
 import { fishSpecies, getSpeciesBySlug, getRelatedSpecies } from '@/lib/species';
@@ -55,6 +56,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
   const related = getRelatedSpecies(species);
   const credit = habitatPhotoCredits[species.slug];
   const heroPhoto = (speciesPhotos as Record<string, string[]>)[species.slug]?.[0];
+  const commonsCredit = heroPhoto ? Object.values(commonsCredits).find(c => c.src === heroPhoto) : undefined;
 
   const pageUrl = `https://uaeangler.com/species/${species.slug}`;
   const photoUrl = heroPhoto ? `https://uaeangler.com${heroPhoto}` : undefined;
@@ -121,6 +123,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
                 <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-5 py-4 text-sm text-slate-600">
                   <span>{heroPhoto ? 'Identification photo · shown without cropping' : 'Species reference photo'}</span>
                   {heroPhoto && <a href={heroPhoto} target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-800 underline underline-offset-4">View full-size ↗</a>}
+                  {!credit && commonsCredit && <span className="w-full text-xs leading-relaxed">Photo: {commonsCredit.author} · <a href={commonsCredit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">Wikimedia Commons, {commonsCredit.license}</a>. Resized for the web.</span>}
                   {credit && <span className="w-full text-xs leading-relaxed">Photo: {credit.author} · <a href={credit.source} target="_blank" rel="noopener noreferrer" className="underline">Original source</a> · <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{credit.license}</a>. Original photograph; displayed without cropping.</span>}
                 </figcaption>
               </figure>

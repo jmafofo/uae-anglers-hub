@@ -13,10 +13,10 @@
     "/fish-species/black_spot_snapper.jpg"
   ],
   "blue-barred-parrotfish": [
-    "/fish-species/blue-barred_parrotfish.jpg"
+    "/fish-species/commons/blue-barred-parrotfish.jpg"
   ],
   "blue-spotted-boxfish": [
-    "/fish-species/blue-spotted_boxfish.jpg"
+    "/fish-species/commons/blue-spotted-boxfish.jpg"
   ],
   "bluespot-mullet": [
     "/fish-species/blue_spot_mullet.jpg"
@@ -28,7 +28,7 @@
     "/fish-species/bullseye-cardinalfish.jpg"
   ],
   "cobia": [
-    "/fish-species/cobia.jpg"
+    "/fish-species/commons/cobia.jpg"
   ],
   "common-mojarra": [
     "/fish-species/common_mojarra.jpg",
@@ -41,7 +41,7 @@
     "/fish-species/emperor-fish.jpg"
   ],
   "epaulet-grouper": [
-    "/fish-species/epaulet-grouper.jpg"
+    "/fish-species/commons/epaulet-grouper.jpg"
   ],
   "streaked-spinefoot": [
     "/fish-species/farsh.jpg"
@@ -50,14 +50,14 @@
     "/fish-species/giant_catfish.jpg"
   ],
   "giant-moray": [
-    "/fish-species/giant_moray.jpg"
+    "/fish-species/commons/giant-moray.jpg"
   ],
   "golden-trevally": [
     "/fish-species/golden_trevally.jpg",
     "/fish-species/commons/golden-trevally.jpg"
   ],
   "greasy-grouper": [
-    "/fish-species/greasy_grouper.jpg"
+    "/fish-species/commons/greasy-grouper.jpg"
   ],
   "greater-amberjack": [
     "/fish-species/greater_amberjack.jpg"
@@ -68,20 +68,19 @@
     "/fish-species/commons/hammour.jpg"
   ],
   "indian-flathead": [
-    "/fish-species/indian_flathead.jpg"
+    "/fish-species/commons/indian-flathead.jpg"
   ],
   "indian-mackerel": [
-    "/fish-species/indian_mackerel.jpg"
+    "/fish-species/commons/indian-mackerel.jpg"
   ],
   "queenfish": [
-    "/fish-species/queenfish.jpg",
-    "/fish-species/jesh.jpg"
+    "/fish-species/commons/queenfish.jpg"
   ],
   "large-scale-mullet": [
     "/fish-species/large_scale_mullet.jpg"
   ],
   "lionfish": [
-    "/fish-species/lionfish.jpg"
+    "/fish-species/commons/lionfish.jpg"
   ],
   "long-finned-sea-bream": [
     "/fish-species/long_finned_seabream.jpg"
@@ -90,31 +89,31 @@
     "/fish-species/longnose_emperor_fish.jpg"
   ],
   "longtail-tuna": [
-    "/fish-species/longtail_tuna.jpg"
+    "/fish-species/commons/longtail-tuna.jpg"
   ],
   "mahi-mahi": [
-    "/fish-species/mahi_mahi.jpg"
+    "/fish-species/commons/mahi-mahi.jpg"
   ],
   "malabar-grouper": [
-    "/fish-species/malabar-grouper.jpg"
+    "/fish-species/commons/malabar-grouper.jpg"
   ],
   "orange-spotted-spinefoot": [
-    "/fish-species/orange-spotted_spinefoot.jpg"
+    "/fish-species/commons/orange-spotted-spinefoot.jpg"
   ],
   "orange-striped-emperor": [
-    "/fish-species/orange-stripped_emperor.jpg"
+    "/fish-species/commons/orange-striped-emperor.jpg"
   ],
   "pennant-coralfish": [
-    "/fish-species/pennant_coralfish.jpg"
+    "/fish-species/commons/pennant-coralfish.jpg"
   ],
   "remora": [
     "/fish-species/ramora.jpg"
   ],
   "red-breasted-wrasse": [
-    "/fish-species/red-breasted_wrasse.jpg"
+    "/fish-species/commons/red-breasted-wrasse.jpg"
   ],
   "sergeant-major-damselfish": [
-    "/fish-species/sergeant_major_damselfish.jpg"
+    "/fish-species/commons/sergeant-major-damselfish.jpg"
   ],
   "silver-bream": [
     "/fish-species/silver_bream.jpg"
@@ -124,14 +123,14 @@
     "/fish-species/commons/silver-grunt.jpg"
   ],
   "sky-emperor": [
-    "/fish-species/sky_emperor.jpg"
+    "/fish-species/commons/sky-emperor.jpg"
   ],
   "smallscaled-therapon": [
     "/fish-species/small-scaled_therapon.jpg",
     "/fish-species/commons/smallscaled-therapon.jpg"
   ],
   "starry-blowfish": [
-    "/fish-species/starry_blowfish.jpg"
+    "/fish-species/commons/starry-blowfish.jpg"
   ],
   "stripped-marlin": [
     "/fish-species/stripped_marlin.jpeg"
@@ -153,7 +152,7 @@
     "/fish-species/commons/yellowfin-seabream.jpg"
   ],
   "yellowfin-tuna": [
-    "/fish-species/yellowfin_tuna.jpg"
+    "/fish-species/commons/yellowfin-tuna.jpg"
   ],
   "rainbow-runner": [
     "/fish-species/commons/rainbow-runner.jpg"
@@ -286,5 +285,35 @@
   ],
   "needlescaled-queenfish": [
     "/fish-species/commons/needlescaled-queenfish.jpg"
+  ],
+  "painted-sweetlips": [
+    "/fish-species/commons/painted-sweetlips.jpg"
+  ],
+  "great-barracuda": [
+    "/fish-species/commons/great-barracuda.jpg"
+  ],
+  "silver-biddy": [
+    "/fish-species/commons/silver-biddy.jpg"
+  ],
+  "dorab-wolfherring": [
+    "/fish-species/commons/dorab-wolfherring.jpg"
+  ],
+  "torpedo-scad": [
+    "/fish-species/commons/torpedo-scad.jpg"
+  ],
+  "frigate-tuna": [
+    "/fish-species/commons/frigate-tuna.jpg"
+  ],
+  "striped-bonito": [
+    "/fish-species/commons/striped-bonito.jpg"
+  ],
+  "crimson-snapper": [
+    "/fish-species/commons/crimson-snapper.jpg"
+  ],
+  "longnose-trevally": [
+    "/fish-species/commons/longnose-trevally.jpg"
+  ],
+  "sordid-rubberlip": [
+    "/fish-species/commons/sordid-rubberlip.jpg"
   ]
 }

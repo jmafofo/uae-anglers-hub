@@ -154,7 +154,7 @@
   "black-spotted-rubberlip": {
     "kind": "species",
     "src": "/fish-species/commons/black-spotted-rubberlip.jpg",
-    "author": "Lin\u00e91",
+    "author": "Liné1",
     "license": "CC BY 2.5",
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:Plectorhinchus_gaterinus_by_Line1.jpg",
     "source": "Wikimedia Commons"
@@ -494,5 +494,421 @@
     "license": "Submitted with permission",
     "licenseUrl": "/species/needlescaled-queenfish",
     "source": "Community"
+  },
+  "al-hamriyah-port": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/al-hamriyah-port.jpg",
+    "author": "log-011",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Al_Hamriya_-_Sharjah_-_United_Arab_Emirates_-_panoramio.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "sharjah-corniche": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/sharjah-corniche.jpg",
+    "author": "Babatolian",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Buhaira_corniche_April_2010.JPG",
+    "source": "Wikimedia Commons"
+  },
+  "ajman-corniche": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/ajman-corniche.jpg",
+    "author": "Narimich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ajman_corniche.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "uaq-coastline": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/uaq-coastline.jpg",
+    "author": "Mtabuco",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Umm_Al_Quwain_beach.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "uaq-lagoons": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/uaq-lagoons.jpg",
+    "author": "Mohannaturelover",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Umm_Al_Quwain_Mangroves_WLE2021UAE.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "al-hamra-marina": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/al-hamra-marina.jpg",
+    "author": "Artur Malinowski",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Al_Hamra_Villiage_RAK.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "al-marjan-island": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/al-marjan-island.jpg",
+    "author": "Tashmetova808",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Sea_view,_Marjan_island,_Ras_al_Khaimah,_UAE.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "mina-al-arab-lagoon": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/mina-al-arab-lagoon.jpg",
+    "author": "Bob McCaffrey",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Al_Hamra_Village_Ras_Al_Khaimah.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "al-rams-beach": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/al-rams-beach.jpg",
+    "author": "Angela Manthorpe",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Suwaidi_pearls_09.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "dhayah-bay": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/dhayah-bay.jpg",
+    "author": "Balaji Rai",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Dhayah_Fort,_Ras_Al_Khaimah.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "khor-al-beidah": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/khor-al-beidah.jpg",
+    "author": "Kaippally",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Khor_Beida_in_November.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "rak-offshore": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/rak-offshore.jpg",
+    "author": "User:Iardo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Rasalk.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "fujairah-port-area": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/fujairah-port-area.jpg",
+    "author": "Bjoertvedt",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Fujeirah_city_1501200713192.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "safa-park-lake": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/safa-park-lake.jpg",
+    "author": "Robert Luxemburg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Downtown_Burj_Dubai_and_Business_Bay,_seen_from_Safa_Park.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "marina-mall-island": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/marina-mall-island.jpg",
+    "author": "Leonilo Bolano Jr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Breakwater_Lulu_Island_Abu_Dhabi.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "al-bateen": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/al-bateen.jpg",
+    "author": "Smilesnmore Digital Photography",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:SUNSET_IN_AL_BATEEN_ISLAND_ABU_DHABI.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "flamingo-beach": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/flamingo-beach.jpg",
+    "author": "Ulises Icardi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:RAK_Corniche_(Costanera_de_Ras_al-Khaimah).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "marbella-resort-area": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/marbella-resort-area.jpg",
+    "author": "Thomas Dahlstrøm Nielsen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Sharjah_Corniche_2012_(1).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "al-maktoum-bridge": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/al-maktoum-bridge.jpg",
+    "author": "Imre Solt",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Al_Maktoum_Bridge_on_8_May_2008.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "al-seef-district": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/al-seef-district.jpg",
+    "author": "Poorva90",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Al_seef_2.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "al-khan-lagoon": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/al-khan-lagoon.jpg",
+    "author": "Wurzelgnohm",
+    "license": "CC0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Al_Khan_Lagoon_Boats_Port.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "starry-blowfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/starry-blowfish.jpg",
+    "author": "portioid",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Arothron_stellatus_332265980.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "sergeant-major-damselfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/sergeant-major-damselfish.jpg",
+    "author": "portioid",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Abudefduf_vaigiensis_339543170.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "red-breasted-wrasse": {
+    "kind": "species",
+    "src": "/fish-species/commons/red-breasted-wrasse.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Pez_maor%C3%AD_de_pecho_rojo_(Cheilinus_quinquecinctus),_Ambalihabe,_Madagascar,_2025-09-16,_DD_86.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "greasy-grouper": {
+    "kind": "species",
+    "src": "/fish-species/commons/greasy-grouper.jpg",
+    "author": "Alan Slater (Photo2222)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Arabian_grouper_epinephelus_tauvina.JPG",
+    "source": "Wikimedia Commons"
+  },
+  "pennant-coralfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/pennant-coralfish.jpg",
+    "author": "portioid",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Heniochus_acuminatus_318758781.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "orange-striped-emperor": {
+    "kind": "species",
+    "src": "/fish-species/commons/orange-striped-emperor.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Letr%C3%ADnido_(Lethrinus_obsoletus),_Ambalihabe,_Madagascar,_2025-09-16,_DD_104.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "sky-emperor": {
+    "kind": "species",
+    "src": "/fish-species/commons/sky-emperor.jpg",
+    "author": "Derek Keats from Johannesburg, South Africa",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Mahsena_emperor,_Lethrinus_mahsena_at_Paradise_Reef,_Red_Sea,_Egypt_-SCUBA_(6377744835).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "blue-spotted-boxfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/blue-spotted-boxfish.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Pez_cofre_azul_(Ostracion_cyanurus),_islas_Ad_Dimaniyat,_Om%C3%A1n,_2024-08-13,_DD_57.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "lionfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/lionfish.jpg",
+    "author": "Ditch Townsend",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Pterois_volitans_355830041.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "indian-flathead": {
+    "kind": "species",
+    "src": "/fish-species/commons/indian-flathead.jpg",
+    "author": "vivian55",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Platycephalus_indicus.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "cobia": {
+    "kind": "species",
+    "src": "/fish-species/commons/cobia.jpg",
+    "author": "タウナギ",
+    "license": "CC0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Rachycentron_canadum_Kaikyokan.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "indian-mackerel": {
+    "kind": "species",
+    "src": "/fish-species/commons/indian-mackerel.jpg",
+    "author": "Rob",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Rastrelliger_kanagurta.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "orange-spotted-spinefoot": {
+    "kind": "species",
+    "src": "/fish-species/commons/orange-spotted-spinefoot.jpg",
+    "author": "Karelj",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Siganus_guttatus_5.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "blue-barred-parrotfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/blue-barred-parrotfish.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Loro_barbazul_(Scarus_ghobban),_La_Paz,_Baja_California,_M%C3%A9xico,_2024-12-20,_DD_55.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "giant-moray": {
+    "kind": "species",
+    "src": "/fish-species/commons/giant-moray.jpg",
+    "author": "Andrew Deacon",
+    "license": "CC0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Gymnothorax_javanicus_412495905.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "queenfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/queenfish.jpg",
+    "author": "portioid",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Scomberoides_commersonnianus_322333735.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "mahi-mahi": {
+    "kind": "species",
+    "src": "/fish-species/commons/mahi-mahi.jpg",
+    "author": "Brandi Noble",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Dolphinfish_(Coryphaena_hippurus).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "longtail-tuna": {
+    "kind": "species",
+    "src": "/fish-species/commons/longtail-tuna.jpg",
+    "author": "The U.S. Food and Drug Administration",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Thunnus_tonggol_(USNM-445302).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "yellowfin-tuna": {
+    "kind": "species",
+    "src": "/fish-species/commons/yellowfin-tuna.jpg",
+    "author": "Marc Taquet",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Banc_de_thons_albacores_(Thunnus_albacares)_(Ifremer_00568-68027_-_25177).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "malabar-grouper": {
+    "kind": "species",
+    "src": "/fish-species/commons/malabar-grouper.jpg",
+    "author": "Amada44",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Epinephelus_malabaricus_in_UShaka_Sea_World_1098.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "epaulet-grouper": {
+    "kind": "species",
+    "src": "/fish-species/commons/epaulet-grouper.jpg",
+    "author": "Jean-Paul Boerekamps",
+    "license": "CC0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Epinephelus_stoliczkae_623540166.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "painted-sweetlips": {
+    "kind": "species",
+    "src": "/fish-species/commons/painted-sweetlips.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Hem%C3%BAlido_(Diagramma_pictum),_Nosy_Iranja,_Madagascar,_2025-09-17,_DD_121.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "great-barracuda": {
+    "kind": "species",
+    "src": "/fish-species/commons/great-barracuda.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Banco_de_gran_barracudas_(Sphyraena_barracuda),_parque_nacional_Ras_Muhammad,_Egipto,_2022-03-27,_DD_115.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "silver-biddy": {
+    "kind": "species",
+    "src": "/fish-species/commons/silver-biddy.jpg",
+    "author": "Ahmed Abdul Rahman",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Gerres_longirostris_Landaagiraavaru.JPG",
+    "source": "Wikimedia Commons"
+  },
+  "dorab-wolfherring": {
+    "kind": "species",
+    "src": "/fish-species/commons/dorab-wolfherring.jpg",
+    "author": "Ewout Knoester",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Chirocentrus_dorab_116778695.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "torpedo-scad": {
+    "kind": "species",
+    "src": "/fish-species/commons/torpedo-scad.jpg",
+    "author": "Neeraj Kumar Muniyasamy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Megalaspis_cordyla.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "frigate-tuna": {
+    "kind": "species",
+    "src": "/fish-species/commons/frigate-tuna.jpg",
+    "author": "Louis Wambergue (IFREMER, Délégation océan Indien (DOI), Département Ressources ",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Auxide_(Auxis_thazard)_(Ifremer_00763-87516).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "striped-bonito": {
+    "kind": "species",
+    "src": "/fish-species/commons/striped-bonito.jpg",
+    "author": "The U.S. Food and Drug Administration",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Sarda_orientalis_(USNM-445533).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "crimson-snapper": {
+    "kind": "species",
+    "src": "/fish-species/commons/crimson-snapper.jpg",
+    "author": "NOAA Photo Library",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Fis01155_(28136576136).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "longnose-trevally": {
+    "kind": "species",
+    "src": "/fish-species/commons/longnose-trevally.jpg",
+    "author": "user:Хомелка",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Carangoides_chrysophrys_DubaiMall.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "sordid-rubberlip": {
+    "kind": "species",
+    "src": "/fish-species/commons/sordid-rubberlip.jpg",
+    "author": "Hugues Evano (IFREMER, Délégation océan Indien (DOI), Département Ressources Bio",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Gaterin_gueule_rouge_(Plectorhinchus_sordidus)_(Ifremer_00764-87596).jpg",
+    "source": "Wikimedia Commons"
   }
 }

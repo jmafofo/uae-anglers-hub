@@ -16,7 +16,7 @@ export interface FishingSpot {
 import localPhotos from './local-photos.json';
 
 // Pins found to be in the wrong place (checked against satellite imagery, 1 Dec 2026) whose true position is not yet
-// confirmed. No directions, map pin or satellite view until someone confirms them.
+// confirmed. No directions or map pin until someone confirms them.
 const UNCONFIRMED = new Set(['salam-corniche', 'mussafah-bridge', 'al-jazeera-al-hamra-beach', 'al-rams-beach', 'dhayah-bay', 'rak-offshore']);
 export const isConfirmed = (slug: string) => !UNCONFIRMED.has(slug);
 
@@ -25,11 +25,17 @@ export function getSpotPhoto(slug: string): string | null {
   return (localPhotos as Record<string, string[]>)[slug]?.[0] ?? null;
 }
 
-/** Satellite picture centred on the spot's own coordinates (the same Esri imagery the map uses). */
-export function satelliteImage(spot: Pick<FishingSpot, 'latitude' | 'longitude'>, width = 800, height = 600): string {
-  const halfLat = 0.0062, halfLon = (halfLat * width / height) / Math.cos(spot.latitude * Math.PI / 180);
-  const bbox = [spot.longitude - halfLon, spot.latitude - halfLat, spot.longitude + halfLon, spot.latitude + halfLat].map(n => n.toFixed(5)).join(',');
-  return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=${bbox}&bboxSR=4326&imageSR=3857&size=${width},${height}&format=jpg&f=image`;
+// No free photo of the exact spot yet: one from close by, always labelled.
+const NEARBY: Record<string, { src: string; place: string }> = {
+  'flamingo-beach': { src: '/spot-photos/commons/flamingo-beach.jpg', place: 'Ras Al Khaimah Corniche' },
+  'marbella-resort-area': { src: '/spot-photos/commons/marbella-resort-area.jpg', place: 'Sharjah Corniche' },
+  'ajman-marina': { src: '/spot-photos/commons/ajman-corniche.jpg', place: 'Ajman Corniche' },
+  'al-jazeera-al-hamra-beach': { src: '/spot-photos/commons/al-hamra-marina.jpg', place: 'Al Hamra Village' },
+  'salam-corniche': { src: '/spot-photos/commons/marina-mall-island.jpg', place: 'Abu Dhabi Breakwater' },
+  'mussafah-bridge': { src: '/spot-photos/al-aryam-island.jpg', place: 'Al Aryam Island' },
+};
+export function getNearbyPhoto(slug: string): { src: string; place: string } | null {
+  return NEARBY[slug] ?? null;
 }
 
 /**

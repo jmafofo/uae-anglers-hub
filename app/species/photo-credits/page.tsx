@@ -27,6 +27,12 @@ export default function PhotoCredits() {
           ))}
         </div>
 
+        <h2 className="mt-14 font-serif text-3xl">Film</h2>
+        <ul className="mt-4 space-y-2 text-sm text-slate-700">
+          <li>Jacks and trevally underwater: Jun Ho Lee, <a className="text-teal-800 underline" href="https://www.pexels.com/video/vibrant-underwater-scene-with-tropical-fish-34660609/">clip 1</a> and <a className="text-teal-800 underline" href="https://www.pexels.com/video/serene-underwater-journey-with-fish-35819828/">clip 2</a>, <a className="text-teal-800 underline" href="https://www.pexels.com/license/">Pexels licence</a></li>
+          <li>Jack school: <a className="text-teal-800 underline" href="https://mixkit.co/free-stock-video/school-of-fish-swimming-4291/">Mixkit</a>, <a className="text-teal-800 underline" href="https://mixkit.co/license/">Mixkit free licence</a></li>
+        </ul>
+
         {commons.length > 0 && (
           <>
             <h2 className="mt-14 font-serif text-3xl">Specimen &amp; spot photographs</h2>

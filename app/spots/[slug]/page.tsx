@@ -3,8 +3,9 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { MapPin, Fish, Clock, Building2, ArrowLeft, Navigation, BookOpen, Images } from 'lucide-react';
+import commonsCredits from '@/lib/commons-credits.json';
 import SpotPhoto from '@/components/SpotPhoto';
-import { fishingSpots, getSpotBySlug, getSpotPhoto, isConfirmed, getSpotGallery, getSpotFishingTips } from '@/lib/spots';
+import { fishingSpots, getSpotBySlug, getSpotPhoto, isConfirmed, getNearbyPhoto, getSpotGallery, getSpotFishingTips } from '@/lib/spots';
 import { CreatorWaypoints } from '@/components/CreatorWaypoints';
 import Byline from '@/components/Byline';
 import { AdSlot } from '@/components/AdSlot';
@@ -66,6 +67,8 @@ export default async function SpotPage({ params }: PageProps) {
 
   const googleMapsUrl = `https://www.google.com/maps?q=${spot.latitude},${spot.longitude}`;
   const wazeUrl = `https://waze.com/ul?ll=${spot.latitude},${spot.longitude}&navigate=yes`;
+  const shown = getSpotPhoto(spot.slug) ?? getNearbyPhoto(spot.slug)?.src;
+  const credit = Object.values(commonsCredits).find(c => c.src === shown);
   const gallery = getSpotGallery(spot.slug); // extra photos beyond the hero
 
   const pageUrl = `https://uaeangler.com/spots/${spot.slug}`;
@@ -141,6 +144,8 @@ export default async function SpotPage({ params }: PageProps) {
           </div>
           {isConfirmed(spot.slug) ? <p className="text-slate-600 text-sm">GPS: {spot.latitude}, {spot.longitude}</p> : <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">We’re confirming the exact location of this spot, so directions are off for now. Know it? <Link href="/contact" className="underline">Tell us</Link>.</p>}
         </div>
+
+        {credit && <p className="mb-6 text-xs text-slate-600">Photo: {credit.author} · <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">Wikimedia Commons, {credit.license}</a>. Resized for the web.</p>}
 
         {/* Navigate buttons */}
         {isConfirmed(spot.slug) && <div className="flex flex-wrap gap-3 mb-10">

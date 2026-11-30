@@ -14,7 +14,7 @@ export default function AuthShell({ title, intro, children }: { title: string; i
         </div>
       </div>
       <div className="relative hidden bg-slate-200 lg:block">
-        <Image src="/videos/hero-golden-hour.jpg" alt="An angler facing the sea at golden hour" fill priority sizes="50vw" className="object-cover" />
+        <Image src="/spot-photos/hameem-beach.jpg" alt="Sunset over Hameem Beach, Abu Dhabi" fill priority sizes="50vw" className="object-cover" />
       </div>
     </div>
   );

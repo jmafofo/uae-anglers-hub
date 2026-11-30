@@ -4,8 +4,6 @@ import Link from 'next/link';
 import { MapPin, MessagesSquare, Trophy, Waves } from 'lucide-react';
 import Image from 'next/image';
 import PageHero from '@/components/PageHero';
-import SpotPhoto from '@/components/SpotPhoto';
-import { fishingSpots } from '@/lib/spots';
 import OnlineNow from '@/components/OnlineNow';
 import { GlassCard, SectionHeader } from '@/components/ui';
 
@@ -27,10 +25,10 @@ const FEATURED = [
 const EMIRATE_LOUNGES = [
   { slug: 'abu-dhabi', name: 'Abu Dhabi', tagline: 'From Hameem to the Corniche.', photo: '/spot-photos/mina-zayed.jpg', place: 'Mina Zayed' },
   { slug: 'dubai', name: 'Dubai', tagline: 'Creek, marina, and coastline chat.', photo: '/spot-photos/commons/dubai-marina.jpg', place: 'Dubai Marina' },
-  { slug: 'sharjah', name: 'Sharjah', tagline: 'Lagoons, ports, and the Kalba run.', photo: '/spot-photos/commons/khor-kalba.jpg', place: 'Khor Kalba' },
+  { slug: 'sharjah', name: 'Sharjah', tagline: 'Lagoons, ports, and the Kalba run.', photo: '/spot-photos/commons/sharjah-corniche.jpg', place: 'Sharjah Corniche' },
   { slug: 'ajman', name: 'Ajman', tagline: 'Marina, corniche, and Al Zorah.', photo: '/spot-photos/al-zorah-nature-reserve.jpg', place: 'Al Zorah' },
-  { slug: 'umm-al-quwain', name: 'Umm Al Quwain', tagline: 'Laid-back lagoons and mangroves.' },
-  { slug: 'ras-al-khaimah', name: 'Ras Al Khaimah', tagline: 'Al Rams to offshore charters.' },
+  { slug: 'umm-al-quwain', name: 'Umm Al Quwain', tagline: 'Laid-back lagoons and mangroves.', photo: '/spot-photos/commons/uaq-lagoons.jpg', place: 'Umm Al Quwain mangroves' },
+  { slug: 'ras-al-khaimah', name: 'Ras Al Khaimah', tagline: 'Al Rams to offshore charters.', photo: '/spot-photos/commons/al-marjan-island.jpg', place: 'Al Marjan Island' },
   { slug: 'fujairah', name: 'Fujairah', tagline: 'Gulf of Oman currents and big game.', photo: '/spot-photos/commons/dibba.jpg', place: 'Dibba' },
 ] as const;
 
@@ -76,9 +74,7 @@ export default function LoungesClient() {
               <Link key={lounge.slug} href={`/lounges/${lounge.slug}`} className="group">
                 <GlassCard interactive className="h-full overflow-hidden">
                   <div className="relative h-32 bg-slate-200">
-                    {'photo' in lounge
-                      ? <><Image src={lounge.photo} alt={lounge.place} fill sizes="(max-width:640px) 100vw, 380px" className="object-cover" /><span className="absolute bottom-2 right-2 rounded bg-white/90 px-2 py-0.5 text-[10px] text-slate-800">{lounge.place}</span></>
-                      : <SpotPhoto spot={fishingSpots.find(x => x.emirate === lounge.name && x.slug !== 'rak-offshore')!} sizes="380px" />}
+                    <Image src={lounge.photo} alt={lounge.place} fill sizes="(max-width:640px) 100vw, 380px" className="object-cover" /><span className="absolute bottom-2 right-2 rounded bg-white/90 px-2 py-0.5 text-[10px] text-slate-800">{lounge.place}</span>
                   </div>
                   <div className="p-5">
                   <div className="flex items-center gap-2.5">
