@@ -57,7 +57,7 @@ export default function RealWaterBackdrop() {
 
   if (!motionOk) {
     return (
-      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div className="absolute inset-0 isolate overflow-hidden" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={CLIPS[0].poster} alt="" className="h-full w-full object-cover" />
         <Scrims />
@@ -66,7 +66,7 @@ export default function RealWaterBackdrop() {
   }
 
   return (
-    <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div className="absolute inset-0 isolate overflow-hidden" aria-hidden="true">
       {CLIPS.map((clip, i) => (
         <video
           key={clip.src}
@@ -93,12 +93,14 @@ export default function RealWaterBackdrop() {
 
 function Scrims() {
   return (
-    <>
+    // z-[2] puts the veil above the active video (z-index 1). The parent's
+    // `isolate` keeps this whole stack beneath the hero copy.
+    <div className="pointer-events-none absolute inset-0 z-[2]">
       {/* Uniform dulling veil — keeps every clip at readable contrast,
           then gradients for the text column and edges */}
       <div className="absolute inset-0 bg-white/45" />
       <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/60 to-white/20" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#f5faf9]/85 via-transparent to-white/30" />
-    </>
+    </div>
   );
 }
