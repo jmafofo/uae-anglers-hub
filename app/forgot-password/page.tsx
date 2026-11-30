@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Anchor, Mail, ArrowLeft, CheckCircle } from 'lucide-react';
+import AuthShell from '@/components/AuthShell';
+import { Mail, ArrowLeft, CheckCircle } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 
 export default function ForgotPasswordPage() {
@@ -62,21 +63,8 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 pt-14">
-      <div className="w-full max-w-md">
-        {/* Logo */}
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Anchor className="w-6 h-6 text-teal-800" />
-            <span className="text-[#15313f] font-bold text-lg">UAE Anglers Hub</span>
-          </div>
-          <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">Reset your password</h1>
-          <p className="text-slate-600 text-sm mt-2">
-            Enter your email and we&apos;ll send you a reset link.
-          </p>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-2xl p-8">
+    <AuthShell title="Reset your password" intro="Enter your email and we’ll send you a reset link.">
+        <div>
           {error && (
             <div className="mb-6 p-4 rounded-lg text-sm bg-red-500/10 border border-red-500/30 text-red-700">
               {error}
@@ -117,7 +105,6 @@ export default function ForgotPasswordPage() {
             </Link>
           </div>
         </div>
-      </div>
-    </div>
+    </AuthShell>
   );
 }

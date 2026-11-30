@@ -9,7 +9,7 @@ import Byline from '@/components/Byline';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'UAE Fishing Regulations & Seasonal Bans — MOCCAE | UAE Anglers Hub',
+  title: 'UAE Fishing Regulations & Seasonal Bans — MOCCAE',
   description:
     'Complete guide to UAE fishing regulations including MOCCAE seasonal bans, minimum size limits, protected species, gear restrictions, and licensing requirements. Updated from official MOCCAE ministerial decisions.',
   alternates: {
@@ -47,17 +47,9 @@ export default async function RegulationsPage() {
         className="relative pt-28 pb-14 px-4"
         style={{
           background:
-            'radial-gradient(ellipse at top right, rgba(239,68,68,0.10) 0%, transparent 50%), #f5f8f7',
+            '#f1f6f5',
         }}
       >
-        <div
-          className="absolute inset-0 opacity-[0.025]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)',
-            backgroundSize: '36px 36px',
-          }}
-        />
         <div className="relative z-10 max-w-4xl mx-auto">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-slate-600 text-sm mb-6">

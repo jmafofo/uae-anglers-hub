@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const revalidate = 60;
 
 function statusBadge(status: string) {
-  if (status === 'active') return 'bg-green-500/10 text-green-800 border-green-500/20';
+  if (status === 'active') return 'bg-teal-500/10 text-teal-800 border-teal-500/20';
   if (status === 'upcoming') return 'bg-teal-500/10 text-teal-800 border-teal-500/20';
   return 'bg-white text-slate-600 border-slate-200';
 }

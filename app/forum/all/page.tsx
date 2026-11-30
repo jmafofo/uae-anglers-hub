@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  MessageSquare, Plus, ArrowLeft, Flame, Clock, ThumbsUp,
-  Filter, ChevronDown, ChevronLeft, ChevronRight,
-} from 'lucide-react';
+import { MessageSquare, Plus, ArrowLeft, Clock, ThumbsUp, Filter, ChevronDown, ChevronLeft, ChevronRight, TrendingUp } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js';
 
 const PAGE_SIZE = 20;
@@ -11,7 +8,7 @@ const PAGE_SIZE = 20;
 export const metadata: Metadata = {
   title: 'All Threads — UAE Fishing Forum',
   description:
-    'Browse all discussion threads across every category on the UAE Anglers Hub forum.',
+    'Browse all discussion threads across every category on the UAEAngler forum.',
 };
 
 // Force fresh render — new threads must appear instantly on this
@@ -19,7 +16,7 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 const SORT_OPTIONS = [
-  { label: 'Most Active', value: 'active', icon: Flame },
+  { label: 'Most Active', value: 'active', icon: TrendingUp },
   { label: 'Newest', value: 'newest', icon: Clock },
   { label: 'Top Rated', value: 'top', icon: ThumbsUp },
 ];
@@ -152,7 +149,6 @@ export default async function AllThreadsPage({
                     : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
                 }`}
               >
-                <span className="mr-1">{cat.icon}</span>
                 {cat.name}
                 <span className="ml-1 text-slate-600">{cat.thread_count}</span>
               </Link>
@@ -179,7 +175,7 @@ export default async function AllThreadsPage({
                       </span>
                     )}
                     <span className="text-xs text-slate-600 flex items-center gap-1">
-                      {cat?.icon} {cat?.name}
+                      {cat?.name}
                     </span>
                   </div>
                   <h2 className="font-semibold text-[#15313f] group-hover:text-teal-800 transition-colors truncate">

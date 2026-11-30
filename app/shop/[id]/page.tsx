@@ -3,7 +3,7 @@ import ListingGallery from '@/components/commerce/ListingGallery';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ChevronRight, Flame, Mail, MapPin, MessageCircle, Package, ShieldCheck, Store, Tag, Truck } from 'lucide-react';
+import { ChevronRight, Mail, MapPin, MessageCircle, Package, ShieldCheck, Store, Tag, Truck } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { PROMOTION_LABELS } from '@/lib/commerce';
@@ -114,7 +114,7 @@ export default async function ListingPage({ params }: PageProps) {
           <div>
             {l.is_boosted && (
               <span className="mb-3 inline-flex items-center gap-1 rounded-full border border-[#d4af5a]/60 bg-[#faf3e3] px-3 py-1 text-xs font-semibold text-[#8a651c]">
-                ★ Featured listing
+                Featured listing
               </span>
             )}
             <ListingGallery photos={l.photos ?? []} title={l.title} />
@@ -139,7 +139,7 @@ export default async function ListingPage({ params }: PageProps) {
                 )}
                 {promo && (
                   <span className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
-                    <Flame size={11} /> {PROMOTION_LABELS[promo.tag]}
+                    <Tag size={11} /> {PROMOTION_LABELS[promo.tag]}
                   </span>
                 )}
                 {l.stock_quantity <= 3 && !l.is_sold && (
@@ -264,7 +264,7 @@ export default async function ListingPage({ params }: PageProps) {
                         <Package size={36} className="text-[#dce4e8]" />
                       )}
                       {r.is_boosted && (
-                        <span className="absolute left-2 top-2 rounded-full bg-[#faf3e3] px-2 py-0.5 text-[10px] font-semibold text-[#8a651c]">★ Featured</span>
+                        <span className="absolute left-2 top-2 rounded-full bg-[#faf3e3] px-2 py-0.5 text-[10px] font-semibold text-[#8a651c]">Featured</span>
                       )}
                     </div>
                     <div className="border-t border-[#eef2f3] p-3.5">

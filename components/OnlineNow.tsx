@@ -17,7 +17,7 @@ function Row({ member, online, note }: { member: OnlineMember; online: boolean; 
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {member.avatar ? <img src={member.avatar} alt="" className="h-full w-full object-cover" /> : member.name[0]?.toUpperCase()}
           </span>
-          {online && <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-emerald-600 ring-2 ring-white" aria-hidden="true" />}
+          {online && <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-[#23675e] ring-2 ring-white" aria-hidden="true" />}
         </span>
         <span className="min-w-0">
           <span className="block truncate text-sm font-semibold text-[#15313f] group-hover:underline">{member.name}</span>
@@ -43,7 +43,7 @@ export default function OnlineNow({ className = '' }: { className?: string }) {
     <section aria-label="Who is online" className={`rounded-2xl border border-slate-200 bg-white p-5 text-[#15313f] ${className}`}>
       <h2 className="flex items-center gap-2 font-serif text-xl">
         Online now
-        {status === 'ready' && data.online.length > 0 && <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-sans text-xs font-semibold text-emerald-900">{data.online.length}</span>}
+        {status === 'ready' && data.online.length > 0 && <span className="rounded-full bg-teal-100 px-2 py-0.5 font-sans text-xs font-semibold text-teal-800">{data.online.length}</span>}
       </h2>
       <div aria-live="polite">
         {status === 'loading' && <p className="mt-2 text-sm text-slate-600">Checking…</p>}

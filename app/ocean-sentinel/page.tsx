@@ -1,8 +1,9 @@
 'use client';
+/* eslint-disable @next/next/no-img-element */
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Fish, WifiOff, Database, Link as LinkIcon, ChevronRight, Smartphone, Star, X, Bell, Check, Zap, Download } from 'lucide-react';
+import { Fish, WifiOff, Database, Link as LinkIcon, ChevronRight, Smartphone, Star, X, Bell, Check, Download, BadgeCheck, BookOpen, Camera, RefreshCw, MapPin, Image as ImageIcon, House, Map as MapIcon, List } from 'lucide-react';
 
 // Direct APK download — update this URL once you upload the APK to your preferred host
 // The APK has been built locally and is available at:
@@ -35,14 +36,14 @@ function PhoneHomeScreen() {
       {/* Quick action */}
       <div className="px-3 pt-2">
         <div className="rounded-lg flex items-center justify-center gap-1.5" style={{ background: '#00d4aa', padding: '6px 0', marginBottom: 8 }}>
-          <span style={{ fontSize: 10 }}>📷</span>
+          <Camera size={10} color="#0a1628" />
           <span style={{ color: '#0a1628', fontWeight: 700, fontSize: 8 }}>Scan Fish</span>
         </div>
         <div style={{ color: '#8ab4d4', fontSize: 7, marginBottom: 6, fontWeight: 600 }}>RECENT IDENTIFICATIONS</div>
         {[
           { name: 'Sobaity Seabream', conf: 85, time: '2h ago', color: '#00d4aa' },
           { name: 'Yellowfin Tuna', conf: 91, time: '1d ago', color: '#00d4aa' },
-          { name: 'Unidentified ❓', conf: 32, time: '2d ago', color: '#ffb74d' },
+          { name: 'Unidentified', conf: 32, time: '2d ago', color: '#ffb74d' },
         ].map((item) => (
           <div key={item.name} className="flex items-center justify-between rounded-lg mb-1.5" style={{ background: '#0f2044', padding: '5px 7px' }}>
             <div>
@@ -62,14 +63,14 @@ function PhoneCameraScreen() {
     <div className="w-full h-full flex flex-col relative" style={{ background: '#000' }}>
       {/* Top bar */}
       <div className="flex justify-between items-center px-3 py-2" style={{ background: 'rgba(0,0,0,0.6)' }}>
-        <span style={{ fontSize: 9 }}>⚡</span>
+        <span style={{ width: 9 }} />
         <span style={{ color: '#fff', fontWeight: 700, fontSize: 8 }}>Fish Scanner</span>
-        <span style={{ fontSize: 9 }}>🔄</span>
+        <RefreshCw size={9} color="#fff" />
       </div>
       {/* Viewfinder area */}
       <div className="flex-1 flex flex-col items-center justify-center relative">
         {/* Simulated water/scene */}
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(160deg, #0d3a4a 0%, #051a25 100%)' }} />
+        <div className="absolute inset-0"><img src="/fish-species/commons/sobaity-seabream.jpg" alt="" className="h-full w-full object-cover" /></div>
         {/* Corner brackets */}
         <div className="relative" style={{ width: 70, height: 70, zIndex: 2 }}>
           {[
@@ -80,21 +81,17 @@ function PhoneCameraScreen() {
           ].map((style, i) => (
             <div key={i} style={{ position: 'absolute', width: 14, height: 14, ...style }} />
           ))}
-          {/* Fish silhouette */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span style={{ fontSize: 22, opacity: 0.7 }}>🐟</span>
-          </div>
         </div>
         <div style={{ color: 'rgba(255,255,255,0.6)', fontSize: 6.5, marginTop: 6, zIndex: 2 }}>Centre the fish in the frame</div>
         {/* GPS badge */}
         <div className="flex items-center gap-1 rounded-full px-2 py-0.5 mt-2" style={{ background: 'rgba(0,212,170,0.2)', border: '1px solid #00d4aa', zIndex: 2 }}>
-          <span style={{ fontSize: 6 }}>📍</span>
+          <MapPin size={6} color="#00d4aa" />
           <span style={{ color: '#00d4aa', fontSize: 6, fontWeight: 700 }}>GPS</span>
         </div>
       </div>
       {/* Bottom controls */}
       <div className="flex items-center justify-around px-4 py-3" style={{ background: 'rgba(0,0,0,0.6)' }}>
-        <span style={{ fontSize: 12 }}>🖼</span>
+        <ImageIcon size={12} color="#fff" />
         <div className="rounded-full flex items-center justify-center" style={{ width: 28, height: 28, border: '3px solid #fff' }}>
           <div className="rounded-full" style={{ width: 20, height: 20, background: '#fff' }} />
         </div>
@@ -112,8 +109,8 @@ function PhoneResultScreen() {
         <span style={{ color: '#e8f4fd', fontWeight: 700, fontSize: 9 }}>Identification Result</span>
       </div>
       {/* Fish image placeholder */}
-      <div className="mx-3 mt-2 rounded-xl flex items-center justify-center" style={{ background: '#0f2044', height: 44, border: '1px solid #142954' }}>
-        <span style={{ fontSize: 26 }}>🐟</span>
+      <div className="mx-3 mt-2 rounded-xl overflow-hidden" style={{ background: '#0f2044', height: 44, border: '1px solid #142954' }}>
+        <img src="/fish-species/commons/sobaity-seabream.jpg" alt="" className="h-full w-full object-cover" />
       </div>
       {/* Top result */}
       <div className="mx-3 mt-2 rounded-xl p-2" style={{ background: '#0f2044', border: '1px solid #142954' }}>
@@ -130,7 +127,7 @@ function PhoneResultScreen() {
         <div className="rounded-full overflow-hidden" style={{ height: 4, background: '#142954' }}>
           <div className="h-full rounded-full" style={{ width: '85%', background: '#00d4aa' }} />
         </div>
-        <div style={{ color: '#8ab4d4', fontSize: 6, marginTop: 3 }}>🐟 Pointed snout · yellow fin tips · Persian Gulf</div>
+        <div style={{ color: '#8ab4d4', fontSize: 6, marginTop: 3 }}>Pointed snout · yellow fin tips · Persian Gulf</div>
       </div>
       {/* Alternatives */}
       <div className="px-3 mt-2">
@@ -144,7 +141,7 @@ function PhoneResultScreen() {
       </div>
       {/* Save button */}
       <div className="mx-3 mt-auto mb-2 rounded-xl flex items-center justify-center gap-1" style={{ background: '#00d4aa', padding: '7px 0' }}>
-        <span style={{ fontSize: 8 }}>✓</span>
+        <Check size={8} color="#0a1628" />
         <span style={{ color: '#0a1628', fontWeight: 700, fontSize: 8 }}>Save to Diary</span>
       </div>
     </div>
@@ -216,17 +213,17 @@ function PhoneCatchesScreen() {
               <div style={{ color: c.conf > 60 ? '#00d4aa' : '#ffb74d', fontSize: 7.5, fontWeight: 700 }}>{c.conf}%</div>
             </div>
             <div className="flex gap-2 mt-1">
-              <span style={{ color: '#8ab4d4', fontSize: 6 }}>🕐 {c.time}</span>
-              <span style={{ color: '#8ab4d4', fontSize: 6 }}>📍 {c.loc}</span>
+              <span style={{ color: '#8ab4d4', fontSize: 6 }}>{c.time}</span>
+              <span style={{ color: '#8ab4d4', fontSize: 6 }}>{c.loc}</span>
             </div>
           </div>
         ))}
       </div>
       {/* Tab bar */}
       <div className="flex justify-around items-center py-2" style={{ borderTop: '1px solid #142954' }}>
-        {['🏠', '📷', '🗺️', '📋'].map((icon, i) => (
+        {[House, Camera, MapIcon, List].map((Icon, i) => (
           <div key={i} className="flex flex-col items-center gap-0.5">
-            <span style={{ fontSize: 10, opacity: i === 3 ? 1 : 0.4 }}>{icon}</span>
+            <Icon size={10} color="#e8f4fd" style={{ opacity: i === 3 ? 1 : 0.4 }} />
             <div style={{ width: 3, height: 3, borderRadius: '50%', background: i === 3 ? '#00d4aa' : 'transparent' }} />
           </div>
         ))}
@@ -278,17 +275,10 @@ export default function OceanSentinelPage() {
         className="relative pt-28 pb-20 px-4 overflow-hidden"
         style={{
           background:
-            'radial-gradient(ellipse at center top, rgba(0,180,150,0.18) 0%, transparent 65%), #f5f8f7',
+            '#f1f6f5',
         }}
       >
         {/* Background pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)',
-            backgroundSize: '35px 35px',
-          }}
-        />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           {justSubscribed && (
@@ -318,7 +308,7 @@ export default function OceanSentinelPage() {
               
               className="flex items-center gap-3 bg-teal-500/15 border border-teal-500/40 hover:border-teal-700 hover:bg-teal-500/25 rounded-xl px-5 py-3 transition-all group"
             >
-              <div className="text-2xl">🤖</div>
+              <Smartphone className="h-6 w-6 text-teal-800" strokeWidth={1.5} />
               <div className="text-left">
                 <p className="text-xs text-slate-600">Direct download</p>
                 <p className="text-[#15313f] font-bold text-sm">Android APK</p>
@@ -326,7 +316,7 @@ export default function OceanSentinelPage() {
               <Download className="ml-auto w-4 h-4 text-teal-800 group-hover:text-teal-800" />
             </a>
             <div className="flex items-center gap-3 bg-white border border-slate-200 rounded-xl px-5 py-3 opacity-60 cursor-not-allowed">
-              <div className="text-2xl">🍎</div>
+              <Smartphone className="h-6 w-6 text-slate-600" strokeWidth={1.5} />
               <div className="text-left">
                 <p className="text-xs text-slate-600">Download on the</p>
                 <p className="text-[#15313f] font-bold text-sm">App Store</p>
@@ -360,21 +350,21 @@ export default function OceanSentinelPage() {
                 icon: WifiOff,
                 title: 'GPS-Filtered Results',
                 desc: 'Your GPS position determines which coast you\'re fishing — Persian Gulf or Gulf of Oman. The AI only considers species native to that zone, cutting false matches dramatically.',
-                color: 'text-blue-700 bg-blue-500/10',
+                color: 'text-teal-800 bg-teal-500/10',
                 badge: 'Key Feature',
               },
               {
                 icon: Database,
                 title: 'Full Species Database',
                 desc: `Scientific names, habitat, diet, depth range, conservation status, and fun facts for every species. ${speciesCount} species and growing.`,
-                color: 'text-indigo-700 bg-indigo-500/10',
+                color: 'text-teal-800 bg-teal-500/10',
                 badge: null,
               },
               {
                 icon: LinkIcon,
                 title: 'Sync to uaeangler.com',
-                desc: 'Log catches directly from your identification results. Your Ocean Sentinel history syncs seamlessly with your UAE Anglers Hub profile.',
-                color: 'text-green-800 bg-green-500/10',
+                desc: 'Log catches directly from your identification results. Your Ocean Sentinel history syncs seamlessly with your UAEAngler profile.',
+                color: 'text-teal-800 bg-teal-500/10',
                 badge: null,
               },
               {
@@ -388,14 +378,14 @@ export default function OceanSentinelPage() {
                 icon: Database,
                 title: 'Community Feed',
                 desc: 'Follow other anglers, like and comment on their catches, and discover what\'s biting across the UAE. Social fishing, built in.',
-                color: 'text-pink-700 bg-pink-500/10',
+                color: 'text-teal-800 bg-teal-500/10',
                 badge: 'New',
               },
               {
                 icon: WifiOff,
                 title: 'GPS Spot Navigation',
                 desc: 'Browse 30+ UAE fishing spots with live distance, bearing, and ETA. Turn-by-turn navigation with real-time polyline tracking on hybrid maps.',
-                color: 'text-blue-700 bg-blue-500/10',
+                color: 'text-teal-800 bg-teal-500/10',
                 badge: 'New',
               },
             ].map(({ icon: Icon, title, desc, color, badge }) => (
@@ -447,7 +437,7 @@ export default function OceanSentinelPage() {
         </section>
 
         {/* Tech specs */}
-        <section className="p-8 rounded-2xl bg-gradient-to-br from-teal-50 to-blue-50 border border-teal-500/20">
+        <section className="p-8 rounded-2xl bg-gradient-to-br from-teal-50 to-teal-50 border border-teal-500/20">
           <h2 className="text-2xl font-bold text-[#15313f] mb-6">Technical Details</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
             {[
@@ -506,7 +496,7 @@ export default function OceanSentinelPage() {
               </a>
             </div>
             {/* Premium */}
-            <div className="p-7 rounded-2xl bg-gradient-to-br from-teal-50 to-blue-50 border border-teal-500/40 flex flex-col relative">
+            <div className="p-7 rounded-2xl bg-gradient-to-br from-teal-50 to-teal-50 border border-teal-500/40 flex flex-col relative">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#23675e] text-white text-xs font-bold px-3 py-1 rounded-full">
                 BEST VALUE
               </div>
@@ -534,7 +524,7 @@ export default function OceanSentinelPage() {
                 onClick={handleSubscribe}
                 className="flex items-center justify-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white font-semibold rounded-xl py-3 text-sm transition-all"
               >
-                <Zap className="w-4 h-4" />
+                <BadgeCheck className="w-4 h-4" />
                 Go Ad-Free — AED 39/yr
               </button>
             </div>
@@ -551,7 +541,7 @@ export default function OceanSentinelPage() {
             >
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center">
-                  <Fish className="w-5 h-5 text-teal-800" />
+                  <BookOpen className="w-5 h-5 text-teal-800" />
                 </div>
                 <div>
                   <p className="text-[#15313f] font-semibold">Species Guide</p>
@@ -565,8 +555,8 @@ export default function OceanSentinelPage() {
               className="group flex items-center justify-between p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-500/40 transition-all"
             >
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
-                  <Database className="w-5 h-5 text-blue-700" />
+                <div className="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center">
+                  <Database className="w-5 h-5 text-teal-800" />
                 </div>
                 <div>
                   <p className="text-[#15313f] font-semibold">Research Program</p>

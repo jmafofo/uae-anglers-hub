@@ -5,7 +5,7 @@
  */
 import { fishSpecies } from '../lib/species';
 import photos from '../lib/species-images';
-import { fishingSpots, getSpotImage } from '../lib/spots';
+import { fishingSpots, getSpotPhoto } from '../lib/spots';
 import localPhotos from '../lib/local-photos.json';
 
 let missingPhoto: string[] = [];
@@ -36,7 +36,7 @@ console.log('\nSPOTS:');
 const noRealPhoto: string[] = [];
 const lowPrecision: string[] = [];
 for (const spot of fishingSpots) {
-  const img = getSpotImage(spot.slug, spot.accessType);
+  const img = getSpotPhoto(spot.slug) ?? '';
   const isFallback = img.includes('images.unsplash.com');
   const hasLocal = Array.isArray((localPhotos as Record<string, string[]>)[spot.slug]);
   if (isFallback && !hasLocal) noRealPhoto.push(spot.slug);

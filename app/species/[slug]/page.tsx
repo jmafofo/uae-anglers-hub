@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { Fish, ChevronRight, MapPin, Ruler, Weight, Layers, AlertTriangle } from 'lucide-react';
+import { Fish, ChevronRight, MapPin, Ruler, Weight, Layers, AlertTriangle, BookOpen } from 'lucide-react';
 import { fishSpecies, getSpeciesBySlug, getRelatedSpecies } from '@/lib/species';
 import speciesPhotos, { habitatPhotoCredits } from '@/lib/species-images';
 import ResearchPanel from './ResearchPanel';
@@ -117,7 +117,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
               <figure className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 {heroPhoto ? <a href={heroPhoto} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size photo of ${species.name} in a new tab`} className="relative block aspect-[4/3] sm:aspect-[3/2] focus-visible:outline-4 focus-visible:outline-teal-700">
                   <Image src={heroPhoto} alt={species.name} fill preload sizes="(max-width:1024px) 100vw, 780px" className="object-contain p-4 sm:p-6" />
-                </a> : <div className="flex aspect-[3/2] flex-col items-center justify-center gap-4 p-8 text-center text-slate-600"><Fish size={72} strokeWidth={1} /><p>A verified identification photo is not yet available.</p></div>}
+                </a> : <div className="flex aspect-[3/2] flex-col items-center justify-center gap-4 p-8 text-center text-slate-600"><p>A verified identification photo is not yet available.</p></div>}
                 <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-5 py-4 text-sm text-slate-600">
                   <span>{heroPhoto ? 'Identification photo · shown without cropping' : 'Species reference photo'}</span>
                   {heroPhoto && <a href={heroPhoto} target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-800 underline underline-offset-4">View full-size ↗</a>}
@@ -250,7 +250,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
                     <span className="text-slate-600">Edibility</span>
                     <span className={`font-medium ${
                       species.edibility === 'Excellent' ? 'text-teal-800' :
-                      species.edibility === 'Good' ? 'text-green-800' :
+                      species.edibility === 'Good' ? 'text-teal-800' :
                       species.edibility === 'Fair' ? 'text-yellow-800' :
                       'text-red-700'
                     }`}>{species.edibility}</span>
@@ -270,7 +270,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
 
               {/* CTA */}
               <div className="p-5 rounded-xl bg-teal-500/5 border border-teal-500/20">
-                <Fish className="w-6 h-6 text-teal-800 mb-3" />
+                <BookOpen className="w-6 h-6 text-teal-800 mb-3" />
                 <h3 className="font-semibold text-[#15313f] mb-1">Caught a {species.name}?</h3>
                 <p className="text-slate-600 text-sm mb-4">Log your catch and contribute to UAE marine research.</p>
                 <Link

@@ -266,7 +266,7 @@ export default function ClubDetailPage() {
                         {post.trip.country !== 'UAE' && `, ${post.trip.country}`}
                       </span>
                       <span className={`text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded ${
-                        post.trip.status === 'open' ? 'bg-green-500/10 text-green-800' :
+                        post.trip.status === 'open' ? 'bg-teal-500/10 text-teal-800' :
                         post.trip.status === 'full' ? 'bg-amber-500/10 text-amber-800' :
                         post.trip.status === 'cancelled' ? 'bg-red-500/10 text-red-700' :
                         'bg-white text-slate-600'
@@ -319,8 +319,8 @@ export default function ClubDetailPage() {
                         disabled={rsvpLoading[post.trip_id] || post.trip.my_rsvp === 'interested'}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                           post.trip.my_rsvp === 'interested'
-                            ? 'bg-blue-700 text-white'
-                            : 'bg-blue-500/10 text-blue-700 hover:bg-blue-500/20 border border-blue-500/30'
+                            ? 'bg-teal-800 text-white'
+                            : 'bg-teal-500/10 text-teal-800 hover:bg-teal-500/20 border border-teal-500/30'
                         }`}
                       >
                         {post.trip.my_rsvp === 'interested' ? <CircleDot className="w-3 h-3" /> : <Circle className="w-3 h-3" />}

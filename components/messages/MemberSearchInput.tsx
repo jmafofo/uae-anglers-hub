@@ -69,7 +69,7 @@ export default function MemberSearchInput({
           {selected.map((m) => (
             <span
               key={m.id}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 text-xs"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-teal-500/10 border border-teal-500/20 text-teal-800 text-xs"
             >
               {m.display_name ?? m.username}
               <button

@@ -140,7 +140,7 @@ export async function GET(req: NextRequest) {
           `${reign.weekStart}:${previous.userId}`,
           previous.userId,
           'crown_dethroned',
-          'Your crown is under attack! 👑',
+          'Your lead is being challenged',
           `${reign.name} just passed you with a ${reign.weightKg} kg ${reign.species ?? 'catch'}. Reclaim the Hall of Fame!`,
           '/hall-of-fame',
         );
@@ -152,7 +152,7 @@ export async function GET(req: NextRequest) {
           `${reign.weekStart}:${reign.userId}`,
           reign.userId,
           'crown_crowned',
-          'You wear the crown! 👑',
+          'You lead the board this week',
           `Your ${reign.weightKg} kg ${reign.species ?? 'catch'} is the biggest of the week in the UAE.`,
           '/hall-of-fame',
         );

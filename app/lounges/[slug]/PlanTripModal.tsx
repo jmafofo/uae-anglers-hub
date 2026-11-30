@@ -2,8 +2,10 @@
 
 import { useState } from 'react';
 import { CalendarPlus, Loader2, MapPin, X } from 'lucide-react';
-import { fishingSpots } from '@/lib/spots';
+import { fishingSpots as allSpots, isConfirmed } from '@/lib/spots';
 import { getSupabase } from '@/lib/supabase';
+
+const fishingSpots = allSpots.filter(s => isConfirmed(s.slug));
 
 /**
  * Plan-a-trip composer. Creates an expedition event attached to the
@@ -57,7 +59,7 @@ export default function PlanTripModal({
     await sb.from('messages').insert({
       conversation_id: conversationId,
       sender_id: userId,
-      body: `🎣 Trip planned: “${title.trim()}” — ${spot.name}, ${new Date(startsAt).toLocaleString('en-AE', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Dubai' })}. RSVP in the trips panel above!`,
+      body: `Trip planned: “${title.trim()}” — ${spot.name}, ${new Date(startsAt).toLocaleString('en-AE', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Dubai' })}. RSVP in the trips panel above!`,
     });
     onClose(true);
   }

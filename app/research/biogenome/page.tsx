@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight, Dna, Globe, BookOpen } from 'lucide-react';
+import { uniqueBy } from '@/lib/discovery';
 import { getSupabase } from '@/lib/supabase';
 import BiogenomeClient, { type BiogenomeEntry } from './BiogenomeClient';
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Earth Biogenome Project — UAE Marine Species | UAE Anglers Hub',
+  title: 'Earth Biogenome Project — UAE Marine Species',
   description:
     'Explore genome sequencing status for UAE marine fish species under the Earth Biogenome Project. Phylogenetic trees, species distribution heatmaps, and a searchable sequencing database.',
 };
@@ -24,7 +25,7 @@ async function getEntries(): Promise<BiogenomeEntry[]> {
       .order('scientific_name', { ascending: true });
 
     if (error) throw error;
-    return (data ?? []) as BiogenomeEntry[];
+    return uniqueBy((data ?? []) as BiogenomeEntry[], e => e.accession || e.scientific_name);
   } catch {
     return [];
   }
@@ -40,17 +41,9 @@ export default async function BiogenomePage() {
         className="relative pt-28 pb-16 px-4"
         style={{
           background:
-            'radial-gradient(ellipse at top left, rgba(99,102,241,0.15) 0%, transparent 50%), radial-gradient(ellipse at bottom right, rgba(0,212,170,0.10) 0%, transparent 50%), #f5f8f7',
+            '#f1f6f5',
         }}
       >
-        <div
-          className="absolute inset-0 opacity-[0.025]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)',
-            backgroundSize: '32px 32px',
-          }}
-        />
 
         <div className="relative z-10 max-w-4xl mx-auto">
           {/* Breadcrumb */}
@@ -60,7 +53,7 @@ export default async function BiogenomePage() {
             <span className="text-slate-700">Earth Biogenome Project</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 bg-violet-500/10 border border-violet-500/30 rounded-full px-4 py-1.5 text-violet-700 text-sm mb-6">
+          <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-6">
             <Dna className="w-4 h-4" />
             Earth Biogenome Project — UAE
           </div>
@@ -80,7 +73,7 @@ export default async function BiogenomePage() {
               href="https://www.earthbiogenome.org/"
               target="_blank" rel="noopener noreferrer"
               
-              className="text-violet-700 hover:text-violet-700 underline underline-offset-2"
+              className="text-teal-800 hover:text-teal-800 underline underline-offset-2"
             >
               Earth Biogenome Project
             </a>
@@ -91,7 +84,7 @@ export default async function BiogenomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
               {
-                icon: <Globe className="w-5 h-5 text-violet-700" />,
+                icon: <Globe className="w-5 h-5 text-teal-800" />,
                 title: 'EBP Goal',
                 desc: 'Sequence the genomes of all ~1.5 million known eukaryotic species on Earth within 10 years.',
               },

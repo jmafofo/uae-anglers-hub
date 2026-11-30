@@ -4,14 +4,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, Plus, ChevronDown, Compass, Fish, Users, CloudSun, Anchor, BookOpen, ShieldCheck, ShoppingBag, FlaskConical, Smartphone, Info, BadgeCheck, Newspaper, MessagesSquare, Store, Clapperboard, Trophy } from 'lucide-react';
+import { Menu, X, Plus, ChevronDown, Compass, Users, CloudSun, Anchor, BookOpen, ShieldCheck, ShoppingBag, FlaskConical, Smartphone, Info, BadgeCheck, Newspaper, MessagesSquare, Store, Clapperboard, Trophy, Camera, Search } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
 import NotificationsDropdown from './NotificationsDropdown';
 import LocaleSwitcher from './LocaleSwitcher';
 
 const primaryLinks = [
   { href: '/spots', label: 'Fishing spots', icon: Compass },
-  { href: '/species', label: 'Species guide', icon: Fish },
+  { href: '/species', label: 'Species guide', icon: BookOpen },
   { href: '/community', label: 'Feed', icon: Users },
   { href: '/weather', label: 'Weather', icon: CloudSun },
   { href: '/shop', label: 'Shop', icon: ShoppingBag },
@@ -119,6 +119,7 @@ export default function Navbar() {
         <div className="relative"><button ref={moreToggle} className="nav-link" onClick={() => setOpen(open === 'more' ? null : 'more')} aria-expanded={open === 'more'} aria-controls="more-navigation">Explore <ChevronDown size={14} /></button>{open === 'more' && <div id="more-navigation" className="absolute right-0 top-full mt-3 grid w-[480px] grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-white p-4 shadow-xl">{moreLinks.map(({ href, label, icon: Icon }) => <Link key={href} href={href} onClick={close} className="nav-link" aria-current={active(href) ? 'page' : undefined}><Icon size={16} />{label}</Link>)}</div>}</div>
       </div>
       <div className="flex items-center gap-3">
+        <Link href="/search" onClick={close} aria-label="Search UAEAngler" className="flex h-10 w-10 items-center justify-center rounded-full text-[#526572] hover:bg-[#edf5f2] hover:text-[#205b52]"><Search size={19} strokeWidth={1.7} /></Link>
         <Link href="/log-catch" onClick={close} className="hidden items-center gap-1.5 rounded-lg bg-[#23675e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#174e47] sm:flex"><Plus size={16} />Log a catch</Link>
         <div className="hidden items-center gap-3 xl:flex"><LocaleSwitcher />{user ? <><NotificationsDropdown /><div className="relative"><button ref={accountToggle} className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-50 text-sm font-semibold text-teal-900" aria-label="Account menu" aria-expanded={open === 'account'} aria-controls="account-menu" onClick={() => setOpen(open === 'account' ? null : 'account')}>{profile?.display_name?.[0]?.toUpperCase() ?? user.email?.[0]?.toUpperCase() ?? 'A'}</button>{open === 'account' && <div id="account-menu" className="absolute right-0 mt-3 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"><Link href="/dashboard" onClick={close} className="nav-link">Dashboard</Link>{profile?.username && <Link href={`/profile/${profile.username}`} onClick={close} className="nav-link">My profile</Link>}<Link href="/community/messages" onClick={close} className="nav-link">Messages</Link><Link href="/settings" onClick={close} className="nav-link">Settings</Link>{profile?.is_admin && <div className="my-1 border-y border-slate-200 py-1"><p className="px-3 pt-1 text-xs font-semibold text-slate-600">Admin</p>{adminLinks.map(l => <Link key={l.href} href={l.href} onClick={close} className="nav-link">{l.label}</Link>)}</div>}<button onClick={signOut} className="nav-link w-full">Sign out</button></div>}</div></> : <Link href="/login" className="nav-link">Sign in</Link>}</div>
         <button ref={mobileToggle} className="flex h-10 w-10 items-center justify-center xl:hidden" aria-label="Open navigation" aria-expanded={open === 'mobile'} aria-controls="mobile-menu" onClick={() => setOpen(open === 'mobile' ? null : 'mobile')}><Menu size={22} /></button>

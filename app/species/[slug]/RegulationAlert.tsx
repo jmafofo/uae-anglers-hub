@@ -76,9 +76,9 @@ const TYPE_CONFIG: Record<string, { bg: string; border: string; icon: React.Reac
     label: 'Gear Restriction',
   },
   general: {
-    bg: 'bg-blue-50',
-    border: 'border-blue-500/30',
-    icon: <AlertTriangle className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />,
+    bg: 'bg-teal-50',
+    border: 'border-teal-500/30',
+    icon: <AlertTriangle className="w-4 h-4 text-teal-800 shrink-0 mt-0.5" />,
     label: 'Regulation',
   },
 };

@@ -528,13 +528,13 @@ function CampaignCard({ c, onToggle, onDelete, disabled }: { c: Campaign; onTogg
       </div>
 
       <div className="mt-2 h-1.5 bg-white rounded-full overflow-hidden">
-        <div className="h-full bg-gradient-to-r from-teal-500 to-emerald-500" style={{ width: `${used}%` }} />
+        <div className="h-full bg-gradient-to-r from-teal-500 to-teal-500" style={{ width: `${used}%` }} />
       </div>
 
       {(c.target_species.length > 0 || c.target_emirates.length > 0) && (
         <div className="mt-3 flex flex-wrap gap-1.5 text-[10px]">
-          {c.target_species.map(s => <span key={s} className="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-800 border border-amber-500/30">🐟 {s}</span>)}
-          {c.target_emirates.map(em => <span key={em} className="px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-700 border border-sky-500/30">📍 {em}</span>)}
+          {c.target_species.map(s => <span key={s} className="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-800 border border-amber-500/30">{s}</span>)}
+          {c.target_emirates.map(em => <span key={em} className="px-1.5 py-0.5 rounded bg-teal-500/10 text-teal-800 border border-teal-500/30">{em}</span>)}
         </div>
       )}
     </li>

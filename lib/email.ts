@@ -85,7 +85,7 @@ export async function sendBidStatusUpdate(params: {
   const html = params.status === 'approved'
     ? `
       <div style="font-family: system-ui, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #1a1a1a;">
-        <h2 style="color: #0d1f33;">Banner Ad Approved 🎉</h2>
+        <h2 style="color: #0d1f33;">Banner ad approved</h2>
         <p>Hi ${escapeHtml(params.businessName)},</p>
         <p>Your banner ad for <strong>${escapeHtml(params.slotLabel)}</strong> has been approved and is now live on UAE Anglers Hub.</p>
         <p>Payment has been processed. Thank you for advertising with us!</p>

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import PageHero from '@/components/PageHero';
 
 export const metadata: Metadata = {
-  title: "Beginner's Guide to Fishing in the UAE | UAE Anglers Hub",
+  title: "Beginner's Guide to Fishing in the UAE",
   description:
     'New to fishing in the UAE? Learn how to get a fishing licence, understand key regulations, pick the right tackle, find beginner-friendly spots, and fish safely and ethically.',
   alternates: {
@@ -22,21 +23,8 @@ const beginnerSpots = [
 export default function BeginnersGuidePage() {
   return (
     <div className="min-h-screen bg-[#f5f8f7] text-[#15313f]">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-        <div className="mb-10">
-          <Link
-            href="/"
-            className="text-teal-800 hover:text-teal-800 text-sm font-medium transition-colors"
-          >
-            &larr; Back to home
-          </Link>
-          <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-[#15313f] mt-6 mb-2">
-            Beginner&apos;s Guide to Fishing in the UAE
-          </h1>
-          <p className="text-slate-600">
-            Everything you need to start fishing responsibly across the Emirates
-          </p>
-        </div>
+      <PageHero eyebrow="Start here" title="Beginner’s guide to fishing in the UAE" intro="Everything you need to start fishing responsibly across the Emirates." photo={{ src: '/spot-photos/mina-zayed.jpg', alt: 'A rod over the water', caption: 'Mina Zayed, Abu Dhabi' }} />
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
 
         <div className="prose prose-gray max-w-none">
           <p className="text-slate-700 leading-relaxed">
@@ -47,7 +35,7 @@ export default function BeginnersGuidePage() {
             safety, and ethics. From the city beaches of Dubai to the remote shores of Abu Dhabi and
             the fjord-like coastline of Fujairah, there is a style of fishing to match every
             schedule and budget.{' '}
-            <strong className="text-[#15313f]">UAE Anglers Hub</strong> is here to help you start
+            <strong className="text-[#15313f]">UAEAngler</strong> is here to help you start
             responsibly and make every trip more productive.
           </p>
 

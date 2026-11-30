@@ -1,15 +1,15 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Crown, Fish, Scale, Ruler, Timer, Trophy, MapPin } from 'lucide-react';
+import { Crown, Scale, Ruler, Timer, Trophy, MapPin, Award, Camera } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js';
 import { catchWeek } from '@/lib/catch-week';
 import { getWeeklyKings, reignLength, type CrownReign } from '@/lib/crowns';
-import { KingCrown } from '@/components/KingCrown';
 import ShareVictory from '@/components/ShareVictory';
 
 const BASE_METADATA = {
   title: 'Hall of Fame — UAE Anglers',
-  description: 'The biggest catches of the week, month and year across the UAE. The top angler is coronated with a king\u2019s crown.',
+  description: 'The biggest catches of the week, month and year across the UAE. The top angler is shown at the top of the board.',
 };
 
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
@@ -126,7 +126,7 @@ export default async function HallOfFamePage({ searchParams }: PageProps) {
           </div>
           <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Biggest catches</h1>
           <p className="text-slate-600">
-            The top angler {periodLabel} wears the crown.
+            The top angler {periodLabel} leads the board.
           </p>
         </div>
 
@@ -165,7 +165,7 @@ export default async function HallOfFamePage({ searchParams }: PageProps) {
 
         {entries.length === 0 ? (
           <div className="text-center py-24 text-slate-600 border border-dashed border-slate-200 rounded-2xl">
-            <Fish className="w-12 h-12 mx-auto mb-4 opacity-20" />
+            <Camera className="w-12 h-12 mx-auto mb-4 opacity-20" />
             <p className="text-lg mb-1">No eligible catches {periodLabel}.</p>
             <p className="text-sm">Log an identified public catch with a weight to enter the leaderboard.</p>
           </div>
@@ -179,7 +179,7 @@ export default async function HallOfFamePage({ searchParams }: PageProps) {
                 defenseLeft={period === 'week' ? defenseLeft : null}
                 shareText={
                   period === 'week'
-                    ? `👑 ${king.display_name ?? king.username ?? 'An angler'} wears the crown on UAE Anglers — ${metricValue(king, metric)} ${king.species ?? ''}!`
+                    ? `${king.display_name ?? king.username ?? 'An angler'} leads the UAEAngler Hall of Fame: ${metricValue(king, metric)} ${king.species ?? ''}!`
                     : `Hall of Fame: ${king.display_name ?? king.username ?? 'An angler'} — ${metricValue(king, metric)} ${king.species ?? ''} on UAE Anglers`
                 }
                 shareUrl={`${appUrl}/hall-of-fame`}
@@ -219,18 +219,12 @@ function KingPodium({
   return (
     <Link
       href={entry.username ? `/profile/${entry.username}` : `#`}
-      className="block relative overflow-hidden rounded-2xl border border-amber-400/30 bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent p-6 md:p-8 group"
+      className="block relative overflow-hidden rounded-2xl border border-[#d9c48f] bg-white p-6 md:p-8 group"
     >
-      <div className="absolute -top-20 -right-20 w-64 h-64 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
+      
       <div className="relative flex flex-col md:flex-row items-center gap-6">
         <div className="relative shrink-0">
-          <Crown
-            className="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 text-amber-800 drop-shadow-[0_0_12px_rgba(252,211,77,0.6)]"
-            strokeWidth={1.5}
-            fill="currentColor"
-            fillOpacity={0.25}
-          />
-          <div className="w-28 h-28 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 p-[3px]">
+          <div className="w-28 h-28 rounded-full border border-[#c9ab63] p-1">
             <div className="w-full h-full rounded-full overflow-hidden bg-white flex items-center justify-center">
               {entry.avatar_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -244,9 +238,9 @@ function KingPodium({
 
         <div className="flex-1 text-center md:text-left">
           <div className="text-amber-800 text-xs font-bold tracking-wider mb-1">
-            #1 — CROWNED
+            First place
             {reign > 1 && <span className="ml-2 rounded-full bg-amber-500/20 px-2 py-0.5 text-amber-800">Reigning · week {reign}</span>}
-            {reign === 1 && <span className="ml-2 rounded-full bg-amber-500/20 px-2 py-0.5 text-amber-800">Newly crowned</span>}
+            {reign === 1 && <span className="ml-2 rounded-full bg-amber-500/20 px-2 py-0.5 text-amber-800">New leader</span>}
           </div>
           <h2 className="text-2xl md:text-3xl font-extrabold text-[#15313f] mb-1">{name}</h2>
           <div className="text-amber-800 text-sm mb-3">
@@ -269,7 +263,7 @@ function KingPodium({
             {defenseLeft && (
               <span className="inline-flex items-center gap-1.5 text-slate-600">
                 <Timer className="w-3.5 h-3.5 text-amber-800" />
-                Crown defense ends in {defenseLeft}
+                Board resets in {defenseLeft}
               </span>
             )}
           </div>
@@ -279,12 +273,7 @@ function KingPodium({
         </div>
 
         {entry.photo_url && (
-          <KingCrown
-            src={entry.photo_url}
-            alt={`${name}'s catch`}
-            className="w-32 h-32 md:w-40 md:h-40 shrink-0"
-            maxCrownPx={56}
-          />
+          <img src={entry.photo_url} alt={`${name}'s catch`} className="h-44 w-full shrink-0 rounded-xl object-cover md:h-48 md:w-64" />
         )}
       </div>
     </Link>
@@ -295,7 +284,7 @@ function PreviousReigns({ reigns }: { reigns: CrownReign[] }) {
   return (
     <section className="mt-10">
       <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-wider text-amber-800 uppercase">
-        <Crown className="h-4 w-4" /> Previous reigns
+        <Award className="h-4 w-4" /> Previous reigns
       </h2>
       <div className="flex gap-3 overflow-x-auto pb-2">
         {reigns.map(r => (

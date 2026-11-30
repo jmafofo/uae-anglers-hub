@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { uniqueBy } from '@/lib/discovery';
 import { getSupabase } from '@/lib/supabase';
 
 export const revalidate = 3600; // 1 hour
@@ -21,5 +22,5 @@ export async function GET(
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 
-  return NextResponse.json({ papers: data ?? [] });
+  return NextResponse.json({ papers: uniqueBy(data ?? [], p => p.doi || `${p.title}|${p.year}`) });
 }

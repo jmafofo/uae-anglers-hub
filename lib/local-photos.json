@@ -1,7 +1,6 @@
 {
   "al-aryam-island": [
-    "/spot-photos/al-aryam-island.jpg",
-    "/spot-photos/al-aryam-island-2.jpg"
+    "/spot-photos/al-aryam-island.jpg"
   ],
   "al-mamzah-beach": [
     "/spot-photos/al-mamzah-beach.jpg"
@@ -53,5 +52,11 @@
   ],
   "khor-fakkan": [
     "/spot-photos/commons/khor-fakkan.jpg"
+  ],
+  "al-garhoud-bridge": [
+    "/spot-photos/al-garhoud-bridge.jpg"
+  ],
+  "dubai-creek": [
+    "/spot-photos/dubai-creek-park.jpg"
   ]
 }

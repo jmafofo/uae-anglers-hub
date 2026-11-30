@@ -3,9 +3,9 @@ import Link from 'next/link';
 import ContactForm from './ContactForm';
 
 export const metadata: Metadata = {
-  title: 'Contact UAE Anglers Hub',
+  title: 'Contact UAEAngler',
   description:
-    'Get in touch with UAE Anglers Hub for general enquiries, press, partnerships, and support.',
+    'Get in touch with UAEAngler for general enquiries, press, partnerships, and support.',
   alternates: {
     canonical: 'https://uaeangler.com/contact',
   },
@@ -28,7 +28,7 @@ export default function ContactPage() {
 
         <div className="prose prose-gray max-w-none">
           <p className="text-slate-700 leading-relaxed">
-            Have a question, suggestion, or opportunity? The UAE Anglers Hub team is here to help.
+            Have a question, suggestion, or opportunity? The UAEAngler team is here to help.
             Whether you need support with your account, want to share a fishing report, are
             interested in partnering with us, or represent the media, we read every message and aim
             to respond as quickly as possible.

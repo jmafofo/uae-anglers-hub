@@ -7,7 +7,7 @@ interface BylineProps {
 }
 
 export default function Byline({
-  sources = 'UAE Anglers Hub editorial team',
+  sources = 'UAEAngler editorial team',
   reviewedAt = 'June 2026',
   className = '',
 }: BylineProps) {

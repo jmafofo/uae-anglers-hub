@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const isEmpty = !clubs || clubs.length === 0;
 
   return {
-    title: 'Fishing Clubs — UAE Anglers Hub',
+    title: 'Fishing Clubs',
     description: 'Join private fishing clubs and plan trips with fellow UAE anglers.',
     ...(isEmpty && { robots: { index: false, follow: true } }),
   };

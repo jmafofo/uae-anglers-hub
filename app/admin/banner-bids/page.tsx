@@ -265,7 +265,7 @@ export default function AdminBannerBidsPage() {
                         </>
                       )}
                       {bid.status === 'active' && (
-                        <span className="flex items-center gap-1 text-xs text-green-800">
+                        <span className="flex items-center gap-1 text-xs text-teal-800">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Live
                         </span>
                       )}
@@ -327,7 +327,7 @@ export default function AdminBannerBidsPage() {
                       <button
                         onClick={() => approve(bid)}
                         disabled={busyId === bid.id}
-                        className="inline-flex items-center gap-1.5 bg-green-700 hover:bg-green-800 disabled:opacity-40 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
+                        className="inline-flex items-center gap-1.5 bg-teal-800 hover:bg-teal-800 disabled:opacity-40 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
                       >
                         {busyId === bid.id ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -364,7 +364,7 @@ function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
     draft: 'bg-gray-500/10 text-slate-600 border-gray-500/30',
     pending_approval: 'bg-amber-500/10 text-amber-800 border-amber-500/30',
-    active: 'bg-green-500/10 text-green-800 border-green-500/30',
+    active: 'bg-teal-500/10 text-teal-800 border-teal-500/30',
     rejected: 'bg-red-500/10 text-red-700 border-red-500/30',
     expired: 'bg-gray-500/10 text-slate-600 border-gray-500/30',
     cancelled: 'bg-gray-500/10 text-slate-600 border-gray-500/30',

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MessageSquare, Plus, ChevronRight, Flame } from 'lucide-react';
+import { MessageSquare, Plus, ChevronRight, TrendingUp } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js';
 import GoogleAd from '@/components/GoogleAd';
 
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: 'UAE Fishing Forum — Tips, Spots & Community Discussion',
     description:
-      'Join the UAE Anglers Hub forum. Discuss fishing spots, share catch reports, gear reviews, tournament news and UAE fishing regulations.',
+      'Join the UAEAngler forum. Discuss fishing spots, share catch reports, gear reviews, tournament news and UAE fishing regulations.',
     alternates: {
       canonical: 'https://uaeangler.com/forum',
     },
@@ -57,7 +57,7 @@ export default async function ForumPage() {
               href="/forum/all"
               className="flex items-center gap-2 bg-white hover:bg-slate-100 border border-slate-200 text-[#15313f] px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
             >
-              <Flame className="w-4 h-4 text-amber-800" />
+              <TrendingUp className="w-4 h-4 text-amber-800" />
               All Threads
             </Link>
             <Link
@@ -77,7 +77,6 @@ export default async function ForumPage() {
               href={`/forum/${cat.slug}`}
               className="group flex items-center gap-4 p-5 rounded-xl bg-white border border-slate-200 hover:border-teal-500/40 transition-all"
             >
-              <div className="text-3xl w-12 text-center shrink-0">{cat.icon}</div>
               <div className="flex-1 min-w-0">
                 <h2 className="font-semibold text-[#15313f] group-hover:text-teal-800 transition-colors">
                   {cat.name}

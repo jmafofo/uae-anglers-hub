@@ -62,7 +62,7 @@ interface GenomeAssembly {
 ────────────────────────────────────────────────────────────── */
 const ASSEMBLY_BADGE: Record<string, string> = {
   'Chromosome':    'bg-teal-500/20 text-teal-800 border-teal-500/40',
-  'Scaffold':      'bg-sky-500/20 text-sky-700 border-sky-500/40',
+  'Scaffold':      'bg-teal-500/20 text-teal-800 border-teal-500/40',
   'Contig':        'bg-amber-500/20 text-amber-800 border-amber-500/40',
   'Not sequenced': 'bg-slate-200 text-slate-600 border-gray-600/40',
 };
@@ -254,8 +254,8 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
         {[
           { label: 'Total Species',      value: entries.length, color: 'text-[#15313f]' },
           { label: 'Genome Sequenced',   value: sequenced,      color: 'text-teal-800' },
-          { label: 'Chromosome-Level',   value: chromosome,     color: 'text-sky-700' },
-          { label: 'Families Covered',   value: families.length, color: 'text-violet-700' },
+          { label: 'Chromosome-Level',   value: chromosome,     color: 'text-teal-800' },
+          { label: 'Families Covered',   value: families.length, color: 'text-teal-800' },
         ].map(({ label, value, color }) => (
           <div key={label} className="p-4 rounded-xl bg-white border border-slate-200 text-center">
             <p className={`text-2xl font-extrabold ${color}`}>{value}</p>
@@ -400,7 +400,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                           <span className="text-xs text-slate-600">{entry.genome_size_gb} Gb</span>
                         )}
                         {entry.ebp_phase && (
-                          <span className="text-xs text-indigo-700 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-full">
+                          <span className="text-xs text-teal-800 bg-teal-500/10 border border-teal-500/20 px-2 py-0.5 rounded-full">
                             Phase {entry.ebp_phase}
                           </span>
                         )}
@@ -458,7 +458,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                         {entry.species_slug && (
                           <Link
                             href={`/species/${entry.species_slug}`}
-                            className="inline-flex items-center gap-1.5 text-xs text-sky-700 hover:text-sky-700 transition-colors"
+                            className="inline-flex items-center gap-1.5 text-xs text-teal-800 hover:text-teal-800 transition-colors"
                           >
                             <ChevronRight className="w-3 h-3" />
                             Species Profile
@@ -538,7 +538,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                             <p className="text-slate-600 text-xs italic truncate">{a.scientific_name}</p>
                             <div className="flex gap-1.5 mt-1 flex-wrap">
                               {a.habitat_category && (
-                                <span className="text-xs bg-violet-500/10 text-violet-700 border border-violet-500/20 px-2 py-0.5 rounded-full">
+                                <span className="text-xs bg-teal-500/10 text-teal-800 border border-teal-500/20 px-2 py-0.5 rounded-full">
                                   {a.habitat_category}
                                 </span>
                               )}
@@ -641,7 +641,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
 
                         <div className="text-right text-xs space-y-0.5 min-w-[80px]">
                           {a.n50_kb != null && (
-                            <p className="text-sky-700 font-mono">N50: {a.n50_kb} kb</p>
+                            <p className="text-teal-800 font-mono">N50: {a.n50_kb} kb</p>
                           )}
                           {a.busco_complete_pct != null && (
                             <p className="text-slate-600">BUSCO: <span style={{ color: barColor }}>{comp.toFixed(0)}%</span></p>
@@ -702,9 +702,9 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
               {[
-                '✦ All sample types accepted (tissue, eDNA, barcodes)',
-                '✦ Raw sequences or metadata — both welcome',
-                '✦ Curator review within 5–10 business days',
+                'All sample types accepted (tissue, eDNA, barcodes)',
+                'Raw sequences or metadata — both welcome',
+                'Curator review within 5–10 business days',
               ].map((t) => <p key={t}>{t}</p>)}
             </div>
           </div>
@@ -1028,16 +1028,16 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                   category: 'DNA Barcoding',
                   desc: 'Barcode of Life Data System — species identification via COI barcodes. Includes UAE fish reference library.',
                   url: 'https://www.boldsystems.org/index.php/IDS_OpenIdEngine',
-                  color: 'text-sky-700',
-                  bg: 'bg-sky-500/10 border-sky-500/20',
+                  color: 'text-teal-800',
+                  bg: 'bg-teal-500/10 border-teal-500/20',
                 },
                 {
                   name: 'MAFFT',
                   category: 'Multiple Alignment',
                   desc: 'Fast and accurate multiple sequence alignment. Use for comparing barcode sequences across species or populations.',
                   url: 'https://mafft.cbrc.jp/alignment/server/',
-                  color: 'text-violet-700',
-                  bg: 'bg-violet-500/10 border-violet-500/20',
+                  color: 'text-teal-800',
+                  bg: 'bg-teal-500/10 border-teal-500/20',
                 },
                 {
                   name: 'Galaxy Project',
@@ -1060,8 +1060,8 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                   category: 'Data Download',
                   desc: 'Download genome assemblies, annotation data and sequence records for any accession in the EBP / NCBI database.',
                   url: 'https://www.ncbi.nlm.nih.gov/datasets/',
-                  color: 'text-indigo-700',
-                  bg: 'bg-indigo-500/10 border-indigo-500/20',
+                  color: 'text-teal-800',
+                  bg: 'bg-teal-500/10 border-teal-500/20',
                 },
                 {
                   name: 'BUSCO',
@@ -1084,16 +1084,16 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                   category: 'Phylogeny Archive',
                   desc: 'Repository of published phylogenetic matrices and trees. Search for existing UAE/Indian Ocean fish phylogenies.',
                   url: 'https://treebase.org/',
-                  color: 'text-cyan-700',
-                  bg: 'bg-cyan-500/10 border-cyan-500/20',
+                  color: 'text-teal-800',
+                  bg: 'bg-teal-500/10 border-teal-500/20',
                 },
                 {
                   name: 'FishBase',
                   category: 'Species Reference',
                   desc: 'Comprehensive species reference for fish — ecology, distribution, genetics and literature for all UAE marine species.',
                   url: 'https://www.fishbase.org/',
-                  color: 'text-blue-700',
-                  bg: 'bg-blue-500/10 border-blue-500/20',
+                  color: 'text-teal-800',
+                  bg: 'bg-teal-500/10 border-teal-500/20',
                 },
               ].map((tool) => (
                 <a
@@ -1131,7 +1131,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                     href={url}
                     target="_blank" rel="noopener noreferrer"
                     
-                    className="inline-flex items-center gap-1.5 text-xs text-violet-700 hover:text-violet-700 bg-violet-500/10 border border-violet-500/20 px-3 py-1.5 rounded-full transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs text-teal-800 hover:text-teal-800 bg-teal-500/10 border border-teal-500/20 px-3 py-1.5 rounded-full transition-colors"
                   >
                     <ExternalLink className="w-3 h-3" />
                     {label}

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Users, UserPlus, Crown, Shield, UserX, Loader2 } from 'lucide-react';
+import { ArrowLeft, Users, UserPlus, Shield, UserX, Loader2, Award } from 'lucide-react';
 
 interface Member {
   id: string; display_name: string; username: string; avatar_url: string | null;
@@ -155,7 +155,7 @@ export default function ClubSettingsPage() {
                     </Link>
                     <div className="flex items-center gap-1.5">
                       <span className="text-xs text-slate-600">@{m.username}</span>
-                      {m.role === 'owner' && <Crown className="w-3 h-3 text-yellow-800" />}
+                      {m.role === 'owner' && <Award className="w-3 h-3 text-yellow-800" />}
                       {m.role === 'admin' && <Shield className="w-3 h-3 text-teal-800" />}
                     </div>
                   </div>

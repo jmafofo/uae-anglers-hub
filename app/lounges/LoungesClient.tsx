@@ -2,7 +2,10 @@
 
 import Link from 'next/link';
 import { MapPin, MessagesSquare, Trophy, Waves } from 'lucide-react';
-import FishSplashBackdrop from '@/components/FishSplashBackdrop';
+import Image from 'next/image';
+import PageHero from '@/components/PageHero';
+import SpotPhoto from '@/components/SpotPhoto';
+import { fishingSpots } from '@/lib/spots';
 import OnlineNow from '@/components/OnlineNow';
 import { GlassCard, SectionHeader } from '@/components/ui';
 
@@ -22,34 +25,24 @@ const FEATURED = [
 ] as const;
 
 const EMIRATE_LOUNGES = [
-  { slug: 'abu-dhabi', name: 'Abu Dhabi', tagline: 'From Hameem to the Corniche.' },
-  { slug: 'dubai', name: 'Dubai', tagline: 'Creek, marina, and coastline chat.' },
-  { slug: 'sharjah', name: 'Sharjah', tagline: 'Lagoons, ports, and the Kalba run.' },
-  { slug: 'ajman', name: 'Ajman', tagline: 'Marina, corniche, and Al Zorah.' },
+  { slug: 'abu-dhabi', name: 'Abu Dhabi', tagline: 'From Hameem to the Corniche.', photo: '/spot-photos/mina-zayed.jpg', place: 'Mina Zayed' },
+  { slug: 'dubai', name: 'Dubai', tagline: 'Creek, marina, and coastline chat.', photo: '/spot-photos/commons/dubai-marina.jpg', place: 'Dubai Marina' },
+  { slug: 'sharjah', name: 'Sharjah', tagline: 'Lagoons, ports, and the Kalba run.', photo: '/spot-photos/commons/khor-kalba.jpg', place: 'Khor Kalba' },
+  { slug: 'ajman', name: 'Ajman', tagline: 'Marina, corniche, and Al Zorah.', photo: '/spot-photos/al-zorah-nature-reserve.jpg', place: 'Al Zorah' },
   { slug: 'umm-al-quwain', name: 'Umm Al Quwain', tagline: 'Laid-back lagoons and mangroves.' },
   { slug: 'ras-al-khaimah', name: 'Ras Al Khaimah', tagline: 'Al Rams to offshore charters.' },
-  { slug: 'fujairah', name: 'Fujairah', tagline: 'Gulf of Oman currents and big game.' },
+  { slug: 'fujairah', name: 'Fujairah', tagline: 'Gulf of Oman currents and big game.', photo: '/spot-photos/commons/dibba.jpg', place: 'Dibba' },
 ] as const;
 
 export default function LoungesClient() {
   return (
     <div className="min-h-screen bg-[#f7f9fa] text-[#182e3c]">
-      {/* Hero with the animated water/fish backdrop */}
-      <div className="relative overflow-hidden border-b border-[#e1e7eb] bg-white">
-        <FishSplashBackdrop tone="light" />
-        <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#27685f]">
-            Community
-          </p>
-          <h1 className="mt-2 font-serif text-[clamp(2.4rem,4.5vw,3.8rem)] leading-[1.08] tracking-[-0.04em] text-[#15313f]">
-            The loudest water <em className="not-italic text-[#367b70]">in the UAE</em>
-          </h1>
-          <p className="mt-4 max-w-xl leading-relaxed text-[#5b6b77]">
-            Nine live lounges — one for every emirate, plus today&apos;s conditions and
-            catch &amp; brag. Ask what&apos;s biting before you load the car.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        film
+        eyebrow="Community"
+        title={<>The loudest water <em className="not-italic text-[#367b70]">in the UAE</em></>}
+        intro="Nine live lounges: one for every emirate, plus today’s conditions and catch & brag. Ask what’s biting before you load the car."
+      />
 
       <div className="mx-auto max-w-6xl px-6 py-14">
         <OnlineNow className="mb-12" />
@@ -81,7 +74,13 @@ export default function LoungesClient() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {EMIRATE_LOUNGES.map((lounge) => (
               <Link key={lounge.slug} href={`/lounges/${lounge.slug}`} className="group">
-                <GlassCard interactive className="h-full p-5">
+                <GlassCard interactive className="h-full overflow-hidden">
+                  <div className="relative h-32 bg-slate-200">
+                    {'photo' in lounge
+                      ? <><Image src={lounge.photo} alt={lounge.place} fill sizes="(max-width:640px) 100vw, 380px" className="object-cover" /><span className="absolute bottom-2 right-2 rounded bg-white/90 px-2 py-0.5 text-[10px] text-slate-800">{lounge.place}</span></>
+                      : <SpotPhoto spot={fishingSpots.find(x => x.emirate === lounge.name && x.slug !== 'rak-offshore')!} sizes="380px" />}
+                  </div>
+                  <div className="p-5">
                   <div className="flex items-center gap-2.5">
                     <MapPin size={16} className="text-[#23675e]" />
                     <h3 className="font-serif text-xl tracking-[-0.02em] text-[#18333f]">
@@ -89,6 +88,7 @@ export default function LoungesClient() {
                     </h3>
                   </div>
                   <p className="mt-1.5 text-sm text-[#5b6b77]">{lounge.tagline}</p>
+                  </div>
                 </GlassCard>
               </Link>
             ))}

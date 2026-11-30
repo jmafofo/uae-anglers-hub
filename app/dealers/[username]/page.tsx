@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!dealer) return { title: 'Dealer not found — UAE Anglers' };
   return {
     title: `${dealer.merchant.display_name} — ${dealer.profile.verified_retailer ? 'Verified Dealer' : 'Dealer'} · UAE Anglers`,
-    description: `Shop tackle and gear from ${dealer.merchant.display_name}, a UAE Anglers Hub dealer${dealer.profile.emirate ? ` in ${dealer.profile.emirate}` : ''}.`,
+    description: `Shop tackle and gear from ${dealer.merchant.display_name}, a UAEAngler dealer${dealer.profile.emirate ? ` in ${dealer.profile.emirate}` : ''}.`,
   };
 }
 
@@ -164,7 +164,7 @@ export default async function DealerStorefront({ params }: PageProps) {
         {/* Recently sold — social proof */}
         {sold.length > 0 && (
           <p className="mt-8 text-center text-xs text-[#7a8891]">
-            {soldCount ?? sold.length} item{(soldCount ?? sold.length) === 1 ? '' : 's'} sold through UAE Anglers Hub
+            {soldCount ?? sold.length} item{(soldCount ?? sold.length) === 1 ? '' : 's'} sold through UAEAngler
           </p>
         )}
       </div>

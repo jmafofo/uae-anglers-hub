@@ -19,18 +19,18 @@ export function getEmirateBySlug(slug: string): Emirate | undefined {
   return EMIRATES.find((e) => e.slug === slug);
 }
 
-// WMO weather code → label + emoji
-export function describeWeatherCode(code: number): { label: string; emoji: string } {
-  if (code === 0) return { label: 'Clear sky', emoji: '☀️' };
-  if (code <= 2) return { label: 'Partly cloudy', emoji: '⛅' };
-  if (code === 3) return { label: 'Overcast', emoji: '☁️' };
-  if (code <= 49) return { label: 'Foggy', emoji: '🌫️' };
-  if (code <= 59) return { label: 'Drizzle', emoji: '🌦️' };
-  if (code <= 69) return { label: 'Rain', emoji: '🌧️' };
-  if (code <= 79) return { label: 'Snow', emoji: '❄️' };
-  if (code <= 84) return { label: 'Rain showers', emoji: '🌦️' };
-  if (code <= 99) return { label: 'Thunderstorm', emoji: '⛈️' };
-  return { label: 'Unknown', emoji: '🌡️' };
+// WMO weather code → label
+export function describeWeatherCode(code: number): { label: string } {
+  if (code === 0) return { label: 'Clear sky' };
+  if (code <= 2) return { label: 'Partly cloudy' };
+  if (code === 3) return { label: 'Overcast' };
+  if (code <= 49) return { label: 'Foggy' };
+  if (code <= 59) return { label: 'Drizzle' };
+  if (code <= 69) return { label: 'Rain' };
+  if (code <= 79) return { label: 'Snow' };
+  if (code <= 84) return { label: 'Rain showers' };
+  if (code <= 99) return { label: 'Thunderstorm' };
+  return { label: 'Unknown' };
 }
 
 // Wind direction in degrees → compass label

@@ -1,7 +1,7 @@
 /* Product images are seller uploads; retain their original aspect ratio. */
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
-import { Flame, Package, Truck } from 'lucide-react';
+import { Package, Truck, Tag } from 'lucide-react';
 import { PROMOTION_LABELS, type ListingPromotion } from '@/lib/commerce';
 import { stockLabel } from '@/lib/shop';
 
@@ -20,9 +20,9 @@ export default function ListingCard({ listing: l, promo, deliveryDays }: { listi
         {l.photos?.[0] ? <img src={l.photos[0]} alt={l.title} loading="lazy" className="h-full w-full object-contain" /> : <Package size={48} className="text-slate-200" />}
         <div className="absolute left-2 top-2 flex flex-col items-start gap-1 sm:left-3 sm:top-3">
           <span className="rounded-full bg-[#f3f7f5] px-2 py-1 text-[10px] font-medium text-teal-900">{l.condition === 'new' ? 'New' : l.condition === 'like_new' ? 'Like new' : 'Pre-owned'}</span>
-          {promo && <span className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2 py-1 text-[10px] font-semibold text-red-700"><Flame size={10} />{PROMOTION_LABELS[promo.tag]}</span>}
+          {promo && <span className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2 py-1 text-[10px] font-semibold text-red-700"><Tag size={10} />{PROMOTION_LABELS[promo.tag]}</span>}
         </div>
-        {l.is_boosted && <span className="absolute right-2 top-2 rounded-full border border-[#d4af5a]/60 bg-[#faf3e3] px-2 py-1 text-[10px] font-semibold text-[#76540f] sm:right-3 sm:top-3">★ Featured</span>}
+        {l.is_boosted && <span className="absolute right-2 top-2 rounded-full border border-[#d4af5a]/60 bg-[#faf3e3] px-2 py-1 text-[10px] font-semibold text-[#76540f] sm:right-3 sm:top-3">Featured</span>}
       </div>
       <div className="flex flex-1 flex-col border-t border-slate-100 p-3 sm:p-4">
         <p className="truncate text-xs text-slate-600">{l.profiles?.shop_name || l.profiles?.display_name || 'UAEAngler seller'}{l.profiles?.verified_retailer ? ' · Verified' : ''}</p>

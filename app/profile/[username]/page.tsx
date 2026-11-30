@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { MapPin, Calendar, Crown } from 'lucide-react';
+import { MapPin, Calendar, Award } from 'lucide-react';
 import OnlineDot from '@/components/OnlineDot';
 import FollowButton from '@/components/FollowButton';
 import ProfileTabs from '@/components/posts/ProfileTabs';
@@ -29,10 +29,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!profile) return { title: 'Angler not found' };
 
   return {
-    title: `${profile.display_name} (@${username}) — UAE Anglers Hub`,
+    title: `${profile.display_name} (@${username})`,
     description:
       profile.bio ||
-      `${profile.display_name} is a UAE angler${profile.emirate ? ` based in ${profile.emirate}` : ''}. View their catch log on UAE Anglers Hub.`,
+      `${profile.display_name} is a UAE angler${profile.emirate ? ` based in ${profile.emirate}` : ''}. View their catch log on UAEAngler.`,
   };
 }
 
@@ -147,7 +147,7 @@ export default async function ProfilePage({ params }: PageProps) {
               {crownCount > 0 && (
                 <Link href="/hall-of-fame" className="text-center group" title="Weekly Hall of Fame crowns">
                   <span className="flex items-center justify-center gap-1 text-base sm:text-lg font-bold text-amber-800 group-hover:text-amber-800">
-                    <Crown className="w-4 h-4" fill="currentColor" fillOpacity={0.3} />
+                    <Award className="w-4 h-4" fill="currentColor" fillOpacity={0.3} />
                     {crownCount}
                   </span>
                   <span className="text-xs text-amber-800">crown{crownCount === 1 ? '' : 's'}</span>
@@ -216,7 +216,7 @@ export default async function ProfilePage({ params }: PageProps) {
             href="/signup"
             className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-6 py-3 rounded-lg font-semibold text-sm transition-colors"
           >
-            Join UAE Anglers Hub — Log Your Catches
+            Join UAEAngler — Log Your Catches
           </Link>
         </div>
       </div>

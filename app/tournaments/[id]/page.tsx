@@ -76,7 +76,7 @@ export default function TournamentDetailPage() {
         <div className="p-6 rounded-2xl bg-white border border-slate-200 mb-6">
           <div className="flex items-start justify-between mb-4">
             <h1 className="text-2xl font-serif tracking-tight text-[#15313f] flex-1 pr-4">{tournament.title}</h1>
-            <span className={`text-xs border px-3 py-1 rounded-full capitalize shrink-0 ${isActive ? 'bg-green-500/10 text-green-800 border-green-500/20' : isUpcoming ? 'bg-teal-500/10 text-teal-800 border-teal-500/20' : 'bg-white text-slate-600 border-slate-200'}`}>
+            <span className={`text-xs border px-3 py-1 rounded-full capitalize shrink-0 ${isActive ? 'bg-teal-500/10 text-teal-800 border-teal-500/20' : isUpcoming ? 'bg-teal-500/10 text-teal-800 border-teal-500/20' : 'bg-white text-slate-600 border-slate-200'}`}>
               {tournament.status}
             </span>
           </div>

@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { Fish, Upload, MapPin, X, Check, Crop } from 'lucide-react';
+import { Upload, MapPin, X, Check, Crop, Camera } from 'lucide-react';
 import PhotoCropModal from '@/components/PhotoCropModal';
 import { getSupabase } from '@/lib/supabase';
 import { emirates } from '@/lib/spots';
@@ -179,7 +179,7 @@ export default function LogCatchPage() {
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-xl mx-auto">
         <div className="flex items-center gap-2 mb-8">
-          <Fish className="w-5 h-5 text-teal-800" />
+          <Camera className="w-5 h-5 text-teal-800" />
           <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">Log a Catch</h1>
         </div>
 

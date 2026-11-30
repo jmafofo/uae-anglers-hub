@@ -32,3 +32,16 @@ export function resolveSpeciesName(species: FishSpecies[], query: string): FishS
     .some(name => normalizeSpeciesName(name) === normalized));
   return matches.length === 1 ? matches[0] : undefined;
 }
+
+type Point = { latitude: number; longitude: number };
+export function kmBetween(a: Point, b: Point): number {
+  const rad = Math.PI / 180, dLat = (b.latitude - a.latitude) * rad, dLon = (b.longitude - a.longitude) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.latitude * rad) * Math.cos(b.latitude * rad) * Math.sin(dLon / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+
+/** Keeps the first row for each key; seed scripts that ran more than once left copies behind. */
+export function uniqueBy<T>(rows: T[], key: (row: T) => string): T[] {
+  const seen = new Set<string>();
+  return rows.filter(row => { const k = key(row); if (seen.has(k)) return false; seen.add(k); return true; });
+}

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Fish, MapPin, Plus, LogOut, User, Settings, Copy, Check, Share2, Users } from 'lucide-react';
+import { MapPin, Plus, LogOut, User, Settings, Copy, Check, Share2, Users, Camera } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
 import type { User as SupabaseUser } from '@supabase/supabase-js';
 
@@ -114,7 +114,7 @@ export default function DashboardPage() {
         {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
           {[
-            { label: 'Total Catches', value: profile?.total_catches ?? 0, icon: Fish },
+            { label: 'Total Catches', value: profile?.total_catches ?? 0, icon: Camera },
             { label: 'Emirate', value: profile?.emirate ?? '—', icon: MapPin },
             {
               label: 'Member Since',
@@ -173,7 +173,7 @@ export default function DashboardPage() {
 
         {catches.length === 0 ? (
           <div className="text-center py-16 text-slate-600">
-            <Fish className="w-10 h-10 mx-auto mb-3 opacity-30" />
+            <Camera className="w-10 h-10 mx-auto mb-3 opacity-30" />
             <p>No catches yet. Log your first one!</p>
           </div>
         ) : (
@@ -192,7 +192,7 @@ export default function DashboardPage() {
                   />
                 ) : (
                   <div className="w-14 h-14 rounded-lg bg-slate-100 flex items-center justify-center shrink-0">
-                    <Fish className="w-6 h-6 text-slate-600" />
+                    <Camera className="w-6 h-6 text-slate-600" />
                   </div>
                 )}
                 <div className="flex-1 min-w-0">

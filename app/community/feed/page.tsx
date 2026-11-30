@@ -3,10 +3,7 @@
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import {
-  Rss, Users, ArrowLeft, Fish, MapPin,
-  UserPlus, ChevronRight,
-} from 'lucide-react';
+import { Rss, Users, ArrowLeft, MapPin, UserPlus, ChevronRight, Camera } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
 
 interface FeedCatch {
@@ -165,7 +162,7 @@ export default function FeedPage() {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={(c.photo_urls?.[0] ?? c.photo_url)!} alt={c.species} className="w-full h-full object-cover" />
                         ) : (
-                          <Fish className="w-6 h-6 text-teal-800" />
+                          <Camera className="w-6 h-6 text-teal-800" />
                         )}
                       </div>
                       <div className="flex-1 min-w-0">

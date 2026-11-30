@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Anchor, Mail, ShieldCheck, FlaskConical, Smartphone, Info } from 'lucide-react';
+import Image from 'next/image';
+import { Mail, ShieldCheck, FlaskConical, Smartphone, Info, ChevronDown } from 'lucide-react';
 import { fishingSpots } from '@/lib/spots';
 
 const footerLinks = {
@@ -47,22 +48,21 @@ export default function Footer() {
   return (
     <footer className="bg-[#15313f] border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-10 lg:grid-cols-5">
 
           {/* Brand column */}
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-2 text-white font-bold text-base mb-4">
-              <Anchor className="w-5 h-5 text-teal-200" />
-              UAE Anglers Hub
+              <Image src="/logo-icon.png" width={32} height={32} alt="" className="rounded-lg bg-white/10 p-1" />
+              <span className="text-lg font-semibold tracking-tight">UAE<span className="font-normal">Angler</span></span>
             </Link>
             <p className="text-slate-200 text-sm leading-relaxed mb-4">
-              The UAE&apos;s premier shore fishing community. {fishingSpots.length} verified spots,
-              citizen science data, and conservation resources across all 7 Emirates.
+              {fishingSpots.length} fishing spots, a species field guide, tackle, charters and
+              an angling community across all seven emirates.
             </p>
             <p className="text-slate-300 text-sm leading-relaxed mb-4">
-              Built by anglers for anglers, we share accurate, locally verified
-              fishing information to help everyone fish responsibly and protect
-              UAE waters.
+              Built by anglers for anglers, to help everyone fish
+              responsibly and protect UAE waters.
             </p>
 
             <Link
@@ -83,32 +83,19 @@ export default function Footer() {
             </a>
           </div>
 
-          {/* Nav columns */}
-          {Object.entries(footerLinks).map(([section, links]) => (
-            <div key={section}>
-              <h3 className="text-white text-sm font-semibold uppercase tracking-widest mb-4">
-                {section}
-              </h3>
-              <ul className="space-y-2.5">
-                {links.map(({ href, label }) => (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      className="text-slate-200 hover:text-white text-sm transition-colors"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {Object.entries(footerLinks).map(([section, links]) => {
+            const list = <ul className="space-y-2.5">{links.map(({ href, label }) => <li key={href}><Link href={href} className="text-sm text-slate-200 transition-colors hover:text-white">{label}</Link></li>)}</ul>;
+            return <div key={section}>
+              <div className="hidden md:block"><h3 className="mb-4 text-sm font-semibold text-white">{section}</h3>{list}</div>
+              <details className="group border-t border-white/15 pt-4 md:hidden"><summary className="flex cursor-pointer list-none items-center justify-between py-1 text-sm font-semibold text-white [&::-webkit-details-marker]:hidden">{section}<ChevronDown size={16} className="transition-transform group-open:rotate-180" aria-hidden="true" /></summary><div className="pt-4">{list}</div></details>
+            </div>;
+          })}
         </div>
 
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-slate-300 text-xs text-center sm:text-left">
-            © {year} UAE Anglers Hub · https://uaeangler.com · All rights reserved
+            © {year} UAEAngler · https://uaeangler.com · All rights reserved
           </p>
           <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-slate-300">
             <Link href="/privacy-policy" className="hover:text-teal-200 transition-colors">

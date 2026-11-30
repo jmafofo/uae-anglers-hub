@@ -3,10 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import {
-  ArrowLeft, Fish, MapPin, MessageSquare, Send, Pencil, Trash2,
-  Check, X,
-} from 'lucide-react';
+import { ArrowLeft, MapPin, MessageSquare, Send, Pencil, Trash2, Check, X, Camera } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
 import { renderBodyWithMentions, friendlyForumError } from '@/lib/forum';
 import ReportButton from '@/components/ReportButton';
@@ -168,7 +165,7 @@ export default function CatchDetailPage() {
             <ArrowLeft className="w-4 h-4" /> Back to Catches
           </Link>
           <div className="p-10 text-center rounded-2xl bg-white border border-slate-200">
-            <Fish className="w-10 h-10 mx-auto mb-3 text-slate-600" />
+            <Camera className="w-10 h-10 mx-auto mb-3 text-slate-600" />
             <p className="text-[#15313f]">{error ?? 'Catch not found'}</p>
           </div>
         </div>

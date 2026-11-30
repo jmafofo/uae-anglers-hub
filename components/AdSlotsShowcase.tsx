@@ -2,19 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import {
-  LayoutTemplate,
-  ArrowRight,
-  CheckCircle2,
-  XCircle,
-  Loader2,
-  Mail,
-  ExternalLink,
-  Monitor,
-  MessageSquare,
-  MapPin,
-  Sparkles,
-} from 'lucide-react';
+import { LayoutTemplate, ArrowRight, CheckCircle2, XCircle, Loader2, Mail, ExternalLink, Monitor, MessageSquare, MapPin, Lightbulb } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
 
 interface AdSlot {
@@ -31,7 +19,7 @@ interface AdSlot {
 }
 
 const positionIcons: Record<string, React.ReactNode> = {
-  home_top_marquee: <Sparkles className="w-5 h-5" />,
+  home_top_marquee: <Lightbulb className="w-5 h-5" />,
   home_left_sidebar: <Monitor className="w-5 h-5" />,
   home_right_sidebar: <Monitor className="w-5 h-5" />,
   community_sidebar: <MessageSquare className="w-5 h-5" />,
@@ -152,7 +140,7 @@ function SlotCard({ slot, isAuth }: { slot: AdSlot; isAuth: boolean }) {
   const [showInquire, setShowInquire] = useState(false);
   const mailtoSubject = encodeURIComponent(`Ad Placement Enquiry: ${slot.label}`);
   const mailtoBody = encodeURIComponent(
-    `Hi UAE Anglers Hub team,\n\nI'm interested in bidding for the following ad placement:\n\n` +
+    `Hi UAEAngler team,\n\nI'm interested in bidding for the following ad placement:\n\n` +
     `Slot: ${slot.label}\n` +
     `Position: ${slot.position}\n` +
     `Size: ${slot.width_px}×${slot.height_px}px\n` +
@@ -179,7 +167,7 @@ function SlotCard({ slot, isAuth }: { slot: AdSlot; isAuth: boolean }) {
               <XCircle className="w-3 h-3" /> Booked
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-2 py-0.5">
+            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-teal-800 bg-teal-500/10 border border-teal-500/20 rounded-full px-2 py-0.5">
               <CheckCircle2 className="w-3 h-3" /> Available
             </span>
           )}

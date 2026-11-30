@@ -257,7 +257,7 @@ function ContributionCard({
               <button
                 onClick={onApprove}
                 disabled={disabled}
-                className="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 bg-teal-800 hover:bg-teal-800 disabled:opacity-40 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors"
               >
                 {disabled ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                 Approve

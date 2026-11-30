@@ -1,17 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  Users, MessageSquare, MessageCircle, Fish,
-  ChevronRight, Rss, ArrowRight, Flame,
-  Eye, Lock, UserCheck,
-} from 'lucide-react';
+import { Users, MessageSquare, MessageCircle, ChevronRight, Rss, ArrowRight, Eye, Lock, UserCheck, Camera, TrendingUp } from 'lucide-react';
+import PageHero from '@/components/PageHero';
 import OnlineNow from '@/components/OnlineNow';
 import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { createServerClient } from '@supabase/ssr';
 
 export const metadata: Metadata = {
-  title: 'Community — UAE Anglers Hub',
+  title: 'Community',
   description:
     'The UAE angling community hub. Follow other anglers, read the forum, send messages and browse the latest catches from across the Emirates.',
   alternates: {
@@ -45,7 +42,7 @@ const SECTIONS = [
   },
   {
     href: '/catches',
-    icon: Fish,
+    icon: Camera,
     label: 'Catches',
     desc: 'Community catch feed — the latest from UAE waters',
     accent: 'green',
@@ -54,9 +51,9 @@ const SECTIONS = [
 
 const ACCENT: Record<string, { bg: string; border: string; icon: string; badge: string }> = {
   teal:   { bg: 'bg-teal-500/10',   border: 'border-teal-500/20',   icon: 'text-teal-800',   badge: 'bg-teal-500/10 text-teal-800 border-teal-500/20' },
-  blue:   { bg: 'bg-blue-500/10',   border: 'border-blue-500/20',   icon: 'text-blue-700',   badge: 'bg-blue-500/10 text-blue-700 border-blue-500/20' },
-  indigo: { bg: 'bg-indigo-500/10', border: 'border-indigo-500/20', icon: 'text-indigo-700', badge: 'bg-indigo-500/10 text-indigo-700 border-indigo-500/20' },
-  green:  { bg: 'bg-green-500/10',  border: 'border-green-500/20',  icon: 'text-green-800',  badge: 'bg-green-500/10 text-green-800 border-green-500/20' },
+  blue:   { bg: 'bg-teal-500/10',   border: 'border-teal-500/20',   icon: 'text-teal-800',   badge: 'bg-teal-500/10 text-teal-800 border-teal-500/20' },
+  indigo: { bg: 'bg-teal-500/10', border: 'border-teal-500/20', icon: 'text-teal-800', badge: 'bg-teal-500/10 text-teal-800 border-teal-500/20' },
+  green:  { bg: 'bg-teal-500/10',  border: 'border-teal-500/20',  icon: 'text-teal-800',  badge: 'bg-teal-500/10 text-teal-800 border-teal-500/20' },
 };
 
 const VISIBILITY_ICON: Record<string, React.ReactNode> = {
@@ -127,22 +124,9 @@ export default async function CommunityPage() {
     .limit(4);
 
   return (
-    <div className="min-h-screen pt-20 pb-16 px-4">
-      <div className="max-w-6xl mx-auto">
-
-        {/* Header */}
-        <div className="mb-10">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center">
-              <Users className="w-5 h-5 text-teal-800" />
-            </div>
-            <h1 className="text-3xl font-serif tracking-tight text-[#15313f]">Community</h1>
-          </div>
-          <p className="text-slate-600 ml-13 pl-0.5">
-            Connect with UAE anglers — follow, chat, share catches, and discuss the sport.
-          </p>
-        </div>
-
+    <div className="min-h-screen pb-16">
+      <PageHero eyebrow="Community" title="Good company on the water" intro="Follow UAE anglers, share catches, ask questions and plan your next trip together." photo={{ src: '/spot-photos/mangrove-village.jpg', alt: 'Anglers on the breakwater', caption: 'Mangrove Village, Abu Dhabi' }} />
+      <div className="mx-auto max-w-6xl px-4 pt-10">
         <OnlineNow className="mb-8 lg:hidden" />
 
         <div className="flex flex-col lg:flex-row gap-8">
@@ -185,7 +169,7 @@ export default async function CommunityPage() {
                 <div className="space-y-3">
                   {!recentCatches || recentCatches.length === 0 ? (
                     <div className="py-8 text-center rounded-xl bg-white border border-slate-200">
-                      <Fish className="w-8 h-8 mx-auto mb-2 text-slate-600" />
+                      <Camera className="w-8 h-8 mx-auto mb-2 text-slate-600" />
                       <p className="text-sm text-slate-600">No catches yet — be the first!</p>
                       <Link href="/log-catch" className="text-xs text-teal-800 hover:underline mt-1 block">Log a catch →</Link>
                     </div>
@@ -193,17 +177,18 @@ export default async function CommunityPage() {
                     recentCatches.map((c) => {
                       const profile = c.profiles as unknown as { display_name: string; username: string } | null;
                       return (
-                        <div key={c.id} className="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200">
-                          <div className="w-9 h-9 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center shrink-0">
-                            <Fish className="w-4 h-4 text-green-800" />
-                          </div>
+                        <Link key={c.id} href={`/catches/${c.id}`} className="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-slate-300">
+                          {c.photo_url
+                            // eslint-disable-next-line @next/next/no-img-element
+                            ? <img src={c.photo_url} alt="" loading="lazy" className="h-16 w-20 shrink-0 rounded-lg object-cover" />
+                            : <div className="flex h-16 w-20 shrink-0 items-center justify-center rounded-lg bg-slate-100"><Camera className="h-5 w-5 text-slate-600" strokeWidth={1.5} /></div>}
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-semibold text-[#15313f] truncate">{c.species}</p>
                             <p className="text-xs text-slate-600">
                               {profile?.display_name ?? 'Angler'}{c.emirate ? ` · ${c.emirate}` : ''}
                             </p>
                           </div>
-                        </div>
+                        </Link>
                       );
                     })
                   )}
@@ -235,8 +220,8 @@ export default async function CommunityPage() {
                           href={`/forum/thread/${t.id}`}
                           className="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500/30 transition-colors group"
                         >
-                          <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                            <MessageSquare className="w-4 h-4 text-blue-700" />
+                          <div className="w-9 h-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center shrink-0 mt-0.5">
+                            <MessageSquare className="w-4 h-4 text-teal-800" />
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-semibold text-[#15313f] group-hover:text-teal-800 transition-colors line-clamp-1">{t.title}</p>
@@ -265,7 +250,7 @@ export default async function CommunityPage() {
             <OnlineNow className="hidden lg:block" />
 
             <div className="rounded-2xl bg-white border border-slate-200 p-5">
-              <h3 className="text-sm font-semibold text-amber-800 text-center mb-5">Trending topics/Forums</h3>
+              <h3 className="text-sm font-semibold text-[#15313f] mb-5">Trending topics</h3>
 
               {/* Build a list of up to 4 items: threads first, then categories to fill */}
               {(() => {
@@ -286,7 +271,7 @@ export default async function CommunityPage() {
                   href: `/forum/${cat.slug}`,
                   rank: threadItems.length + i + 1,
                   title: cat.name,
-                  meta: `${cat.icon} ${(cat.thread_count ?? 0)} threads`,
+                  meta: `${(cat.thread_count ?? 0)} threads`,
                   accent: 'amber' as const,
                 }));
 
@@ -295,7 +280,7 @@ export default async function CommunityPage() {
                 if (items.length === 0) {
                   return (
                     <div className="text-center py-8">
-                      <Flame className="w-8 h-8 mx-auto mb-2 text-slate-600" />
+                      <TrendingUp className="w-8 h-8 mx-auto mb-2 text-slate-600" />
                       <p className="text-sm text-slate-600">No trending topics yet.</p>
                       <Link href="/forum/new" className="text-xs text-teal-800 hover:underline mt-2 block">Start the first →</Link>
                     </div>
@@ -315,8 +300,8 @@ export default async function CommunityPage() {
                         }`}
                       >
                         <div className="flex items-start gap-2.5">
-                          <span className={`text-xs font-bold shrink-0 mt-0.5 ${item.rank <= 3 ? 'text-amber-800' : 'text-slate-600'}`}>
-                            #{item.rank}
+                          <span className={`text-xs font-bold shrink-0 mt-0.5 ${item.rank <= 3 ? 'text-teal-800' : 'text-slate-600'}`}>
+                            {item.rank}
                           </span>
                           <div className="flex-1 min-w-0">
                             <p className={`text-sm font-medium line-clamp-2 leading-snug transition-colors ${

@@ -47,7 +47,7 @@ function BidSuccessContent() {
 
       {status === 'success' && (
         <>
-          <CheckCircle2 className="w-12 h-12 mx-auto mb-4 text-green-800" />
+          <CheckCircle2 className="w-12 h-12 mx-auto mb-4 text-teal-800" />
           <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-2">Bid Submitted!</h1>
           <p className="text-slate-600 mb-6">
             Your banner bid has been received and payment authorized.

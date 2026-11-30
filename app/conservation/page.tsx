@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ShieldCheck, AlertTriangle, Fish, MapPin, Phone, ExternalLink, CheckCircle, XCircle } from 'lucide-react';
+import PageHero from '@/components/PageHero';
+import { ShieldCheck, AlertTriangle, Fish, MapPin, Phone, ExternalLink, CheckCircle, XCircle, BookOpen } from 'lucide-react';
 import { regulations } from '@/lib/regulations-data';
 import Byline from '@/components/Byline';
 
@@ -16,29 +17,9 @@ export const metadata: Metadata = {
 export default function ConservationPage() {
   return (
     <div className="min-h-screen">
-      {/* Hero */}
-      <section
-        className="relative pt-28 pb-16 px-4"
-        style={{
-          background: 'radial-gradient(ellipse at center top, rgba(0,128,100,0.15) 0%, transparent 60%), #f5f8f7',
-        }}
-      >
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-6">
-            <ShieldCheck className="w-4 h-4" />
-            UAE Fishing Regulations
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-serif tracking-tight text-[#15313f] mb-4">
-            Fish UAE Waters Responsibly
-          </h1>
-          <p className="text-slate-600 text-lg max-w-2xl mx-auto">
-            Know the rules, protect the fish, preserve the ocean for future generations.
-            UAE fishing regulations are enforced by the Ministry of Climate Change and Environment (MOCCAE).
-          </p>
-        </div>
-      </section>
+      <PageHero eyebrow="Conservation" title="Fish UAE waters responsibly" intro="Know the rules, protect the fish, preserve the sea for future generations. UAE fishing regulations are enforced by the Ministry of Climate Change and Environment (MOCCAE)." photo={{ src: '/spot-photos/commons/khor-kalba.jpg', alt: 'Mangroves at Khor Kalba', caption: 'Khor Kalba, Sharjah' }} />
 
-      <div className="max-w-4xl mx-auto px-4 pb-16 space-y-14">
+      <div className="max-w-4xl mx-auto px-4 pt-14 pb-16 space-y-14">
         {/* License Requirements */}
         <section>
           <div className="flex items-center gap-3 mb-6">
@@ -86,8 +67,8 @@ export default function ConservationPage() {
         {/* Bag Limits & Size Limits */}
         <section>
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
-              <Fish className="w-5 h-5 text-blue-700" />
+            <div className="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center">
+              <BookOpen className="w-5 h-5 text-teal-800" />
             </div>
             <h2 className="text-2xl font-bold text-[#15313f]">Bag & Size Limits</h2>
           </div>
@@ -271,8 +252,8 @@ export default function ConservationPage() {
         {/* Responsible Fishing Tips */}
         <section>
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center">
-              <CheckCircle className="w-5 h-5 text-green-800" />
+            <div className="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center">
+              <CheckCircle className="w-5 h-5 text-teal-800" />
             </div>
             <h2 className="text-2xl font-bold text-[#15313f]">Responsible Fishing Best Practices</h2>
           </div>
@@ -313,8 +294,8 @@ export default function ConservationPage() {
         {/* MOCCAE Contact */}
         <section>
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
-              <Phone className="w-5 h-5 text-blue-700" />
+            <div className="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center">
+              <Phone className="w-5 h-5 text-teal-800" />
             </div>
             <h2 className="text-2xl font-bold text-[#15313f]">Contact & Report</h2>
           </div>
@@ -355,14 +336,14 @@ export default function ConservationPage() {
         <section className="text-center py-8 border-t border-slate-200">
           <h2 className="text-2xl font-bold text-[#15313f] mb-3">Fish Smarter. Fish Sustainably.</h2>
           <p className="text-slate-600 mb-6">
-            Join the UAE Anglers Hub community and contribute your catch data to marine conservation.
+            Join the UAEAngler community and contribute your catch data to marine conservation.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/species"
               className="inline-flex items-center gap-2 border border-slate-300 hover:border-teal-700 text-[#15313f] px-6 py-3 rounded-lg font-semibold transition-colors text-sm"
             >
-              <Fish className="w-4 h-4" />
+              <BookOpen className="w-4 h-4" />
               View Species Guide
             </Link>
             <Link

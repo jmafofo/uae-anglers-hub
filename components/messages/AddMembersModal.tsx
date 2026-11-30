@@ -91,7 +91,7 @@ export default function AddMembersModal({
             <button
               type="submit"
               disabled={adding || selected.length === 0}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 disabled:opacity-60 text-white text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-teal-800 hover:bg-teal-800 disabled:opacity-60 text-white text-sm font-semibold transition-colors"
             >
               {adding ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Users className="w-3.5 h-3.5" />}
               Add {selected.length > 0 ? `(${selected.length})` : ''}

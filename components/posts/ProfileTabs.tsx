@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Grid3X3, Fish, Trophy, MessageSquare, Reply } from 'lucide-react';
+import { Grid3X3, Trophy, MessageSquare, Reply, Camera } from 'lucide-react';
 import PostGridWrapper from './PostGridWrapper';
 
 interface WallRow {
@@ -31,7 +31,7 @@ export default function ProfileTabs({ profile, posts, wallItems }: ProfileTabsPr
       <div className="flex items-center justify-center gap-1 border-t border-slate-200 mb-4">
         {[
           { key: 'posts' as const, label: 'Posts', icon: Grid3X3 },
-          { key: 'catches' as const, label: 'Catches', icon: Fish },
+          { key: 'catches' as const, label: 'Catches', icon: Camera },
           { key: 'activity' as const, label: 'Activity', icon: Trophy },
         ].map(({ key, label, icon: Icon }) => (
           <button
@@ -57,7 +57,7 @@ export default function ProfileTabs({ profile, posts, wallItems }: ProfileTabsPr
         <div>
           {wallItems.filter((i) => i.kind === 'catch').length === 0 ? (
             <div className="text-center py-16 text-slate-600 rounded-2xl border border-dashed border-slate-200">
-              <Fish className="w-10 h-10 mx-auto mb-3 opacity-30" />
+              <Camera className="w-10 h-10 mx-auto mb-3 opacity-30" />
               <p>No catches logged yet.</p>
             </div>
           ) : (
@@ -70,7 +70,7 @@ export default function ProfileTabs({ profile, posts, wallItems }: ProfileTabsPr
                       <img src={item.photo_url} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
-                        <Fish className="w-8 h-8 text-slate-600" />
+                        <Camera className="w-8 h-8 text-slate-600" />
                       </div>
                     )}
                   </Link>
@@ -121,8 +121,8 @@ function WallItem({ item }: { item: WallRow }) {
         <div className="p-4 flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
-              <Fish className="w-3.5 h-3.5 text-green-800" />
-              <span className="text-[10px] uppercase tracking-wider text-green-800 font-bold">Catch</span>
+              <Camera className="w-3.5 h-3.5 text-teal-800" />
+              <span className="text-[10px] uppercase tracking-wider text-teal-800 font-bold">Catch</span>
             </div>
             <p className="font-semibold text-[#15313f]">{item.title}</p>
             {item.excerpt && (
@@ -144,8 +144,8 @@ function WallItem({ item }: { item: WallRow }) {
         <div className="flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
-              <MessageSquare className="w-3.5 h-3.5 text-blue-700" />
-              <span className="text-[10px] uppercase tracking-wider text-blue-700 font-bold">Thread</span>
+              <MessageSquare className="w-3.5 h-3.5 text-teal-800" />
+              <span className="text-[10px] uppercase tracking-wider text-teal-800 font-bold">Thread</span>
             </div>
             <p className="font-semibold text-[#15313f] line-clamp-1">{item.title}</p>
             {item.excerpt && (

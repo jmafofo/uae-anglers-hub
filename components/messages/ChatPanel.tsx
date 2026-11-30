@@ -95,7 +95,7 @@ export default function ChatPanel({
         </button>
         <div
           className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${
-            isGroup ? 'bg-indigo-500/20 text-indigo-700' : 'bg-teal-500/20 text-teal-800'
+            isGroup ? 'bg-teal-500/20 text-teal-800' : 'bg-teal-500/20 text-teal-800'
           }`}
         >
           {isGroup ? <Users className="w-4 h-4" /> : conversation.display_name[0]?.toUpperCase()}
@@ -114,7 +114,7 @@ export default function ChatPanel({
         {isAdmin && (
           <button
             onClick={() => setShowAddMembers(true)}
-            className="px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 hover:bg-indigo-500/20 text-xs font-semibold transition-colors"
+            className="px-2.5 py-1 rounded-lg bg-teal-500/10 border border-teal-500/20 text-teal-800 hover:bg-teal-500/20 text-xs font-semibold transition-colors"
           >
             + Add
           </button>
@@ -143,7 +143,7 @@ export default function ChatPanel({
             <Loader2 className="w-4 h-4 inline animate-spin" />
           </div>
         ) : messages.length === 0 ? (
-          <div className="py-8 text-center text-slate-600 text-sm italic">No messages yet — say hi 👋</div>
+          <div className="py-8 text-center text-slate-600 text-sm italic">No messages yet. Say hello.</div>
         ) : (
           messages.map((m) => {
             const mine = m.sender_id === userId;

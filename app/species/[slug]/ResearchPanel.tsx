@@ -26,18 +26,12 @@ const SOURCE_ICONS: Record<string, React.ReactNode> = {
 
 const SOURCE_COLORS: Record<string, string> = {
   journal: 'text-teal-800 bg-teal-500/10 border-teal-500/30',
-  report: 'text-blue-700 bg-blue-500/10 border-blue-500/30',
-  dataset: 'text-purple-700 bg-purple-500/10 border-purple-500/30',
+  report: 'text-teal-800 bg-teal-500/10 border-teal-500/30',
+  dataset: 'text-teal-800 bg-teal-500/10 border-teal-500/30',
   book: 'text-amber-800 bg-amber-500/10 border-amber-500/30',
 };
 
-const TAG_COLORS = [
-  'text-sky-700 bg-sky-500/10',
-  'text-emerald-700 bg-emerald-500/10',
-  'text-violet-700 bg-violet-500/10',
-  'text-rose-700 bg-rose-500/10',
-  'text-amber-800 bg-amber-500/10',
-];
+const TAG_COLORS = ['text-slate-700 bg-slate-100'];
 
 export default function ResearchPanel({ slug }: { slug: string }) {
   const [papers, setPapers] = useState<ResearchPaper[]>([]);

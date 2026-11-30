@@ -593,7 +593,7 @@ export default function ThreadPage() {
                   aria-label={`Reply ${i + 1} by ${r.profiles?.display_name ?? 'anonymous'}`}
                   className={`p-5 rounded-xl border transition-colors ${r.is_helpful ? 'bg-teal-500/5 border-teal-500/30' : 'bg-white border-slate-200'}`}
                 >
-                  {r.is_helpful && <div className="text-xs text-teal-800 font-semibold mb-2">✓ Marked as helpful</div>}
+                  {r.is_helpful && <div className="text-xs text-teal-800 font-semibold mb-2">Marked as helpful</div>}
                   {isEditing ? (
                     <div className="space-y-3">
                       <textarea

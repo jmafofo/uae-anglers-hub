@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CalendarDays, CloudSun, Fish, Navigation, Thermometer, Wind } from 'lucide-react';
+import { CalendarDays, CloudSun, Navigation, Thermometer, Wind, Camera } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js';
 import { windVerdict } from '@/lib/events';
 
@@ -106,7 +106,7 @@ export async function TodayPanel() {
 
         <div className="ms-auto flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
           <Link href="/community" className="flex items-center gap-1.5 text-[#5b6b77] hover:text-[#23675e]">
-            <Fish size={15} className="text-[#23675e]" />
+            <Camera size={15} className="text-[#23675e]" />
             <strong className="text-[#18333f]">{catchesToday}</strong> catches logged today
           </Link>
           <Link href="/trips" className="flex items-center gap-1.5 text-[#5b6b77] hover:text-[#23675e]">

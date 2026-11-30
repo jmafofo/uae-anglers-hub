@@ -324,8 +324,8 @@ function MessagesPage() {
           />
         ) : (
           <div className="hidden sm:flex flex-1 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white text-center py-20 px-4">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-5">
-              <MessageCircle className="w-7 h-7 text-indigo-700" />
+            <div className="w-14 h-14 rounded-2xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center mb-5">
+              <MessageCircle className="w-7 h-7 text-teal-800" />
             </div>
             <p className="text-[#15313f] font-bold text-lg mb-2">Select a conversation</p>
             <p className="text-slate-600 text-sm max-w-xs">

@@ -3,10 +3,7 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
-import {
-  ArrowLeft, CalendarDays, Check, Crown, HelpCircle, Loader2, Lock,
-  MapPin, Navigation, Thermometer, Users, Wind,
-} from 'lucide-react';
+import { ArrowLeft, CalendarDays, Check, HelpCircle, Loader2, Lock, MapPin, Navigation, Thermometer, Users, Wind, Award } from 'lucide-react';
 import type { User } from '@supabase/supabase-js';
 import { getSupabase } from '@/lib/supabase';
 import { eventDateLabel, windVerdict, type ExpeditionEvent, type Rsvp, type RsvpStatus } from '@/lib/events';
@@ -149,7 +146,7 @@ export default function TripGuideClient({ eventId }: { eventId: string }) {
           </div>
           {premium && (
             <span className="ms-auto inline-flex items-center gap-1 rounded-full border border-[#d4af5a]/60 bg-[#faf3e3] px-2.5 py-1 text-xs font-semibold text-[#8a651c]">
-              <Crown size={12} /> Sentinel guide
+              <Award size={12} /> Sentinel guide
             </span>
           )}
         </div>
@@ -169,7 +166,7 @@ export default function TripGuideClient({ eventId }: { eventId: string }) {
         ) : meeting ? (
           <div className="rounded-2xl border border-[#d4af5a]/50 bg-gradient-to-br from-[#faf3e3] to-white p-6">
             <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8a651c]">
-              <Crown size={13} /> Ocean Sentinel · Premium
+              <Award size={13} /> Ocean Sentinel · Premium
             </p>
             <h2 className="mt-2 font-serif text-2xl tracking-[-0.02em] text-[#18333f]">
               Let Sentinel guide you to the water.

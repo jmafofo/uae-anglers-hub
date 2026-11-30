@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MapPin, CirclePlay, Camera, CheckCircle2, ExternalLink, Flame, AlertTriangle, Anchor } from 'lucide-react';
+import { MapPin, CirclePlay, Camera, CheckCircle2, ExternalLink, AlertTriangle, Anchor, TrendingUp } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js';
 
 type Waypoint = {
@@ -24,11 +24,11 @@ type Waypoint = {
 };
 
 const KIND_STYLES: Record<Waypoint['kind'], { label: string; color: string; icon: React.ComponentType<{ className?: string }> }> = {
-  productive: { label: 'Productive', color: 'text-emerald-700 bg-emerald-500/10 border-emerald-500/30', icon: Flame },
+  productive: { label: 'Productive', color: 'text-teal-800 bg-teal-500/10 border-teal-500/30', icon: TrendingUp },
   rocky:      { label: 'Rocky',      color: 'text-amber-800 bg-amber-500/10 border-amber-500/30',    icon: AlertTriangle },
   snag:       { label: 'Snag',       color: 'text-red-700 bg-red-500/10 border-red-500/30',          icon: AlertTriangle },
   dead:       { label: 'Dead',       color: 'text-slate-600 bg-white border-slate-200',              icon: MapPin },
-  launch:     { label: 'Launch',     color: 'text-sky-700 bg-sky-500/10 border-sky-500/30',          icon: Anchor },
+  launch:     { label: 'Launch',     color: 'text-teal-800 bg-teal-500/10 border-teal-500/30',          icon: Anchor },
   parking:    { label: 'Parking',    color: 'text-slate-700 bg-white border-slate-200',              icon: MapPin },
   mixed:      { label: 'Mixed',      color: 'text-teal-800 bg-teal-500/10 border-teal-500/30',       icon: MapPin },
 };

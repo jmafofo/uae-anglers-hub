@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
+}
+
 :root {
   --background: #f5f8f7;
   --foreground: #15313f;
@@ -43,28 +47,14 @@ body {
   animation: slowZoom 20s ease-in-out infinite alternate;
 }
 
-/* Animated wave separators */
-@keyframes waveSlide {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-wave-slow {
-  animation: waveSlide 12s linear infinite;
-}
-
-.animate-wave-fast {
-  animation: waveSlide 7s linear infinite;
-}
-
 /* Coastal design system: the light surface palette shared by every page. */
 .coastal-page { background: #f7f9fa; color: #182e3c; padding-top: 56px; }
 .coastal-wrap { width: min(100% - 3rem, 1200px); margin-inline: auto; }
 .coastal-section { padding-block: 5.5rem; }
 .coastal-eyebrow { color: #27685f; font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
-.coastal-display { color: #15313f; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.8rem, 5.2vw, 4.9rem); line-height: 1.05; letter-spacing: -.045em; }
+.coastal-display { color: #15313f; font-family: var(--font-display), Georgia, 'Times New Roman', serif; font-weight: 500; font-size: clamp(2.8rem, 5.2vw, 4.9rem); line-height: 1.05; letter-spacing: -.025em; }
 .coastal-display em { color: #367b70; font-weight: 400; }
-.coastal-heading, .coastal-section-heading h2 { color: #18333f; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2rem, 3.2vw, 3.1rem); line-height: 1.15; letter-spacing: -.035em; }
+.coastal-heading, .coastal-section-heading h2 { color: #18333f; font-family: var(--font-display), Georgia, 'Times New Roman', serif; font-weight: 500; font-size: clamp(2rem, 3.2vw, 3.1rem); line-height: 1.15; letter-spacing: -.02em; }
 .coastal-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem; }
 .coastal-section-heading h2 { margin-top: .8rem; }
 .coastal-section-heading p:not(.coastal-eyebrow) { color: #5b6b77; margin-top: .9rem; line-height: 1.7; }
@@ -74,8 +64,8 @@ body {
 .coastal-button.secondary:hover { background: #eaf1f2; }
 .coastal-button.light { background: #eef8f4; border-color: #eef8f4; color: #183f39; }
 .coastal-text-link { color: #23675e; font-weight: 600; font-size: .875rem; text-decoration: underline; text-underline-offset: 6px; white-space: nowrap; }
-.coastal-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e1e7eb; border-radius: 1rem; background: white; transition: box-shadow .2s, border-color .2s; }
-.coastal-card:hover { border-color: #a8c9c2; box-shadow: 0 12px 32px #173b4a0b; }
+.coastal-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e3e8ea; border-radius: .75rem; background: white; box-shadow: 0 1px 2px #173b4a08; transition: box-shadow .3s, border-color .3s; }
+.coastal-card:hover { border-color: #c4d3d1; box-shadow: 0 18px 44px -18px #173b4a3d; }
 .coastal-chip { display: inline-flex; align-items: center; justify-content: center; padding: .65rem 1rem; border: 1px solid #dce4e8; border-radius: 999px; color: #4a5d68; background: white; font-size: .875rem; cursor: pointer; }
 .coastal-chip:hover, .coastal-chip[aria-pressed=true], .coastal-chip[aria-current=true] { background: #e7f2ee; border-color: #6f9f94; color: #205b52; }
 .coastal-search-panel { display: flex; align-items: center; gap: 2rem; padding: 1.6rem 2rem; background: white; border: 1px solid #e0e7ea; border-radius: 1rem; box-shadow: 0 10px 35px #173b4a08; }

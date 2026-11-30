@@ -3,10 +3,7 @@
 import { useEffect, useState, useCallback, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
-import {
-  Lightbulb, ThumbsUp, Plus, Loader2, Filter, ArrowUpDown,
-  CheckCircle2, Clock, Eye, ClipboardList, XCircle, Sparkles, Trash2,
-} from 'lucide-react';
+import { Lightbulb, ThumbsUp, Plus, Loader2, Filter, ArrowUpDown, CheckCircle2, Clock, Eye, ClipboardList, XCircle, Trash2 } from 'lucide-react';
 import { getSupabase, getAuthHeaders } from '@/lib/supabase';
 
 export default function SuggestionsPageWrapper() {
@@ -36,13 +33,13 @@ interface Suggestion {
 const STATUS_CONFIG: Record<string, { label: string; icon: React.ReactNode; color: string; bg: string }> = {
   pending:       { label: 'Pending',       icon: <Clock className="w-3 h-3" />,       color: 'text-slate-600',     bg: 'bg-gray-500/10' },
   under_review:  { label: 'Under Review',  icon: <Eye className="w-3 h-3" />,         color: 'text-amber-800',    bg: 'bg-amber-500/10' },
-  planned:       { label: 'Planned',       icon: <ClipboardList className="w-3 h-3" />, color: 'text-indigo-700',   bg: 'bg-indigo-500/10' },
-  implemented:   { label: 'Implemented',   icon: <CheckCircle2 className="w-3 h-3" />,  color: 'text-emerald-700',  bg: 'bg-emerald-500/10' },
+  planned:       { label: 'Planned',       icon: <ClipboardList className="w-3 h-3" />, color: 'text-teal-800',   bg: 'bg-teal-500/10' },
+  implemented:   { label: 'Implemented',   icon: <CheckCircle2 className="w-3 h-3" />,  color: 'text-teal-800',  bg: 'bg-teal-500/10' },
   declined:      { label: 'Declined',      icon: <XCircle className="w-3 h-3" />,       color: 'text-red-700',      bg: 'bg-red-500/10' },
 };
 
 const CATEGORY_CONFIG: Record<string, { label: string; color: string; bg: string }> = {
-  feature:     { label: 'Feature',     color: 'text-blue-700',    bg: 'bg-blue-500/10' },
+  feature:     { label: 'Feature',     color: 'text-teal-800',    bg: 'bg-teal-500/10' },
   bug:         { label: 'Bug',         color: 'text-red-700',     bg: 'bg-red-500/10' },
   improvement: { label: 'Improvement', color: 'text-teal-800',    bg: 'bg-teal-500/10' },
   content:     { label: 'Content',     color: 'text-amber-800',   bg: 'bg-amber-500/10' },
@@ -167,11 +164,11 @@ function SuggestionsPage() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <h1 className="text-2xl font-serif tracking-tight text-[#15313f] flex items-center gap-2">
-                <Sparkles className="w-6 h-6 text-amber-800" />
+                <Lightbulb className="w-6 h-6 text-amber-800" />
                 Suggestions & Feedback
               </h1>
               <p className="text-slate-600 text-sm mt-1 max-w-lg">
-                Have an idea to make UAE Anglers Hub better? Submit it here and vote on what matters most to the community.
+                Have an idea to make UAEAngler better? Submit it here and vote on what matters most to the community.
               </p>
             </div>
             <Link

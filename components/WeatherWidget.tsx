@@ -1,17 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import {
-  Wind,
-  Droplets,
-  Eye,
-  Thermometer,
-  Waves,
-  Sunrise,
-  Sunset,
-  Gauge,
-  RefreshCw,
-} from 'lucide-react';
+import { Wind, Droplets, Eye, Thermometer, Waves, Sunrise, Sunset, Gauge, RefreshCw, Sun, CloudSun, Cloud, CloudFog, CloudDrizzle, CloudRain, CloudRainWind, CloudLightning } from 'lucide-react';
 import {
   describeWeatherCode,
   windDirection,
@@ -109,6 +99,8 @@ export default function WeatherWidget({ emirate }: { emirate: Emirate }) {
 
   const c = weather.current;
   const wDesc = describeWeatherCode(c.weather_code);
+  const code = c.weather_code;
+  const SkyIcon = code === 0 ? Sun : code <= 2 ? CloudSun : code === 3 ? Cloud : code <= 49 ? CloudFog : code <= 59 ? CloudDrizzle : code <= 79 ? CloudRain : code <= 84 ? CloudRainWind : CloudLightning;
   const waveH = marine?.current?.wave_height ?? 0;
   const score = calcFishingScore({
     weatherCode: c.weather_code,
@@ -123,7 +115,7 @@ export default function WeatherWidget({ emirate }: { emirate: Emirate }) {
       {/* Header */}
       <div className="p-6 border-b border-slate-200 flex items-start justify-between">
         <div>
-          <div className="text-4xl mb-1">{wDesc.emoji}</div>
+          <SkyIcon className="mb-2 h-9 w-9 text-[#23675e]" strokeWidth={1.4} aria-hidden="true" />
           <div className="text-3xl font-bold text-[#15313f]">{Math.round(c.temperature_2m)}°C</div>
           <div className="text-slate-600 text-sm mt-1">{wDesc.label}</div>
         </div>

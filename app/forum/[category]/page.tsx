@@ -100,7 +100,6 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
 
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="text-3xl">{cat.icon}</span>
             <div>
               <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">{cat.name}</h1>
               <p className="text-slate-600 text-sm">{cat.description}</p>

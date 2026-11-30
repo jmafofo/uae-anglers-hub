@@ -1,0 +1,21 @@
+import Image from 'next/image';
+import Link from 'next/link';
+
+/** Sign-in pages: the form beside a real photograph. */
+export default function AuthShell({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
+  return (
+    <div className="grid min-h-screen bg-white pt-14 lg:grid-cols-2">
+      <div className="flex items-center justify-center px-4 py-12 sm:px-8">
+        <div className="w-full max-w-md">
+          <Link href="/" className="inline-flex items-center gap-2.5" aria-label="UAEAngler home"><Image src="/logo-icon.png" width={34} height={34} alt="" className="rounded-lg bg-[#173744] p-1" /><span className="text-lg font-semibold tracking-tight text-[#173744]">UAE<span className="font-normal">Angler</span></span></Link>
+          <h1 className="mt-8 font-serif text-4xl tracking-tight text-[#15313f]">{title}</h1>
+          <p className="mb-8 mt-3 text-slate-600">{intro}</p>
+          {children}
+        </div>
+      </div>
+      <div className="relative hidden bg-slate-200 lg:block">
+        <Image src="/videos/hero-golden-hour.jpg" alt="An angler facing the sea at golden hour" fill priority sizes="50vw" className="object-cover" />
+      </div>
+    </div>
+  );
+}

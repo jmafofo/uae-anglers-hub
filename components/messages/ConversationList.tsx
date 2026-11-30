@@ -53,7 +53,7 @@ export default function ConversationList({
             onClick={onNewGroup}
             aria-label="New group"
             title="Start a group chat"
-            className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-700 hover:bg-indigo-500/20 transition-colors"
+            className="w-8 h-8 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-800 hover:bg-teal-500/20 transition-colors"
           >
             <Users className="w-4 h-4" />
           </button>
@@ -109,7 +109,7 @@ export default function ConversationList({
                 >
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${
-                      conv.type === 'group' ? 'bg-indigo-500/20 text-indigo-700' : 'bg-teal-500/20 text-teal-800'
+                      conv.type === 'group' ? 'bg-teal-500/20 text-teal-800' : 'bg-teal-500/20 text-teal-800'
                     }`}
                   >
                     {conv.type === 'group' ? <Users className="w-4 h-4" /> : conv.display_name[0]?.toUpperCase()}

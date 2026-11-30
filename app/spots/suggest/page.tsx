@@ -257,7 +257,7 @@ export default function SuggestSpotPage() {
           )}
 
           {submitted && (
-            <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-sm flex items-center gap-2">
+            <div className="p-3 rounded-lg bg-teal-500/10 border border-teal-500/30 text-teal-800 text-sm flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4" />
               Submitted. An admin will review your suggestion shortly.
             </div>
@@ -322,7 +322,7 @@ function Field({
 function StatusBadge({ status }: { status: Prev['status'] }) {
   const cls =
     status === 'approved'
-      ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30'
+      ? 'bg-teal-500/10 text-teal-800 border-teal-500/30'
       : status === 'rejected'
         ? 'bg-red-500/10 text-red-700 border-red-500/30'
         : 'bg-amber-500/10 text-amber-800 border-amber-500/30';

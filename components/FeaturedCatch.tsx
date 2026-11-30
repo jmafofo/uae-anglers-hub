@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Trophy, Fish, ArrowUpRight } from 'lucide-react';
+import { Trophy, ArrowUpRight, Camera } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
 import { catchWeek } from '@/lib/catch-week';
 
@@ -54,7 +54,7 @@ export default function FeaturedCatch() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={image} alt={`${winner.species}, this week's leading catch`} loading="lazy" className="h-full w-full object-cover" onError={() => setImageError(true)} />
           <span className="absolute left-4 top-4 rounded-full bg-white px-4 py-2 text-sm font-semibold">#1 this week · {winner.weight_kg} kg</span>
-        </div> : <div className="flex h-40 items-center justify-center bg-white"><Fish size={48} className="text-teal-800" /></div>}
+        </div> : <div className="flex h-40 items-center justify-center bg-white"><Camera size={48} className="text-teal-800" /></div>}
         <div className="p-5"><p className="text-xl font-semibold group-hover:text-teal-800">{winner.species} · {winner.weight_kg} kg</p><p className="mt-1 text-sm text-slate-600">Caught by {winner.profiles?.display_name || winner.profiles?.username || 'a community angler'}</p></div>
       </Link>
       {runnersUp.map((entry, index) => <Link key={entry.id} href={`/catches/${entry.id}`} className="flex items-center gap-3 border-t border-slate-200 px-5 py-3 hover:bg-slate-100"><span className="text-teal-800">#{index + 2}</span><span className="min-w-0 flex-1"><span className="block truncate text-sm">{entry.species}</span><span className="text-xs text-slate-600">{entry.profiles?.display_name || entry.profiles?.username || 'Community angler'}</span></span><strong className="text-sm">{entry.weight_kg} kg</strong></Link>)}

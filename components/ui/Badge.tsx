@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Crown } from 'lucide-react';
+import { Award } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const tones = {
@@ -38,7 +38,7 @@ export function Badge({
 export function PremiumBadge({ label = 'Premium' }: { label?: string }) {
   return (
     <span className="inline-flex items-center gap-1 rounded-full border border-[#d4af5a]/60 bg-[#faf3e3] px-2.5 py-1 text-xs font-semibold text-[#8a651c]">
-      <Crown size={12} aria-hidden />
+      <Award size={12} aria-hidden />
       {label}
     </span>
   );

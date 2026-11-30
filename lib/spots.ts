@@ -13,58 +13,23 @@ export interface FishingSpot {
   description?: string;
 }
 
-import spotPhotos from './spot-photos.json';
 import localPhotos from './local-photos.json';
 
-// Curated Unsplash photos mapped by access type — used as fallback only
-const SPOT_IMAGES: Record<string, string> = {
-  'Shore/Bridge':          'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&h=400&fit=crop&auto=format',
-  'Shore/Boat':            'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&h=400&fit=crop&auto=format',
-  'Shore/Kayak':           'https://images.unsplash.com/photo-1559494007-9f5847c49d94?w=600&h=400&fit=crop&auto=format',
-  'Shore':                 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=400&fit=crop&auto=format',
-  'Shore/Camping':         'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&h=400&fit=crop&auto=format',
-  'Shore/Breakwater':      'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&h=400&fit=crop&auto=format',
-  'Shore/Marina':          'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&h=400&fit=crop&auto=format',
-  'Shore/Port':            'https://images.unsplash.com/photo-1565008576549-57569a49371d?w=600&h=400&fit=crop&auto=format',
-  'Shore/Bay':             'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop&auto=format',
-  'Shore/Historical':      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=400&fit=crop&auto=format',
-  'Shore/Fishing Village': 'https://images.unsplash.com/photo-1572702273633-5f6b95a2b62b?w=600&h=400&fit=crop&auto=format',
-  'Shore/Artificial Island':'https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=600&h=400&fit=crop&auto=format',
-  'Shore/Boat Charter':    'https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=600&h=400&fit=crop&auto=format',
-  'Freshwater':            'https://images.unsplash.com/photo-1500932334442-8761ee4810a7?w=600&h=400&fit=crop&auto=format',
-  'Tidal Inlet':           'https://images.unsplash.com/photo-1559825481-12a05cc00344?w=600&h=400&fit=crop&auto=format',
-  'Marina/Shore':          'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&h=400&fit=crop&auto=format',
-  'Marina/Deep Sea':       'https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=600&h=400&fit=crop&auto=format',
-  'Lagoon/Mangrove':       'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&h=400&fit=crop&auto=format',
-  'Lagoon/Family':         'https://images.unsplash.com/photo-1527090526205-beaac8dc3c62?w=600&h=400&fit=crop&auto=format',
-  'Mangrove/Flats':        'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&h=400&fit=crop&auto=format',
-  'Deep Sea':              'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&h=400&fit=crop&auto=format',
-  'Deep Sea/Offshore':     'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=600&h=400&fit=crop&auto=format',
-};
+// Pins found to be in the wrong place (checked against satellite imagery, 1 Dec 2026) whose true position is not yet
+// confirmed. No directions, map pin or satellite view until someone confirms them.
+const UNCONFIRMED = new Set(['salam-corniche', 'mussafah-bridge', 'al-jazeera-al-hamra-beach', 'al-rams-beach', 'dhayah-bay', 'rak-offshore']);
+export const isConfirmed = (slug: string) => !UNCONFIRMED.has(slug);
 
-const DEFAULT_SPOT_IMAGE = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=400&fit=crop&auto=format';
+/** A real photograph of this spot, if we have one. */
+export function getSpotPhoto(slug: string): string | null {
+  return (localPhotos as Record<string, string[]>)[slug]?.[0] ?? null;
+}
 
-/**
- * Priority order:
- * 1. Real photo from public/spot-photos/ (added by the owner)
- * 2. Google Places API photo (after running npm run fetch-photos)
- * 3. Curated Unsplash image matched by access type
- */
-export function getSpotImage(slug: string, accessType: string): string {
-  // 1. Local real photo
-  const local = (localPhotos as Record<string, string[]>)[slug];
-  if (local && local.length > 0) return local[0];
-
-  // 2. Google Places photo reference
-  const ref = (spotPhotos as Record<string, string>)[slug];
-  if (ref) return `/api/spot-photo?ref=${encodeURIComponent(ref)}&w=600`;
-
-  // 3. Unsplash fallback by access type
-  if (SPOT_IMAGES[accessType]) return SPOT_IMAGES[accessType];
-  const key = Object.keys(SPOT_IMAGES).find((k) =>
-    accessType.toLowerCase().includes(k.toLowerCase().split('/')[0])
-  );
-  return key ? SPOT_IMAGES[key] : DEFAULT_SPOT_IMAGE;
+/** Satellite picture centred on the spot's own coordinates (the same Esri imagery the map uses). */
+export function satelliteImage(spot: Pick<FishingSpot, 'latitude' | 'longitude'>, width = 800, height = 600): string {
+  const halfLat = 0.0062, halfLon = (halfLat * width / height) / Math.cos(spot.latitude * Math.PI / 180);
+  const bbox = [spot.longitude - halfLon, spot.latitude - halfLat, spot.longitude + halfLon, spot.latitude + halfLat].map(n => n.toFixed(5)).join(',');
+  return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=${bbox}&bboxSR=4326&imageSR=3857&size=${width},${height}&format=jpg&f=image`;
 }
 
 /**
@@ -293,14 +258,14 @@ export function getSpotFishingTips(spot: FishingSpot): string {
 
 const rawSpots = [
   { name: 'Al Garhoud Bridge', latitude: 25.2524, longitude: 55.3425, emirate: 'Dubai', accessType: 'Shore/Bridge', species: 'Barracuda, Milkfish, Tilapia, Striped Bass, Grouper, Sea Bream', access: 'Public - Under bridge', bestTime: 'Early morning, late evening', facilities: 'Parking, nearby restaurants' },
-  { name: 'Al Maktoum Bridge', latitude: 25.266, longitude: 55.314, emirate: 'Dubai', accessType: 'Shore/Bridge', species: 'Catfish, Carp, Barracuda, Grouper', access: 'Public - Dedicated pier', bestTime: 'Early morning, late evening', facilities: 'Parking, dedicated fishing pier' },
+  { name: 'Al Maktoum Bridge', latitude: 25.2522, longitude: 55.3212, emirate: 'Dubai', accessType: 'Shore/Bridge', species: 'Catfish, Carp, Barracuda, Grouper', access: 'Public - Dedicated pier', bestTime: 'Early morning, late evening', facilities: 'Parking, dedicated fishing pier' },
   { name: 'Dubai Creek', latitude: 25.2631, longitude: 55.3289, emirate: 'Dubai', accessType: 'Shore/Boat', species: 'Barracuda, Bream, Sherri', access: 'Public', bestTime: 'Early morning, late afternoon, high tide', facilities: 'Multiple access points, boat rentals' },
   { name: 'Jumeirah Beach', latitude: 25.2048, longitude: 55.2708, emirate: 'Dubai', accessType: 'Shore/Kayak', species: 'Kingfish, Queenfish, Hammour, Barracuda, Sultan Ibrahim, Trevally', access: 'Public beach', bestTime: 'All day', facilities: 'Beach facilities, restaurants, water sports' },
   { name: 'The Palm Jumeirah', latitude: 25.1124, longitude: 55.139, emirate: 'Dubai', accessType: 'Shore/Boat', species: 'Snapper, Grouper, Trevally', access: 'Various points', bestTime: 'Night fishing recommended', facilities: 'Multiple access points' },
   { name: 'Jebel Ali Beach', latitude: 25.0157, longitude: 55.0207, emirate: 'Dubai', accessType: 'Shore', species: 'Kingfish, Barracuda, Snappers', access: 'Public', bestTime: 'All day, good for camping', facilities: 'Camping allowed, water sports' },
   { name: 'Dubai Marina', latitude: 25.0804, longitude: 55.1398, emirate: 'Dubai', accessType: 'Shore/Boat', species: 'Small fish, Barracuda', access: 'Public walkways', bestTime: 'Evening', facilities: 'Restaurants, yacht charters' },
-  { name: 'Safa Park Lake', latitude: 25.1893, longitude: 55.2572, emirate: 'Dubai', accessType: 'Freshwater', species: 'Tilapia, Carp, Catfish, Bream', access: 'Public park (entry fee AED 4)', bestTime: 'All day', facilities: 'Park amenities, boat rentals' },
-  { name: 'Al Seef District', latitude: 25.264, longitude: 55.297, emirate: 'Dubai', accessType: 'Shore/Marina', species: 'Tilapia, Kingfish, Sea Bass', access: 'Marina berths', bestTime: 'All day', facilities: 'Marina facilities, restaurants, heritage area' },
+  { name: 'Safa Park Lake', latitude: 25.1855, longitude: 55.2447, emirate: 'Dubai', accessType: 'Freshwater', species: 'Tilapia, Carp, Catfish, Bream', access: 'Public park (entry fee AED 4)', bestTime: 'All day', facilities: 'Park amenities, boat rentals' },
+  { name: 'Al Seef District', latitude: 25.2607, longitude: 55.3091, emirate: 'Dubai', accessType: 'Shore/Marina', species: 'Tilapia, Kingfish, Sea Bass', access: 'Marina berths', bestTime: 'All day', facilities: 'Marina facilities, restaurants, heritage area' },
   { name: 'Umm Suqeim Beach', latitude: 25.1426, longitude: 55.1876, emirate: 'Dubai', accessType: 'Shore', species: 'Various species', access: 'Public', bestTime: 'Various', facilities: 'Beach amenities' },
   { name: 'Al Aryam Island', latitude: 24.3068, longitude: 54.2266, emirate: 'Abu Dhabi', accessType: 'Shore/Camping', species: 'Small fish, Hamour, Poison fish, Puffer fish', access: 'Public - Good for camping', bestTime: 'Overnight/daytime', facilities: 'Camping area, good for families' },
   { name: 'Mina Breakwater', latitude: 24.5345, longitude: 54.366, emirate: 'Abu Dhabi', accessType: 'Shore/Breakwater', species: 'Small fish', access: 'Public', bestTime: '10AM onwards', facilities: 'Breakwater access' },
@@ -309,18 +274,18 @@ const rawSpots = [
   { name: 'Mussafah Bridge', latitude: 24.357, longitude: 54.502, emirate: 'Abu Dhabi', accessType: 'Shore', species: 'Various', access: 'Check for restrictions', bestTime: 'Various', facilities: 'Limited' },
   { name: 'Al Bateen', latitude: 24.4514, longitude: 54.338, emirate: 'Abu Dhabi', accessType: 'Shore/Beach', species: 'Various', access: 'Public', bestTime: 'Evening', facilities: 'Beach area' },
   { name: 'Mina Zayed', latitude: 24.5279708, longitude: 54.3760574, emirate: 'Abu Dhabi', accessType: 'Shore/Port', species: 'Various', access: 'Port area', bestTime: 'Various', facilities: 'Port facilities, fish market' },
-  { name: 'Al Khan Lagoon', latitude: 25.3211, longitude: 55.3831, emirate: 'Sharjah', accessType: 'Shore/Lagoon', species: 'Kingfish, Queenfish, Trevally, Cobia', access: 'Public - Very accessible', bestTime: 'All day', facilities: 'Natural surroundings' },
+  { name: 'Al Khan Lagoon', latitude: 25.3202, longitude: 55.3658, emirate: 'Sharjah', accessType: 'Shore/Lagoon', species: 'Kingfish, Queenfish, Trevally, Cobia', access: 'Public - Very accessible', bestTime: 'All day', facilities: 'Natural surroundings' },
   { name: 'Al Hamriyah Port', latitude: 25.4739, longitude: 55.4946, emirate: 'Sharjah', accessType: 'Shore/Boat', species: 'Groupers, Kingfish, Snapper', access: 'Public', bestTime: 'All day', facilities: 'Port access, boat launches' },
   { name: 'Khor Kalba', latitude: 25.055, longitude: 56.355, emirate: 'Sharjah', accessType: 'Tidal Inlet', species: 'Snapper, Barracuda, Catfish', access: 'Public - Check tide charts', bestTime: 'Incoming tide', facilities: 'Mangrove area' },
   { name: 'Marbella Resort Area', latitude: 25.3415, longitude: 55.3849, emirate: 'Sharjah', accessType: 'Shore/Boat Charter', species: 'Kingfish, Deep sea species', access: 'Charter boats available', bestTime: 'September to April', facilities: 'Charter services, resort facilities' },
   { name: 'Sharjah Corniche', latitude: 25.3436, longitude: 55.382, emirate: 'Sharjah', accessType: 'Shore', species: 'Various', access: 'Public', bestTime: 'Evening', facilities: 'Corniche walkway' },
-  { name: 'Ajman Marina', latitude: 25.405, longitude: 55.435, emirate: 'Ajman', accessType: 'Marina/Shore', species: 'Various', access: 'Public - Luxury waterfront', bestTime: 'All day', facilities: 'Yacht club, dining, recreational activities' },
+  { name: 'Ajman Marina', latitude: 25.4136, longitude: 55.437, emirate: 'Ajman', accessType: 'Marina/Shore', species: 'Various', access: 'Public - Luxury waterfront', bestTime: 'All day', facilities: 'Yacht club, dining, recreational activities' },
   { name: 'Ajman Corniche', latitude: 25.4193345, longitude: 55.442767, emirate: 'Ajman', accessType: 'Shore', species: 'Small to medium fish', access: 'Public', bestTime: 'Various', facilities: 'Corniche facilities' },
   { name: 'Ajman Beach', latitude: 25.405, longitude: 55.445, emirate: 'Ajman', accessType: 'Shore', species: 'Various coastal species', access: 'Public', bestTime: 'Early morning, evening', facilities: 'Beach access' },
-  { name: 'UAQ Coastline', latitude: 25.5644, longitude: 55.555, emirate: 'Umm Al Quwain', accessType: 'Shore', species: 'Good variety', access: 'Public - No ban', bestTime: 'All day', facilities: 'Multiple access points' },
+  { name: 'UAQ Coastline', latitude: 25.5808, longitude: 55.5555, emirate: 'Umm Al Quwain', accessType: 'Shore', species: 'Good variety', access: 'Public - No ban', bestTime: 'All day', facilities: 'Multiple access points' },
   { name: 'UAQ Lagoons', latitude: 25.5599, longitude: 55.564, emirate: 'Umm Al Quwain', accessType: 'Lagoon/Mangrove', species: 'Various', access: 'Public', bestTime: 'Various', facilities: 'Natural areas' },
   { name: 'Al Hamra Marina', latitude: 25.694973, longitude: 55.7803987, emirate: 'Ras Al Khaimah', accessType: 'Marina/Deep Sea', species: 'Kingfish, Barracuda, Snapper, Cobia, Amberjack, Sailfish, Yellowfin Tuna', access: 'Charter boats', bestTime: 'All year (peak: winter)', facilities: 'Professional charters, safety equipment' },
-  { name: 'Al Marjan Island', latitude: 25.685, longitude: 55.795, emirate: 'Ras Al Khaimah', accessType: 'Shore/Artificial Island', species: 'Various reef species', access: 'Public', bestTime: 'Night fishing excellent', facilities: 'Hotels, beaches, turquoise waters' },
+  { name: 'Al Marjan Island', latitude: 25.6811, longitude: 55.7433, emirate: 'Ras Al Khaimah', accessType: 'Shore/Artificial Island', species: 'Various reef species', access: 'Public', bestTime: 'Night fishing excellent', facilities: 'Hotels, beaches, turquoise waters' },
   { name: 'Al Jazeera Al Hamra Beach', latitude: 25.695, longitude: 55.815, emirate: 'Ras Al Khaimah', accessType: 'Shore/Historical', species: 'Grouper, Trevally, Queenfish, Snapper, Cobia', access: 'Public - Historic fishing village', bestTime: 'All day', facilities: 'Shallow waters, nearby reefs' },
   { name: 'Al Rams Beach', latitude: 25.8682, longitude: 56.0146, emirate: 'Ras Al Khaimah', accessType: 'Shore', species: 'Various', access: 'Public', bestTime: 'Night fishing popular', facilities: 'Peaceful location' },
   { name: 'Mina Al Arab Lagoon', latitude: 25.7222, longitude: 55.839, emirate: 'Ras Al Khaimah', accessType: 'Lagoon/Family', species: 'Rabbitfish, Small Barracuda, Emperor Fish', access: 'Public - Beginner friendly', bestTime: 'All day', facilities: 'Safe waters, mangroves' },

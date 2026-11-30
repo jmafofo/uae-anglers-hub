@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { MapPin, Fish, Clock, Building2, ArrowLeft, Navigation } from 'lucide-react';
-import { fishingSpots, getSpotBySlug, getSpotImage, getSpotGallery, getSpotFishingTips } from '@/lib/spots';
+import { MapPin, Fish, Clock, Building2, ArrowLeft, Navigation, BookOpen, Images } from 'lucide-react';
+import SpotPhoto from '@/components/SpotPhoto';
+import { fishingSpots, getSpotBySlug, getSpotPhoto, isConfirmed, getSpotGallery, getSpotFishingTips } from '@/lib/spots';
 import { CreatorWaypoints } from '@/components/CreatorWaypoints';
 import Byline from '@/components/Byline';
 import { AdSlot } from '@/components/AdSlot';
@@ -76,12 +77,12 @@ export default async function SpotPage({ params }: PageProps) {
         '@type': 'Place',
         name: spot.name,
         description: spot.description ?? `Fishing spot in ${spot.emirate}, UAE. Species: ${spot.species.join(', ')}.`,
-        image: getSpotImage(spot.slug, spot.accessType),
-        geo: {
+        image: getSpotPhoto(spot.slug) ? `https://uaeangler.com${getSpotPhoto(spot.slug)}` : undefined,
+        ...(isConfirmed(spot.slug) && { geo: {
           '@type': 'GeoCoordinates',
           latitude: spot.latitude,
           longitude: spot.longitude,
-        },
+        } }),
         address: {
           '@type': 'PostalAddress',
           addressRegion: spot.emirate,
@@ -118,16 +119,9 @@ export default async function SpotPage({ params }: PageProps) {
   return (
     <div className="min-h-screen pb-16">
       {/* Hero image */}
-      <div className="relative w-full h-64 sm:h-80 pt-14">
-        <Image
-          src={getSpotImage(spot.slug, spot.accessType)}
-          alt={spot.name}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#15313f] via-[#15313f]/60 to-[#15313f]/20" />
+      <div className="relative w-full h-72 sm:h-[420px] pt-14">
+        <SpotPhoto spot={spot} priority sizes="100vw" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#15313f]/95 via-[#15313f]/35 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 px-4 pb-6 max-w-3xl mx-auto">
           <Link href="/spots" className="inline-flex items-center gap-1.5 text-slate-100 hover:text-white text-sm mb-4 transition-colors">
             <ArrowLeft className="w-4 h-4" /> All spots
@@ -145,11 +139,11 @@ export default async function SpotPage({ params }: PageProps) {
               {spot.accessType}
             </span>
           </div>
-          <p className="text-slate-600 text-sm">GPS: {spot.latitude}, {spot.longitude}</p>
+          {isConfirmed(spot.slug) ? <p className="text-slate-600 text-sm">GPS: {spot.latitude}, {spot.longitude}</p> : <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">We’re confirming the exact location of this spot, so directions are off for now. Know it? <Link href="/contact" className="underline">Tell us</Link>.</p>}
         </div>
 
         {/* Navigate buttons */}
-        <div className="flex gap-3 mb-10">
+        {isConfirmed(spot.slug) && <div className="flex flex-wrap gap-3 mb-10">
           <a
             href={googleMapsUrl}
             target="_blank" rel="noopener noreferrer"
@@ -168,7 +162,15 @@ export default async function SpotPage({ params }: PageProps) {
             <Navigation className="w-4 h-4" />
             Open in Waze
           </a>
-        </div>
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${spot.name}, ${spot.emirate}, UAE`)}`}
+            target="_blank" rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 hover:border-teal-700 text-slate-700 hover:text-[#15313f] text-sm font-semibold transition-colors"
+          >
+            <Images className="w-4 h-4" />
+            Visitors’ photos and reviews on Google Maps
+          </a>
+        </div>}
 
         {/* Photo gallery — only shown when 2+ local photos exist */}
         {gallery.length > 1 && (
@@ -198,7 +200,7 @@ export default async function SpotPage({ params }: PageProps) {
           {/* Species */}
           <div className="p-5 rounded-xl bg-white border border-slate-200">
             <div className="flex items-center gap-2 mb-4">
-              <Fish className="w-4 h-4 text-teal-800" />
+              <BookOpen className="w-4 h-4 text-teal-800" />
               <h2 className="font-semibold text-[#15313f]">Species Found Here</h2>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -284,7 +286,7 @@ export default async function SpotPage({ params }: PageProps) {
             href="/signup"
             className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-6 py-3 rounded-lg font-semibold text-sm transition-colors"
           >
-            Join UAE Anglers Hub — Free
+            Join UAEAngler — Free
           </Link>
         </div>
 

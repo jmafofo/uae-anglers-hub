@@ -3,25 +3,21 @@
 import { useState } from 'react';
 import { Cloud, Wind, Waves, Sun, Moon, ShieldAlert } from 'lucide-react';
 import { EMIRATES } from '@/lib/emirates';
+import PageHero from '@/components/PageHero';
 import WeatherWidget from '@/components/WeatherWidget';
 
 export default function WeatherPage() {
   const [selected, setSelected] = useState(EMIRATES[0]);
 
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
-      <div className="max-w-3xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center gap-2 mb-2">
-            <Cloud className="w-5 h-5 text-teal-800" />
-            <h1 className="text-3xl font-serif tracking-tight text-[#15313f]">Fishing Conditions</h1>
-          </div>
-          <p className="text-slate-600">
-            Live weather and marine data for all 7 Emirates. Updated every 30 minutes.
-          </p>
-        </div>
-
+    <div className="min-h-screen pb-16">
+      <PageHero
+        eyebrow="Weather and sea"
+        title="Fishing conditions"
+        intro="Live weather and marine data for all seven emirates. Updated every 30 minutes."
+        photo={{ src: '/spot-photos/hameem-beach.jpg', alt: 'Sunset over Hameem Beach', caption: 'Hameem Beach, Abu Dhabi' }}
+      />
+      <div className="mx-auto max-w-3xl px-4 pt-10">
         {/* Emirate selector */}
         <div className="flex flex-wrap gap-2 mb-8">
           {EMIRATES.map((em) => (
@@ -98,7 +94,7 @@ export default function WeatherPage() {
           <section className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="p-5 rounded-xl bg-white border border-slate-200">
               <div className="flex items-center gap-2 mb-3">
-                <Moon className="w-4 h-4 text-indigo-700" />
+                <Moon className="w-4 h-4 text-teal-800" />
                 <h3 className="font-semibold text-[#15313f]">Solunar & Tide Basics</h3>
               </div>
               <p className="text-slate-600 text-sm leading-relaxed">
@@ -125,9 +121,9 @@ export default function WeatherPage() {
             </div>
           </section>
 
-          <section className="p-5 rounded-xl bg-blue-500/5 border border-blue-500/20">
+          <section className="p-5 rounded-xl bg-teal-500/5 border border-teal-500/20">
             <div className="flex items-center gap-2 mb-3">
-              <Waves className="w-4 h-4 text-blue-700" />
+              <Waves className="w-4 h-4 text-teal-800" />
               <h3 className="font-semibold text-[#15313f]">Quick Conditions Checklist</h3>
             </div>
             <p className="text-slate-600 text-sm leading-relaxed">

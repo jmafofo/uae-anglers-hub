@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import AuthShell from '@/components/AuthShell';
 import { useRouter } from 'next/navigation';
-import { Anchor, Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { rememberNext, safeNext } from '@/lib/safe-next';
 
@@ -132,20 +133,8 @@ export default function SignUpPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 pt-14">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Anchor className="w-6 h-6 text-teal-800" />
-            <span className="text-[#15313f] font-bold text-lg">UAE Anglers Hub</span>
-          </div>
-          <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">Create your account</h1>
-          <p className="text-slate-600 text-sm mt-2">
-            Join free to log catches, follow anglers and chat
-          </p>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-2xl p-8">
+    <AuthShell title="Create your account" intro="Join free to log catches, follow anglers and chat.">
+        <div>
           {message && (
             <div
               className={`mb-6 p-4 rounded-lg text-sm ${
@@ -247,7 +236,6 @@ export default function SignUpPage() {
           {' '}and{' '}
           <Link href="/privacy-policy" className="text-slate-600 hover:underline">Privacy Policy</Link>
         </p>
-      </div>
-    </div>
+    </AuthShell>
   );
 }

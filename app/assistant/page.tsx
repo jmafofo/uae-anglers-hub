@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { Bot, Send, RefreshCw, Fish, Waves, Wind, Thermometer, LogIn } from 'lucide-react';
+import { Send, RefreshCw, Waves, Wind, Thermometer, LogIn, BookOpen, MessageCircle } from 'lucide-react';
 import { EMIRATES, calcFishingScore, describeWeatherCode } from '@/lib/emirates';
 import { getSupabase } from '@/lib/supabase';
 
@@ -147,7 +147,7 @@ export default function AssistantPage() {
       <div className="min-h-screen pt-14 flex items-center justify-center px-4">
         <div className="max-w-md w-full text-center bg-white border border-slate-200 rounded-2xl p-8">
           <div className="w-12 h-12 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mx-auto mb-4">
-            <Bot className="w-6 h-6 text-teal-800" />
+            <MessageCircle className="w-6 h-6 text-teal-800" />
           </div>
           <h1 className="text-[#15313f] font-serif tracking-tight text-lg mb-2">Sign in to chat</h1>
           <p className="text-slate-600 text-sm mb-6">
@@ -173,7 +173,7 @@ export default function AssistantPage() {
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center">
-                <Bot className="w-4 h-4 text-teal-800" />
+                <MessageCircle className="w-4 h-4 text-teal-800" />
               </div>
               <div>
                 <h1 className="font-serif tracking-tight text-[#15313f] text-sm">AI Fishing Assistant</h1>
@@ -220,7 +220,7 @@ export default function AssistantPage() {
         >
           {messages.length === 0 && (
             <div className="text-center py-8">
-              <Fish className="w-12 h-12 text-teal-800 mx-auto mb-4" />
+              <BookOpen className="w-12 h-12 text-teal-800 mx-auto mb-4" />
               <p className="text-[#15313f] font-semibold mb-1">Ask me anything about fishing in the UAE</p>
               <p className="text-slate-600 text-sm mb-8">I know the spots, species, conditions and regulations</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -238,7 +238,7 @@ export default function AssistantPage() {
             <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
               {m.role === 'assistant' && (
                 <div className="w-7 h-7 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mr-2 mt-1 shrink-0">
-                  <Bot className="w-3.5 h-3.5 text-teal-800" />
+                  <MessageCircle className="w-3.5 h-3.5 text-teal-800" />
                 </div>
               )}
               <div className={`max-w-[80%] px-4 py-3 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap ${
@@ -254,7 +254,7 @@ export default function AssistantPage() {
           {loading && (
             <div className="flex justify-start" aria-label="Assistant is typing">
               <div className="w-7 h-7 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mr-2 shrink-0">
-                <Bot className="w-3.5 h-3.5 text-teal-800" />
+                <MessageCircle className="w-3.5 h-3.5 text-teal-800" />
               </div>
               <div className="px-4 py-3 rounded-2xl bg-white border border-slate-200 rounded-bl-sm">
                 <RefreshCw className="w-4 h-4 text-teal-800 animate-spin" />

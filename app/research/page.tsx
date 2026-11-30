@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ChevronRight, Fish, Map, BarChart3, Waves, Thermometer, Users, Smartphone, Dna } from 'lucide-react';
+import { ChevronRight, Fish, Map, BarChart3, Waves, Thermometer, Users, Smartphone, Dna, BookOpen } from 'lucide-react';
 import { fishSpecies } from '@/lib/species';
 import { fishingSpots } from '@/lib/spots';
 
 export const metadata: Metadata = {
-  title: 'Citizen Science Marine Research — UAE Anglers Hub',
+  title: 'Citizen Science Marine Research',
   description:
-    'How UAE Anglers Hub catch data supports MOCCAE marine genomics research, species distribution mapping, and the UAE 2030 fisheries sustainability targets.',
+    'How UAEAngler catch data supports MOCCAE marine genomics research, species distribution mapping, and the UAE 2030 fisheries sustainability targets.',
   alternates: {
     canonical: 'https://uaeangler.com/research',
   },
@@ -24,19 +24,11 @@ export default function ResearchPage() {
         className="relative pt-28 pb-20 px-4"
         style={{
           background:
-            'radial-gradient(ellipse at center top, rgba(0,120,200,0.15) 0%, transparent 60%), #f5f8f7',
+            '#f1f6f5',
         }}
       >
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)',
-            backgroundSize: '40px 40px',
-          }}
-        />
         <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 rounded-full px-4 py-1.5 text-blue-700 text-sm mb-6">
+          <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-6">
             <BarChart3 className="w-4 h-4" />
             Citizen Science Program
           </div>
@@ -67,7 +59,7 @@ export default function ResearchPage() {
               <h2 className="text-3xl font-bold text-[#15313f] mb-4">Every Catch Tells a Story</h2>
               <div className="space-y-4 text-slate-600 leading-relaxed">
                 <p>
-                  When you log a catch on UAE Anglers Hub — the species, location, size, date, and
+                  When you log a catch on UAEAngler — the species, location, size, date, and
                   conditions — you&apos;re contributing to one of the most comprehensive recreational
                   fishing datasets in the region.
                 </p>
@@ -87,7 +79,7 @@ export default function ResearchPage() {
             <div className="grid grid-cols-2 gap-4">
               {[
                 { value: `${spotsCount}`, label: 'Verified Fishing Locations', icon: Map },
-                { value: `${speciesCount}`, label: 'Fish Species Tracked', icon: Fish },
+                { value: `${speciesCount}`, label: 'Fish Species Tracked', icon: BookOpen },
                 { value: 'Daily', label: 'New Catch Records Added', icon: BarChart3 },
                 { value: '7', label: 'Emirates Covered', icon: Waves },
               ].map(({ value, label, icon: Icon }) => (
@@ -122,13 +114,13 @@ export default function ResearchPage() {
                 icon: BarChart3,
                 title: 'Population Health Monitoring',
                 desc: 'Average size and weight data over time reveals whether fish populations are healthy, under pressure, or recovering. A shrinking average size often signals overfishing before populations collapse.',
-                color: 'text-blue-700 bg-blue-500/10 border-blue-500/20',
+                color: 'text-teal-800 bg-teal-500/10 border-teal-500/20',
               },
               {
                 icon: Waves,
                 title: 'Seasonal Migration Patterns',
                 desc: "Catch dates and locations reveal the migration timing of pelagic species like Kingfish, Queenfish, and Dorado. This data helps predict optimal fishing seasons and protect spawning aggregations.",
-                color: 'text-indigo-700 bg-indigo-500/10 border-indigo-500/20',
+                color: 'text-teal-800 bg-teal-500/10 border-teal-500/20',
               },
               {
                 icon: Thermometer,
@@ -149,7 +141,7 @@ export default function ResearchPage() {
         </section>
 
         {/* Research Partnership */}
-        <section className="p-8 rounded-2xl bg-gradient-to-br from-teal-50 to-blue-50 border border-teal-500/20">
+        <section className="p-8 rounded-2xl bg-gradient-to-br from-teal-50 to-teal-50 border border-teal-500/20">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-3 py-1 text-teal-800 text-xs mb-5">
               <Users className="w-3.5 h-3.5" />
@@ -158,7 +150,7 @@ export default function ResearchPage() {
             <h2 className="text-2xl font-bold text-[#15313f] mb-4">Our Research Vision</h2>
             <div className="space-y-4 text-slate-700 leading-relaxed">
               <p>
-                UAE Anglers Hub is building a citizen science platform where community catch data can inform
+                UAEAngler is building a citizen science platform where community catch data can inform
                 evidence-based fisheries management decisions. Our goal is to contribute meaningful, ground-level
                 data to marine research efforts across UAE waters.
               </p>
@@ -191,10 +183,10 @@ export default function ResearchPage() {
         </section>
 
         {/* Earth Biogenome Project */}
-        <section className="p-8 rounded-2xl bg-gradient-to-br from-violet-50 to-indigo-50 border border-violet-500/20">
+        <section className="p-8 rounded-2xl bg-gradient-to-br from-teal-50 to-teal-50 border border-teal-500/20">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 bg-violet-500/10 border border-violet-500/30 rounded-full px-3 py-1 text-violet-700 text-xs mb-4">
+              <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-3 py-1 text-teal-800 text-xs mb-4">
                 <Dna className="w-3.5 h-3.5" />
                 Earth Biogenome Project
               </div>
@@ -210,14 +202,14 @@ export default function ResearchPage() {
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/research/biogenome"
-                  className="inline-flex items-center gap-2 bg-violet-700 hover:bg-violet-800 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-colors"
+                  className="inline-flex items-center gap-2 bg-teal-800 hover:bg-teal-800 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-colors"
                 >
                   <Dna className="w-4 h-4" />
                   Open Genome Database
                 </Link>
                 <Link
                   href="/species"
-                  className="inline-flex items-center gap-2 border border-violet-500/40 text-violet-700 hover:border-violet-400 px-5 py-2.5 rounded-lg font-medium text-sm transition-colors"
+                  className="inline-flex items-center gap-2 border border-teal-500/40 text-teal-800 hover:border-teal-400 px-5 py-2.5 rounded-lg font-medium text-sm transition-colors"
                 >
                   Browse Species
                   <ChevronRight className="w-4 h-4" />
@@ -227,9 +219,9 @@ export default function ResearchPage() {
 
             {/* Visual placeholder */}
             <div className="hidden lg:block relative h-48">
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-violet-50 to-indigo-50 border border-violet-500/20 flex items-center justify-center">
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-teal-50 to-teal-50 border border-teal-500/20 flex items-center justify-center">
                 <div className="text-center">
-                  <Dna className="w-12 h-12 text-violet-700 mx-auto mb-3" />
+                  <Dna className="w-12 h-12 text-teal-800 mx-auto mb-3" />
                   <div className="flex items-center justify-center gap-2 flex-wrap px-4">
                     {['Chromosome', 'Scaffold', 'Contig', 'Pending'].map((label, i) => (
                       <span
@@ -279,9 +271,9 @@ export default function ResearchPage() {
               </Link>
             </div>
             <div className="relative">
-              <div className="w-48 mx-auto aspect-[9/19] rounded-3xl bg-gradient-to-b from-teal-50 to-blue-50 border border-teal-500/30 flex flex-col items-center justify-center gap-3 p-4">
+              <div className="w-48 mx-auto aspect-[9/19] rounded-3xl bg-gradient-to-b from-teal-50 to-teal-50 border border-teal-500/30 flex flex-col items-center justify-center gap-3 p-4">
                 <div className="w-full h-24 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center">
-                  <Fish className="w-10 h-10 text-teal-800 opacity-60" />
+                  <BookOpen className="w-10 h-10 text-teal-800 opacity-60" />
                 </div>
                 <div className="w-full space-y-1.5">
                   <div className="h-3 bg-slate-100 rounded-full" />
@@ -307,7 +299,7 @@ export default function ResearchPage() {
               href="/species"
               className="inline-flex items-center gap-2 border border-slate-300 hover:border-teal-700 text-[#15313f] px-6 py-3 rounded-lg font-semibold transition-colors text-sm"
             >
-              <Fish className="w-4 h-4" />
+              <BookOpen className="w-4 h-4" />
               Browse Species
             </Link>
             <Link

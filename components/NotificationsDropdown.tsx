@@ -2,16 +2,7 @@
 
 import { useEffect, useState, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import {
-  Bell,
-  X,
-  MessageSquare,
-  Reply,
-  AtSign,
-  CheckCheck,
-  Fish,
-  MessageCircle, Lightbulb,
-} from 'lucide-react';
+import { Bell, X, MessageSquare, Reply, AtSign, CheckCheck, MessageCircle, Lightbulb, Camera } from 'lucide-react';
 import { getSupabase, getAuthHeaders } from '@/lib/supabase';
 
 interface Notification {
@@ -27,11 +18,11 @@ interface Notification {
 
 const TYPE_ICON: Record<string, React.ReactNode> = {
   new_thread:    <MessageSquare className="w-4 h-4 text-teal-800" />,
-  new_reply:     <Reply         className="w-4 h-4 text-blue-700" />,
+  new_reply:     <Reply         className="w-4 h-4 text-teal-800" />,
   mention:       <AtSign        className="w-4 h-4 text-amber-800" />,
-  catch_comment: <Fish          className="w-4 h-4 text-teal-800" />,
+  catch_comment: <Camera          className="w-4 h-4 text-teal-800" />,
   suggestion_status: <Lightbulb className="w-4 h-4 text-amber-700" />,
-  new_message:   <MessageCircle className="w-4 h-4 text-emerald-700" />,
+  new_message:   <MessageCircle className="w-4 h-4 text-teal-800" />,
 };
 
 function timeAgo(iso: string) {

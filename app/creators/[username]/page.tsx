@@ -143,7 +143,7 @@ export default async function CreatorPage({ params }: { params: Promise<{ userna
             <div className="w-20 h-20 rounded-full bg-white border-2 border-[#23675e] flex items-center justify-center text-3xl flex-shrink-0 overflow-hidden">
               {creator.avatar_url
                 ? <img src={creator.avatar_url} alt={creator.username} className="w-full h-full object-cover" />
-                : <span>🎣</span>}
+                : <span>{(creator.display_name ?? creator.username ?? 'A')[0].toUpperCase()}</span>}
             </div>
 
             <div className="flex-1 min-w-0">
@@ -226,7 +226,7 @@ export default async function CreatorPage({ params }: { params: Promise<{ userna
 
         {catches.length === 0 ? (
           <div className="text-center py-20 text-slate-600">
-            <p className="text-4xl mb-4">🎣</p>
+            
             <p className="font-semibold">No catches logged yet</p>
             <p className="text-sm mt-2">Download Ocean Sentinel to start logging</p>
           </div>
@@ -320,16 +320,16 @@ function CatchCard({ catch: c }: { catch: any }) {
           </div>
 
           <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2">
-            {c.weight_kg  && <span className="text-xs text-slate-600">⚖️ {c.weight_kg} kg</span>}
-            {c.length_cm  && <span className="text-xs text-slate-600">📏 {c.length_cm} cm</span>}
-            {c.bait       && <span className="text-xs text-slate-600">🪱 {c.bait}</span>}
-            {c.technique  && <span className="text-xs text-slate-600">🎣 {c.technique}</span>}
+            {c.weight_kg  && <span className="text-xs text-slate-600">{c.weight_kg} kg</span>}
+            {c.length_cm  && <span className="text-xs text-slate-600">{c.length_cm} cm</span>}
+            {c.bait       && <span className="text-xs text-slate-600">Bait: {c.bait}</span>}
+            {c.technique  && <span className="text-xs text-slate-600">{c.technique}</span>}
           </div>
 
           <div className="flex items-center gap-3 mt-2 flex-wrap">
             {(c.location_name || (c.latitude && c.longitude)) && (
               <span className="text-xs text-slate-600">
-                📍 {c.location_name ?? `${Number(c.latitude).toFixed(4)}°N ${Number(c.longitude).toFixed(4)}°E`}
+                {c.location_name ?? `${Number(c.latitude).toFixed(4)}°N ${Number(c.longitude).toFixed(4)}°E`}
               </span>
             )}
             <span className="text-xs text-slate-600">{timeAgo(c.caught_at)}</span>

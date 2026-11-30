@@ -16,7 +16,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { fishSpecies } from '../lib/species';
 import photos from '../lib/species-images';
-import { fishingSpots, getSpotImage } from '../lib/spots';
+import { fishingSpots, getSpotPhoto } from '../lib/spots';
 
 const UA = 'UAEAnglersHub-ContentFix/1.0 (contact@uaeangler.com)';
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -96,7 +96,7 @@ async function main() {
   }
 
   // ── Spots on generic fallback photos ──
-  const missingSpots = fishingSpots.filter((s) => getSpotImage(s.slug, s.accessType).includes('images.unsplash.com'));
+  const missingSpots = fishingSpots.filter((s) => !getSpotPhoto(s.slug));
   console.log(`spots missing real photos: ${missingSpots.length}`);
   for (const s of missingSpots) {
     const query = `${s.name} ${s.emirate}`;

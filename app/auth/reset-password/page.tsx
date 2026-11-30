@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import AuthShell from '@/components/AuthShell';
 import { useRouter } from 'next/navigation';
-import { Anchor, Eye, EyeOff, CheckCircle } from 'lucide-react';
+import { Eye, EyeOff, CheckCircle } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 
 export default function ResetPasswordPage() {
@@ -93,18 +94,8 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 pt-14">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Anchor className="w-6 h-6 text-teal-800" />
-            <span className="text-[#15313f] font-bold text-lg">UAE Anglers Hub</span>
-          </div>
-          <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">Set a new password</h1>
-          <p className="text-slate-600 text-sm mt-2">Choose something strong and memorable.</p>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-2xl p-8">
+    <AuthShell title="Set a new password" intro="Choose something strong and memorable.">
+        <div>
           {error && (
             <div className="mb-6 p-4 rounded-lg text-sm bg-red-500/10 border border-red-500/30 text-red-700">
               {error}
@@ -175,7 +166,6 @@ export default function ResetPasswordPage() {
             </button>
           </form>
         </div>
-      </div>
-    </div>
+    </AuthShell>
   );
 }

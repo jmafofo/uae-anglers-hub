@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useMemo, useState } from 'react';
 import { LocateFixed, MapPin, X } from 'lucide-react';
-import { fishingSpots, emirates, getSpotImage, type FishingSpot } from '@/lib/spots';
+import { fishingSpots as allSpots, isConfirmed, emirates, getSpotPhoto, satelliteImage, type FishingSpot } from '@/lib/spots';
 
 const LeafletSpotsMap = dynamic(() => import('@/components/map/LeafletSpotsMap'), {
   ssr: false,
@@ -17,6 +17,7 @@ const LeafletSpotsMap = dynamic(() => import('@/components/map/LeafletSpotsMap')
   ),
 });
 
+const fishingSpots = allSpots.filter(s => isConfirmed(s.slug));
 const accessTypes = Array.from(new Set(fishingSpots.map((s) => s.accessType))).sort();
 
 function chipClass(active: boolean) {
@@ -142,7 +143,7 @@ export default function SpotsMapClient() {
             </button>
             {/* eslint-disable-next-line @next/next/no-img-element -- mixed local/remote sources */}
             <img
-              src={getSpotImage(selected.slug, selected.accessType)}
+              src={getSpotPhoto(selected.slug) ?? satelliteImage(selected)}
               alt={selected.name}
               className="mb-3 h-36 w-full rounded-xl object-cover"
               loading="lazy"

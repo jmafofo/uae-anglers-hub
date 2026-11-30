@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Fish, MapPin, MessageSquare } from 'lucide-react';
+import { MapPin, MessageSquare, Camera } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js';
 import GoogleAd from '@/components/GoogleAd';
 
@@ -69,7 +69,7 @@ export default async function CatchesPage() {
             href="/log-catch"
             className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
           >
-            <Fish className="w-4 h-4" />
+            <Camera className="w-4 h-4" />
             Log Yours
           </Link>
         </div>
@@ -81,7 +81,7 @@ export default async function CatchesPage() {
 
         {!catches || catches.length === 0 ? (
           <div className="text-center py-24 text-slate-600">
-            <Fish className="w-12 h-12 mx-auto mb-4 opacity-20" />
+            <Camera className="w-12 h-12 mx-auto mb-4 opacity-20" />
             <p className="text-lg mb-2">No catches yet.</p>
             <p className="text-sm mb-6">Be the first to log a catch!</p>
             <Link

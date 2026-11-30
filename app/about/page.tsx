@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import PageHero from '@/components/PageHero';
 
 export const metadata: Metadata = {
-  title: 'About UAE Anglers Hub',
+  title: 'About UAEAngler',
   description:
-    'Learn about UAE Anglers Hub, the UAE fishing community built to share marine data, conservation insights, and verified fishing information.',
+    'Learn about UAEAngler, the UAE fishing community built to share marine data, conservation insights, and verified fishing information.',
   alternates: {
     canonical: 'https://uaeangler.com/about',
   },
@@ -13,23 +14,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-[#f5f8f7] text-[#15313f]">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-        <div className="mb-10">
-          <Link
-            href="/"
-            className="text-teal-800 hover:text-teal-800 text-sm font-medium transition-colors"
-          >
-            &larr; Back to home
-          </Link>
-          <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-[#15313f] mt-6 mb-2">
-            About UAE Anglers Hub
-          </h1>
-          <p className="text-slate-600">Our mission, community, and the data behind the platform</p>
-        </div>
+      <PageHero eyebrow="About us" title="About UAEAngler" intro="Our mission, our community, and the data behind the platform." photo={{ src: '/videos/hero-golden-hour.jpg', alt: 'An angler at golden hour' }} />
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
 
         <div className="prose prose-gray max-w-none">
           <p className="text-slate-700 leading-relaxed">
-            <strong className="text-[#15313f]">UAE Anglers Hub</strong> is the leading digital platform
+            <strong className="text-[#15313f]">UAEAngler</strong> is the leading digital platform
             for recreational and sport anglers in the United Arab Emirates. We combine local
             knowledge, verified marine data, and modern technology to help fishermen of every level
             find spots, identify species, follow regulations, and contribute to the conservation of
@@ -44,7 +34,7 @@ export default function AboutPage() {
             fragmented, unverified, and unavailable to newcomers.
           </p>
           <p className="text-slate-700 leading-relaxed mt-4">
-            UAE Anglers Hub was created to solve that problem. We wanted one trusted place where
+            UAEAngler was created to solve that problem. We wanted one trusted place where
             anglers can discover detailed fishing spots across all seven emirates, understand which
             species are present at different times of year, and stay up to date with local rules and
             conservation programmes.
@@ -61,7 +51,7 @@ export default function AboutPage() {
 
           <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">Marine data and conservation</h2>
           <p className="text-slate-700 leading-relaxed">
-            At the core of UAE Anglers Hub is a commitment to marine data and conservation. Every
+            At the core of UAEAngler is a commitment to marine data and conservation. Every
             catch log, species sighting, and spot review contributes to a growing dataset that helps
             researchers, conservation groups, and fisheries managers understand fish distribution,
             seasonal patterns, and population health across the Emirates.
@@ -75,7 +65,7 @@ export default function AboutPage() {
 
           <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">A community, not just a database</h2>
           <p className="text-slate-700 leading-relaxed">
-            UAE Anglers Hub is driven by its community. Members share trip reports, ask questions,
+            UAEAngler is driven by its community. Members share trip reports, ask questions,
             recommend tackle and bait, and warn each other about changing conditions. Our forum,
             tournaments, and charter listings connect anglers with each other and with local
             businesses that share our values of ethical, responsible fishing.
@@ -88,7 +78,7 @@ export default function AboutPage() {
 
           <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">Operated by Black Pearl FZE LLC</h2>
           <p className="text-slate-700 leading-relaxed">
-            UAE Anglers Hub is operated by <strong className="text-[#15313f]">Black Pearl FZE LLC</strong>
+            UAEAngler is operated by <strong className="text-[#15313f]">Black Pearl FZE LLC</strong>
             , a company registered in Ajman, United Arab Emirates. We are a small, dedicated team of
             anglers, developers, and conservation-minded professionals working to give back to the
             sport and the waters we fish.

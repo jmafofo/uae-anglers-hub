@@ -1,287 +1,116 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  Anchor, MapPin, Clock, Users, Fish, Star,
-  Phone, ChevronRight, Waves, Shield, ArrowRight,
-} from 'lucide-react';
+import { MapPin, Clock, Users, ArrowRight } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js';
+import PageHero from '@/components/PageHero';
+import SpotPhoto from '@/components/SpotPhoto';
+import { charterHarbour } from '@/lib/charter-photo';
 
 export const metadata: Metadata = {
-  title: 'UAE Fishing Charters — Book a Boat | UAE Anglers Hub',
+  title: 'UAE fishing charters',
   description:
-    'Book fishing charters across the UAE. Deep-sea, inshore and offshore trips from Dubai, Abu Dhabi, Fujairah, RAK and more. Targeting Kingfish, Sailfish, Dorado, Tuna and Giant Trevally.',
-  alternates: {
-    canonical: 'https://uaeangler.com/charters',
-  },
+    'Find fishing charters across the UAE. Deep-sea, inshore and offshore trips from Dubai, Abu Dhabi, Fujairah, RAK and more. Targeting Kingfish, Sailfish, Dorado, Tuna and Giant Trevally.',
+  alternates: { canonical: 'https://uaeangler.com/charters' },
 };
+export const dynamic = 'force-dynamic';
 
-export const revalidate = 300;
-
-const COAST_COLOUR: Record<string, string> = {
-  'Persian Gulf': 'bg-blue-500/10 text-blue-700 border-blue-500/20',
-  'Gulf of Oman': 'bg-teal-500/10 text-teal-800 border-teal-500/20',
-  Both: 'bg-purple-500/10 text-purple-700 border-purple-500/20',
+type Charter = {
+  id: string; slug: string; name: string; location: string | null; emirate: string | null; coast: string | null; charter_type: string[] | null;
+  price_aed: number | null; duration: string | null; capacity: number | null; target_species: string[] | null; photo_urls: string[] | null;
 };
-
+const COASTS = ['Persian Gulf', 'Gulf of Oman'];
 const TIPS = [
-  {
-    icon: Clock,
-    title: 'Book Early',
-    desc: 'Good charters fill up fast, especially October–March. Book at least a week in advance for weekends.',
-  },
-  {
-    icon: Fish,
-    title: 'Ask About Bait',
-    desc: 'Confirm whether live bait, lures, and jigging gear are included. Some operators charge extra.',
-  },
-  {
-    icon: Shield,
-    title: 'Check Licences',
-    desc: 'All commercial fishing vessels in UAE must hold a MOCCAE commercial fishing licence. Ask to see it.',
-  },
-  {
-    icon: Users,
-    title: 'Group Discounts',
-    desc: 'Most operators offer 10–15% discount for full-boat bookings (don\'t share with strangers).',
-  },
+  ['Book early', 'Good boats fill up, especially from October to March. Ask at least a week ahead for weekends.'],
+  ['Ask about bait and tackle', 'Confirm whether live bait, lures and jigging gear are included, and what costs extra.'],
+  ['Check the licence', 'Commercial fishing vessels in the UAE need a MOCCAE licence. Ask to see it before you pay.'],
+  ['Agree the weather plan', 'Ask what happens if the captain cancels for wind: a new date, or your money back.'],
 ];
 
-export default async function ChartersPage() {
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
-
-  const { data: charters } = await supabase
-    .from('charters')
-    .select('*')
-    .order('is_verified', { ascending: false })
-    .order('rating', { ascending: false, nullsFirst: false });
+export default async function ChartersPage({ searchParams }: { searchParams: Promise<{ coast?: string; fish?: string }> }) {
+  const params = await searchParams;
+  const coast = COASTS.includes(params.coast ?? '') ? params.coast! : '';
+  const fish = typeof params.fish === 'string' ? params.fish : '';
+  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
+  const { data, error } = await supabase.from('charters')
+    .select('id, slug, name, location, emirate, coast, charter_type, price_aed, duration, capacity, target_species, photo_urls').order('name');
+  const all = (data ?? []) as Charter[];
+  const species = [...new Set(all.flatMap(c => c.target_species ?? []))].sort();
+  const charters = all.filter(c => (!coast || c.coast === coast || c.coast === 'Both') && (!fish || c.target_species?.includes(fish)));
+  const link = (next: { coast?: string; fish?: string }) => {
+    const q = new URLSearchParams();
+    const c = next.coast ?? coast, f = next.fish ?? fish;
+    if (c) q.set('coast', c);
+    if (f) q.set('fish', f);
+    return `/charters${q.size ? `?${q}` : ''}`;
+  };
 
   return (
-    <div className="min-h-screen pb-20">
-      {/* Hero */}
-      <section
-        className="relative pt-28 pb-16 px-4 overflow-hidden"
-        style={{
-          background: 'radial-gradient(ellipse at 60% 0%, rgba(0,160,210,0.14) 0%, transparent 55%), #f5f8f7',
-        }}
+    <div className="pb-20">
+      <PageHero
+        eyebrow="Fishing charters"
+        title={<>Book a boat.<br />Fish UAE waters properly.</>}
+        intro="From Dubai Marina inshore trips to blue water off Dibba: find the trip for your target species, experience and budget."
+        photo={{ src: '/spot-photos/commons/dibba.jpg', alt: 'The coast at Dibba', caption: 'Dibba, Fujairah' }}
       >
-        <div className="absolute inset-0 opacity-[0.025]"
-          style={{
-            backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.7) 1px, transparent 1px)',
-            backgroundSize: '32px 32px',
-          }} />
-        <div className="relative z-10 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/25 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-6">
-            <Anchor className="w-4 h-4" />
-            Fishing Charters UAE
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-serif tracking-tight text-[#15313f] mb-4 leading-tight">
-            Book a Charter.<br />
-            <span className="text-teal-800">Fish UAE Waters Properly.</span>
-          </h1>
-          <p className="text-slate-600 text-lg max-w-2xl mb-8 leading-relaxed">
-            From Dubai Marina inshore trips to Dibba pelagic blue-water runs — find the right
-            charter for your target species, experience level and budget.
-          </p>
+        <a href="#charters" className="coastal-button">Browse trips</a>
+      </PageHero>
 
-          <div className="flex flex-wrap gap-3">
-            <a href="#charters"
-              className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white font-bold px-6 py-3 rounded-xl transition-colors">
-              Browse Charters
-              <ArrowRight className="w-4 h-4" />
-            </a>
-            <Link href="/spots"
-              className="inline-flex items-center gap-2 border border-slate-300 hover:border-teal-500/40 text-slate-700 hover:text-[#15313f] font-semibold px-6 py-3 rounded-xl transition-colors">
-              <MapPin className="w-4 h-4" />
-              View Fishing Spots
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <div className="max-w-5xl mx-auto px-4">
-
-        {/* Two coastlines callout */}
-        <section className="py-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-6">
-              <div className="flex items-center gap-2 mb-3">
-                <Waves className="w-5 h-5 text-blue-700" />
-                <h2 className="font-bold text-[#15313f]">Persian Gulf</h2>
-              </div>
-              <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                Calmer, shallower waters. Best for Hammour, Zubaidi, Shari and bottom fishing on
-                reef structure. Key ports: Dubai Marina, Abu Dhabi, RAK.
-              </p>
-              <p className="text-xs text-blue-700">Dubai · Abu Dhabi · Sharjah · RAK · UAQ · Ajman</p>
-            </div>
-            <div className="rounded-2xl border border-teal-500/20 bg-teal-500/5 p-6">
-              <div className="flex items-center gap-2 mb-3">
-                <Waves className="w-5 h-5 text-teal-800" />
-                <h2 className="font-bold text-[#15313f]">Gulf of Oman</h2>
-              </div>
-              <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                Deeper, richer, cooler water. The pelagic hunting ground — Dorado, Sailfish,
-                Yellowfin Tuna, Wahoo, Giant Trevally. Key ports: Fujairah, Dibba, Khor Fakkan.
-              </p>
-              <p className="text-xs text-teal-800">Fujairah · Dibba · Khor Fakkan · Kalba</p>
-            </div>
-          </div>
+      <div className="coastal-wrap">
+        <section className="grid gap-10 border-b border-slate-200 py-12 sm:grid-cols-2">
+          {[
+            ['Persian Gulf', 'Calmer, shallower water. Best for hammour, zubaidi, shari and bottom fishing over reef structure.', 'Dubai · Abu Dhabi · Sharjah · Ajman · Umm Al Quwain · Ras Al Khaimah'],
+            ['Gulf of Oman', 'Deeper, cooler, richer water. The pelagic ground: dorado, sailfish, yellowfin tuna, wahoo and giant trevally.', 'Fujairah · Dibba · Khor Fakkan · Kalba'],
+          ].map(([name, text, ports]) => <div key={name}><h2 className="font-serif text-2xl text-[#15313f]">{name}</h2><p className="mt-3 leading-relaxed text-slate-600">{text}</p><p className="mt-3 text-sm text-teal-800">{ports}</p></div>)}
         </section>
 
-        {/* Charter listings */}
-        <section id="charters" className="pb-16">
-          <div className="mb-8">
-            <p className="text-teal-800 text-xs font-semibold uppercase tracking-[0.2em] mb-2">Available Charters</p>
-            <h2 className="text-3xl font-extrabold text-[#15313f]">Fishing Trips Across the UAE</h2>
+        <section id="charters" className="scroll-mt-20 py-12">
+          <h2 className="coastal-heading">Fishing trips across the UAE</h2>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <nav aria-label="Coast" className="flex flex-wrap gap-2">
+              {['', ...COASTS].map(c => <Link key={c} href={link({ coast: c }) + '#charters'} aria-current={coast === c ? 'true' : undefined} className="coastal-chip">{c || 'Both coasts'}</Link>)}
+            </nav>
+            <form action="/charters" className="flex items-center gap-2">
+              {coast && <input type="hidden" name="coast" value={coast} />}
+              <label className="sr-only" htmlFor="fish">Target species</label>
+              <select id="fish" name="fish" defaultValue={fish} key={fish} className="coastal-input !min-h-11 !w-48 !py-2 text-sm"><option value="">Any species</option>{species.map(s => <option key={s}>{s}</option>)}</select>
+              <button className="coastal-button secondary !min-h-11 !px-4 !py-2">Show</button>
+            </form>
+            <p className="text-sm text-slate-600 sm:ms-auto">{charters.length} {charters.length === 1 ? 'trip' : 'trips'}</p>
           </div>
 
-          {(!charters || charters.length === 0) ? (
-            <div className="text-center py-16 text-slate-600">
-              <Anchor className="w-10 h-10 mx-auto mb-4 opacity-20" />
-              <p>No charters listed yet.</p>
-            </div>
-          ) : (
-            <div className="space-y-5">
-              {charters.map((c) => (
-                <div key={c.id}
-                  className="rounded-2xl border border-slate-200 bg-white hover:border-teal-500/30 transition-all overflow-hidden">
-                  <div className="p-6">
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <span className={`text-xs px-2 py-0.5 rounded-full border ${COAST_COLOUR[c.coast] || COAST_COLOUR['Both']}`}>
-                            {c.coast}
-                          </span>
-                          {(c.charter_type || []).map((t: string) => (
-                            <span key={t} className="text-xs text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded-full">
-                              {t}
-                            </span>
-                          ))}
-                          {c.is_verified && (
-                            <span className="text-xs text-teal-800 bg-teal-500/10 border border-teal-500/20 px-2 py-0.5 rounded-full">
-                              ✓ Verified
-                            </span>
-                          )}
-                        </div>
-                        <Link href={`/charters/${c.slug}`}>
-                          <h3 className="text-lg font-bold text-[#15313f] mt-1 hover:text-teal-800 transition-colors">{c.name}</h3>
-                        </Link>
-                        <p className="text-sm text-slate-600 flex items-center gap-1 mt-0.5">
-                          <MapPin className="w-3.5 h-3.5" />
-                          {c.location}
-                        </p>
-                      </div>
-                      <div className="text-right shrink-0">
-                        <p className="text-xs text-slate-600 mb-0.5">From</p>
-                        <p className="text-xl font-extrabold text-teal-800">AED {c.price_aed?.toLocaleString()}</p>
-                        <p className="text-xs text-slate-600">per trip</p>
-                        <div className="flex items-center gap-1 justify-end mt-1">
-                          <Star className="w-3 h-3 text-amber-800 fill-amber-400" />
-                          <span className="text-xs text-slate-600">{c.rating}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Specs row */}
-                    <div className="flex flex-wrap gap-5 mb-4 text-xs text-slate-600">
-                      <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-teal-800" />{c.duration}</span>
-                      <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-teal-800" />Up to {c.capacity} anglers</span>
-                    </div>
-
-                    {/* Target species */}
-                    <div className="mb-4">
-                      <p className="text-xs text-slate-600 uppercase tracking-wider mb-2">Target Species</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {(c.target_species || []).map((s: string) => (
-                          <span key={s} className="text-xs text-teal-800 bg-teal-500/10 border border-teal-500/20 px-2 py-0.5 rounded-full flex items-center gap-1">
-                            <Fish className="w-2.5 h-2.5" />
-                            {s}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Highlights */}
-                    <ul className="space-y-1 mb-5">
-                      {(c.highlights || []).map((h: string) => (
-                        <li key={h} className="text-sm text-slate-600 flex items-start gap-2">
-                          <span className="text-teal-800 mt-0.5 shrink-0">✓</span>
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* CTA */}
-                    <div className="flex flex-wrap gap-2">
-                      <a
-                        href={`mailto:info@uaeangler.com?subject=Charter Enquiry — ${c.name}`}
-                        className="inline-flex items-center gap-2 bg-teal-500/10 hover:bg-teal-500/20 border border-teal-500/30 hover:border-teal-700 text-teal-800 hover:text-teal-800 font-semibold px-4 py-2 rounded-xl text-sm transition-all"
-                      >
-                        <Phone className="w-4 h-4" />
-                        Enquire via UAE Anglers Hub
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </a>
-                      <Link
-                        href={`/charters/${c.slug}`}
-                        className="inline-flex items-center gap-2 border border-slate-200 hover:border-slate-300 text-slate-600 hover:text-[#15313f] font-semibold px-4 py-2 rounded-xl text-sm transition-all"
-                      >
-                        View Details
-                      </Link>
-                    </div>
+          {error ? <p role="alert" className="mt-8 rounded-xl border border-slate-200 bg-white p-8">Charters couldn’t be loaded. Please try again shortly.</p>
+            : charters.length === 0 ? <div className="mt-8 rounded-xl border border-slate-200 bg-white p-12 text-center text-slate-600"><p>No trips match.</p><Link href="/charters#charters" className="coastal-text-link mt-3 inline-block">Show every trip</Link></div>
+            : <div className="mt-8 grid gap-6 lg:grid-cols-2">
+              {charters.map(c => {
+                const harbour = charterHarbour(c), own = c.photo_urls?.[0];
+                return <Link key={c.id} href={`/charters/${c.slug}`} className="coastal-card group">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-slate-200">
+                    {own ? <img src={own} alt={c.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                      : harbour && <><SpotPhoto spot={harbour} sizes="(max-width:1024px) 100vw, 580px" /><span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs text-slate-800">Location: {harbour.name}</span></>}
                   </div>
-                </div>
-              ))}
-            </div>
-          )}
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <div><h3 className="font-serif text-2xl text-[#15313f] group-hover:text-teal-800">{c.name}</h3><p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600"><MapPin size={14} />{c.location}</p></div>
+                      {c.price_aed != null && <p className="shrink-0 text-right"><span className="block text-xs text-slate-600">From</span><span className="text-lg font-semibold text-[#15313f]">AED {c.price_aed.toLocaleString('en-AE')}</span></p>}
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-slate-700">{(c.target_species ?? []).join(' · ')}</p>
+                    <p className="mt-auto flex flex-wrap gap-x-5 gap-y-1 border-t border-slate-100 pt-4 text-sm text-slate-600 [&]:mt-5"><span className="flex items-center gap-1.5"><Clock size={14} />{c.duration}</span>{c.capacity && <span className="flex items-center gap-1.5"><Users size={14} />Up to {c.capacity}</span>}<span>{c.coast}</span></p>
+                  </div>
+                </Link>;
+              })}
+            </div>}
         </section>
 
-        {/* Tips section */}
-        <section className="pb-16">
-          <h2 className="text-2xl font-extrabold text-[#15313f] mb-6">Before You Book</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {TIPS.map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="flex items-start gap-4 p-5 rounded-xl bg-white border border-slate-200">
-                <div className="w-9 h-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center shrink-0">
-                  <Icon className="w-4 h-4 text-teal-800" />
-                </div>
-                <div>
-                  <p className="font-semibold text-[#15313f] text-sm mb-1">{title}</p>
-                  <p className="text-xs text-slate-600 leading-relaxed">{desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+        <section className="border-t border-slate-200 py-12">
+          <h2 className="coastal-heading">Before you book</h2>
+          <dl className="mt-6 grid gap-x-12 gap-y-6 sm:grid-cols-2">{TIPS.map(([title, text]) => <div key={title}><dt className="font-semibold text-[#15313f]">{title}</dt><dd className="mt-1 leading-relaxed text-slate-600">{text}</dd></div>)}</dl>
         </section>
 
-        {/* List your charter CTA */}
-        <section className="pb-16">
-          <div className="rounded-2xl border border-teal-500/20 bg-gradient-to-br from-teal-50 to-white p-8 text-center">
-            <Anchor className="w-8 h-8 text-teal-800 mx-auto mb-4" />
-            <h2 className="text-xl font-extrabold text-[#15313f] mb-2">Run a Charter Business?</h2>
-            <p className="text-slate-600 text-sm mb-6 max-w-md mx-auto">
-              Get your charter listed here and in front of thousands of UAE anglers actively
-              looking to book. Verified operators get a badge and priority placement.
-            </p>
-            <Link
-              href="/advertise"
-              className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white font-bold px-6 py-3 rounded-xl transition-colors"
-            >
-              List Your Charter
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+        <section className="flex flex-wrap items-center justify-between gap-6 rounded-xl border border-slate-200 bg-white p-8">
+          <div><h2 className="font-serif text-2xl text-[#15313f]">Run a charter business?</h2><p className="mt-2 max-w-lg text-slate-600">Put your boat, your photos and your calendar in front of people planning a day on UAE water.</p></div>
+          <Link href="/advertise" className="coastal-button">List your charter <ArrowRight size={16} /></Link>
         </section>
-
-        {/* Related links */}
-        <div className="flex flex-wrap justify-center gap-4 text-sm pb-4">
-          <Link href="/spots" className="text-slate-600 hover:text-teal-800 transition-colors">Fishing Spots</Link>
-          <Link href="/species" className="text-slate-600 hover:text-teal-800 transition-colors">Species Guide</Link>
-          <Link href="/regulations" className="text-slate-600 hover:text-teal-800 transition-colors">Regulations</Link>
-          <Link href="/weather" className="text-slate-600 hover:text-teal-800 transition-colors">Weather & Tides</Link>
-        </div>
       </div>
     </div>
   );

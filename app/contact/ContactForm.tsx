@@ -126,7 +126,7 @@ export default function ContactForm() {
         Send message
       </button>
       {status === 'sent' && (
-        <p className="inline-flex items-center gap-2 text-emerald-700 text-sm">
+        <p className="inline-flex items-center gap-2 text-teal-800 text-sm">
           <CheckCircle2 className="w-4 h-4" />
           Message sent. We will reply by email.
         </p>

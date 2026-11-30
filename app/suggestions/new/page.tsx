@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Lightbulb, Loader2, Send, Sparkles, MessageCircle } from 'lucide-react';
+import { ArrowLeft, Lightbulb, Loader2, Send, MessageCircle } from 'lucide-react';
 import { getAuthHeaders, getSupabase } from '@/lib/supabase';
 
 const CATEGORIES = [
@@ -94,7 +94,7 @@ export default function NewSuggestionPage() {
             Back to suggestions
           </Link>
           <h1 className="text-xl font-serif tracking-tight text-[#15313f] flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-amber-800" />
+            <Lightbulb className="w-5 h-5 text-amber-800" />
             Submit an idea
           </h1>
         </div>

@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { Search, SlidersHorizontal, MapPin, ChevronDown, Plus } from 'lucide-react';
 import { fishingSpots, emirates } from '@/lib/spots';
 import { filterSpots } from '@/lib/discovery';
-import SpotCard from '@/components/SpotCard';
+import PageHero from '@/components/PageHero';
+import SpotGrid from './SpotGrid';
 
 export const metadata: Metadata = {
   title: 'Fishing spots across the UAE',
@@ -21,8 +22,8 @@ export default async function SpotsPage({ searchParams }: { searchParams: Promis
   const filtered = filterSpots(fishingSpots, { q, emirate, access });
   if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
   const hasFilters = Boolean(q || emirate || access || sort);
-  return <div className="coastal-page min-h-screen pb-20">
-    <header className="border-b border-slate-200 bg-[#edf4f3]"><div className="coastal-wrap py-14 sm:py-20"><p className="coastal-eyebrow">The UAE, one shoreline at a time</p><h1 className="coastal-display mt-4">Find your next favourite spot.</h1><p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">Explore {fishingSpots.length} locations across all seven emirates. Find the right setting, see what’s swimming, and plan your next outing.</p><div className="mt-6 flex flex-wrap gap-5 text-sm text-teal-800"><span className="flex items-center gap-2"><MapPin size={16} />GPS coordinates on every spot</span><Link href="/spots/suggest" className="flex items-center gap-2 underline underline-offset-4"><Plus size={16} />Suggest a location</Link></div></div></header>
+  return <div className="coastal-page !pt-0 min-h-screen pb-20">
+    <PageHero eyebrow="The UAE, one shoreline at a time" title="Find your next favourite spot." intro={`Explore ${fishingSpots.length} locations across all seven emirates. Find the right setting, see what’s swimming, and plan your next outing.`} photo={{ src: '/spot-photos/mina-zayed.jpg', alt: 'Anglers on the rocks at Mina Zayed', caption: 'Mina Zayed, Abu Dhabi' }}><div className="flex flex-wrap gap-3"><Link href="/spots/map" className="coastal-button"><MapPin size={16} />Open the map</Link><Link href="/spots/suggest" className="coastal-button secondary"><Plus size={16} />Suggest a location</Link></div></PageHero>
     <div className="coastal-wrap pt-10">
       <form action="/spots" className="rounded-2xl border border-slate-200 bg-white p-6" key={JSON.stringify(params)}>
         <div className="mb-5 flex items-center gap-2 text-sm font-semibold text-slate-800"><SlidersHorizontal size={17} />Make it your kind of fishing</div>
@@ -35,7 +36,7 @@ export default async function SpotsPage({ searchParams }: { searchParams: Promis
         </div>
       </form>
       <div className="my-7 flex flex-wrap items-center justify-between gap-4"><p className="text-sm text-slate-600"><strong className="text-slate-900">{filtered.length}</strong> {filtered.length === 1 ? 'spot' : 'spots'}{emirate ? ` in ${emirate}` : ' to explore'}{q ? ` matching “${q}”` : ''}</p>{hasFilters && <Link href="/spots" className="coastal-text-link">Clear all filters</Link>}</div>
-      {filtered.length ? <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{filtered.map(spot => <SpotCard key={spot.id} spot={spot} />)}</div> : <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-20 text-center"><Search className="mx-auto mb-5 text-teal-800" size={30} /><h2 className="text-xl font-semibold text-slate-900">No spots match just yet.</h2><p className="mt-3 text-slate-600">Try another species, a nearby emirate, or a different access type.</p><Link href="/spots" className="coastal-button mt-6">Explore all spots</Link></div>}
+      {filtered.length ? <SpotGrid spots={filtered} /> : <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-20 text-center"><Search className="mx-auto mb-5 text-teal-800" size={30} /><h2 className="text-xl font-semibold text-slate-900">No spots match just yet.</h2><p className="mt-3 text-slate-600">Try another species, a nearby emirate, or a different access type.</p><Link href="/spots" className="coastal-button mt-6">Explore all spots</Link></div>}
       <p className="mt-10 border-t border-slate-200 pt-6 text-sm leading-relaxed text-slate-500">Access and local restrictions can change. <Link href="/regulations" className="underline underline-offset-4 text-teal-800">Check fishing regulations</Link> and confirm access before travelling.</p>
     </div>
   </div>;

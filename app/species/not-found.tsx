@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import { Fish, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, BookOpen } from 'lucide-react';
 
 export default function SpeciesNotFound() {
   return (
     <div className="min-h-screen flex items-center justify-center px-4 pt-14">
       <div className="text-center max-w-md">
         <div className="w-16 h-16 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mx-auto mb-5">
-          <Fish className="w-8 h-8 text-teal-800" />
+          <BookOpen className="w-8 h-8 text-teal-800" />
         </div>
         <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-2">Species not found</h1>
         <p className="text-slate-600 text-sm mb-6">

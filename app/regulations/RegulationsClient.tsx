@@ -2,10 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import {
-  Search, Ban, Ruler, ShieldAlert, AlertTriangle,
-  ExternalLink, Fish, Scale, Key, MapPinOff, Building2,
-} from 'lucide-react';
+import { Search, Ban, Ruler, ShieldAlert, AlertTriangle, ExternalLink, Scale, Key, MapPinOff, Building2 } from 'lucide-react';
 
 export interface Regulation {
   id: string;
@@ -59,9 +56,9 @@ const TYPE_CONFIG = {
   size_limit:            { label: 'Size Limit',             icon: Ruler,        color: 'text-amber-800',  bg: 'bg-amber-500/10 border-amber-500/30' },
   protected_species:     { label: 'Protected Species',      icon: ShieldAlert,  color: 'text-orange-700', bg: 'bg-orange-500/10 border-orange-500/30' },
   gear_restriction:      { label: 'Gear Restriction',       icon: AlertTriangle,color: 'text-yellow-800', bg: 'bg-yellow-500/10 border-yellow-500/30' },
-  licensing:             { label: 'Licensing',              icon: Key,          color: 'text-sky-700',    bg: 'bg-sky-500/10 border-sky-500/30' },
-  marine_protected_area: { label: 'Marine Protected Area',  icon: MapPinOff,    color: 'text-purple-700', bg: 'bg-purple-500/10 border-purple-500/30' },
-  general:               { label: 'General Rule',           icon: Scale,        color: 'text-blue-700',   bg: 'bg-blue-500/10 border-blue-500/30' },
+  licensing:             { label: 'Licensing',              icon: Key,          color: 'text-teal-800',    bg: 'bg-teal-500/10 border-teal-500/30' },
+  marine_protected_area: { label: 'Marine Protected Area',  icon: MapPinOff,    color: 'text-teal-800', bg: 'bg-teal-500/10 border-teal-500/30' },
+  general:               { label: 'General Rule',           icon: Scale,        color: 'text-teal-800',   bg: 'bg-teal-500/10 border-teal-500/30' },
 };
 
 const REG_TYPES = Object.keys(TYPE_CONFIG) as (keyof typeof TYPE_CONFIG)[];
@@ -229,13 +226,13 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
                         </span>
                       )}
                       {isEmirate && reg.emirate && (
-                        <span className="inline-flex items-center gap-1 text-xs text-indigo-700 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-xs text-teal-800 bg-teal-500/10 border border-teal-500/20 px-2 py-0.5 rounded-full">
                           <Building2 className="w-2.5 h-2.5" />
                           {reg.emirate}
                         </span>
                       )}
                       {reg.applies_to_coast && reg.applies_to_coast !== 'Both' && (
-                        <span className="text-xs text-sky-700 bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 rounded-full">
+                        <span className="text-xs text-teal-800 bg-teal-500/10 border border-teal-500/20 px-2 py-0.5 rounded-full">
                           {reg.applies_to_coast}
                         </span>
                       )}
@@ -259,7 +256,6 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
                             key={name}
                             className="inline-flex items-center gap-1 text-xs text-teal-800 bg-teal-500/10 px-2 py-0.5 rounded-full"
                           >
-                            <Fish className="w-2.5 h-2.5" />
                             {name}
                           </span>
                         ))}
@@ -335,7 +331,7 @@ export default function RegulationsClient({ regulations }: { regulations: Regula
                           <Link
                             key={slug}
                             href={`/species/${slug}`}
-                            className="text-xs text-sky-700 hover:text-sky-700 transition-colors"
+                            className="text-xs text-teal-800 hover:text-teal-800 transition-colors"
                           >
                             → {reg.species_names[idx] ?? slug}
                           </Link>

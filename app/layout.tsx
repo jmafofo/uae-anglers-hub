@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Newsreader } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -8,7 +8,8 @@ import PwaRegister from '@/components/PwaRegister';
 import OnlineHeartbeat from '@/components/OnlineHeartbeat';
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, SOCIAL_IMAGE, SOCIAL_TITLE, SOCIAL_DESCRIPTION } from '@/lib/seo';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], display: 'swap' });
+const display = Newsreader({ subsets: ['latin'], display: 'swap', variable: '--font-display', style: ['normal', 'italic'] });
 
 const GOOGLE_ADS_CLIENT = process.env.NEXT_PUBLIC_GOOGLE_ADS_CLIENT;
 
@@ -96,7 +97,7 @@ export default function RootLayout({
           />
         )}
       </head>
-      <body className={`${inter.className} bg-[#f5f8f7] text-[#15313f] antialiased`}>
+      <body className={`${inter.className} ${display.variable} bg-[#f5f8f7] text-[#15313f] antialiased`}>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <Navbar />
         <main id="main-content">{children}</main>

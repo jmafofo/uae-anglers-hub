@@ -1,18 +1,18 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CharterCalendar from '@/components/commerce/CharterCalendar';
+import SpotPhoto from '@/components/SpotPhoto';
+import { charterHarbour } from '@/lib/charter-photo';
 import { notFound } from 'next/navigation';
 import { createClient } from '@supabase/supabase-js';
 import { publicMetadata, SITE_URL, jsonLd, breadcrumbs } from '@/lib/seo';
-import {
-  Anchor, MapPin, Clock, Users, Fish, Star,
-  Phone, ArrowLeft, Mail, Globe,
-} from 'lucide-react';
+import { Anchor, MapPin, Clock, Users, Phone, ArrowLeft, Mail, Globe, Camera, Check } from 'lucide-react';
 
 const COAST_COLOUR: Record<string, string> = {
-  'Persian Gulf': 'bg-blue-500/10 text-blue-700 border-blue-500/20',
+  'Persian Gulf': 'bg-teal-500/10 text-teal-800 border-teal-500/20',
   'Gulf of Oman': 'bg-teal-500/10 text-teal-800 border-teal-500/20',
-  Both: 'bg-purple-500/10 text-purple-700 border-purple-500/20',
+  Both: 'bg-teal-500/10 text-teal-800 border-teal-500/20',
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -41,6 +41,8 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
     .maybeSingle();
 
   if (!c) notFound();
+  const photo = c.photo_urls?.[0] as string | undefined;
+  const harbour = charterHarbour(c);
 
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
@@ -51,18 +53,15 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
           <ArrowLeft className="w-4 h-4" /> Charters
         </Link>
 
-        <div className="p-6 rounded-2xl bg-white border border-slate-200 mb-6">
+        <div className="mb-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          {photo ? <div className="relative aspect-[21/9] bg-slate-200"><img src={photo} alt={c.name} className="absolute inset-0 h-full w-full object-cover" /></div> : harbour && <div className="relative aspect-[21/9] bg-slate-200"><SpotPhoto spot={harbour} priority sizes="768px" /><span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs text-slate-800">Location: {harbour.name}</span></div>}
+          <div className="p-6">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className={`text-xs px-2 py-0.5 rounded-full border ${COAST_COLOUR[c.coast] || COAST_COLOUR['Both']}`}>
                   {c.coast}
                 </span>
-                {c.is_verified && (
-                  <span className="text-xs text-teal-800 bg-teal-500/10 border border-teal-500/20 px-2 py-0.5 rounded-full">
-                    ✓ Verified
-                  </span>
-                )}
               </div>
               <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">{c.name}</h1>
               <p className="text-sm text-slate-600 flex items-center gap-1 mt-1">
@@ -75,10 +74,6 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
               <p className="text-xs text-slate-600 mb-0.5">From</p>
               <p className="text-2xl font-extrabold text-teal-800">AED {c.price_aed?.toLocaleString()}</p>
               <p className="text-xs text-slate-600">per trip</p>
-              <div className="flex items-center gap-1 justify-end mt-1">
-                <Star className="w-3.5 h-3.5 text-amber-800 fill-amber-400" />
-                <span className="text-sm text-slate-600">{c.rating}</span>
-              </div>
             </div>
           </div>
 
@@ -88,7 +83,7 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
               { icon: Clock, label: 'Duration', value: c.duration },
               { icon: Users, label: 'Capacity', value: c.capacity ? `Up to ${c.capacity}` : null },
               { icon: MapPin, label: 'Country', value: c.country },
-              { icon: Fish, label: 'Type', value: (c.charter_type || []).join(', ') },
+              { icon: Camera, label: 'Type', value: (c.charter_type || []).join(', ') },
             ].map(({ icon: Icon, label, value }) =>
               value ? (
                 <div key={label} className="p-3 rounded-lg bg-white border border-slate-200">
@@ -106,7 +101,6 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
             <div className="flex flex-wrap gap-1.5">
               {(c.target_species || []).map((s: string) => (
                 <span key={s} className="text-xs text-teal-800 bg-teal-500/10 border border-teal-500/20 px-2.5 py-1 rounded-full flex items-center gap-1">
-                  <Fish className="w-2.5 h-2.5" />
                   {s}
                 </span>
               ))}
@@ -119,7 +113,7 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
             <ul className="space-y-1.5">
               {(c.highlights || []).map((h: string) => (
                 <li key={h} className="text-sm text-slate-600 flex items-start gap-2">
-                  <span className="text-teal-800 mt-0.5 shrink-0">✓</span>
+                  <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-teal-800" />
                   {h}
                 </li>
               ))}
@@ -165,10 +159,12 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
                 className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors"
               >
                 <Phone className="w-4 h-4" />
-                Enquire via UAE Anglers Hub
+                Enquire via UAEAngler
               </a>
             )}
           </div>
+        </div>
+
         </div>
 
         {/* Related charters */}
