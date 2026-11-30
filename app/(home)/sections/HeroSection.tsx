@@ -15,10 +15,10 @@ export function HeroSection({ spotCount, speciesCount }: { spotCount: number; sp
       <div className="max-w-2xl">
         <p className="coastal-eyebrow">Your guide to UAE waters</p>
         <h1 className="coastal-display mt-5">A better day<br />starts <em>by the water.</em></h1>
-        <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-600">Find your next fishing spot, get to know your catch, and share the moments that make it worthwhile.</p>
+        <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#293f4c]">Find your next fishing spot, get to know your catch, and share the moments that make it worthwhile.</p>
         <div className="mt-8 flex flex-wrap gap-3"><Link className="coastal-button" href="/spots">Explore fishing spots</Link><Link className="coastal-button secondary" href="/community">Meet the community</Link></div>
         <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-slate-200 pt-6">
-          {[[spotCount, 'fishing spots'], [speciesCount, 'species to discover'], [7, 'emirates']].map(([value, label]) => <div key={label}><strong className="block text-2xl font-medium tracking-tight text-slate-900">{value}</strong><span className="text-sm text-slate-500">{label}</span></div>)}
+          {[[spotCount, 'fishing spots'], [speciesCount, 'species to discover'], [7, 'emirates']].map(([value, label]) => <div key={label}><strong className="block text-2xl font-medium tracking-tight text-slate-900">{value}</strong><span className="text-sm text-[#293f4c]">{label}</span></div>)}
         </div>
         <div className="mt-8 max-w-md"><HeroBrandSpotlight /></div>
       </div>

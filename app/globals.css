@@ -103,7 +103,7 @@ body {
 .coastal-hero-wide { width: min(100% - 3rem, 1600px); }
 .coastal-cinematic .coastal-display { font-size: clamp(2.65rem, 4vw, 4.5rem); }
 .coastal-cinematic .coastal-display, .coastal-cinematic strong { color: #15313f; }
-.coastal-cinematic .coastal-display em, .coastal-cinematic .coastal-eyebrow { color: #276c63; }
+.coastal-cinematic .coastal-display em, .coastal-cinematic .coastal-eyebrow { color: #18594f; }
 .coastal-cinematic .coastal-button.secondary { background: rgb(255 255 255 / .85); border-color: #aebfbe; color: #15313f; }
 .coastal-cinematic button:focus-visible { outline: 2px solid #276c63; outline-offset: 3px; }
 @media (max-width: 639px) { .coastal-hero-wide { width: calc(100% - 2rem); } }

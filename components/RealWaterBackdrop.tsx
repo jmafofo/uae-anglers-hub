@@ -99,7 +99,7 @@ function Scrims() {
       {/* Uniform dulling veil — keeps every clip at readable contrast,
           then gradients for the text column and edges */}
       <div className="absolute inset-0 bg-white/45" />
-      <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/60 to-white/20" />
+      <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/75 to-white/65 lg:via-white/60 lg:to-white/20" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#f5faf9]/85 via-transparent to-white/30" />
     </div>
   );
