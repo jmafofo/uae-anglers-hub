@@ -35,13 +35,13 @@ try{
  const [departure]=await sql`insert into charter_departures(charter_id,merchant_id,starts_at,ends_at,price_fils,capacity,is_active) values (${charter},${seller},now()+interval '1 day',now()+interval '1 day 4 hours',200000,6,true) returning id`;
  const [overlap]=await sql`insert into charter_departures(charter_id,merchant_id,starts_at,ends_at,price_fils,capacity,is_active) values (${charter},${seller},now()+interval '1 day 1 hour',now()+interval '1 day 5 hours',200000,6,true) returning id`;
  const [trip]=await sql`select (reserve_commerce_order(${buyer},${randomUUID()},'charter',${departure.id},4)).*`;
- assert.equal(trip.total_fils,200000);assert.equal(trip.commission_fils,10000);
+ assert.equal(trip.total_fils,200000);assert.equal(trip.commission_fils,15000);assert.equal(trip.commission_bps,750);assert.equal(o.commission_bps,1000);assert.equal(o.commission_fils,1000);
  await assert.rejects(sql`select reserve_commerce_order(${buyer2},${randomUUID()},'charter',${overlap.id},2)`);
  await sql`update commerce_orders set stripe_session_id=${'cs_'+trip.id} where id=${trip.id}`;
  await sql`select fulfill_commerce_payment(${randomUUID()},'checkout.session.expired',${sql.json({id:'cs_'+trip.id,metadata:{commerceOrderId:trip.id}})})`;
  await sql`select reserve_commerce_order(${buyer2},${randomUUID()},'charter',${overlap.id},2)`;
  assert.equal((await sql`select has_function_privilege('authenticated','reserve_commerce_order(uuid,uuid,text,uuid,integer)','execute') permitted`)[0].permitted,false);
- console.log('PASS: concurrent stock reservation, idempotency, payment amount validation, replay protection, party authorization, tracking requirements, overdue deduplication, 5% fee, overlapping boat bookings, expiry release, service-only writes');
+ console.log('PASS: concurrent stock reservation, idempotency, payment amount validation, replay protection, party authorization, tracking requirements, overdue deduplication, 7.5% charter and 10% gear fees, overlapping boat bookings, expiry release, service-only writes');
 }finally{await sql.end();}
 
 }

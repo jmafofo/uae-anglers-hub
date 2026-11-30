@@ -7,6 +7,7 @@ import { ArrowLeft, Upload, X, AlertTriangle, ShoppingBag, Info } from 'lucide-r
 import { getSupabase } from '@/lib/supabase';
 import { emirates } from '@/lib/spots';
 import { cleanBrand } from '@/lib/shop';
+import { GEAR_COMMISSION_BPS, percent } from '@/lib/commerce';
 
 const CATEGORIES = ['Rod', 'Reel', 'Lure', 'Accessories', 'Boat', 'Other'];
 // Suggestions only, to keep spelling consistent; sellers can type any brand.
@@ -305,7 +306,7 @@ export default function CreateListingPage() {
           <div className="flex items-start gap-2.5 rounded-xl border border-[#e1e7eb] bg-white px-4 py-3">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#5b6b77]" />
             <p className="text-xs leading-relaxed text-[#5b6b77]">
-              Individual sellers pay a <span className="font-semibold text-[#18333f]">5% commission</span> on the item price, only when a sale is completed.
+              Individual sellers pay a <span className="font-semibold text-[#18333f]">{percent(GEAR_COMMISSION_BPS)} commission</span> on the item price, only when a sale is completed.
               Dealers on a monthly subscription pay <span className="font-semibold text-[#18333f]">no commission</span>.{' '}
               <Link href="/dealers/join" className="font-medium text-[#23675e] hover:underline">See the dealer plan</Link>.
             </p>

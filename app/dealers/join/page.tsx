@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { BUSINESS_PRICE_LABEL, dealerSignupOpen } from '@/lib/business-plan';
+import { GEAR_COMMISSION_BPS, percent } from '@/lib/commerce';
 import { publicMetadata } from '@/lib/seo';
 import DealerPlan from './DealerPlan';
 
@@ -31,7 +32,7 @@ export default async function DealerJoin({ searchParams }: { searchParams: Promi
         <ul className="mt-6 space-y-3">{BENEFITS.map(b => <li key={b} className="flex gap-3"><Check size={18} className="mt-0.5 shrink-0 text-teal-800" aria-hidden="true" />{b}</li>)}</ul>
         <DealerPlan open={open} justPaid={checkout === 'complete'} priceLabel={BUSINESS_PRICE_LABEL} />
         <p className="mt-5 text-sm leading-relaxed text-slate-600">Renews every month until you cancel. When online checkout opens, the card processing fee is deducted from each sale.</p>
-        <p className="mt-3 text-sm text-slate-600">Selling your own gear? <Link href="/shop/create" className="font-medium text-teal-800 underline underline-offset-4">List it as an individual</Link>. There’s no monthly price, and a 5% commission on completed sales.</p>
+        <p className="mt-3 text-sm text-slate-600">Selling your own gear? <Link href="/shop/create" className="font-medium text-teal-800 underline underline-offset-4">List it as an individual</Link>. There’s no monthly price, and a {percent(GEAR_COMMISSION_BPS)} commission on completed sales.</p>
       </section>
     </div>
   </div></main>;

@@ -1,5 +1,8 @@
 /** AED amounts are stored as integer fils; never calculate commission in floats. */
-export const CHARTER_COMMISSION_BPS = 500;
+/** Must match reserve_commerce_order in the database. */
+export const CHARTER_COMMISSION_BPS = 750;
+export const GEAR_COMMISSION_BPS = 1000; // individuals; dealers pay none
+export const percent = (bps: number) => `${bps / 100}%`;
 export function charterAmounts(totalFils: number) {
   if (!Number.isSafeInteger(totalFils) || totalFils <= 0) throw new Error('Invalid trip price');
   const commissionFils = Math.round(totalFils * CHARTER_COMMISSION_BPS / 10000);
@@ -32,8 +35,8 @@ export function pickPromotion(rows: PromotionRow[], price: number | null): Listi
 
 export function gearAmounts(subtotalFils: number, shippingFils: number, sellerClass: 'individual' | 'dealer') {
   if (!Number.isSafeInteger(shippingFils) || shippingFils < 0) throw new Error('Invalid delivery price');
-  const validated = charterAmounts(subtotalFils);
-  const commissionFils = sellerClass === 'dealer' ? 0 : validated.commissionFils;
+  if (!Number.isSafeInteger(subtotalFils) || subtotalFils <= 0) throw new Error('Invalid price');
+  const commissionFils = sellerClass === 'dealer' ? 0 : Math.round(subtotalFils * GEAR_COMMISSION_BPS / 10000);
   const totalFils = subtotalFils + shippingFils;
   if (!Number.isSafeInteger(totalFils)) throw new Error('Invalid total');
   return { totalFils, commissionFils, sellerFils: totalFils - commissionFils };

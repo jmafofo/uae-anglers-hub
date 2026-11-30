@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {charterAmounts,gearAmounts,dealerRentalAmount,canSellerTransition,isOverdueDelivery,hasRealDiscount,pickPromotion} from '../lib/commerce';
 test('charter commission is deducted from listed total in fils',()=>{
- assert.deepEqual(charterAmounts(200000),{totalFils:200000,commissionFils:10000,operatorFils:190000});
- assert.equal(charterAmounts(19999).commissionFils,1000);
+ assert.deepEqual(charterAmounts(200000),{totalFils:200000,commissionFils:15000,operatorFils:185000});
+ assert.equal(charterAmounts(19999).commissionFils,1500);
  for(const value of [0,-1,NaN,Infinity,99.5])assert.throws(()=>charterAmounts(value));
 });
 test('seller cannot declare delivery or skip payment',()=>{
@@ -20,7 +20,7 @@ test('only undelivered paid gear orders become overdue',()=>{
  assert.equal(hasRealDiscount(100,150),true);assert.equal(hasRealDiscount(100,90),false);
 });
 
-test('tackle commission excludes delivery',()=>{assert.deepEqual(gearAmounts(10000,1500,'individual'),{totalFils:11500,commissionFils:500,sellerFils:11000});});
+test('tackle commission excludes delivery',()=>{assert.deepEqual(gearAmounts(10000,1500,'individual'),{totalFils:11500,commissionFils:1000,sellerFils:10500});for(const v of [0,-1,NaN,1.5])assert.throws(()=>gearAmounts(v,0,'individual'));});
 
 test('dealers pay no sales commission and annual rent saves 20%',()=>{
  assert.deepEqual(gearAmounts(10000,1500,'dealer'),{totalFils:11500,commissionFils:0,sellerFils:11500});
