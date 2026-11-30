@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { NextRequest } from 'next/server';
+import sharp from 'sharp';
 import { catchName, getCatch, getVideo } from '@/lib/vote-items';
 
 export const runtime = 'nodejs';
@@ -49,7 +50,10 @@ export async function GET(req: NextRequest) {
   );
   // Rendered here, not while streaming, so a failure becomes the site's standard picture.
   try {
-    return new Response(await image.arrayBuffer(), { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=300, s-maxage=3600' } });
+    // Chat apps skip large previews, so send a compact JPEG rather than the renderer's PNG.
+    const png = Buffer.from(await image.arrayBuffer());
+    const jpeg = await sharp(png).jpeg({ quality: 78, mozjpeg: true }).toBuffer();
+    return new Response(new Uint8Array(jpeg), { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=300, s-maxage=3600' } });
   } catch (e) {
     console.error('[og vote]', e instanceof Error ? e.message : 'render failed');
     return Response.redirect('https://uaeangler.com/api/og?v=2', 302);
