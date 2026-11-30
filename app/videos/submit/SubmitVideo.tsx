@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import ShareVote from '@/components/ShareVote';
 import { getAuthHeaders } from '@/lib/supabase';
 
 type Mine = { id: string; kind: string; source_url: string; title: string | null; status: 'pending' | 'approved' | 'rejected'; review_note: string | null };
@@ -40,6 +41,6 @@ export default function SubmitVideo() {
       {sent && <p role="status" className="rounded-lg bg-teal-50 p-4 text-sm font-medium text-teal-900">Thank you. We’ll review it, and you can check its status here.</p>}
       <button type="submit" disabled={busy || !url.trim() || !permission} className="coastal-button w-full disabled:opacity-60">{busy ? 'Checking with YouTube…' : 'Submit for free'}</button>
     </form>
-    {mine.length > 0 && <section className="mt-8" aria-labelledby="mine"><h2 id="mine" className="font-semibold">Your submissions</h2><ul className="mt-3 space-y-3">{mine.map(m => <li key={m.id} className="rounded-xl border border-slate-200 bg-white p-4"><div className="flex justify-between gap-3 text-sm"><span className="min-w-0 truncate font-medium">{m.title ?? m.source_url}</span><span className="shrink-0 text-slate-700">{STATUS[m.status]}</span></div>{m.review_note && <p className="mt-1 text-sm text-slate-600">{m.review_note}</p>}</li>)}</ul></section>}
+    {mine.length > 0 && <section className="mt-8" aria-labelledby="mine"><h2 id="mine" className="font-semibold">Your submissions</h2><ul className="mt-3 space-y-3">{mine.map(m => <li key={m.id} className="rounded-xl border border-slate-200 bg-white p-4"><div className="flex justify-between gap-3 text-sm"><span className="min-w-0 truncate font-medium">{m.title ?? m.source_url}</span><span className="shrink-0 text-slate-700">{STATUS[m.status]}</span></div>{m.review_note && <p className="mt-1 text-sm text-slate-600">{m.review_note}</p>}{m.status === 'approved' && m.title && <div className="mt-3"><ShareVote kind="video" id={m.id} name={m.title} by="me" mine /></div>}</li>)}</ul></section>}
   </>;
 }
