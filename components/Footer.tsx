@@ -13,6 +13,7 @@ const footerLinks = {
     { href: '/catches', label: 'Catch Feed' },
     { href: '/tournaments', label: 'Tournaments' },
     { href: '/shop', label: 'Tackle Shop' },
+    { href: '/dealers/join', label: 'Sell as a Dealer' },
     { href: '/charters', label: 'Fishing Charters' },
     { href: '/suggestions', label: 'Suggestions' },
     { href: '/settings', label: 'Settings' },

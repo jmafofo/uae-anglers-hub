@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, Plus, ChevronDown, Compass, Fish, Users, CloudSun, Anchor, BookOpen, ShieldCheck, ShoppingBag, FlaskConical, Smartphone, Info, BadgeCheck, Newspaper, MessagesSquare } from 'lucide-react';
+import { Menu, X, Plus, ChevronDown, Compass, Fish, Users, CloudSun, Anchor, BookOpen, ShieldCheck, ShoppingBag, FlaskConical, Smartphone, Info, BadgeCheck, Newspaper, MessagesSquare, Store } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
 import NotificationsDropdown from './NotificationsDropdown';
 import LocaleSwitcher from './LocaleSwitcher';
@@ -27,11 +27,21 @@ const moreLinks = [
   { href: '/research', label: 'Marine research', icon: FlaskConical },
   { href: '/ocean-sentinel', label: 'Ocean Sentinel app', icon: Smartphone },
   { href: '/about', label: 'About UAEAngler', icon: Info },
+  { href: '/dealers/join', label: 'Sell as a dealer', icon: Store },
   { href: '/advertise', label: 'Advertise with us', icon: BadgeCheck },
+];
+// Shown to admins only; every admin page and API checks the account again.
+const adminLinks = [
+  { href: '/admin/dealers', label: 'Dealers' },
+  { href: '/admin/moderation', label: 'Moderation' },
+  { href: '/admin/contributions', label: 'Contributions' },
+  { href: '/admin/banner-bids', label: 'Ad bids' },
+  { href: '/admin/ads', label: 'Ads' },
+  { href: '/admin/news', label: 'News' },
 ];
 
 type Member = { id: string; email?: string };
-type Profile = { display_name?: string; username?: string };
+type Profile = { display_name?: string; username?: string; is_admin?: boolean };
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState<'mobile' | 'more' | 'account' | null>(null);
@@ -53,7 +63,7 @@ export default function Navbar() {
       setUser(member);
       setProfile(null);
       if (member) {
-        const { data } = await sb.from('profiles').select('display_name, username').eq('id', member.id).single();
+        const { data } = await sb.from('profiles').select('display_name, username, is_admin').eq('id', member.id).single();
         if (active && current === version) setProfile(data);
       }
     }
@@ -106,10 +116,10 @@ export default function Navbar() {
       </div>
       <div className="flex items-center gap-3">
         <Link href="/log-catch" onClick={close} className="hidden items-center gap-1.5 rounded-lg bg-[#23675e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#174e47] sm:flex"><Plus size={16} />Log a catch</Link>
-        <div className="hidden items-center gap-3 xl:flex"><LocaleSwitcher />{user ? <><NotificationsDropdown /><div className="relative"><button ref={accountToggle} className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-50 text-sm font-semibold text-teal-900" aria-label="Account menu" aria-expanded={open === 'account'} aria-controls="account-menu" onClick={() => setOpen(open === 'account' ? null : 'account')}>{profile?.display_name?.[0]?.toUpperCase() ?? user.email?.[0]?.toUpperCase() ?? 'A'}</button>{open === 'account' && <div id="account-menu" className="absolute right-0 mt-3 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"><Link href="/dashboard" onClick={close} className="nav-link">Dashboard</Link>{profile?.username && <Link href={`/profile/${profile.username}`} onClick={close} className="nav-link">My profile</Link>}<Link href="/community/messages" onClick={close} className="nav-link">Messages</Link><Link href="/settings" onClick={close} className="nav-link">Settings</Link><button onClick={signOut} className="nav-link w-full">Sign out</button></div>}</div></> : <Link href="/login" className="nav-link">Sign in</Link>}</div>
+        <div className="hidden items-center gap-3 xl:flex"><LocaleSwitcher />{user ? <><NotificationsDropdown /><div className="relative"><button ref={accountToggle} className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-50 text-sm font-semibold text-teal-900" aria-label="Account menu" aria-expanded={open === 'account'} aria-controls="account-menu" onClick={() => setOpen(open === 'account' ? null : 'account')}>{profile?.display_name?.[0]?.toUpperCase() ?? user.email?.[0]?.toUpperCase() ?? 'A'}</button>{open === 'account' && <div id="account-menu" className="absolute right-0 mt-3 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"><Link href="/dashboard" onClick={close} className="nav-link">Dashboard</Link>{profile?.username && <Link href={`/profile/${profile.username}`} onClick={close} className="nav-link">My profile</Link>}<Link href="/community/messages" onClick={close} className="nav-link">Messages</Link><Link href="/settings" onClick={close} className="nav-link">Settings</Link>{profile?.is_admin && <div className="my-1 border-y border-slate-200 py-1"><p className="px-3 pt-1 text-xs font-semibold text-slate-600">Admin</p>{adminLinks.map(l => <Link key={l.href} href={l.href} onClick={close} className="nav-link">{l.label}</Link>)}</div>}<button onClick={signOut} className="nav-link w-full">Sign out</button></div>}</div></> : <Link href="/login" className="nav-link">Sign in</Link>}</div>
         <button ref={mobileToggle} className="flex h-10 w-10 items-center justify-center xl:hidden" aria-label="Open navigation" aria-expanded={open === 'mobile'} aria-controls="mobile-menu" onClick={() => setOpen(open === 'mobile' ? null : 'mobile')}><Menu size={22} /></button>
       </div>
     </div>
-    {open === 'mobile' && <div ref={mobileRef} id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation" className="fixed inset-0 overflow-y-auto bg-white px-5 pb-8 pt-4 xl:hidden"><div className="mb-5 flex items-center justify-between"><span className="text-lg font-semibold">Explore UAEAngler</span><button onClick={() => { close(); mobileToggle.current?.focus(); }} aria-label="Close navigation" className="p-3"><X size={22} /></button></div><div className="mb-6 flex flex-wrap gap-3 border-b border-slate-200 pb-6"><Link href="/log-catch" onClick={close} className="coastal-button">Log a catch</Link>{user ? <><Link href="/dashboard" onClick={close} className="coastal-button secondary">Dashboard</Link><Link href="/community/messages" onClick={close} className="coastal-button secondary">Messages</Link><Link href="/settings" onClick={close} className="coastal-button secondary">Settings</Link><button onClick={signOut} className="coastal-button secondary">Sign out</button></> : <><Link href="/login" onClick={close} className="coastal-button secondary">Sign in</Link><Link href="/signup" onClick={close} className="coastal-button secondary">Join the community</Link></>}</div><div className="mb-4"><LocaleSwitcher /></div><div className="grid gap-2 sm:grid-cols-2">{[...primaryLinks, ...moreLinks].map(({ href, label, icon: Icon }) => <Link href={href} key={href} onClick={close} aria-current={active(href) ? 'page' : undefined} className="nav-link min-h-11"><Icon size={18} />{label}</Link>)}</div></div>}
+    {open === 'mobile' && <div ref={mobileRef} id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation" className="fixed inset-0 overflow-y-auto bg-white px-5 pb-8 pt-4 xl:hidden"><div className="mb-5 flex items-center justify-between"><span className="text-lg font-semibold">Explore UAEAngler</span><button onClick={() => { close(); mobileToggle.current?.focus(); }} aria-label="Close navigation" className="p-3"><X size={22} /></button></div><div className="mb-6 flex flex-wrap gap-3 border-b border-slate-200 pb-6"><Link href="/log-catch" onClick={close} className="coastal-button">Log a catch</Link>{user ? <><Link href="/dashboard" onClick={close} className="coastal-button secondary">Dashboard</Link><Link href="/community/messages" onClick={close} className="coastal-button secondary">Messages</Link><Link href="/settings" onClick={close} className="coastal-button secondary">Settings</Link><button onClick={signOut} className="coastal-button secondary">Sign out</button></> : <><Link href="/login" onClick={close} className="coastal-button secondary">Sign in</Link><Link href="/signup" onClick={close} className="coastal-button secondary">Join the community</Link></>}</div>{profile?.is_admin && <div className="mb-6 border-b border-slate-200 pb-4"><p className="mb-1 text-sm font-semibold text-slate-600">Admin</p><div className="grid grid-cols-2 gap-2">{adminLinks.map(l => <Link key={l.href} href={l.href} onClick={close} className="nav-link min-h-11">{l.label}</Link>)}</div></div>}<div className="mb-4"><LocaleSwitcher /></div><div className="grid gap-2 sm:grid-cols-2">{[...primaryLinks, ...moreLinks].map(({ href, label, icon: Icon }) => <Link href={href} key={href} onClick={close} aria-current={active(href) ? 'page' : undefined} className="nav-link min-h-11"><Icon size={18} />{label}</Link>)}</div></div>}
   </nav>;
 }

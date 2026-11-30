@@ -97,7 +97,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
         </div>
       </div>
 
-      <div className="mt-12 grid gap-4 sm:grid-cols-2"><Link href="/charters" className="flex items-center justify-between gap-4 rounded-2xl bg-[#163b48] p-7 text-white"><div><Anchor size={24}/><h2 className="mt-4 font-serif text-2xl">Take it offshore.</h2><p className="mt-2 text-sm text-slate-200">Explore fishing charters across the Emirates.</p></div><ArrowUpRight size={24}/></Link><Link href="/advertise" className="flex items-center justify-between gap-4 rounded-2xl border border-teal-900/15 bg-[#eaf3ee] p-7"><div><Store size={24} className="text-teal-800"/><h2 className="mt-4 font-serif text-2xl">Your shop. Their next catch.</h2><p className="mt-2 text-sm text-slate-600">Reach anglers with dedicated advertising placements.</p></div><ArrowUpRight size={24}/></Link></div>
+      <div className="mt-12 grid gap-4 sm:grid-cols-2"><Link href="/charters" className="flex items-center justify-between gap-4 rounded-2xl bg-[#163b48] p-7 text-white"><div><Anchor size={24}/><h2 className="mt-4 font-serif text-2xl">Take it offshore.</h2><p className="mt-2 text-sm text-slate-200">Explore fishing charters across the Emirates.</p></div><ArrowUpRight size={24}/></Link><Link href="/dealers/join" className="flex items-center justify-between gap-4 rounded-2xl border border-teal-900/15 bg-[#eaf3ee] p-7"><div><Store size={24} className="text-teal-800"/><h2 className="mt-4 font-serif text-2xl">Your shop. Their next catch.</h2><p className="mt-2 text-sm text-slate-600">Sell as a dealer: unlimited listings and no commission.</p></div><ArrowUpRight size={24}/></Link></div>
     </div>
   </main>;
 }
