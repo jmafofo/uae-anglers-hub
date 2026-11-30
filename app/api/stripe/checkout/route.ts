@@ -76,11 +76,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ url: session.url });
   }
 
-  if (type === 'pro' || type === 'business') {
+  if (type === 'business') {
     // Recurring subscription — requires Price IDs created in Stripe Dashboard
-    const priceId = type === 'pro'
-      ? process.env.STRIPE_PRICE_PRO
-      : process.env.STRIPE_PRICE_BUSINESS;
+    const priceId = process.env.STRIPE_PRICE_BUSINESS;
 
     if (!priceId) {
       return NextResponse.json(

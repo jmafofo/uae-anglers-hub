@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { getSupabase } from '@/lib/supabase';
 
 interface Props {
-  type: 'pro' | 'business' | 'slots' | 'boost';
+  type: 'business' | 'slots' | 'boost';
   qty?: number;
   listingId?: string;
   className?: string;

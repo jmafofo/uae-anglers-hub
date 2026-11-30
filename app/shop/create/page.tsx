@@ -182,9 +182,9 @@ export default function CreateListingPage() {
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-semibold text-[#18333f]">Upgrade plan</span>
                 </div>
-                <p className="text-xs text-[#5b6b77]">Pro (50 slots) from AED 299/mo. Business = unlimited.</p>
-                <Link href="/advertise" className="block rounded-lg bg-[#23675e] py-2 text-center text-xs font-bold text-white transition-colors hover:bg-[#174e47]">
-                  View plans
+                <p className="text-xs text-[#5b6b77]">Business dealers have unlimited listings on a monthly subscription.</p>
+                <Link href="/contact" className="block rounded-lg bg-[#23675e] py-2 text-center text-xs font-bold text-white transition-colors hover:bg-[#174e47]">
+                  Ask about Business
                 </Link>
               </div>
             </div>
@@ -210,7 +210,7 @@ export default function CreateListingPage() {
         {slotInfo && (
           <p className="mb-6 text-sm text-[#5b6b77]">
             {slotInfo.available === Infinity
-              ? 'Unlimited listing slots (Business)'
+              ? 'Unlimited listings'
               : `${slotInfo.available} listing slot${slotInfo.available !== 1 ? 's' : ''} remaining`}
             {slotInfo.available !== Infinity && slotInfo.available <= 2 && (
               <Link href="/advertise#slots" className="ml-2 font-medium text-amber-700 hover:underline">Get more →</Link>

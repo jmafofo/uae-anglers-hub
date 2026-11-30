@@ -22,10 +22,9 @@ async function SuccessContent({
   searchParams: Promise<{ plan?: string }>;
 }) {
   const { plan } = await searchParams;
-  const isPro = plan === 'pro';
   const isBusiness = plan === 'business';
 
-  const planLabel = isBusiness ? 'Business' : isPro ? 'Pro Retailer' : 'subscription';
+  const planLabel = isBusiness ? 'Business' : 'subscription';
 
   return (
     <div className="min-h-screen pt-20 px-4 pb-16 flex items-center justify-center">
@@ -51,7 +50,7 @@ async function SuccessContent({
           <div className="rounded-xl bg-white/5 border border-white/10 p-4">
             <ShoppingBag className="w-5 h-5 text-teal-400 mb-2" />
             <p className="text-sm font-semibold text-white mb-0.5">
-              {isBusiness ? 'Unlimited' : isPro ? '50' : 'More'} listing slots
+              {isBusiness ? 'Unlimited' : 'More'} listing slots
             </p>
             <p className="text-xs text-gray-500">Post gear and tackle immediately</p>
           </div>
