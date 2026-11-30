@@ -34,6 +34,7 @@ const moreLinks = [
 ];
 // Shown to admins only; every admin page and API checks the account again.
 const adminLinks = [
+  { href: '/admin', label: 'Overview' },
   { href: '/admin/dealers', label: 'Dealers' },
   { href: '/admin/videos', label: 'Videos' },
   { href: '/admin/moderation', label: 'Moderation' },
