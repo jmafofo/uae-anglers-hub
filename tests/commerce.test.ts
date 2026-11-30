@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {charterAmounts,gearAmounts,dealerRentalAmount,canSellerTransition,isOverdueDelivery,hasRealDiscount} from '../lib/commerce';
+import {charterAmounts,gearAmounts,dealerRentalAmount,canSellerTransition,isOverdueDelivery,hasRealDiscount,pickPromotion} from '../lib/commerce';
 test('charter commission is deducted from listed total in fils',()=>{
  assert.deepEqual(charterAmounts(200000),{totalFils:200000,commissionFils:10000,operatorFils:190000});
  assert.equal(charterAmounts(19999).commissionFils,1000);
@@ -27,4 +27,13 @@ test('dealers pay no sales commission and annual rent saves 20%',()=>{
  assert.equal(dealerRentalAmount(29900,'monthly'),29900);
  assert.equal(dealerRentalAmount(29900,'annual'),287040);
  assert.equal(dealerRentalAmount(79900,'annual'),767040);
+});
+
+test('listing badge prefers hot deals and never shows a fake discount', () => {
+  const hot = { tag: 'hot_deal', previous_price_fils: 249900 } as const;
+  const featured = { tag: 'featured', previous_price_fils: null } as const;
+  assert.deepEqual(pickPromotion([featured, hot], 1875), { tag: 'hot_deal', previousPrice: 2499 });
+  assert.deepEqual(pickPromotion([hot], 2600), { tag: 'hot_deal', previousPrice: null });
+  assert.deepEqual(pickPromotion([hot], null), { tag: 'hot_deal', previousPrice: null });
+  assert.equal(pickPromotion([], 1875), null);
 });

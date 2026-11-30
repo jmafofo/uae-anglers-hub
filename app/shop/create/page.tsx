@@ -87,6 +87,7 @@ export default function CreateListingPage() {
 
     const sb = getSupabase();
     const uploadedUrls: string[] = [];
+    const uploadedPaths: string[] = [];
     let failedUploads = 0;
 
     for (const photo of photos) {
@@ -96,9 +97,18 @@ export default function CreateListingPage() {
       if (!error) {
         const { data } = sb.storage.from('catches').getPublicUrl(path);
         uploadedUrls.push(data.publicUrl);
+        uploadedPaths.push(path);
       } else {
         failedUploads++;
       }
+    }
+
+    if (failedUploads) {
+      // Don't publish a listing that is missing photos the seller chose
+      if (uploadedPaths.length) await sb.storage.from('catches').remove(uploadedPaths).catch(() => {});
+      setSubmitError(`${failedUploads} of ${photos.length} photos couldn't be uploaded, so nothing was posted. Try again, or remove the photo.`);
+      setPosting(false);
+      return;
     }
 
     const { data, error } = await sb.from('listings').insert({
@@ -116,7 +126,6 @@ export default function CreateListingPage() {
     }).select('id').single();
 
     if (!error && data) {
-      if (failedUploads) console.warn(`${failedUploads} photo upload(s) failed`);
       router.push(`/shop/${data.id}`);
       return;
     }
@@ -128,24 +137,25 @@ export default function CreateListingPage() {
     setPosting(false);
   }
 
-  const field = 'w-full bg-white/5 border border-white/20 focus:border-teal-500 rounded-lg px-4 py-3 text-white placeholder-gray-500 outline-none text-sm';
+  const field = 'w-full rounded-lg border border-[#8a9aa3] bg-white px-4 py-3 text-sm text-[#182e3c] placeholder-[#66767f] outline-none transition-colors focus:border-[#23675e]';
+  const label = 'mb-1.5 block text-sm font-medium text-[#4a5d68]';
 
   // ── Slot-full gate ──────────────────────────────────────────────────────────
   if (slotStatus === 'full' && slotInfo) {
     return (
-      <div className="min-h-screen pt-20 px-4 pb-16">
-        <div className="max-w-2xl mx-auto">
-          <Link href="/shop" className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-6 transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Marketplace
+      <div className="min-h-screen bg-[#f5f8f7] px-4 pb-16 pt-24 text-[#182e3c] [color-scheme:light]">
+        <div className="mx-auto max-w-2xl">
+          <Link href="/shop" className="mb-6 inline-flex items-center gap-1.5 text-sm text-[#5b6b77] transition-colors hover:text-[#23675e]">
+            <ArrowLeft className="h-4 w-4" /> Marketplace
           </Link>
 
-          <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-8 text-center space-y-5">
-            <div className="w-14 h-14 rounded-full bg-amber-500/20 flex items-center justify-center mx-auto">
-              <AlertTriangle className="w-7 h-7 text-amber-400" />
+          <div className="space-y-5 rounded-2xl border border-amber-300 bg-amber-50 p-8 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-100">
+              <AlertTriangle className="h-7 w-7 text-amber-700" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-white mb-1">Listing Slots Full</h1>
-              <p className="text-gray-400 text-sm">
+              <h1 className="mb-1 font-serif text-2xl text-[#15313f]">Listing slots full</h1>
+              <p className="text-sm text-[#5b6b77]">
                 You&apos;ve used {slotInfo.used} of {slotInfo.included + slotInfo.extra} listing slot{slotInfo.included + slotInfo.extra !== 1 ? 's' : ''}.
                 Free accounts include 5 slots.
               </p>
@@ -153,30 +163,30 @@ export default function CreateListingPage() {
 
             <div className="grid grid-cols-2 gap-3 text-left">
               {/* Buy extra slots */}
-              <div className="rounded-xl border border-white/10 bg-white/5 p-4 space-y-2">
+              <div className="space-y-2 rounded-xl border border-[#e1e7eb] bg-white p-4">
                 <div className="flex items-center gap-2">
-                  <ShoppingBag className="w-4 h-4 text-teal-400" />
-                  <span className="text-sm font-semibold text-white">Buy Extra Slots</span>
+                  <ShoppingBag className="h-4 w-4 text-[#23675e]" />
+                  <span className="text-sm font-semibold text-[#18333f]">Buy extra slots</span>
                 </div>
-                <p className="text-xs text-gray-400">AED 5 per additional listing slot, never expires.</p>
-                <Link href="/advertise#slots" className="block text-center py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-white text-xs font-bold transition-colors">
-                  Get More Slots
+                <p className="text-xs text-[#5b6b77]">AED 5 per additional listing slot, never expires.</p>
+                <Link href="/advertise#slots" className="block rounded-lg bg-[#23675e] py-2 text-center text-xs font-bold text-white transition-colors hover:bg-[#174e47]">
+                  Get more slots
                 </Link>
               </div>
               {/* Upgrade */}
-              <div className="rounded-xl border border-teal-500/30 bg-teal-500/10 p-4 space-y-2">
+              <div className="space-y-2 rounded-xl border border-[#23675e]/30 bg-[#eaf3ee] p-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-semibold text-white">Upgrade Plan</span>
+                  <span className="text-sm font-semibold text-[#18333f]">Upgrade plan</span>
                 </div>
-                <p className="text-xs text-gray-400">Pro (50 slots) from AED 299/mo. Business = unlimited.</p>
-                <Link href="/advertise" className="block text-center py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition-colors">
-                  View Plans
+                <p className="text-xs text-[#5b6b77]">Pro (50 slots) from AED 299/mo. Business = unlimited.</p>
+                <Link href="/advertise" className="block rounded-lg bg-[#23675e] py-2 text-center text-xs font-bold text-white transition-colors hover:bg-[#174e47]">
+                  View plans
                 </Link>
               </div>
             </div>
 
-            <p className="text-xs text-gray-500">
-              Questions? Email <a href="mailto:info@uaeangler.com" className="text-teal-400 hover:underline">info@uaeangler.com</a>
+            <p className="text-xs text-[#5b6b77]">
+              Questions? Email <a href="mailto:info@uaeangler.com" className="text-[#23675e] hover:underline">info@uaeangler.com</a>
             </p>
           </div>
         </div>
@@ -185,21 +195,21 @@ export default function CreateListingPage() {
   }
 
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
-      <div className="max-w-2xl mx-auto">
-        <Link href="/shop" className="inline-flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-6 transition-colors">
-          <ArrowLeft className="w-4 h-4" /> Marketplace
+    <div className="min-h-screen bg-[#f5f8f7] px-4 pb-16 pt-24 text-[#182e3c] [color-scheme:light]">
+      <div className="mx-auto max-w-2xl">
+        <Link href="/shop" className="mb-6 inline-flex items-center gap-1.5 text-sm text-[#5b6b77] transition-colors hover:text-[#23675e]">
+          <ArrowLeft className="h-4 w-4" /> Marketplace
         </Link>
-        <h1 className="text-2xl font-extrabold text-white mb-1">Post a Listing</h1>
+        <h1 className="mb-1 font-serif text-3xl tracking-tight text-[#15313f]">Post a listing</h1>
 
         {/* Slot indicator */}
         {slotInfo && (
-          <p className="text-sm text-gray-500 mb-6">
+          <p className="mb-6 text-sm text-[#5b6b77]">
             {slotInfo.available === Infinity
               ? 'Unlimited listing slots (Business)'
               : `${slotInfo.available} listing slot${slotInfo.available !== 1 ? 's' : ''} remaining`}
             {slotInfo.available !== Infinity && slotInfo.available <= 2 && (
-              <Link href="/advertise#slots" className="ml-2 text-amber-400 hover:underline">Get more →</Link>
+              <Link href="/advertise#slots" className="ml-2 font-medium text-amber-700 hover:underline">Get more →</Link>
             )}
           </p>
         )}
@@ -207,64 +217,65 @@ export default function CreateListingPage() {
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Photos */}
           <div>
-            <label htmlFor="listing-photos" className="block text-sm text-gray-300 mb-2">Photos (up to 4)</label>
+            <label htmlFor="listing-photos" className={label}>Photos (up to 4)</label>
             <input ref={fileRef} id="listing-photos" type="file" accept="image/*" multiple onChange={handlePhotos} className="hidden" />
             {previews.length > 0 ? (
               <div className="grid grid-cols-4 gap-2">
                 {previews.map((p, i) => (
-                  <div key={i} className="relative aspect-square rounded-lg overflow-hidden">
+                  <div key={i} className="relative aspect-square overflow-hidden rounded-lg border border-[#e1e7eb] bg-white">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p} alt="" className="w-full h-full object-cover" />
-                    <button type="button" onClick={() => removePhoto(i)} aria-label={`Remove photo ${i + 1}`}
-                      className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/60 flex items-center justify-center">
-                      <X className="w-3 h-3 text-white" />
+                    <img src={p} alt="" className="h-full w-full object-cover" />
+                    <button type="button" onClick={() => removePhoto(i)}
+                      aria-label={`Remove photo ${i + 1}`}
+                      className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/60">
+                      <X className="h-3 w-3 text-white" />
                     </button>
                   </div>
                 ))}
                 {previews.length < 4 && (
-                  <button type="button" onClick={() => fileRef.current?.click()} className="aspect-square rounded-lg border-2 border-dashed border-white/20 hover:border-teal-500/50 flex items-center justify-center text-gray-600 hover:text-teal-400">
-                    <Upload className="w-5 h-5" />
+                  <button type="button" onClick={() => fileRef.current?.click()} aria-label="Add more photos" className="flex aspect-square items-center justify-center rounded-lg border-2 border-dashed border-[#cbd5dc] text-[#5b6b77] transition-colors hover:border-[#23675e]/60 hover:text-[#23675e]">
+                    <Upload className="h-5 w-5" />
                   </button>
                 )}
               </div>
             ) : (
-              <button type="button" onClick={() => fileRef.current?.click()} className="w-full h-28 rounded-xl border-2 border-dashed border-white/20 hover:border-teal-500/50 flex flex-col items-center justify-center gap-2 text-gray-500 hover:text-teal-400 transition-colors">
-                <Upload className="w-6 h-6" />
+              <button type="button" onClick={() => fileRef.current?.click()} className="flex h-28 w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#cbd5dc] text-[#5b6b77] transition-colors hover:border-[#23675e]/60 hover:text-[#23675e]">
+                <Upload className="h-6 w-6" />
                 <span className="text-sm">Upload photos</span>
               </button>
             )}
           </div>
 
           <div>
-            <label htmlFor="listing-title" className="block text-sm text-gray-300 mb-1.5">Title *</label>
+            <label htmlFor="listing-title" className={label}>Title *</label>
             <input id="listing-title" type="text" required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="e.g. Shimano Stradic 4000 — barely used" className={field} />
           </div>
           <div>
-            <label htmlFor="listing-description" className="block text-sm text-gray-300 mb-1.5">Description</label>
+            <label htmlFor="listing-description" className={label}>Description</label>
             <textarea id="listing-description" rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Condition details, specs, reason for selling..." className={`${field} resize-none`} />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="listing-category" className="block text-sm text-gray-300 mb-1.5">Category *</label>
-              <select id="listing-category" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className={`${field} bg-[#0a0f1a]`}>
+              <label htmlFor="listing-category" className={label}>Category *</label>
+              <select id="listing-category" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className={field}>
                 {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
               </select>
             </div>
             <div>
-              <label htmlFor="listing-condition" className="block text-sm text-gray-300 mb-1.5">Condition *</label>
-              <select id="listing-condition" value={form.condition} onChange={(e) => setForm({ ...form, condition: e.target.value })} className={`${field} bg-[#0a0f1a]`}>
+              <label htmlFor="listing-condition" className={label}>Condition *</label>
+              <select id="listing-condition" value={form.condition} onChange={(e) => setForm({ ...form, condition: e.target.value })} className={field}>
                 {CONDITIONS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
               </select>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="listing-price" className="block text-sm text-gray-300 mb-1.5">Price (AED)</label>
+              <label htmlFor="listing-price" className={label}>Price (AED)</label>
               <input id="listing-price" type="number" min="0" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} placeholder="Leave blank for offers" className={field} />
             </div>
             <div>
-              <label htmlFor="listing-emirate" className="block text-sm text-gray-300 mb-1.5">Emirate</label>
-              <select id="listing-emirate" value={form.emirate} onChange={(e) => setForm({ ...form, emirate: e.target.value })} className={`${field} bg-[#0a0f1a]`}>
+              <label htmlFor="listing-emirate" className={label}>Emirate</label>
+              <select id="listing-emirate" value={form.emirate} onChange={(e) => setForm({ ...form, emirate: e.target.value })} className={field}>
                 <option value="">Select...</option>
                 {emirates.map((em) => <option key={em} value={em}>{em}</option>)}
               </select>
@@ -272,32 +283,32 @@ export default function CreateListingPage() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="listing-whatsapp" className="block text-sm text-gray-300 mb-1.5">WhatsApp Number</label>
+              <label htmlFor="listing-whatsapp" className={label}>WhatsApp number</label>
               <input id="listing-whatsapp" type="tel" value={form.contact_whatsapp} onChange={(e) => setForm({ ...form, contact_whatsapp: e.target.value })} placeholder="+971 50 000 0000" className={field} />
             </div>
             <div>
-              <label htmlFor="listing-email" className="block text-sm text-gray-300 mb-1.5">Email</label>
+              <label htmlFor="listing-email" className={label}>Email</label>
               <input id="listing-email" type="email" value={form.contact_email} onChange={(e) => setForm({ ...form, contact_email: e.target.value })} placeholder="Optional" className={field} />
             </div>
           </div>
 
           {/* Platform fee disclosure */}
-          <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
-            <Info className="w-4 h-4 text-gray-500 mt-0.5 shrink-0" />
-            <p className="text-xs text-gray-500 leading-relaxed">
-              A <span className="text-gray-300 font-semibold">5% platform fee</span> applies to completed sales on your Free account.
+          <div className="flex items-start gap-2.5 rounded-xl border border-[#e1e7eb] bg-white px-4 py-3">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#5b6b77]" />
+            <p className="text-xs leading-relaxed text-[#5b6b77]">
+              A <span className="font-semibold text-[#18333f]">5% platform fee</span> applies to completed sales on your Free account.
               Upgrade to{' '}
-              <Link href="/advertise" className="text-teal-400 hover:underline">Pro Retailer (3%) or Business (0%)</Link>{' '}
+              <Link href="/advertise" className="font-medium text-[#23675e] hover:underline">Pro Retailer (3%) or Business (0%)</Link>{' '}
               to reduce or eliminate your commission. Listing is always free.
             </p>
           </div>
 
           {submitError && (
-            <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">{submitError}</p>
+            <p role="alert" className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">{submitError}</p>
           )}
 
-          <button type="submit" disabled={posting || !form.title.trim() || slotStatus !== 'ok'} className="w-full py-4 rounded-xl bg-teal-500 hover:bg-teal-400 disabled:bg-teal-700 disabled:cursor-not-allowed text-white font-bold transition-colors">
-            {posting ? 'Posting...' : 'Post Listing'}
+          <button type="submit" disabled={posting || !form.title.trim() || slotStatus !== 'ok'} className="w-full rounded-xl bg-[#23675e] py-4 font-bold text-white transition-colors hover:bg-[#174e47] disabled:cursor-not-allowed disabled:opacity-60">
+            {posting ? 'Posting...' : 'Post listing'}
           </button>
         </form>
       </div>

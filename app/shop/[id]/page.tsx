@@ -3,9 +3,11 @@ import ListingGallery from '@/components/commerce/ListingGallery';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ChevronRight, Mail, MapPin, MessageCircle, Package, ShieldCheck, Store, Tag, Truck } from 'lucide-react';
+import { ChevronRight, Flame, Mail, MapPin, MessageCircle, Package, ShieldCheck, Store, Tag, Truck } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
+import { PROMOTION_LABELS } from '@/lib/commerce';
+import { getListingPromotions } from '@/lib/promotions';
 import { publicMetadata, productSchema, jsonLd, breadcrumbs } from '@/lib/seo';
 import { PremiumBadge } from '@/components/ui';
 
@@ -68,6 +70,9 @@ export default async function ListingPage({ params }: PageProps) {
   const isDealer = Boolean(merchant?.enabled && merchant.seller_class === 'dealer') || Boolean(l.profiles?.verified_retailer);
   const sellerName = l.profiles?.shop_name ?? l.profiles?.display_name ?? 'UAEAngler seller';
 
+  const promo = (await getListingPromotions([l]))[l.id] ?? null;
+  const previousPrice = promo?.previousPrice ?? null;
+
   // Related gear — same category, boosted first
   const { data: relatedRaw } = await supabase()
     .from('listings')
@@ -127,6 +132,11 @@ export default async function ListingPage({ params }: PageProps) {
                     <MapPin size={11} /> {l.emirate}
                   </span>
                 )}
+                {promo && (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
+                    <Flame size={11} /> {PROMOTION_LABELS[promo.tag]}
+                  </span>
+                )}
                 {l.stock_quantity <= 3 && !l.is_sold && (
                   <span className="rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
                     Only {l.stock_quantity} left
@@ -139,6 +149,12 @@ export default async function ListingPage({ params }: PageProps) {
               <p className="font-serif text-[clamp(1.8rem,3vw,2.4rem)] tracking-[-0.03em] text-[#15313f]">
                 {l.price != null ? `AED ${Number(l.price).toLocaleString('en-AE', { maximumFractionDigits: 2 })}` : 'Price on request'}
               </p>
+              {previousPrice != null && (
+                <p className="mt-1 text-sm text-[#5b6b77]">
+                  <s><span className="sr-only">Was </span>AED {previousPrice.toLocaleString('en-AE')}</s>
+                  <span className="ml-2 font-semibold text-red-700">Save AED {(previousPrice - l.price!).toLocaleString('en-AE', { maximumFractionDigits: 2 })}</span>
+                </p>
+              )}
               {l.is_sold ? (
                 <p className="mt-3 rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">This item has been sold</p>
               ) : (

@@ -14,10 +14,20 @@ export function isOverdueDelivery(order: { kind: string; status: string; deliver
   return order.kind === 'gear' && ['paid', 'preparing', 'shipped'].includes(order.status)
     && !!order.deliverBy && Date.parse(order.deliverBy) < now;
 }
-export const PROMOTION_LABELS = { featured: 'Featured', new_on_market: 'New on the market', hot_deal: 'Hot deal' } as const;
+export const PROMOTION_LABELS = { featured: 'Featured', new_on_market: 'New on the market', hot_deal: 'Hot Deal' } as const;
 export type PromotionTag = keyof typeof PROMOTION_LABELS;
 export function hasRealDiscount(price: number, previousPrice: number | null) {
   return Number.isFinite(price) && price > 0 && previousPrice !== null && Number.isFinite(previousPrice) && previousPrice > price;
+}
+export type PromotionRow = { tag: PromotionTag; previous_price_fils: number | null };
+export type ListingPromotion = { tag: PromotionTag; previousPrice: number | null };
+const PROMOTION_PRIORITY: PromotionTag[] = ['hot_deal', 'new_on_market', 'featured'];
+/** One badge per listing; a previous price is shown only when it is a genuine discount. */
+export function pickPromotion(rows: PromotionRow[], price: number | null): ListingPromotion | null {
+  const row = PROMOTION_PRIORITY.map(tag => rows.find(r => r.tag === tag)).find(r => r !== undefined);
+  if (!row) return null;
+  const previous = row.previous_price_fils === null ? null : row.previous_price_fils / 100;
+  return { tag: row.tag, previousPrice: price !== null && hasRealDiscount(price, previous) ? previous : null };
 }
 
 export function gearAmounts(subtotalFils: number, shippingFils: number, sellerClass: 'individual' | 'dealer') {
