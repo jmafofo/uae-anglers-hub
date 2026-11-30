@@ -27,3 +27,20 @@ export async function getListingPromotions(listings: Array<{ id: string; price: 
     return {};
   }
 }
+
+/** Days to ship by seller id, for sellers set up for online orders. */
+export async function getDeliveryDays(listings: Array<{ user_id: string }>): Promise<Record<string, number>> {
+  if (!listings.length) return {};
+  try {
+    const { data, error } = await getSupabaseAdmin()
+      .from('commerce_merchants')
+      .select('user_id, delivery_days')
+      .in('user_id', [...new Set(listings.map(l => l.user_id))])
+      .eq('enabled', true);
+    if (error) throw error;
+    return Object.fromEntries((data ?? []).filter(m => m.delivery_days).map(m => [m.user_id, m.delivery_days]));
+  } catch (e) {
+    console.error('Delivery times unavailable', e);
+    return {};
+  }
+}

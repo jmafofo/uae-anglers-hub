@@ -21,9 +21,9 @@ export function breadcrumbs(items: { name: string; path: string }[]) {
     '@type': 'ListItem', position: i + 1, name: item.name, item: new URL(item.path, SITE_URL).href,
   })) };
 }
-export function productSchema(item: { id: string; title: string; description?: string | null; photos?: string[] | null; price?: number | string | null; condition?: string | null; is_sold?: boolean; stock_quantity?: number | null }) {
+export function productSchema(item: { id: string; title: string; description?: string | null; photos?: string[] | null; price?: number | string | null; condition?: string | null; brand?: string | null; is_sold?: boolean; stock_quantity?: number | null }) {
   const price = Number(item.price);
-  return { '@context': 'https://schema.org', '@type': 'Product', name: item.title, description: item.description || undefined,
+  return { '@context': 'https://schema.org', '@type': 'Product', name: item.title, description: item.description || undefined, brand: item.brand ? { '@type': 'Brand', name: item.brand } : undefined,
     url: `${SITE_URL}/shop/${encodeURIComponent(item.id)}`, image: item.photos?.length ? item.photos : undefined,
     offers: item.price != null && Number.isFinite(price) && price > 0 ? {
       '@type': 'Offer', url: `${SITE_URL}/shop/${encodeURIComponent(item.id)}`, priceCurrency: 'AED', price,

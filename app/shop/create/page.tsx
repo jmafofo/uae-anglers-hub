@@ -6,8 +6,11 @@ import Link from 'next/link';
 import { ArrowLeft, Upload, X, AlertTriangle, ShoppingBag, Info } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
 import { emirates } from '@/lib/spots';
+import { cleanBrand } from '@/lib/shop';
 
 const CATEGORIES = ['Rod', 'Reel', 'Lure', 'Accessories', 'Boat', 'Other'];
+// Suggestions only, to keep spelling consistent; sellers can type any brand.
+const BRANDS = ['Abu Garcia', 'Berkley', 'Daiwa', 'Garmin', 'Major Craft', 'Mustad', 'Okuma', 'Owner', 'Penn', 'Rapala', 'Savage Gear', 'Shimano', 'Yo-Zuri'];
 const CONDITIONS = [{ value: 'new', label: 'New' }, { value: 'like_new', label: 'Like New' }, { value: 'good', label: 'Good' }, { value: 'fair', label: 'Fair' }];
 
 type SlotStatus = 'loading' | 'ok' | 'full';
@@ -30,7 +33,7 @@ export default function CreateListingPage() {
   const [slotStatus, setSlotStatus] = useState<SlotStatus>('loading');
   const [slotInfo, setSlotInfo] = useState<SlotInfo | null>(null);
   const [form, setForm] = useState({
-    title: '', description: '', category: 'Rod', condition: 'good',
+    title: '', brand: '', description: '', category: 'Rod', condition: 'good',
     price: '', listing_type: 'fixed', emirate: '', contact_whatsapp: '', contact_email: '',
   });
 
@@ -114,6 +117,7 @@ export default function CreateListingPage() {
     const { data, error } = await sb.from('listings').insert({
       user_id: userId,
       title: form.title.trim(),
+      brand: cleanBrand(form.brand) || null,
       description: form.description.trim() || null,
       category: form.category,
       condition: form.condition,
@@ -249,6 +253,11 @@ export default function CreateListingPage() {
           <div>
             <label htmlFor="listing-title" className={label}>Title *</label>
             <input id="listing-title" type="text" required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="e.g. Shimano Stradic 4000 — barely used" className={field} />
+          </div>
+          <div>
+            <label htmlFor="listing-brand" className={label}>Brand</label>
+            <input id="listing-brand" type="text" list="listing-brands" maxLength={60} value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })} placeholder="Optional, e.g. Shimano" className={field} />
+            <datalist id="listing-brands">{BRANDS.map((b) => <option key={b} value={b} />)}</datalist>
           </div>
           <div>
             <label htmlFor="listing-description" className={label}>Description</label>

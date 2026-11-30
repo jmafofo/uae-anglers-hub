@@ -23,6 +23,7 @@ interface Listing {
   photos: string[] | null;
   condition: string;
   category: string;
+  brand: string | null;
   emirate: string | null;
   is_sold: boolean;
   is_boosted: boolean | null;
@@ -121,6 +122,7 @@ export default async function ListingPage({ params }: PageProps) {
             <div>
               <h1 className="font-serif text-[clamp(1.6rem,3vw,2.2rem)] leading-tight tracking-[-0.02em] text-[#15313f]">{l.title}</h1>
               <div className="mt-3 flex flex-wrap gap-2">
+                {l.brand && <span className="rounded-full border border-[#dce4e8] bg-white px-3 py-1 text-xs font-semibold text-[#18333f]">{l.brand}</span>}
                 <span className="inline-flex items-center gap-1 rounded-full border border-[#dce4e8] bg-white px-3 py-1 text-xs font-medium text-[#4a5d68]">
                   <Tag size={11} /> {l.category}
                 </span>
