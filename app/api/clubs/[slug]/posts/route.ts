@@ -41,8 +41,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
     .from('trip_posts')
     .select(`
       id, destination, country, start_date, end_date, max_participants, price_estimate, status, rsvp_count, created_at,
-      posts!inner(id, user_id, caption, created_at, profiles!posts_user_id_fkey!inner(id, username, display_name, avatar_url)),
-      post_media(post_id, media_url, media_type, sort_order)
+      posts!inner(id, user_id, caption, created_at, profiles!posts_user_id_fkey!inner(id, username, display_name, avatar_url), post_media(media_url, media_type, sort_order))
     `)
     .eq('club_id', club.id)
     .order('created_at', { ascending: false })
@@ -90,7 +89,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
     caption: tp.posts?.caption,
     created_at: tp.posts?.created_at,
     profile: tp.posts?.profiles,
-    media: (tp.post_media ?? []).sort((a: any, b: any) => a.sort_order - b.sort_order),
+    media: (tp.posts?.post_media ?? []).sort((a: any, b: any) => a.sort_order - b.sort_order),
     likes_count: 0, // fetched separately if needed
     comments_count: 0,
     has_liked: likedPostIds.has(tp.posts?.id),

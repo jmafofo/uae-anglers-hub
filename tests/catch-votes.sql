@@ -29,6 +29,7 @@ begin
   return new;
 end; $$;
 \ir ../supabase/migrations/20261201030000_catch_votes.sql
+\ir ../supabase/migrations/20261201040000_catch_likes_key.sql
 create function pg_temp.u(n int) returns uuid language sql as $$ select ('00000000-0000-0000-0000-00000000000' || n)::uuid $$;
 create function pg_temp.refused(q text, m text) returns void language plpgsql as $$ begin execute q; raise exception 'was allowed: %', q; exception when others then if sqlerrm not like m then raise; end if; end $$;
 -- push
