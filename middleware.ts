@@ -23,11 +23,12 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  const isAdminPage = pathname.startsWith('/admin/')
   const isAdminApi = pathname.startsWith('/api/admin/')
 
-  // Skip auth checks for non-admin routes
-  if (!isAdminPage && !isAdminApi) {
+  // Admin pages are not checked here: web sessions live in localStorage, so a page
+  // request never carries one. The pages are client-side shells that gate themselves
+  // and hold no data; every admin API below is checked here and again in its handler.
+  if (!isAdminApi) {
     return response
   }
 
@@ -64,9 +65,10 @@ export async function middleware(request: NextRequest) {
   )
 
   let { data: { user } } = await supabase.auth.getUser()
+  let db: Pick<typeof supabase, 'from'> = supabase
 
   // Fallback to Bearer token for API routes (mobile / explicit tokens)
-  if (!user && isAdminApi) {
+  if (!user) {
     const authHeader = request.headers.get('authorization')
     if (authHeader?.startsWith('Bearer ')) {
       const token = authHeader.slice(7)
@@ -77,36 +79,29 @@ export async function middleware(request: NextRequest) {
       )
       const { data: { user: bearerUser } } = await sb.auth.getUser()
       user = bearerUser
+      db = sb
     }
   }
 
   // ── Auth check ─────────────────────────────────────────────────────────────
   if (!user) {
-    if (isAdminApi) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-    const loginUrl = new URL('/login', request.url)
-    loginUrl.searchParams.set('next', pathname)
-    return NextResponse.redirect(loginUrl)
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
   // ── Admin check ────────────────────────────────────────────────────────────
-  const { data: profile } = await supabase
+  const { data: profile } = await db
     .from('profiles')
     .select('is_admin')
     .eq('id', user.id)
     .single()
 
   if (!profile?.is_admin) {
-    if (isAdminApi) {
-      return NextResponse.json({ error: 'Forbidden — admin only' }, { status: 403 })
-    }
-    return NextResponse.redirect(new URL('/', request.url))
+    return NextResponse.json({ error: 'Forbidden — admin only' }, { status: 403 })
   }
 
   return response
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/:path*'],
+  matcher: ['/api/:path*'],
 }
