@@ -51,6 +51,7 @@ export default function OperatorPortal() {
     {state === 'error' && <p className="mt-8" role="alert">Your charter account is unavailable. Please try again.</p>}
     {state === 'out' && <div className={card}><p>List your boat with your own trips and prices. When online booking opens, guests will pay a deposit of at least 25%. UAEAngler keeps 7.5% of the trip price and the rest is yours, less card fees.</p><div className="mt-5 flex flex-wrap gap-3"><Link href="/signup?next=/operator" className="coastal-button">Create an account</Link><Link href="/login?next=/operator" className="coastal-button secondary">Sign in</Link></div></div>}
     {state === 'ready' && data && <>
+      {op?.status === 'approved' && <p className="mt-3"><Link href="/charter-bookings" className="coastal-button secondary">Bookings and messages</Link></p>}
       {op && <p className="mt-3 font-medium">{STATUS[op.status]}{op.review_note && <span className="block font-normal text-slate-700">{op.review_note}</span>}</p>}
       <section className={card}><h2 className="font-serif text-2xl">1. Your business</h2>
         {editable ? <form key={op?.status ?? 'new'} className="mt-4 grid gap-4 sm:grid-cols-2" onSubmit={e => { const v = values(e); act({ action: 'profile', ...v }); }}>

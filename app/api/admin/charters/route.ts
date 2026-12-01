@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { requireAuth } from '@/lib/api-auth';
+import { notifyBooking } from '@/lib/charter-notify';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 
 async function requireAdmin(req: NextRequest) {
@@ -19,13 +20,19 @@ export async function GET(req: NextRequest) {
     db.from('charter_operator_documents').select('user_id,kind,path,expires_on').in('user_id', ids),
     db.from('charters').select('id,slug,name,location,emirate,description,status,operator_id,photo_urls,deposit_percent').in('operator_id', ids).neq('status', 'draft'),
   ]) : [{ data: [], error: null }, { data: [], error: null }];
+  const { data: reviews, error: reviewError } = await db.from('charter_reviews').select('id,charter_id,rating,body,hidden,created_at').order('created_at', { ascending: false }).limit(50);
+  const { data: reports, error: reportError } = await db.from('charter_reports').select('id,body,outcome,note,created_at,charter_bookings(ref,boat_name,trip_name,starts_at,deposit_fils)').order('outcome', { nullsFirst: true }).order('created_at', { ascending: false }).limit(50);
+  if (reportError) return NextResponse.json({ error: 'Unavailable' }, { status: 503 });
+  if (reviewError) return NextResponse.json({ error: 'Unavailable' }, { status: 503 });
   if (docs.error || boats.error) return NextResponse.json({ error: 'Unavailable' }, { status: 503 });
   // Links to private documents work for five minutes.
   const signed = await Promise.all(docs.data.map(async d => ({ user_id: d.user_id, kind: d.kind, expires_on: d.expires_on, url: (await db.storage.from('charter-documents').createSignedUrl(d.path, 300)).data?.signedUrl ?? null })));
-  return NextResponse.json({ operators: operators.map(o => ({ ...o, documents: signed.filter(d => d.user_id === o.user_id), boats: boats.data.filter(x => x.operator_id === o.user_id) })) });
+  return NextResponse.json({ reviews, reports, operators: operators.map(o => ({ ...o, documents: signed.filter(d => d.user_id === o.user_id), boats: boats.data.filter(x => x.operator_id === o.user_id) })) });
 }
 const input = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('operator'), id: z.uuid(), status: z.enum(['approved', 'rejected', 'suspended']), note: z.string().trim().max(500).default('') }),
+  z.object({ kind: z.literal('report'), id: z.uuid(), status: z.enum(['full', 'half', 'none']), note: z.string().trim().max(1000).default('') }),
+  z.object({ kind: z.literal('review'), id: z.uuid(), status: z.enum(['hidden', 'shown']), note: z.string().default('') }),
   z.object({ kind: z.literal('boat'), id: z.uuid(), status: z.enum(['published', 'rejected']), note: z.string().trim().max(500).default('') }),
 ]).refine(v => v.status !== 'rejected' || v.note.length >= 5, 'Say what needs to change.');
 export async function POST(req: NextRequest) {
@@ -38,6 +45,16 @@ export async function POST(req: NextRequest) {
     return error ? NextResponse.json({ error: error.message }, { status: 409 }) : NextResponse.json({ ok: true });
   }
   // Taking down a live boat uses 'rejected', so the operator cannot put it straight back.
+  if (b.kind === 'report') {
+    const { data, error } = await db.rpc('decide_charter_report', { p_admin: auth.user.id, p_report: b.id, p_outcome: b.status, p_note: b.note });
+    if (error) return NextResponse.json({ error: error.message }, { status: 409 });
+    for (const to of ['guest', 'operator'] as const) await notifyBooking(data, to, 'A decision on the reported trip');
+    return NextResponse.json({ ok: true });
+  }
+  if (b.kind === 'review') {
+    const { error } = await db.from('charter_reviews').update({ hidden: b.status === 'hidden' }).eq('id', b.id);
+    return error ? NextResponse.json({ error: 'Could not save.' }, { status: 503 }) : NextResponse.json({ ok: true });
+  }
   const from = b.status === 'rejected' ? ['submitted', 'published', 'paused'] : ['submitted'];
   const { data, error } = await db.from('charters').update({ status: b.status, review_note: b.note || null }).eq('id', b.id).not('operator_id', 'is', null).in('status', from).select('id');
   if (error) return NextResponse.json({ error: error.message }, { status: 409 });

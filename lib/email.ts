@@ -253,3 +253,13 @@ export async function sendCharterReviewAlert(what: string): Promise<void> {
   });
   if (error) throw new Error(error.message);
 }
+
+export async function sendCharterBookingEmail(to: string, title: string, details: string, id: string): Promise<void> {
+  const resend = getResend();
+  if (!resend) throw new Error('RESEND_API_KEY is not configured');
+  const { error } = await resend.emails.send({
+    from: 'UAEAngler <notifications@uaeangler.com>', to, replyTo: ADMIN_EMAIL, subject: title.replace(/\s+/g, ' '),
+    text: `${title}\n\n${details}\n\nOpen the booking: https://uaeangler.com/charter-bookings/${id}`,
+  });
+  if (error) throw new Error(error.message);
+}

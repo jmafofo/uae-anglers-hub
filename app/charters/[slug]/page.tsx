@@ -2,6 +2,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
+import CharterRequest from '@/components/commerce/CharterRequest';
+import { bookingsOpen } from '@/lib/charter-bookings';
 import { CANCELLATION_TEXT, depositSplit } from '@/lib/charter-portal';
 import Image from 'next/image';
 import { marinaBySlug, REGISTER_HREF, type Marina } from '@/lib/marinas';
@@ -76,6 +78,7 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
 
   if (!c) notFound();
   const { data: trips } = await getSupabaseAdmin().from('charter_trips').select('id,name,hours,start_time,price_fils,max_guests,included').eq('charter_id', c.id).eq('is_active', true).order('price_fils');
+  const { data: reviews } = await getSupabaseAdmin().from('charter_reviews').select('id,rating,body,reply,created_at').eq('charter_id', c.id).eq('hidden', false).order('created_at', { ascending: false }).limit(100);
   const aed = (f: number) => `AED ${(f / 100).toLocaleString('en-AE')}`;
   const photo = c.photo_urls?.[0] as string | undefined;
 
@@ -162,8 +165,11 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
               <div><h3 className="font-semibold text-[#15313f]">{t.name}</h3><p className="text-sm text-slate-600">{Number(t.hours)} hours from {t.start_time.slice(0, 5)}, up to {t.max_guests} guests</p>{t.included && <p className="mt-1 text-sm text-slate-700">Included: {t.included}</p>}</div>
               <div className="text-right"><p className="font-semibold text-[#15313f]">{aed(t.price_fils)}</p><p className="text-sm text-slate-600">{aed(d.deposit)} deposit{d.onTheDay > 0 && <>, {aed(d.onTheDay)} on the day</>}</p></div>
             </li>; })}</ul>
-            <p className="mt-3 text-sm text-slate-600">Meeting point: {c.meeting_point}. {CANCELLATION_TEXT} Online booking is not open yet.</p>
+            <p className="mt-3 text-sm text-slate-600">Meeting point: {c.meeting_point}. {!bookingsOpen() && <>{CANCELLATION_TEXT} Online booking is not open yet.</>}</p>
           </section>
+          <CharterRequest slug={slug} trips={trips ?? []} depositPercent={c.deposit_percent} instant={c.instant_book} />
+          {reviews && reviews.length > 0 && <section className="mb-6" aria-label="Reviews"><h2 className="font-serif text-2xl text-[#15313f]">Reviews</h2><p className="mt-1 text-slate-700">{(reviews.reduce((n, r) => n + r.rating, 0) / reviews.length).toFixed(1)} out of 5 from {reviews.length} {reviews.length === 1 ? 'completed trip' : 'completed trips'}</p>
+            <ul className="mt-3 divide-y divide-slate-200 border-y border-slate-200">{reviews.map(r => <li key={r.id} className="py-4"><p className="font-semibold text-[#15313f]">{r.rating} out of 5 <span className="text-sm font-normal text-slate-600">{new Date(r.created_at).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</span></p><p className="mt-1 whitespace-pre-line text-slate-700">{r.body}</p>{r.reply && <p className="mt-2 border-l-2 border-teal-700 pl-3 text-slate-700"><strong>Operator:</strong> {r.reply}</p>}</li>)}</ul></section>}
 
 
           {/* Contact */}

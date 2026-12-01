@@ -23,6 +23,7 @@ import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { getWeeklyKings } from '@/lib/crowns';
 import { eventDateLabel } from '@/lib/events';
 import { sendAdminAlerts } from '@/lib/admin-alerts';
+import { tidyCharterBookings } from '@/lib/charter-notify';
 import { deliverSuggestions } from '@/lib/suggestion-delivery';
 
 export const dynamic = 'force-dynamic';
@@ -182,6 +183,9 @@ export async function GET(req: NextRequest) {
     console.error('[admin alerts]', (e as Error).message);
     results.errors.push(`review alerts: ${(e as Error).message}`);
   }
+
+  // ── F. Charter requests out of time, and trips that have finished ─────
+  try { await tidyCharterBookings(); } catch (e) { results.errors.push(`charters: ${(e as Error).message}`); }
 
   // ── E. Forget activity older than a week ───────────────────────────────
   {
