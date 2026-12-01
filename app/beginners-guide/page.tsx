@@ -23,7 +23,7 @@ const beginnerSpots = [
 export default function BeginnersGuidePage() {
   return (
     <div className="min-h-screen bg-[#f5f8f7] text-[#15313f]">
-      <PageHero eyebrow="Start here" title="Beginner’s guide to fishing in the UAE" intro="Everything you need to start fishing responsibly across the Emirates." photo={{ src: '/spot-photos/mina-zayed.jpg', alt: 'A rod over the water', caption: 'Mina Zayed, Abu Dhabi' }} />
+      <PageHero eyebrow="Start here" title="Beginner’s guide to fishing in the UAE" intro="Everything you need to start fishing responsibly across the Emirates." photo={{ src: '/strips/al-marjan-island.jpg', alt: 'The sea off Al Marjan Island', caption: 'Al Marjan Island, Ras Al Khaimah' }} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
 
         <div className="prose prose-gray max-w-none">

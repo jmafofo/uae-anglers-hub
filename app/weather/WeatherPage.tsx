@@ -15,7 +15,7 @@ export default function WeatherPage() {
         eyebrow="Weather and sea"
         title="Fishing conditions"
         intro="Live weather and marine data for all seven emirates. Updated every 30 minutes."
-        photo={{ src: '/spot-photos/hameem-beach.jpg', alt: 'Sunset over Hameem Beach', caption: 'Hameem Beach, Abu Dhabi' }}
+        photo={{ src: '/strips/uaq-coastline.jpg', alt: 'Clouds over the beach at Umm Al Quwain', caption: 'Umm Al Quwain' }}
       />
       <div className="mx-auto max-w-3xl px-4 pt-10">
         {/* Emirate selector */}

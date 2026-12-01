@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function ConservationPage() {
   return (
     <div className="min-h-screen">
-      <PageHero eyebrow="Conservation" title="Fish UAE waters responsibly" intro="Know the rules, protect the fish, preserve the sea for future generations. UAE fishing regulations are enforced by the Ministry of Climate Change and Environment (MOCCAE)." photo={{ src: '/spot-photos/commons/khor-kalba.jpg', alt: 'Mangroves at Khor Kalba', caption: 'Khor Kalba, Sharjah' }} />
+      <PageHero eyebrow="Conservation" title="Fish UAE waters responsibly" intro="Know the rules, protect the fish, preserve the sea for future generations. UAE fishing regulations are enforced by the Ministry of Climate Change and Environment (MOCCAE)." photo={{ src: '/strips/khor-kalba.jpg', alt: 'Mangroves at Khor Kalba', caption: 'Khor Kalba, Sharjah' }} />
 
       <div className="max-w-4xl mx-auto px-4 pt-14 pb-16 space-y-14">
         {/* License Requirements */}

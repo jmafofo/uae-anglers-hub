@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-[#f5f8f7] text-[#15313f]">
-      <PageHero eyebrow="About us" title="About UAEAngler" intro="Our mission, our community, and the data behind the platform." photo={{ src: '/spot-photos/mangrove-village.jpg', alt: 'Anglers on the breakwater', caption: 'Mangrove Village, Abu Dhabi' }} />
+      <PageHero eyebrow="About us" title="About UAEAngler" intro="Our mission, our community, and the data behind the platform." photo={{ src: '/strips/flamingo-beach.jpg', alt: 'Fishing boats on the Ras Al Khaimah corniche', caption: 'Ras Al Khaimah' }} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
 
         <div className="prose prose-gray max-w-none">

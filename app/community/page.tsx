@@ -125,7 +125,7 @@ export default async function CommunityPage() {
 
   return (
     <div className="min-h-screen pb-16">
-      <PageHero eyebrow="Community" title="Good company on the water" intro="Follow UAE anglers, share catches, ask questions and plan your next trip together." photo={{ src: '/spot-photos/mangrove-village.jpg', alt: 'Anglers on the breakwater', caption: 'Mangrove Village, Abu Dhabi' }} />
+      <PageHero eyebrow="Community" title="Good company on the water" intro="Follow UAE anglers, share catches, ask questions and plan your next trip together." photo={{ src: '/strips/marbella-resort-area.jpg', alt: 'Khalid Lagoon, Sharjah', caption: 'Khalid Lagoon, Sharjah' }} />
       <div className="mx-auto max-w-6xl px-4 pt-10">
         <OnlineNow className="mb-8 lg:hidden" />
 

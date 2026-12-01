@@ -36,7 +36,7 @@ export default function PhotoCredits() {
         {commons.length > 0 && (
           <>
             <h2 className="mt-14 font-serif text-3xl">Specimen &amp; spot photographs</h2>
-            <p className="mt-3 text-slate-600">Species and fishing-spot photographs shared by photographers via Wikimedia Commons, resized for web display. Each links to its Commons page with full licensing details.</p>
+            <p className="mt-3 text-slate-600">Species and fishing-spot photographs shared by photographers via Wikimedia Commons, resized for web display, with some cropped or lightened for page headers. Each links to its Commons page with full licensing details.</p>
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               {commons.map(([slug, credit]) => {
                 const name = credit.kind === 'species'

@@ -47,11 +47,11 @@ export default async function ChartersPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="pb-20">
-      <PageHero
+      <PageHero wide
         eyebrow="Fishing charters"
         title={<>Book a boat.<br />Fish UAE waters properly.</>}
         intro="From Dubai Marina inshore trips to blue water off Dibba: find the trip for your target species, experience and budget."
-        photo={{ src: '/spot-photos/commons/dibba.jpg', alt: 'The coast at Dibba', caption: 'Dibba, Fujairah' }}
+        photo={{ src: '/strips/al-rams-beach.jpg', alt: 'Boats moored below the mountains at Al Rams', caption: 'Al Rams, Ras Al Khaimah' }}
       >
         <a href="#charters" className="coastal-button">Browse trips</a>
       </PageHero>
