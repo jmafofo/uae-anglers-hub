@@ -910,5 +910,59 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:Gaterin_gueule_rouge_(Plectorhinchus_sordidus)_(Ifremer_00764-87596).jpg",
     "source": "Wikimedia Commons"
+  },
+  "marina-dubai": {
+    "kind": "marina",
+    "slug": "dubai-marina-charters",
+    "src": "/marinas/dubai-marina.jpg",
+    "author": "*_* (Flickr)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://www.flickr.com/photos/22539273@N00/15844906526",
+    "source": "Flickr"
+  },
+  "marina-al-bateen": {
+    "kind": "marina",
+    "slug": "abu-dhabi-offshore",
+    "src": "/marinas/al-bateen-marina.jpg",
+    "author": "Abdulla Al Muhairi",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://www.flickr.com/photos/57866029@N00/47112792192",
+    "source": "Flickr"
+  },
+  "marina-ras-al-khaimah": {
+    "kind": "marina",
+    "slug": "al-hamra-rak",
+    "src": "/marinas/ras-al-khaimah.jpg",
+    "author": "Ulises Icardi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:RAK_Corniche_(Costanera_de_Ras_al-Khaimah).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "marina-fujairah": {
+    "kind": "marina",
+    "slug": "fujairah-marine-club",
+    "src": "/marinas/fujairah-marina.jpg",
+    "author": "Jpbowen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Marina,_Fujairah_City.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "marina-dibba": {
+    "kind": "marina",
+    "slug": "dibba-charter",
+    "src": "/marinas/dibba.jpg",
+    "author": "Bjoertvedt",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Dibba_03.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "marina-khor-fakkan": {
+    "kind": "marina",
+    "slug": "khor-fakkan",
+    "src": "/marinas/khor-fakkan.jpg",
+    "author": "Dubaideena",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Korfakhan_Port.jpg",
+    "source": "Wikimedia Commons"
   }
 }

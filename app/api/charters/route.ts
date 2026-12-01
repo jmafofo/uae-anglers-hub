@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
+import { PLACEHOLDER_FILTER } from '@/lib/marinas';
 
 const LIMIT = 20;
 
 /**
  * GET /api/charters
- * Browse the charter directory with optional filters.
+ * Browse registered charter operators with optional filters.
  */
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -20,6 +21,7 @@ export async function GET(req: NextRequest) {
   let query = admin
     .from('charters')
     .select('*')
+    .not('slug', 'in', PLACEHOLDER_FILTER)
     .order('is_verified', { ascending: false })
     .order('rating', { ascending: false, nullsFirst: false })
     .limit(limit);

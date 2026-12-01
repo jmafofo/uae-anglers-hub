@@ -150,11 +150,11 @@ export default function PartnerPage() {
       </section>
 
       {/* ── Charters ── */}
-      <section className="max-w-4xl mx-auto mb-24">
+      <section id="charters" className="scroll-mt-20 max-w-4xl mx-auto mb-24">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-extrabold text-[#15313f] mb-3">Fishing Charters</h2>
           <p className="text-slate-600 max-w-xl mx-auto text-sm">
-            Operating a fishing charter in the UAE? List your services and get discovered by thousands of active anglers planning their next trip.
+            Operating a fishing charter in the UAE? Register with us before your boat appears on UAEAngler.
           </p>
         </div>
         <div className="rounded-2xl bg-white border border-slate-200 p-8 flex flex-col sm:flex-row items-center gap-6">
@@ -162,17 +162,17 @@ export default function PartnerPage() {
             <Anchor className="w-7 h-7 text-teal-800" />
           </div>
           <div className="flex-1 text-center sm:text-left">
-            <h3 className="text-lg font-bold text-[#15313f] mb-1">List Your Charter</h3>
+            <h3 className="text-lg font-bold text-[#15313f] mb-1">Register your charter</h3>
             <p className="text-sm text-slate-600">
-              Get featured on our charters page with your boat details, pricing, availability and contact info. Reach anglers actively looking to book trips.
+              Send us your trade licence, boat licence, home marina and prices. Once approved, your own page shows your boat, photos and calendar.
             </p>
           </div>
-          <Link
-            href="/charters"
+          <a
+            href="mailto:info@uaeangler.com?subject=Register%20my%20fishing%20charter"
             className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white font-semibold px-5 py-2.5 rounded-xl transition-colors shrink-0"
           >
-            View Charters <ArrowRight className="w-4 h-4" />
-          </Link>
+            Register <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
       </section>
 

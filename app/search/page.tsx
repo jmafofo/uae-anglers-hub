@@ -1,3 +1,4 @@
+import { MARINAS, PLACEHOLDER_FILTER } from '@/lib/marinas';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -43,12 +44,13 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   if (term) {
     const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
     const [c, l, t] = await Promise.all([
-      sb.from('charters').select('slug, name, location').or(`name.ilike.*${term}*,location.ilike.*${term}*`).limit(5),
+      sb.from('charters').select('slug, name, location').not('slug', 'in', PLACEHOLDER_FILTER).or(`name.ilike.*${term}*,location.ilike.*${term}*`).limit(5),
       sb.from('listings').select('id, title, price, emirate').eq('is_active', true).eq('is_sold', false).ilike('title', `%${term}%`).limit(6),
       sb.from('forum_threads').select('id, title').eq('visibility', 'public').ilike('title', `%${term}%`).limit(5),
     ]);
     partial = Boolean(c.error || l.error || t.error);
     charters = (c.data ?? []).map(x => ({ href: `/charters/${x.slug}`, title: x.name, detail: x.location ?? '' }));
+    charters.push(...MARINAS.filter(m => words.every(w => `${m.name} ${m.emirate} ${m.fish.join(' ')} charter boat marina`.toLocaleLowerCase().includes(w))).map(m => ({ href: `/charters/${m.slug}`, title: `Charter fishing from ${m.name}`, detail: m.emirate })));
     gear = (l.data ?? []).map(x => ({ href: `/shop/${x.id}`, title: x.title, detail: [x.price != null ? `AED ${Number(x.price).toLocaleString('en-AE')}` : 'Ask for price', x.emirate].filter(Boolean).join(' · ') }));
     threads = (t.data ?? []).map(x => ({ href: `/forum/thread/${x.id}`, title: x.title, detail: 'Forum' }));
   }

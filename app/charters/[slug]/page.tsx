@@ -2,8 +2,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CharterCalendar from '@/components/commerce/CharterCalendar';
-import SpotPhoto from '@/components/SpotPhoto';
-import { charterHarbour } from '@/lib/charter-photo';
+import Image from 'next/image';
+import { marinaBySlug, REGISTER_HREF, type Marina } from '@/lib/marinas';
 import { notFound } from 'next/navigation';
 import { createClient } from '@supabase/supabase-js';
 import { publicMetadata, SITE_URL, jsonLd, breadcrumbs } from '@/lib/seo';
@@ -17,6 +17,8 @@ const COAST_COLOUR: Record<string, string> = {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const marina = marinaBySlug(slug);
+  if (marina) return publicMetadata(`/charters/${slug}`, `Charter fishing from ${marina.name}`, `What boats from ${marina.name}, ${marina.emirate} fish for, with photos of the harbour and what to ask before you book.`);
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -27,8 +29,38 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export const revalidate = 300;
 
+function MarinaPage({ m }: { m: Marina }) {
+  return (
+    <div className="min-h-screen px-4 pb-16 pt-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs([{ name: 'UAEAngler', path: '/' }, { name: 'Fishing charters', path: '/charters' }, { name: m.name, path: `/charters/${m.slug}` }])) }} />
+      <div className="mx-auto max-w-3xl">
+        <Link href="/charters" className="mb-6 inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-[#15313f]"><ArrowLeft className="h-4 w-4" /> Charters</Link>
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <div className="relative aspect-[16/9] bg-slate-200"><Image src={m.photo} alt={m.alt} fill priority sizes="(max-width:800px) 100vw, 768px" className="object-cover" /><Link href="/species/photo-credits" className="absolute bottom-3 right-3 rounded-full bg-white/95 px-3 py-1 text-xs text-slate-800" title="Photo credits">{m.caption}</Link></div>
+          <div className="p-6 sm:p-8">
+            <p className="coastal-eyebrow">{m.coast}</p>
+            <h1 className="mt-2 font-serif text-3xl text-[#15313f]">Charter fishing from {m.name}</h1>
+            <p className="mt-2 flex items-center gap-1.5 text-slate-600"><MapPin size={15} />{m.emirate}</p>
+            <dl className="mt-6 grid gap-6 border-t border-slate-100 pt-6 sm:grid-cols-2">
+              <div><dt className="font-semibold text-[#15313f]">Fish targeted</dt><dd className="mt-1 leading-relaxed text-slate-700">{m.fish.join(' · ')}</dd></div>
+              <div><dt className="font-semibold text-[#15313f]">Style of fishing</dt><dd className="mt-1 leading-relaxed text-slate-700">{m.styles}</dd></div>
+            </dl>
+            <div className="mt-8 rounded-xl bg-[#f1f6f5] p-6">
+              <h2 className="font-serif text-xl text-[#15313f]">No registered operator here yet</h2>
+              <p className="mt-2 leading-relaxed text-slate-600">Operators are named on UAEAngler once they register. Run a boat from {m.name}?</p>
+              <Link href={REGISTER_HREF} className="coastal-button mt-4">Register your charter</Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default async function CharterDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const marina = marinaBySlug(slug);
+  if (marina) return <MarinaPage m={marina} />;
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -42,7 +74,6 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
 
   if (!c) notFound();
   const photo = c.photo_urls?.[0] as string | undefined;
-  const harbour = charterHarbour(c);
 
   return (
     <div className="min-h-screen pt-20 px-4 pb-16">
@@ -54,7 +85,7 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
         </Link>
 
         <div className="mb-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
-          {photo ? <div className="relative aspect-[21/9] bg-slate-200"><img src={photo} alt={c.name} className="absolute inset-0 h-full w-full object-cover" /></div> : harbour && <div className="relative aspect-[21/9] bg-slate-200"><SpotPhoto spot={harbour} priority sizes="768px" /><span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs text-slate-800">Location: {harbour.name}</span></div>}
+          {photo ? <div className="relative aspect-[21/9] bg-slate-200"><img src={photo} alt={c.name} className="absolute inset-0 h-full w-full object-cover" /></div> : null}
           <div className="p-6">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
             <div>

@@ -2,11 +2,12 @@ import Link from 'next/link';
 import { habitatPhotoCredits } from '@/lib/species-images';
 import { fishSpecies } from '@/lib/species';
 import { fishingSpots } from '@/lib/spots';
+import { marinaBySlug } from '@/lib/marinas';
 import commonsCredits from '@/lib/commons-credits.json';
 
 export const metadata = { title: 'Species photograph credits | UAEAngler' };
 
-type CommonsCredit = { kind: 'species' | 'spot'; src: string; author: string; license: string; licenseUrl: string; source: string };
+type CommonsCredit = { kind: 'species' | 'spot' | 'marina'; slug?: string; src: string; author: string; license: string; licenseUrl: string; source: string };
 
 export default function PhotoCredits() {
   const commons = Object.entries(commonsCredits as Record<string, CommonsCredit>);
@@ -35,14 +36,14 @@ export default function PhotoCredits() {
 
         {commons.length > 0 && (
           <>
-            <h2 className="mt-14 font-serif text-3xl">Specimen &amp; spot photographs</h2>
-            <p className="mt-3 text-slate-600">Species and fishing-spot photographs shared by photographers via Wikimedia Commons, resized for web display, with some cropped or lightened for page headers. Each links to its Commons page with full licensing details.</p>
+            <h2 className="mt-14 font-serif text-3xl">Specimen, spot &amp; marina photographs</h2>
+            <p className="mt-3 text-slate-600">Photographs shared under free licences via Wikimedia Commons and Flickr, resized for web display, with some cropped or lightened for page headers. Each links to its source page with full licensing details.</p>
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               {commons.map(([slug, credit]) => {
-                const name = credit.kind === 'species'
+                const name = credit.kind === 'marina' ? marinaBySlug(credit.slug!)?.caption ?? slug : credit.kind === 'species'
                   ? fishSpecies.find(f => f.slug === slug)?.name ?? slug
                   : fishingSpots.find(s => s.slug === slug)?.name ?? slug;
-                const href = credit.kind === 'species' ? `/species/${slug}` : `/spots/${slug}`;
+                const href = credit.kind === 'marina' ? `/charters/${credit.slug}` : credit.kind === 'species' ? `/species/${slug}` : `/spots/${slug}`;
                 return (
                   <article key={slug} className="rounded-xl border border-slate-200 bg-white p-5">
                     <Link href={href} className="font-semibold text-teal-900">{name}</Link>

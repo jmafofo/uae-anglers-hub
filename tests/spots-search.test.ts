@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { fishingSpots, getSpotPhoto, getSpotGallery, getNearbyPhoto } from '../lib/spots';
 import credits from '../lib/commons-credits.json';
+import { MARINAS, isRegistered } from '../lib/marinas';
 import speciesPhotos from '../lib/species-images';
 import { kmBetween, uniqueBy } from '../lib/discovery';
 
@@ -20,4 +21,9 @@ test('distance is right to within a kilometre', () => {
 });
 test('duplicates collapse to the first row', () => {
   assert.deepEqual(uniqueBy([{ a: 'x', n: 1 }, { a: 'x', n: 2 }, { a: 'y', n: 3 }], r => r.a).map(r => r.n), [1, 3]);
+});
+test('marina photos exist and are licensed, and placeholder rows are never shown as operators', () => {
+  const licensed = new Set(Object.values(credits).map(c => c.src));
+  for (const m of MARINAS) { assert.ok(existsSync(`public${m.photo}`), m.photo); assert.ok(licensed.has(m.photo), m.photo); assert.equal(isRegistered(m), false); }
+  assert.equal(isRegistered({ slug: 'a-real-operator' }), true);
 });

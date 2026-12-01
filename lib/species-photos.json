@@ -1,16 +1,6 @@
 {
   "areolate-grouper": [
-    "/fish-species/areolate-grouper.jpg",
     "/fish-species/commons/areolate-grouper.jpg"
-  ],
-  "black-marlin": [
-    "/fish-species/black_marlin.jpg"
-  ],
-  "black-seabream": [
-    "/fish-species/black_seabream.jpg"
-  ],
-  "one-spot-snapper": [
-    "/fish-species/black_spot_snapper.jpg"
   ],
   "blue-barred-parrotfish": [
     "/fish-species/commons/blue-barred-parrotfish.jpg"
@@ -18,53 +8,25 @@
   "blue-spotted-boxfish": [
     "/fish-species/commons/blue-spotted-boxfish.jpg"
   ],
-  "bluespot-mullet": [
-    "/fish-species/blue_spot_mullet.jpg"
-  ],
-  "blue-spotted-grouper": [
-    "/fish-species/blue_spotted_grouper.jpg"
-  ],
-  "bullseye-cardinalfish": [
-    "/fish-species/bullseye-cardinalfish.jpg"
-  ],
   "cobia": [
     "/fish-species/commons/cobia.jpg"
   ],
   "common-mojarra": [
-    "/fish-species/common_mojarra.jpg",
     "/fish-species/commons/common-mojarra.jpg"
-  ],
-  "duskytail-grouper": [
-    "/fish-species/duskytail-grouper.jpg"
-  ],
-  "spangled-emperor": [
-    "/fish-species/emperor-fish.jpg"
   ],
   "epaulet-grouper": [
     "/fish-species/commons/epaulet-grouper.jpg"
-  ],
-  "streaked-spinefoot": [
-    "/fish-species/farsh.jpg"
-  ],
-  "giant-catfish": [
-    "/fish-species/giant_catfish.jpg"
   ],
   "giant-moray": [
     "/fish-species/commons/giant-moray.jpg"
   ],
   "golden-trevally": [
-    "/fish-species/golden_trevally.jpg",
     "/fish-species/commons/golden-trevally.jpg"
   ],
   "greasy-grouper": [
     "/fish-species/commons/greasy-grouper.jpg"
   ],
-  "greater-amberjack": [
-    "/fish-species/greater_amberjack.jpg"
-  ],
   "hammour": [
-    "/fish-species/orange-spotted_grouper.jpg",
-    "/fish-species/hammour.jpg",
     "/fish-species/commons/hammour.jpg"
   ],
   "indian-flathead": [
@@ -76,17 +38,8 @@
   "queenfish": [
     "/fish-species/commons/queenfish.jpg"
   ],
-  "large-scale-mullet": [
-    "/fish-species/large_scale_mullet.jpg"
-  ],
   "lionfish": [
     "/fish-species/commons/lionfish.jpg"
-  ],
-  "long-finned-sea-bream": [
-    "/fish-species/long_finned_seabream.jpg"
-  ],
-  "longnose-emperor": [
-    "/fish-species/longnose_emperor_fish.jpg"
   ],
   "longtail-tuna": [
     "/fish-species/commons/longtail-tuna.jpg"
@@ -106,49 +59,25 @@
   "pennant-coralfish": [
     "/fish-species/commons/pennant-coralfish.jpg"
   ],
-  "remora": [
-    "/fish-species/ramora.jpg"
-  ],
   "red-breasted-wrasse": [
     "/fish-species/commons/red-breasted-wrasse.jpg"
   ],
   "sergeant-major-damselfish": [
     "/fish-species/commons/sergeant-major-damselfish.jpg"
   ],
-  "silver-bream": [
-    "/fish-species/silver_bream.jpg"
-  ],
   "silver-grunt": [
-    "/fish-species/silver_grunt.jpg",
     "/fish-species/commons/silver-grunt.jpg"
   ],
   "sky-emperor": [
     "/fish-species/commons/sky-emperor.jpg"
   ],
   "smallscaled-therapon": [
-    "/fish-species/small-scaled_therapon.jpg",
     "/fish-species/commons/smallscaled-therapon.jpg"
   ],
   "starry-blowfish": [
     "/fish-species/commons/starry-blowfish.jpg"
   ],
-  "stripped-marlin": [
-    "/fish-species/stripped_marlin.jpeg"
-  ],
-  "sultan-ibrahim": [
-    "/fish-species/sultan_ibrahim.jpg"
-  ],
-  "largescaled-therapon": [
-    "/fish-species/terapon_jarbua.jpg"
-  ],
-  "triacanthus-biaculeatus,-mangalore": [
-    "/fish-species/triacanthus_biaculeatus,_mangalore.jpeg"
-  ],
-  "whiptail-stingray": [
-    "/fish-species/whiptail_stingray.jpg"
-  ],
   "yellowfin-seabream": [
-    "/fish-species/yellowfin_seabream.jpg",
     "/fish-species/commons/yellowfin-seabream.jpg"
   ],
   "yellowfin-tuna": [

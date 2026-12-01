@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
+import { isRegistered } from '@/lib/marinas';
 
 /**
  * GET /api/charters/:slug
@@ -20,7 +21,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
     return NextResponse.json({ error: 'Failed to load charter' }, { status: 500 });
   }
 
-  if (!data) {
+  if (!data || !isRegistered(data)) {
     return NextResponse.json({ error: 'Charter not found' }, { status: 404 });
   }
 
