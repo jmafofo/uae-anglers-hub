@@ -86,7 +86,7 @@ export async function TrendingNews() {
                 </div>
                 <h2 className="text-3xl font-extrabold text-slate-900">Seasonal fishing bans</h2>
                 <p className="text-slate-600 text-sm mt-1">
-                  Species currently protected under MOCCAE rules. Release any accidental catches immediately.
+                  Closures in force now, from official notices. Release any accidental catches immediately.
                 </p>
               </div>
               <Link href="/regulations" className="inline-flex items-center gap-1 text-sm text-teal-800 hover:text-teal-800 shrink-0">

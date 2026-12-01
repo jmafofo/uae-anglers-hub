@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { moonPhases } from '../lib/moon';
 import { buildIssue, isOfficial, renderIssue, weekStartFor, type Place } from '../lib/weekly-update';
+import { groupRules } from '../lib/fishing-rules';
 import { fishingReleases } from '../lib/weekly-sources';
 
 // US Naval Observatory, UTC.
@@ -46,4 +47,18 @@ test('the email escapes content and always offers a way out', () => {
 });
 test('finds fishing releases and ignores other environment news', () => {
   assert.deepEqual(fishingReleases('<a href="/en/environment/ead-extends-fixed-gear-fishing-season/"><a href="/en/environment/ead-extends-fixed-gear-fishing-season/"><a href="/en/environment/frontier25-methane/">'), ['https://www.mediaoffice.abudhabi/en/environment/ead-extends-fixed-gear-fishing-season/']);
+});
+
+test('the invitation offers both answers, and ordinary issues do not', () => {
+  const i = buildIssue('2026-12-04', 'both', [], []);
+  const { html, text } = renderIssue(i, 'https://x/no', { yes: 'https://x/c?u=1&a=yes', no: 'https://x/c?u=1&a=no' });
+  for (const s of ['a=yes', 'a=no', 'Unsubscribe']) assert.ok(html.includes(s), s);
+  assert.ok(text.includes('a=yes') && !html.includes('You asked for this'));
+  assert.ok(!renderIssue(i, 'https://x/u').html.includes('Yes, send it weekly'));
+});
+test('rules group by place, country first, and expire on their end date', () => {
+  const r = (title: string, emirate: string | null, until: string | null = null) => ({ id: title, title, description: null, authority: null, emirate, legal_ref: null, source_url: null, effective_until: until });
+  const rules = [r('d', 'Dubai'), r('all', null), r('badah', 'Abu Dhabi', '2026-12-31')];
+  assert.deepEqual(groupRules(rules, '2026-12-31').map(g => g[0]), ['Everywhere in the UAE', 'Abu Dhabi', 'Dubai']);
+  assert.deepEqual(groupRules(rules, '2027-01-01').map(g => g[0]), ['Everywhere in the UAE', 'Dubai']);
 });

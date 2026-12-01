@@ -1,152 +1,34 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Shield, ChevronRight, AlertTriangle } from 'lucide-react';
+import PageHero from '@/components/PageHero';
 import { getSupabase } from '@/lib/supabase';
-import RegulationsClient, { type Regulation } from './RegulationsClient';
-import staticRegulations from '@/lib/regulations-data';
-import Byline from '@/components/Byline';
+import { groupRules, type FishingRule } from '@/lib/fishing-rules';
+import { publicMetadata } from '@/lib/seo';
+import { uaeDate } from '@/lib/weekly-update';
 
 export const revalidate = 3600;
-
-export const metadata: Metadata = {
-  title: 'UAE Fishing Regulations & Seasonal Bans — MOCCAE',
-  description:
-    'Complete guide to UAE fishing regulations including MOCCAE seasonal bans, minimum size limits, protected species, gear restrictions, and licensing requirements. Updated from official MOCCAE ministerial decisions.',
-  alternates: {
-    canonical: 'https://uaeangler.com/regulations',
-  },
-};
-
-async function getRegulations(): Promise<Regulation[]> {
-  try {
-    const supabase = getSupabase();
-    const { data, error } = await supabase
-      .from('fishing_regulations')
-      .select('*')
-      .eq('is_active', true)
-      .order('regulation_type', { ascending: true })
-      .order('title', { ascending: true });
-
-    if (!error && data && data.length > 0) {
-      return data as Regulation[];
-    }
-  } catch {
-    // fall through to static data
-  }
-  // Use curated static regulations when DB is empty
-  return staticRegulations as unknown as Regulation[];
-}
+export const metadata = publicMetadata('/regulations', 'UAE Fishing Rules', 'The main fishing rules for recreational anglers in the UAE, each linked to its source.');
+const GOV = 'https://u.ae/en/information-and-services/environment-and-energy/Nature-and-wildlife/regulating-fishing-practices';
 
 export default async function RegulationsPage() {
-  const regulations = await getRegulations();
-
-  return (
-    <div className="min-h-screen">
-      {/* Hero */}
-      <section
-        className="relative pt-28 pb-14 px-4"
-        style={{
-          background:
-            '#f1f6f5',
-        }}
-      >
-        <div className="relative z-10 max-w-4xl mx-auto">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-slate-600 text-sm mb-6">
-            <Link href="/" className="hover:text-teal-800 transition-colors">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-slate-700">Regulations</span>
-          </div>
-
-          <div className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/30 rounded-full px-4 py-1.5 text-red-700 text-sm mb-6">
-            <Shield className="w-4 h-4" />
-            MOCCAE Official Regulations
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl font-serif tracking-tight text-[#15313f] mb-4">
-            UAE Fishing
-            <br />
-            <span className="text-transparent bg-clip-text"
-              style={{ backgroundImage: 'linear-gradient(135deg, #b91c1c, #c2410c)' }}>
-              Regulations & Bans
-            </span>
-          </h1>
-
-          <p className="text-slate-600 text-lg max-w-2xl mb-6 leading-relaxed">
-            Official fishing regulations from the UAE Ministry of Climate Change and Environment (MOCCAE).
-            Seasonal bans, minimum size limits, protected species, and licensing requirements — all in one place.
-          </p>
-
-          {/* Disclaimer */}
-          <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 max-w-2xl">
-            <AlertTriangle className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
-            <p className="text-amber-800 text-xs leading-relaxed">
-              This page is for informational purposes. Always verify current regulations directly with{' '}
-              <a
-                href="https://moccae.gov.ae"
-                target="_blank" rel="noopener noreferrer"
-                
-                className="underline hover:text-amber-800"
-              >
-                MOCCAE
-              </a>{' '}
-              before fishing. Regulations may change. Violations are subject to penalties under Federal Law No. 23 of 1999.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Content */}
-      <div className="max-w-4xl mx-auto px-4 pb-20 pt-10">
-        {regulations.length === 0 ? (
-          <div className="text-center py-20">
-            <Shield className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-            <p className="text-slate-600">Regulations database not yet populated.</p>
-            <p className="text-slate-600 text-sm mt-2">Run the SQL migration in Supabase to seed the regulations.</p>
-          </div>
-        ) : (
-          <RegulationsClient regulations={regulations} />
-        )}
-
-        {/* Footer links */}
-        <div className="mt-12 pt-8 border-t border-slate-200">
-          <h3 className="text-[#15313f] font-semibold mb-4">Official Sources & Useful Links</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-            {[
-              { label: 'MOCCAE — Federal Authority', href: 'https://moccae.gov.ae', external: true },
-              { label: 'Fishing Licence Application (MOCCAE)', href: 'https://moccae.gov.ae/en/services/fishing-license.aspx', external: true },
-              { label: 'EAD — Abu Dhabi Environment Agency', href: 'https://www.ead.gov.ae', external: true },
-              { label: 'Dubai Municipality — Environment', href: 'https://www.dm.gov.ae', external: true },
-              { label: 'Browse Species Guide', href: '/species', external: false },
-              { label: 'Log a Catch (Citizen Science)', href: '/log-catch', external: false },
-            ].map(({ label, href, external }) => (
-              external ? (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank" rel="noopener noreferrer"
-                  
-                  className="flex items-center gap-2 p-3 rounded-lg bg-white border border-slate-200 hover:border-teal-500/30 text-slate-600 hover:text-[#15313f] transition-all"
-                >
-                  <ChevronRight className="w-4 h-4 text-teal-800" />
-                  {label}
-                </a>
-              ) : (
-                <Link
-                  key={label}
-                  href={href}
-                  className="flex items-center gap-2 p-3 rounded-lg bg-white border border-slate-200 hover:border-teal-500/30 text-slate-600 hover:text-[#15313f] transition-all"
-                >
-                  <ChevronRight className="w-4 h-4 text-teal-800" />
-                  {label}
-                </Link>
-              )
-            ))}
-          </div>
-        </div>
-
-        <Byline sources="MOCCAE 2023 regulations, UAE federal fisheries law" reviewedAt="June 2026" />
-      </div>
+  // Thrown, not swallowed: the last good page stays up rather than an empty one.
+  const { data, error } = await getSupabase().from('fishing_regulations')
+    .select('id,title,description,authority,emirate,legal_ref,source_url,effective_until')
+    .eq('is_active', true).not('verified_on', 'is', null);
+  if (error) throw new Error(error.message);
+  const groups = groupRules(data as FishingRule[], uaeDate(new Date()));
+  const name = (r: FishingRule) => { const t = r.emirate ? r.title.replace(`${r.emirate}: `, '') : r.title; return t[0].toUpperCase() + t.slice(1); };
+  return <main className="min-h-screen bg-white pb-16">
+    <PageHero eyebrow="Fishing rules" title="Know before you fish" intro="The main rules for recreational anglers, checked on 1 December 2026. Each one links to its source." photo={{ src: '/strips/khor-kalba.jpg', alt: 'Mangroves at Khor Kalba', caption: 'Khor Kalba, Sharjah' }}>
+      <p className="max-w-2xl text-slate-700">This is a short guide, not legal advice, and UAEAngler is not a government body. Rules change: <a href={GOV} className="font-medium text-teal-800 underline">check the official list</a> before you go.</p>
+    </PageHero>
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      {groups.map(([place, rules]) => <section key={place} className="mt-12">
+        <h2 className="font-serif text-3xl text-[#15313f]">{place}</h2>
+        <ul className="mt-4 divide-y divide-slate-200 border-y border-slate-200">{rules.sort((a, b) => Number(/licence/.test(b.title)) - Number(/licence/.test(a.title)) || a.title.localeCompare(b.title)).map(r => <li key={r.id} className="py-5 sm:grid sm:grid-cols-[18rem_1fr] sm:gap-8">
+          <h3 className="font-semibold text-[#15313f]">{name(r)}</h3>
+          <div className="mt-1 text-slate-700 sm:mt-0"><p>{r.description}</p><p className="mt-2 text-sm text-slate-600">{[r.authority, r.legal_ref].filter(Boolean).join(' · ')}{r.source_url && <> · <a href={r.source_url} className="text-teal-800 underline">Source<span className="sr-only"> for {r.title}</span></a></>}</p></div>
+        </li>)}</ul>
+      </section>)}
+      <p className="mt-8 text-sm text-slate-600">Other emirates have their own rules. Ask the local authority where you plan to fish.</p>
     </div>
-  );
+  </main>;
 }

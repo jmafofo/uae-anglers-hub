@@ -41,63 +41,16 @@ export default function BeginnersGuidePage() {
 
           <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">Licences & regulations</h2>
           <p className="text-slate-700 leading-relaxed">
-            Before you cast your first line, you need a valid UAE recreational fishing licence.
-            Federal law requires one for anyone fishing in UAE waters, and enforcement checks are
-            common at popular shore and boat access points. UAE nationals usually receive licences
-            free of charge, while expatriate residents pay a small annual fee. You can apply through
-            the{' '}
-            <a
-              href="https://moccae.gov.ae/en/services/fishing-license.aspx"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-teal-800 hover:text-teal-800 transition-colors"
-            >
-              MOCCAE fishing licence service
-            </a>{' '}
-            or the EREG government portal, and licences are also available via MOCCAE service
-            centres. Keep a digital or printed copy with you whenever you fish.
+            You need a fishing licence before you start. The emirate where you fish issues it: Abu
+            Dhabi through TAMM, Dubai through Dubai Municipality and Ras Al Khaimah through EPDA.
+            Dubai suspends its recreational licence service from June to October.
           </p>
           <p className="text-slate-700 leading-relaxed mt-4">
-            Knowing the rules protects fish stocks and keeps you on the right side of the law. Key
-            regulations to remember:
-          </p>
-          <ul className="space-y-2 text-slate-700 list-disc pl-5 mt-4">
-            <li>
-              <strong className="text-[#15313f]">Hammour ban:</strong> Hammour (orange-spotted grouper)
-              and related grouper species are protected from 1 July to 31 August during their
-              spawning season. The minimum keep size for Hammour is 40 cm total length.
-            </li>
-            <li>
-              <strong className="text-[#15313f]">Shari ban:</strong> Spangled emperor (Shari) has a
-              spawning-season closure from 1 February to 31 March and a minimum size of 25 cm.
-            </li>
-            <li>
-              <strong className="text-[#15313f]">Zubaidi ban:</strong> Silver pomfret (Zubaidi) is
-              banned from 1 May to 30 June, with a minimum size of 20 cm.
-            </li>
-            <li>
-              <strong className="text-[#15313f]">Protected species:</strong> Sharks, rays, sea turtles,
-              dugongs, whale sharks, dolphins, whales and seahorses are fully protected. If you
-              accidentally hook one, cut the line or release it immediately without removing it from
-              the water.
-            </li>
-            <li>
-              <strong className="text-[#15313f]">Size limits:</strong> Kingfish must be at least 55 cm,
-              Hamra (red snapper family) 25 cm, Sultan Ibrahim 15 cm, and Farsh (rabbitfish) 15 cm
-              total length. Measure carefully and release anything undersized.
-            </li>
-            <li>
-              <strong className="text-[#15313f]">Banned methods:</strong> Explosives, poisons,
-              electrical stunning devices and bottom trawling within 6 nautical miles are illegal.
-              Damaging coral or seagrass is also prohibited.
-            </li>
-          </ul>
-          <p className="text-slate-700 leading-relaxed mt-4">
-            Regulations can change from year to year, so always check our{' '}
-            <Link href="/regulations" className="text-teal-800 hover:text-teal-800 transition-colors">
-              UAE fishing regulations page
-            </Link>{' '}
-            or verify directly with MOCCAE before you head out.
+            Minimum sizes, daily limits and protected species apply, and they change. Read our short{' '}
+            <Link href="/regulations" className="text-teal-800 underline">
+              fishing rules page
+            </Link>
+            , which links each rule to its source, before every season.
           </p>
 
           <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">Seasons</h2>

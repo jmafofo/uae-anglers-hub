@@ -38,7 +38,7 @@ export async function getOrCreateIssues(weekStart: string, allowNoWeather: boole
   return (await read())!;
 }
 
-export async function sendWeekly(weekStart: string, allowNoWeather: boolean, limit = 50) {
+export async function sendWeekly(weekStart: string, allowNoWeather: boolean, limit = 25) {
   if (!process.env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not configured');
   const db = getSupabaseAdmin(), resend = new Resend(process.env.RESEND_API_KEY);
   const issues = await getOrCreateIssues(weekStart, allowNoWeather);
@@ -64,6 +64,38 @@ export async function sendWeekly(weekStart: string, allowNoWeather: boolean, lim
     out[status]++;
   }
   return out;
+}
+
+/** One email each to members from before the weekly update, asking whether they want it. */
+export async function sendInvites(weekStart: string, allowNoWeather: boolean, limit = 50) {
+  if (!process.env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not configured');
+  const db = getSupabaseAdmin(), resend = new Resend(process.env.RESEND_API_KEY);
+  const issue = (await getOrCreateIssues(weekStart, allowNoWeather)).both;
+  if (!issue.notable) return { invited: 0 };
+  const { data, error } = await db.rpc('claim_weekly_invites', { p_limit: limit });
+  if (error) throw new Error(error.message);
+  let invited = 0;
+  for (const m of (data ?? []) as { user_id: string; email: string; token: string }[]) {
+    const choose = `${SITE}/weekly-updates/choose?u=${m.token}`;
+    const { html, text } = renderIssue(issue, `${choose}&a=no`, { yes: `${choose}&a=yes`, no: `${choose}&a=no` });
+    let status: 'sent' | 'failed' = 'failed';
+    try {
+      const r = await resend.emails.send({
+        from: FROM, to: m.email, replyTo: 'info@uaeangler.com', subject: `Your fishing week: ${issue.subject}`, html, text,
+        headers: { 'List-Unsubscribe': `<${SITE}/api/weekly-updates/unsubscribe?u=${m.token}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+      }, { idempotencyKey: `weekly-invite-${m.user_id}` });
+      if (r.error) console.error('[weekly invite]', r.error.name); else { status = 'sent'; invited++; }
+    } catch (e) { console.error('[weekly invite]', e instanceof Error ? e.name : 'failed'); }
+    const { error: saveError } = await db.from('weekly_update_invites').update({ status, updated_at: new Date().toISOString() }).eq('user_id', m.user_id);
+    if (saveError) console.error('[weekly invite] save', saveError.message);
+    // Counts as this week's email, so answering yes today does not bring a second copy.
+    if (status === 'sent') {
+      const { error: dayError } = await db.from('weekly_update_deliveries').upsert({ week_start: weekStart, user_id: m.user_id, status: 'sent' }, { onConflict: 'week_start,user_id' });
+      if (dayError) console.error('[weekly invite] week', dayError.message);
+    }
+    await new Promise(r => setTimeout(r, 550));
+  }
+  return { invited };
 }
 
 /** Tells support once about each new fishing release, to read and add in Admin > News. */

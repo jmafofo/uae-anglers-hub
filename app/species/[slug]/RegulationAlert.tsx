@@ -90,6 +90,7 @@ async function getRegulations(slug: string): Promise<Regulation[]> {
       .from('fishing_regulations')
       .select('id,title,regulation_type,description,ban_start_month,ban_start_day,ban_end_month,ban_end_day,ban_scope,min_size_cm,min_weight_kg,authority,legal_ref,source_url')
       .eq('is_active', true)
+      .not('verified_on', 'is', null)
       .contains('species_slugs', [slug]);
 
     if (error) throw error;
@@ -186,7 +187,7 @@ export default async function RegulationAlert({ slug }: { slug: string }) {
                       className="inline-flex items-center gap-1 text-xs text-slate-600 hover:text-slate-700 transition-colors"
                     >
                       <ExternalLink className="w-3 h-3" />
-                      MOCCAE Source
+                      Read the source
                     </a>
                   )}
                 </div>
