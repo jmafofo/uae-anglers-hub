@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { getAuthHeaders } from '@/lib/supabase';
-import { CANCELLATION_TEXT, DOCUMENTS, OPERATOR_TERMS, depositSplit, type DocKind } from '@/lib/charter-portal';
+import { BOAT_DOCUMENTS, CANCELLATION_TEXT, DOCUMENTS, OPERATOR_TERMS, type Doc, depositSplit, type DocKind } from '@/lib/charter-portal';
 import { EMIRATES } from '@/lib/emirates';
 
 type Trip = { id: string; name: string; hours: number; start_time: string; price_fils: number; max_guests: number; included: string };
 type Block = { id: string; starts_on: string; ends_on: string };
 type Boat = { id: string; slug: string; name: string; location: string; emirate: string; coast: string; description: string | null; meeting_point: string | null; boat_length_ft: number | null; boat_year: number | null; capacity: number | null; target_species: string[] | null; photo_urls: string[] | null; deposit_percent: number; instant_book: boolean; notice_hours: number; status: string; review_note: string | null; trips: Trip[]; blocks: Block[] };
-type Data = { payoutsOpen?: boolean; operator: { business_name: string; contact_name: string; phone: string; trade_licence_no: string; status: string; review_note: string | null; payouts_ready?: boolean } | null; documents: { kind: DocKind; expires_on: string }[]; boats: Boat[] };
+type Data = { payoutsOpen?: boolean; operator: { business_name: string; contact_name: string; phone: string; trade_licence_no: string; status: string; review_note: string | null; payouts_ready?: boolean } | null; documents: Doc[]; boats: Boat[] };
 type Act = (body: Record<string, unknown>) => Promise<boolean>;
 
 const field = 'mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 text-slate-900 [color-scheme:light]';
@@ -67,25 +67,30 @@ export default function OperatorPortal() {
           <div className="sm:col-span-2"><button disabled={busy} className="coastal-button disabled:opacity-50">Save</button></div>
         </form> : <p className="mt-3 text-slate-700">Trade licence {op!.trade_licence_no}. To change these details, email <a className="text-teal-800 underline" href="mailto:info@uaeangler.com">info@uaeangler.com</a>.</p>}
       </section>
-      {op && <section className={card}><h2 className="font-serif text-2xl">2. Documents</h2><p className="mt-1 text-sm text-slate-600">PDF, JPG or PNG, under 4 MB. Only our reviewers can open them.</p>
-        <ul className="mt-4 divide-y divide-slate-200">{(Object.keys(DOCUMENTS) as DocKind[]).map(k => { const d = data.documents.find(x => x.kind === k); return <li key={k} className="py-4">
-          <p className="font-medium">{DOCUMENTS[k]} <span className="font-normal text-slate-600">{d ? `uploaded, expires ${day(d.expires_on)}` : 'needed'}</span></p>
-          {editable && <form className="mt-2 flex flex-wrap items-end gap-3" onSubmit={e => { e.preventDefault(); const f = new FormData(e.currentTarget); f.set('kind', k); upload('/api/operator/documents', f); }}>
-            <label className="text-sm">File<input type="file" name="file" required accept="application/pdf,image/jpeg,image/png" className="mt-1 block max-w-60 text-sm" /></label>
-            <label className="text-sm">Expires<input type="date" name="expires" required className={field} /></label>
-            <button disabled={busy} className="coastal-button secondary disabled:opacity-50">{d ? 'Replace' : 'Upload'}</button></form>}
-        </li>; })}</ul>
-        {editable && <button disabled={busy} onClick={() => act({ action: 'submit' })} className="coastal-button mt-4 disabled:opacity-50">Submit for approval</button>}
+      {op && <section className={card}><h2 className="font-serif text-2xl">2. Trade licence</h2><p className="mt-1 text-sm text-slate-600">PDF, JPG or PNG, under 4 MB. Only our reviewers can open it.</p>
+        <DocForm kind="trade_licence" docs={data.documents} busy={busy} upload={upload} />
       </section>}
-      {op?.status === 'approved' && data.payoutsOpen && <section className={card}><h2 className="font-serif text-2xl">Getting paid</h2><p className="mt-1 text-slate-700">{op.payouts_ready ? 'Your payout account is ready.' : 'Add your bank and identity details on Stripe’s secure form. UAEAngler does not see or store them. Have your trade licence, memorandum of association, proof of bank account, owners’ passports and, if you act for the company, its authorisation.'}</p>
-        <p className="mt-2 text-sm text-slate-700">{OPERATOR_TERMS}</p><button disabled={busy} onClick={openPayouts} className="coastal-button secondary mt-4 disabled:opacity-50">{op.payouts_ready ? 'Update on Stripe' : 'Set up payouts'}</button></section>}
-      {op && <section><h2 className="mt-10 font-serif text-2xl">3. Boats</h2><p className="mt-1 text-sm text-slate-600">You can prepare boats now. They go live once your business and the boat are approved.</p>
-        {data.boats.map(b => <BoatCard key={b.id} b={b} act={act} upload={upload} busy={busy} />)}
+      {op && <section><h2 className="mt-10 font-serif text-2xl">3. Boats</h2><p className="mt-1 text-sm text-slate-600">Add at least one boat with its certificates and captain’s licence before you submit. A boat goes live once your business and the boat are approved.</p>
+        {data.boats.map(b => <BoatCard key={b.id} b={b} docs={data.documents.filter(d => d.charter_id === b.id)} act={act} upload={upload} busy={busy} />)}
         <details className={card}><summary className="cursor-pointer font-medium text-teal-800">Add a boat</summary><BoatForm key={data.boats.length} act={act} busy={busy} /></details>
       </section>}
+      {op && editable && <section className={card}><h2 className="font-serif text-2xl">4. Submit</h2><p className="mt-1 text-sm text-slate-600">We check your documents before you are admitted.</p><button disabled={busy} onClick={() => act({ action: 'submit' })} className="coastal-button mt-4 disabled:opacity-50">Submit for approval</button></section>}
+      {op?.status === 'approved' && data.payoutsOpen && <section className={card}><h2 className="font-serif text-2xl">Getting paid</h2><p className="mt-1 text-slate-700">{op.payouts_ready ? 'Your payout account is ready.' : 'Add your bank and identity details on Stripe’s secure form. UAEAngler does not see or store them. Have your trade licence, memorandum of association, proof of bank account, owners’ passports and, if you act for the company, its authorisation.'}</p>
+        <p className="mt-2 text-sm text-slate-700">{OPERATOR_TERMS}</p><button disabled={busy} onClick={openPayouts} className="coastal-button secondary mt-4 disabled:opacity-50">{op.payouts_ready ? 'Update on Stripe' : 'Set up payouts'}</button></section>}
     </>}
     <p role="status" aria-live="polite" className={note ? 'fixed inset-x-4 bottom-4 z-40 mx-auto max-w-xl rounded-xl bg-[#15313f] p-4 text-center text-white shadow-lg' : 'sr-only'}>{note}</p>
   </div></main>;
+}
+
+const DOC_STATUS = { pending: 'waiting for approval', approved: 'approved', rejected: 'changes needed', replaced: '' };
+function DocForm({ kind, docs, boatId, busy, upload }: { kind: DocKind; docs: Doc[]; boatId?: string; busy: boolean; upload: (url: string, f: FormData) => Promise<boolean> }) {
+  const mine = docs.filter(d => d.kind === kind);
+  return <div className="border-t border-slate-200 py-4 first-of-type:border-0"><p className="font-medium">{DOCUMENTS[kind]}{!mine.length && <span className="font-normal text-slate-600"> needed</span>}</p>
+    {mine.map(d => <p key={d.id} className="text-sm text-slate-700">{day(d.expires_on)}: {DOC_STATUS[d.status]}{d.note && `. ${d.note}`}</p>)}
+    <form className="mt-2 flex flex-wrap items-end gap-3" onSubmit={e => { e.preventDefault(); const f = new FormData(e.currentTarget); f.set('kind', kind); if (boatId) f.set('boatId', boatId); upload('/api/operator/documents', f); e.currentTarget.reset(); }}>
+      <label className="text-sm">File<input type="file" name="file" required accept="application/pdf,image/jpeg,image/png" className="mt-1 block max-w-60 text-sm" /></label>
+      <label className="text-sm">Expires<input type="date" name="expires" required className={field} /></label>
+      <button disabled={busy} className="coastal-button secondary disabled:opacity-50">{mine.length ? 'Upload a new one' : 'Upload'}</button></form></div>;
 }
 
 function BoatForm({ b, act, busy }: { b?: Boat; act: Act; busy: boolean }) {
@@ -123,12 +128,13 @@ function TripForm({ boatId, t, act, busy }: { boatId: string; t?: Trip; act: Act
   </form>;
 }
 
-function BoatCard({ b, act, upload, busy }: { b: Boat; act: Act; upload: (url: string, f: FormData) => Promise<boolean>; busy: boolean }) {
+function BoatCard({ b, docs, act, upload, busy }: { b: Boat; docs: Doc[]; act: Act; upload: (url: string, f: FormData) => Promise<boolean>; busy: boolean }) {
   return <article className={card}>
     <div className="flex flex-wrap items-baseline justify-between gap-2"><h3 className="font-serif text-2xl">{b.name}</h3><span className="text-sm font-medium text-teal-800">{STATUS[b.status]}</span></div>
     <p className="text-sm text-slate-600">{b.location}, {b.emirate}</p>
     {b.review_note && <p className="mt-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{b.review_note}</p>}
     <details className="mt-4"><summary className="cursor-pointer font-medium text-teal-800">Boat details</summary><BoatForm b={b} act={act} busy={busy} /></details>
+    <details className="mt-3" open={b.status === 'draft' && docs.length < Object.keys(BOAT_DOCUMENTS).length}><summary className="cursor-pointer font-medium text-teal-800">Documents ({(Object.keys(BOAT_DOCUMENTS) as DocKind[]).filter(k => docs.some(d => d.kind === k && d.status !== 'rejected')).length} of {Object.keys(BOAT_DOCUMENTS).length})</summary>{(Object.keys(BOAT_DOCUMENTS) as DocKind[]).map(k => <DocForm key={k} kind={k} docs={docs} boatId={b.id} busy={busy} upload={upload} />)}</details>
     <details className="mt-3"><summary className="cursor-pointer font-medium text-teal-800">Photos ({b.photo_urls?.length ?? 0})</summary>
       <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">{b.photo_urls?.map((u, i) => <div key={u}><img src={u} alt={`${b.name}, photo ${i + 1}`} className="aspect-[4/3] w-full rounded-lg object-cover" /><button type="button" disabled={busy} onClick={() => act({ action: 'photoRemove', id: b.id, url: u })} className="mt-1 text-sm text-red-700 underline">Remove</button></div>)}</div>
       <form className="mt-3 flex flex-wrap items-end gap-3" onSubmit={e => { e.preventDefault(); const f = new FormData(e.currentTarget); f.set('boatId', b.id); upload('/api/operator/photos', f); e.currentTarget.reset(); }}><label className="text-sm">Your own photo of this boat<input type="file" name="file" required accept="image/jpeg,image/png,image/webp" className="mt-1 block max-w-60 text-sm" /></label><button disabled={busy} className="coastal-button secondary disabled:opacity-50">Upload</button></form>

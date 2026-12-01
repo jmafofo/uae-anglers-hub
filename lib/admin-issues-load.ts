@@ -1,4 +1,5 @@
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
+import { DOCUMENTS, type DocKind } from '@/lib/charter-portal';
 import { isHandled, type Issue, type IssueType, type LogEntry } from '@/lib/admin-issues';
 
 type Row = Record<string, unknown>;
@@ -21,7 +22,7 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     try { const r = await q; if (r.error) throw new Error(r.error.message); return (r.data ?? []) as Row[]; }
     catch (e) { console.error('[admin issues]', type, e instanceof Error ? e.message : 'failed'); failed.push(type); return []; }
   };
-  const [charterMoney, reports, charterReports, refunds, overdue, suspended, operators, boats, dealers, videos, bids, spots, ideas, unsent, alerts, failures] = await Promise.all([
+  const [charterMoney, reports, charterReports, refunds, overdue, suspended, operators, boats, dealers, documents, ending, dealerEnding, videos, bids, spots, ideas, unsent, alerts, failures] = await Promise.all([
     get('charterMoney', db.from('charter_payments').select('booking_id,last_error,amount_fils,next_attempt_at,paid_at,charter_bookings(ref,boat_name,guest_id,updated_at)').not('last_error', 'is', null).or('refunded_at.is.null,paid_out_at.is.null').limit(LIMIT)),
     get('reports', db.from('moderation_reports').select('id,target_type,target_id,category,reason,reporter_id,created_at').eq('status', 'pending').limit(LIMIT)),
     get('charterReports', db.from('charter_reports').select('id,body,guest_id,created_at,charter_bookings(ref,boat_name)').is('outcome', null).limit(LIMIT)),
@@ -30,7 +31,10 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     get('suspended', db.from('business_subscriptions').select('subscription_id,user_id,updated_at').eq('state', 'suspended').limit(LIMIT)),
     get('charters', db.from('charter_operators').select('user_id,business_name,submitted_at').eq('status', 'submitted').limit(LIMIT)),
     get('charters', db.from('charters').select('id,name,location,operator_id,created_at').eq('status', 'submitted').limit(LIMIT)),
-    get('dealers', db.from('profiles').select('id,username,display_name,shop_name,verified_retailer,created_at').eq('subscription_tier', 'business').limit(LIMIT)),
+    get('dealers', db.from('dealer_licences').select('id,user_id,business_name,licence_no,created_at').eq('status', 'pending').limit(LIMIT)),
+    get('documents', db.from('charter_operator_documents').select('id,user_id,kind,expires_on,uploaded_at,charters(name)').eq('status', 'pending').limit(LIMIT)),
+    get('expiring', db.from('charter_operator_documents').select('id,user_id,kind,expires_on,charters(name)').eq('status', 'approved').lte('expires_on', iso(now + 30 * 86400000).slice(0, 10)).limit(LIMIT)),
+    get('expiring', db.from('dealer_licences').select('id,user_id,business_name,expires_on').eq('status', 'approved').lte('expires_on', iso(now + 30 * 86400000).slice(0, 10)).limit(LIMIT)),
     get('videos', db.from('featured_videos').select('id,title,source_url,user_id,created_at').eq('status', 'pending').limit(LIMIT)),
     get('bids', db.from('ad_banner_bids').select('id,business_name,business_email,total_amount_aed,user_id,created_at').eq('status', 'pending_approval').limit(LIMIT)),
     get('spots', db.from('spot_contributions').select('id,name,emirate,description,user_id,created_at').eq('status', 'pending').limit(LIMIT)),
@@ -45,7 +49,7 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     if (error) { console.error('[admin issues] history', error.message); historyFailed = true; break; }
     log.push(...data); if (data.length < 1000) break;
   }
-  const ids = [...new Set([...charterMoney.map(r => s(((r.charter_bookings ?? {}) as Row).guest_id)), ...reports.map(r => s(r.reporter_id)), ...charterReports.map(r => s(r.guest_id)), ...[...refunds, ...overdue].map(r => s(r.buyer_id)), ...[...suspended, ...videos, ...bids, ...spots, ...ideas, ...unsent].map(r => s(r.user_id)), ...operators.map(r => s(r.user_id)), ...boats.map(r => s(r.operator_id)), ...[...users].filter(([, u]) => !u.confirmed).map(([id]) => id)])].filter(Boolean);
+  const ids = [...new Set([...charterMoney.map(r => s(((r.charter_bookings ?? {}) as Row).guest_id)), ...reports.map(r => s(r.reporter_id)), ...charterReports.map(r => s(r.guest_id)), ...[...refunds, ...overdue].map(r => s(r.buyer_id)), ...[...suspended, ...videos, ...bids, ...spots, ...ideas, ...unsent].map(r => s(r.user_id)), ...operators.map(r => s(r.user_id)), ...[...dealers, ...documents, ...ending, ...dealerEnding].map(r => s(r.user_id)), ...boats.map(r => s(r.operator_id)), ...[...users].filter(([, u]) => !u.confirmed).map(([id]) => id)])].filter(Boolean);
   const names = new Map<string, string>();
   for (let i = 0; i < ids.length; i += 100) { const { data } = await db.from('profiles').select('id,display_name,username').in('id', ids.slice(i, i + 100)); for (const p of data ?? []) names.set(p.id, p.display_name || p.username || ''); }
   const history = new Map<string, LogEntry[]>();
@@ -55,6 +59,7 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     return { key, type, id, title: x.title, detail: x.detail ?? '', who: x.who ?? names.get(user) ?? '', email: x.email ?? u?.email ?? null, at: s(x.at) || iso(now), href: x.href ?? null, handled: isHandled(entries), log: entries };
   };
   const booking = (r: Row) => (r.charter_bookings ?? {}) as Row;
+  const docName = (r: Row) => DOCUMENTS[s(r.kind) as DocKind] ?? s(r.kind), boatName = (r: Row) => s(((r.charters ?? {}) as Row).name);
   const issues: Issue[] = [
     ...charterMoney.map(r => make('charterMoney', s(r.booking_id), s(booking(r).guest_id), { title: `${s(booking(r).ref)}: ${s(booking(r).boat_name)}`, detail: `Tried again every 30 minutes. ${s(r.last_error)}`, at: booking(r).updated_at })),
     ...reports.map(r => make('reports', s(r.id), s(r.reporter_id), { title: `${s(r.target_type) === 'thread' ? 'Post' : 'Reply'} reported as ${s(r.category).replaceAll('_', ' ')}`, detail: s(r.reason), at: r.created_at, href: '/admin/moderation' })),
@@ -64,7 +69,10 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     ...suspended.map(r => make('suspended', s(r.subscription_id), s(r.user_id), { title: 'Business plan payment failed', at: r.updated_at })),
     ...operators.map(r => make('charters', s(r.user_id), s(r.user_id), { title: `Business: ${s(r.business_name)}`, at: r.submitted_at, href: '/admin/charters' })),
     ...boats.map(r => make('charters', s(r.id), s(r.operator_id), { title: `Boat: ${s(r.name)}`, detail: s(r.location), at: r.created_at, href: '/admin/charters' })),
-    ...dealers.filter(r => !r.verified_retailer).map(r => make('dealers', s(r.id), s(r.id), { title: s(r.shop_name) || s(r.display_name) || s(r.username) || 'Unnamed dealer', who: s(r.display_name) || s(r.username), at: r.created_at, href: '/admin/dealers' })),
+    ...dealers.map(r => make('dealers', s(r.id), s(r.user_id), { title: s(r.business_name), detail: `Licence ${s(r.licence_no)}`, at: r.created_at, href: '/admin/dealers' })),
+    ...documents.map(r => make('documents', s(r.id), s(r.user_id), { title: [docName(r), boatName(r)].filter(Boolean).join(', '), detail: `Expires ${s(r.expires_on)}`, at: r.uploaded_at, href: '/admin/charters' })),
+    ...ending.map(r => make('expiring', s(r.id), s(r.user_id), { title: [docName(r), boatName(r)].filter(Boolean).join(', '), detail: `Expires ${s(r.expires_on)}`, at: r.expires_on, href: '/admin/charters' })),
+    ...dealerEnding.map(r => make('expiring', s(r.id), s(r.user_id), { title: `Dealer licence, ${s(r.business_name)}`, detail: `Expires ${s(r.expires_on)}`, at: r.expires_on, href: '/admin/dealers' })),
     ...videos.map(r => make('videos', s(r.id), s(r.user_id), { title: s(r.title) || 'Channel', detail: s(r.source_url), at: r.created_at, href: '/admin/videos' })),
     ...bids.map(r => make('bids', s(r.id), s(r.user_id), { title: s(r.business_name), detail: `AED ${s(r.total_amount_aed)}`, email: s(r.business_email), at: r.created_at, href: '/admin/banner-bids' })),
     ...spots.map(r => make('spots', s(r.id), s(r.user_id), { title: [s(r.name), s(r.emirate)].filter(Boolean).join(', '), detail: s(r.description), at: r.created_at, href: '/admin/contributions' })),

@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/api-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
-import { DOCUMENTS, EXT, MAX_FILE, fileKind } from '@/lib/charter-portal';
+import { z } from 'zod';
+import { DOCUMENTS, EXT, MAX_FILE, fileKind, type DocKind } from '@/lib/charter-portal';
+import { sendCharterReviewAlert } from '@/lib/email';
 
 /** Licences and insurance: private files, readable only by the operator's reviewer. */
 export async function POST(req: NextRequest) {
@@ -16,14 +18,25 @@ export async function POST(req: NextRequest) {
   const { data: op, error } = await db.from('charter_operators').select('status').eq('user_id', me).maybeSingle();
   if (error) return NextResponse.json({ error: 'Please try again.' }, { status: 503 });
   if (!op) return NextResponse.json({ error: 'Add your business details first.' }, { status: 409 });
-  // A document under review or already approved may not be swapped unseen.
-  if (!['draft', 'rejected'].includes(op.status)) return NextResponse.json({ error: 'Documents are locked while approved or in review. Email info@uaeangler.com to renew one.' }, { status: 409 });
-  const { data: old } = await db.from('charter_operator_documents').select('path').eq('user_id', me).eq('kind', kind).maybeSingle();
+  if (op.status === 'suspended') return NextResponse.json({ error: 'Your account is suspended. Email info@uaeangler.com.' }, { status: 403 });
+  const boat = kind === 'trade_licence' ? null : String(form?.get('boatId') ?? '');
+  if (boat !== null) {
+    const { data: owned, error: boatError } = z.uuid().safeParse(boat).success ? await db.from('charters').select('id').eq('id', boat).eq('operator_id', me).maybeSingle() : { data: null, error: null };
+    if (boatError) return NextResponse.json({ error: 'Please try again.' }, { status: 503 });
+    if (!owned) return NextResponse.json({ error: 'Boat not found.' }, { status: 404 });
+  }
   const path = `${me}/${kind}-${crypto.randomUUID()}.${EXT[type]}`;
   const up = await db.storage.from('charter-documents').upload(path, bytes, { contentType: type });
   if (up.error) return NextResponse.json({ error: 'The upload failed. Please try again.' }, { status: 503 });
-  const { error: saveError } = await db.from('charter_operator_documents').upsert({ user_id: me, kind, path, expires_on: expires, uploaded_at: new Date().toISOString() }, { onConflict: 'user_id,kind' });
-  if (saveError) { await db.storage.from('charter-documents').remove([path]); return NextResponse.json({ error: 'Could not save.' }, { status: 503 }); }
-  if (old?.path) await db.storage.from('charter-documents').remove([old.path]);
+  // A new copy waits for approval. The approved one keeps counting until then.
+  const waiting = db.from('charter_operator_documents').select('id,path').eq('user_id', me).eq('kind', kind).eq('status', 'pending');
+  const { data: old, error: oldError } = await (boat === null ? waiting.is('charter_id', null) : waiting.eq('charter_id', boat)).maybeSingle();
+  const row = { path, expires_on: expires, uploaded_at: new Date().toISOString(), note: null };
+  // A replaced copy gets a new id, so a reviewer cannot approve a file they have not seen.
+  const cleared = old ? await db.from('charter_operator_documents').delete().eq('id', old.id).eq('status', 'pending') : { error: oldError };
+  const saved = oldError || cleared.error ? { data: null, error: oldError ?? cleared.error } : await db.from('charter_operator_documents').insert({ user_id: me, kind, charter_id: boat, ...row }).select('id');
+  if (saved.error || !saved.data?.length) { await db.storage.from('charter-documents').remove([path]); return NextResponse.json({ error: 'Could not save. Reload and try again.' }, { status: 409 }); }
+  if (old) await db.storage.from('charter-documents').remove([old.path]);
+  if (op.status === 'approved') await sendCharterReviewAlert(`New document: ${DOCUMENTS[kind as DocKind]}`).catch(e => console.error('[charter alert]', e instanceof Error ? e.message : 'failed'));
   return NextResponse.json({ ok: true });
 }

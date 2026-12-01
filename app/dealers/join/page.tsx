@@ -8,10 +8,11 @@ import DealerPlan from './DealerPlan';
 export const metadata = publicMetadata('/dealers/join', 'Sell as a Dealer on UAEAngler', 'The Business plan for UAE tackle shops: unlimited listings and no commission for one monthly price.');
 export const dynamic = 'force-dynamic';
 
-const BENEFITS = ['Unlimited listings', 'No commission on gear you sell', 'Your listings appear under Tackle shops', 'Verified badge once we’ve checked your trade licence'];
+const BENEFITS = ['Unlimited listings', 'No commission on gear you sell', 'Your listings appear under Tackle shops', 'Verified badge with an approved trade licence'];
 const STEPS = [
-  ['Subscribe', 'Create a UAEAngler account and start the Business plan.'],
-  ['List your gear', 'Add photos, brand, price and stock. Anglers can find your listings straight away.'],
+  ['Send your trade licence', 'It must be valid and cover the goods you show. We check it before you pay.'],
+  ['Subscribe', 'Start the Business plan once your licence is approved.'],
+  ['List your gear', 'Add photos, brand, price and stock for the goods your licence covers.'],
   ['Sell', 'For now buyers contact you directly. We’ll help you set up payments when online checkout opens.'],
 ];
 

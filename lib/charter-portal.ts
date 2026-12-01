@@ -1,7 +1,12 @@
 import { z } from 'zod';
 
-export const DOCUMENTS = { trade_licence: 'Trade licence', captain_licence: 'Captain’s licence', boat_registration: 'Boat registration', insurance: 'Boat insurance' } as const;
+export const BOAT_DOCUMENTS = { navigation: 'Navigation certificate', insurance: 'Insurance', safe_manning: 'Safe manning document', captain_licence: 'Captain’s licence' } as const;
+export const DOCUMENTS = { trade_licence: 'Trade licence', ...BOAT_DOCUMENTS } as const;
 export type DocKind = keyof typeof DOCUMENTS;
+export type Doc = { id: string; kind: DocKind; charter_id: string | null; status: 'pending' | 'approved' | 'rejected' | 'replaced'; expires_on: string; note: string | null };
+/** The document of a kind that counts: waiting or approved, and in date. */
+export const hasDoc = (docs: Doc[], kind: DocKind, boat: string | null, today: string, approved = false) => docs.some(d => d.kind === kind && d.charter_id === boat && d.expires_on >= today && (d.status === 'approved' || (!approved && d.status === 'pending')));
+export const missingForBoat = (docs: Doc[], boat: string, today: string) => (Object.keys(BOAT_DOCUMENTS) as (keyof typeof BOAT_DOCUMENTS)[]).filter(k => !hasDoc(docs, k, boat, today)).map(k => BOAT_DOCUMENTS[k]);
 export const MIN_DEPOSIT = 25, MAX_DEPOSIT = 40, COMMISSION_PERCENT = 10;
 
 /** The guest pays the deposit online. UAEAngler keeps its commission on the full price out of it;

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/api-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
-import { DOCUMENTS, operatorAction, slugify } from '@/lib/charter-portal';
+import { hasDoc, missingForBoat, operatorAction, slugify, type Doc } from '@/lib/charter-portal';
 import { paymentsOpen } from '@/lib/charter-payments';
 import { sendCharterReviewAlert } from '@/lib/email';
 
@@ -11,7 +11,7 @@ export async function GET(req: NextRequest) {
   const db = getSupabaseAdmin(), me = auth.user.id;
   const [op, docs, boats] = await Promise.all([
     db.from('charter_operators').select('business_name,contact_name,phone,trade_licence_no,status,review_note,payouts_ready').eq('user_id', me).maybeSingle(),
-    db.from('charter_operator_documents').select('kind,expires_on,uploaded_at').eq('user_id', me),
+    db.from('charter_operator_documents').select('id,kind,charter_id,status,expires_on,note').eq('user_id', me).neq('status', 'replaced').order('uploaded_at', { ascending: false }),
     db.from('charters').select('id,slug,name,location,emirate,coast,description,meeting_point,boat_length_ft,boat_year,capacity,target_species,photo_urls,deposit_percent,instant_book,notice_hours,status,review_note').eq('operator_id', me).order('created_at'),
   ]);
   if (op.error || docs.error || boats.error) return fail('Your charter account is unavailable. Please try again.', 503);
@@ -42,11 +42,14 @@ export async function POST(req: NextRequest) {
   if (op.status === 'suspended') return fail('Your account is suspended. Email info@uaeangler.com.', 403);
 
   if (b.action === 'submit') {
-    const { data: docs, error: e } = await db.from('charter_operator_documents').select('kind,expires_on').eq('user_id', me);
+    const { data: docs, error: e } = await db.from('charter_operator_documents').select('id,kind,charter_id,status,expires_on,note').eq('user_id', me);
     if (e) return fail('Please try again.', 503);
     const today = new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10);
-    const missing = Object.entries(DOCUMENTS).filter(([k]) => !docs.some(d => d.kind === k && d.expires_on >= today)).map(([, l]) => l);
-    if (missing.length) return fail(`Still needed, in date: ${missing.join(', ')}.`, 409);
+    if (!hasDoc(docs as Doc[], 'trade_licence', null, today)) return fail('Upload your trade licence, in date.', 409);
+    const { data: fleet, error: fleetError } = await db.from('charters').select('id,name').eq('operator_id', me);
+    if (fleetError) return fail('Please try again.', 503);
+    if (!fleet.length) return fail('Add at least one boat first.', 409);
+    if (!fleet.some(x => !missingForBoat(docs as Doc[], x.id, today).length)) return fail(`Still needed for ${fleet[0].name}, in date: ${missingForBoat(docs as Doc[], fleet[0].id, today).join(', ')}.`, 409);
     const { data, error } = await db.from('charter_operators').update({ status: 'submitted', submitted_at: new Date().toISOString(), review_note: null }).eq('user_id', me).in('status', ['draft', 'rejected']).select('user_id');
     if (error) return fail('Could not submit.', 503);
     if (!data.length) return fail('Already submitted.', 409);
@@ -84,12 +87,16 @@ export async function POST(req: NextRequest) {
     if (!allowed.includes(boat.status)) return fail('That change is not possible now.', 409);
     if (b.status !== 'paused' && op.status !== 'approved') return fail('Your business must be approved first.', 409);
     if (b.status === 'submitted') {
+      const { data: docs, error: docError } = await db.from('charter_operator_documents').select('id,kind,charter_id,status,expires_on,note').eq('user_id', me);
+      if (docError) return fail('Please try again.', 503);
+      const missing = missingForBoat(docs as Doc[], boatId, new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10));
+      if (missing.length) return fail(`Still needed for this boat, in date: ${missing.join(', ')}.`, 409);
       const { count, error } = await db.from('charter_trips').select('id', { count: 'exact', head: true }).eq('charter_id', boatId).eq('is_active', true);
       if (error) return fail('Please try again.', 503);
       if (!count || !boat.photo_urls?.length) return fail('Add at least one photo and one trip first.', 409);
     }
     const { data, error } = await db.from('charters').update({ status: b.status, review_note: null }).eq('id', boatId).eq('operator_id', me).eq('status', boat.status).select('id');
-    if (error) return fail('Could not save.', 503);
+    if (error) return error.code === 'P0001' ? fail(`${error.message}.`, 409) : fail('Could not save.', 503);
     if (!data.length) return fail('This boat changed meanwhile. Reload the page.', 409);
     if (b.status === 'submitted') await sendCharterReviewAlert(`Boat: ${boat.name}`).catch(x => console.error('[charter alert]', x instanceof Error ? x.message : 'failed'));
     return NextResponse.json({ ok: true });

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import DealerLicence from './DealerLicence';
 import { getAuthHeaders } from '@/lib/supabase';
 
 type Plan = { active: boolean; canManage: boolean };
@@ -10,6 +11,7 @@ export default function DealerPlan({ open, justPaid, priceLabel }: { open: boole
   const [waiting, setWaiting] = useState(justPaid);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [licence, setLicence] = useState<'loading' | 'out' | 'none' | 'ok' | 'error'>('loading');
 
   useEffect(() => {
     let live = true, timer: ReturnType<typeof setTimeout>;
@@ -49,7 +51,10 @@ export default function DealerPlan({ open, justPaid, priceLabel }: { open: boole
       : justPaid && signedIn ? <><p className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900">Your plan isn’t active yet. If you’ve been charged, please don’t pay again: refresh in a few minutes or email info@uaeangler.com.</p>{manage}</>
       : !open ? <><p className="text-sm text-slate-700">Sign-up opens soon. Tell us about your shop and we’ll let you know.</p><Link href="/contact" className="coastal-button w-full">Register your interest</Link>{manage}</>
       : signedIn === false ? <Link href="/login?next=/dealers/join" className="coastal-button w-full">Sign in to subscribe</Link>
-      : <><button type="button" disabled={busy || !plan} onClick={() => go('/api/dealers/subscribe')} className="coastal-button w-full disabled:opacity-60">{busy ? 'Opening secure checkout…' : `Subscribe for ${priceLabel} a month`}</button>{manage}</>}
+      : <><button type="button" disabled={busy || !plan || licence !== 'ok'} onClick={() => go('/api/dealers/subscribe')} className="coastal-button w-full disabled:opacity-60">{busy ? 'Opening secure checkout…' : `Subscribe for ${priceLabel} a month`}</button>{manage}</>}
+    {open && !plan?.active && licence === 'none' && <p className="text-sm text-slate-700">You can subscribe once your trade licence is approved.</p>}
+    {licence === 'error' && <p role="alert" className="text-sm text-red-700">Your licence could not be loaded. Please refresh.</p>}
     {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+    {(open || plan?.active) && <DealerLicence onState={setLicence} />}
   </div>;
 }

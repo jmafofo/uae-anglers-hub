@@ -17,8 +17,8 @@ export async function GET(req: NextRequest) {
   if (error) return NextResponse.json({ error: 'Unavailable' }, { status: 503 });
   const ids = operators.map(o => o.user_id);
   const [docs, boats] = ids.length ? await Promise.all([
-    db.from('charter_operator_documents').select('user_id,kind,path,expires_on').in('user_id', ids),
-    db.from('charters').select('id,slug,name,location,emirate,description,status,operator_id,photo_urls,deposit_percent').in('operator_id', ids).neq('status', 'draft'),
+    db.from('charter_operator_documents').select('id,user_id,kind,charter_id,status,note,path,expires_on').in('user_id', ids).neq('status', 'replaced'),
+    db.from('charters').select('id,slug,name,location,emirate,description,status,operator_id,photo_urls,deposit_percent').in('operator_id', ids),
   ]) : [{ data: [], error: null }, { data: [], error: null }];
   const { data: reviews, error: reviewError } = await db.from('charter_reviews').select('id,charter_id,rating,body,hidden,created_at').order('created_at', { ascending: false }).limit(50);
   const { data: reports, error: reportError } = await db.from('charter_reports').select('id,body,outcome,note,created_at,charter_bookings(ref,boat_name,trip_name,starts_at,deposit_fils)').order('outcome', { nullsFirst: true }).order('created_at', { ascending: false }).limit(50);
@@ -26,11 +26,12 @@ export async function GET(req: NextRequest) {
   if (reviewError) return NextResponse.json({ error: 'Unavailable' }, { status: 503 });
   if (docs.error || boats.error) return NextResponse.json({ error: 'Unavailable' }, { status: 503 });
   // Links to private documents work for five minutes.
-  const signed = await Promise.all(docs.data.map(async d => ({ user_id: d.user_id, kind: d.kind, expires_on: d.expires_on, url: (await db.storage.from('charter-documents').createSignedUrl(d.path, 300)).data?.signedUrl ?? null })));
+  const signed = await Promise.all(docs.data.map(async d => ({ id: d.id, user_id: d.user_id, kind: d.kind, charter_id: d.charter_id, status: d.status, note: d.note, expires_on: d.expires_on, url: (await db.storage.from('charter-documents').createSignedUrl(d.path, 300)).data?.signedUrl ?? null })));
   return NextResponse.json({ reviews, reports, operators: operators.map(o => ({ ...o, documents: signed.filter(d => d.user_id === o.user_id), boats: boats.data.filter(x => x.operator_id === o.user_id) })) });
 }
 const input = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('operator'), id: z.uuid(), status: z.enum(['approved', 'rejected', 'suspended']), note: z.string().trim().max(500).default('') }),
+  z.object({ kind: z.literal('document'), id: z.uuid(), status: z.enum(['approved', 'rejected']), note: z.string().trim().max(500).default('') }),
   z.object({ kind: z.literal('report'), id: z.uuid(), status: z.enum(['full', 'half', 'none']), note: z.string().trim().max(1000).default('') }),
   z.object({ kind: z.literal('review'), id: z.uuid(), status: z.enum(['hidden', 'shown']), note: z.string().default('') }),
   z.object({ kind: z.literal('boat'), id: z.uuid(), status: z.enum(['published', 'rejected']), note: z.string().trim().max(500).default('') }),
@@ -45,6 +46,10 @@ export async function POST(req: NextRequest) {
     return error ? NextResponse.json({ error: error.message }, { status: 409 }) : NextResponse.json({ ok: true });
   }
   // Taking down a live boat uses 'rejected', so the operator cannot put it straight back.
+  if (b.kind === 'document') {
+    const { error } = await db.rpc('review_charter_document', { p_admin: auth.user.id, p_document: b.id, p_approve: b.status === 'approved', p_note: b.note });
+    return error ? NextResponse.json({ error: error.message }, { status: 409 }) : NextResponse.json({ ok: true });
+  }
   if (b.kind === 'report') {
     const { data, error } = await db.rpc('decide_charter_report', { p_admin: auth.user.id, p_report: b.id, p_outcome: b.status, p_note: b.note });
     if (error) return NextResponse.json({ error: error.message }, { status: 409 });

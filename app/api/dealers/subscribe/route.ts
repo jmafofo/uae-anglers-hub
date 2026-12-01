@@ -24,6 +24,10 @@ export async function POST(req: NextRequest) {
   if (!dealerSignupOpen()) return NextResponse.json({ error: 'Dealer sign-up is not open yet.' }, { status: 503 });
   const userId = auth.user.id;
   try {
+    const { data: covered, error: licenceError } = await getSupabaseAdmin().rpc('dealer_covered', { p_user: userId });
+    if (licenceError) throw licenceError;
+    // Nobody pays before their licence is approved.
+    if (!covered?.length) return NextResponse.json({ error: 'Your trade licence must be approved first.' }, { status: 409 });
     const plan = await getPlan(userId);
     if (plan.active) return NextResponse.json({ error: 'You already have the Business plan.' }, { status: 409 });
     const stripe = getStripe();

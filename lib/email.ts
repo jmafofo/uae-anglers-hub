@@ -263,3 +263,17 @@ export async function sendCharterBookingEmail(to: string, title: string, details
   });
   if (error) throw new Error(error.message);
 }
+
+export async function sendDealerLicenceAlert(business: string): Promise<void> {
+  const resend = getResend();
+  if (!resend) throw new Error('RESEND_API_KEY is not configured');
+  const { error } = await resend.emails.send({ from: FROM_EMAIL, to: SUPPORT_EMAIL, subject: 'Dealer trade licence to check', text: `${business.replace(/\s+/g, ' ')}\n\nReview it: https://uaeangler.com/admin/dealers` });
+  if (error) throw new Error(error.message);
+}
+
+export async function sendDealerLicenceResult(to: string, approved: boolean, goods: string, note: string): Promise<void> {
+  const resend = getResend();
+  if (!resend) throw new Error('RESEND_API_KEY is not configured');
+  const { error } = await resend.emails.send({ from: 'UAEAngler <notifications@uaeangler.com>', to, replyTo: ADMIN_EMAIL, subject: approved ? 'Your trade licence is approved' : 'Your trade licence needs a change', text: `${approved ? `You may show: ${goods}.` : 'We could not approve it.'}${note ? `\n\n${note}` : ''}\n\nhttps://uaeangler.com/dealers/join` });
+  if (error) throw new Error(error.message);
+}
