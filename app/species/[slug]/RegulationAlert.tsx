@@ -158,7 +158,7 @@ export default async function RegulationAlert({ slug }: { slug: string }) {
                   {reg.min_size_cm && (
                     <p className="text-slate-700 text-xs">
                       <span className="text-slate-600">Minimum size:</span>{' '}
-                      <strong>{reg.min_size_cm} cm</strong> total length
+                      <strong>{reg.min_size_cm} cm</strong>. Release anything shorter.
                     </p>
                   )}
                   {reg.ban_scope === 'all' && (

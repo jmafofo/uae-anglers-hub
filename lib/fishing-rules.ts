@@ -1,4 +1,4 @@
-export type FishingRule = { id: string; title: string; description: string | null; authority: string | null; emirate: string | null; legal_ref: string | null; source_url: string | null; effective_until: string | null };
+export type FishingRule = { id: string; title: string; description: string | null; authority: string | null; emirate: string | null; legal_ref: string | null; source_url: string | null; effective_until: string | null; min_size_cm?: number | null; species_names?: string[] | null; species_slugs?: string[] | null };
 /** Country-wide rules first, then each emirate; rules whose end date has passed are left out. */
 export function groupRules(rules: FishingRule[], today: string) {
   const groups = new Map<string, FishingRule[]>();

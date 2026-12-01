@@ -253,7 +253,7 @@ const originalSpecies: FishSpecies[] = [
     funFacts: [
       'All Hammour start life as females and later change sex to become male — a strategy called protogynous hermaphroditism.',
       'Can live over 30 years; large individuals over 80 cm are rare due to fishing pressure.',
-      'A minimum size applies in the UAE. Check the official chart before keeping one.',
+      'In the UAE a Hammour must be at least 45 cm long to keep.',
     ],
   },
   {
