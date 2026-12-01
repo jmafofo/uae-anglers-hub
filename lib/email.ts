@@ -242,3 +242,14 @@ function escapeHtml(text: string): string {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
 }
+
+/** Tells support a charter business or boat is waiting for approval. */
+export async function sendCharterReviewAlert(what: string): Promise<void> {
+  const resend = getResend();
+  if (!resend) throw new Error('RESEND_API_KEY is not configured');
+  const { error } = await resend.emails.send({
+    from: FROM_EMAIL, to: SUPPORT_EMAIL, subject: 'Charter waiting for approval',
+    text: `${what.replace(/\s+/g, ' ')}\n\nReview it: https://uaeangler.com/admin/charters`,
+  });
+  if (error) throw new Error(error.message);
+}

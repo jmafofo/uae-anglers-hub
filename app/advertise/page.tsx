@@ -164,11 +164,11 @@ export default function PartnerPage() {
           <div className="flex-1 text-center sm:text-left">
             <h3 className="text-lg font-bold text-[#15313f] mb-1">Register your charter</h3>
             <p className="text-sm text-slate-600">
-              Send us your trade licence, boat licence, home marina and prices. Once approved, your own page shows your boat, photos and calendar.
+              Add your business, licences, boat, trips and prices. We check them, then your page goes live.
             </p>
           </div>
           <a
-            href="mailto:info@uaeangler.com?subject=Register%20my%20fishing%20charter"
+            href="/operator"
             className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white font-semibold px-5 py-2.5 rounded-xl transition-colors shrink-0"
           >
             Register <ArrowRight className="w-4 h-4" />

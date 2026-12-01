@@ -2,7 +2,7 @@ import {NextRequest,NextResponse} from 'next/server';
 import {getSupabaseAdmin} from '@/lib/supabase-admin';
 export async function GET(req:NextRequest,{params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;const db=getSupabaseAdmin();
- const {data:charter}=await db.from('charters').select('id').eq('slug',slug).maybeSingle();
+ const {data:charter}=await db.from('charters').select('id').eq('slug',slug).eq('status','published').maybeSingle();
  if(!charter)return NextResponse.json({departures:[]});
  const {data,error}=await db.from('charter_departures').select('id,starts_at,ends_at,price_fils,capacity').eq('charter_id',charter.id).eq('is_active',true).gt('starts_at',new Date().toISOString()).order('starts_at').limit(90);
  if(error)return NextResponse.json({error:'Online availability is not published yet.'},{status:503});

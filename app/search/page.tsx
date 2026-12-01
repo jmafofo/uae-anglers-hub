@@ -44,7 +44,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   if (term) {
     const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
     const [c, l, t] = await Promise.all([
-      sb.from('charters').select('slug, name, location').not('slug', 'in', PLACEHOLDER_FILTER).or(`name.ilike.*${term}*,location.ilike.*${term}*`).limit(5),
+      sb.from('charters').select('slug, name, location').eq('status', 'published').not('slug', 'in', PLACEHOLDER_FILTER).or(`name.ilike.*${term}*,location.ilike.*${term}*`).limit(5),
       sb.from('listings').select('id, title, price, emirate').eq('is_active', true).eq('is_sold', false).ilike('title', `%${term}%`).limit(6),
       sb.from('forum_threads').select('id, title').eq('visibility', 'public').ilike('title', `%${term}%`).limit(5),
     ]);

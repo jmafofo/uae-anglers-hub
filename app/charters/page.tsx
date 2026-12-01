@@ -32,7 +32,7 @@ export default async function ChartersPage({ searchParams }: { searchParams: Pro
   const fish = typeof params.fish === 'string' ? params.fish : '';
   const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
   const { data, error } = await supabase.from('charters')
-    .select('id, slug, name, location, coast, price_aed, duration, capacity, target_species, photo_urls').not('slug', 'in', PLACEHOLDER_FILTER).order('name');
+    .select('id, slug, name, location, coast, price_aed, duration, capacity, target_species, photo_urls').eq('status', 'published').not('slug', 'in', PLACEHOLDER_FILTER).order('name');
   const all = (data ?? []) as Charter[];
   const species = [...new Set([...MARINAS.flatMap(m => m.fish), ...all.flatMap(c => c.target_species ?? [])])].sort();
   const marinas = MARINAS.filter(m => (!coast || m.coast === coast) && (!fish || m.fish.includes(fish)));

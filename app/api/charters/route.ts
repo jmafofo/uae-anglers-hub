@@ -21,6 +21,7 @@ export async function GET(req: NextRequest) {
   let query = admin
     .from('charters')
     .select('*')
+    .eq('status', 'published')
     .not('slug', 'in', PLACEHOLDER_FILTER)
     .order('is_verified', { ascending: false })
     .order('rating', { ascending: false, nullsFirst: false })

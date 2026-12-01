@@ -17,4 +17,4 @@ const PLACEHOLDERS = new Set(MARINAS.map(m => m.slug));
 export const isRegistered = (row: { slug: string }) => !PLACEHOLDERS.has(row.slug);
 export const PLACEHOLDER_FILTER = `(${[...PLACEHOLDERS].join(',')})`;
 
-export const REGISTER_HREF = '/advertise#charters';
+export const REGISTER_HREF = '/operator';

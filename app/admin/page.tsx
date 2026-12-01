@@ -56,7 +56,7 @@ function Overview({ data }: { data: Data }) {
       </section>
       <section aria-labelledby="setup" className="min-w-0"><h2 id="setup" className="font-serif text-2xl">Site setup</h2>
         <ul className={`${panel} mt-4 divide-y divide-slate-200`}>{data.setup.map(x => <li key={x.label} className="flex items-start gap-3 p-4 text-sm">{x.ok ? <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-teal-800" aria-label="Ready" /> : <CircleAlert size={18} className="mt-0.5 shrink-0 text-amber-700" aria-label="Not ready" />}<span><strong className="font-semibold">{x.label}</strong><span className="block text-slate-600">{x.note}</span></span></li>)}</ul>
-        <nav aria-label="Admin pages" className="mt-5 flex flex-wrap gap-2">{[['/admin/dealers', 'Dealers'], ['/admin/videos', 'Videos'], ['/admin/moderation', 'Moderation'], ['/admin/contributions', 'Spots'], ['/admin/banner-bids', 'Ad bids'], ['/admin/ads', 'Ads'], ['/admin/news', 'News']].map(([href, label]) => <Link key={href} href={href} className="coastal-chip">{label}</Link>)}</nav>
+        <nav aria-label="Admin pages" className="mt-5 flex flex-wrap gap-2">{[['/admin/dealers', 'Dealers'], ['/admin/charters', 'Charters'], ['/admin/videos', 'Videos'], ['/admin/moderation', 'Moderation'], ['/admin/contributions', 'Spots'], ['/admin/banner-bids', 'Ad bids'], ['/admin/ads', 'Ads'], ['/admin/news', 'News']].map(([href, label]) => <Link key={href} href={href} className="coastal-chip">{label}</Link>)}</nav>
       </section>
     </div>
     <Members members={data.members} total={s.total} />

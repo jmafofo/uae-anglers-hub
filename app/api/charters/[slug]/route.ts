@@ -14,6 +14,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
     .from('charters')
     .select('*')
     .eq('slug', slug)
+    .eq('status', 'published')
     .maybeSingle();
 
   if (error) {

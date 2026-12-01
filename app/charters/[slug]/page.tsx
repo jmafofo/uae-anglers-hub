@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import CharterCalendar from '@/components/commerce/CharterCalendar';
+import { getSupabaseAdmin } from '@/lib/supabase-admin';
+import { CANCELLATION_TEXT, depositSplit } from '@/lib/charter-portal';
 import Image from 'next/image';
 import { marinaBySlug, REGISTER_HREF, type Marina } from '@/lib/marinas';
 import { notFound } from 'next/navigation';
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
   );
-  const { data } = await supabase.from('charters').select('name, location').eq('slug', slug).maybeSingle();
+  const { data } = await supabase.from('charters').select('name, location').eq('slug', slug).eq('status', 'published').maybeSingle();
   return data ? publicMetadata(`/charters/${encodeURIComponent(slug)}`, `${data.name} — Fishing Charter in ${data.location}`, `Explore ${data.name} in ${data.location}. View fishing trips, prices, boat details and operator contact information.`) : { title: 'Charter not found', robots: { index: false } };
 }
 
@@ -70,9 +71,12 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
     .from('charters')
     .select('*')
     .eq('slug', slug)
+    .eq('status', 'published')
     .maybeSingle();
 
   if (!c) notFound();
+  const { data: trips } = await getSupabaseAdmin().from('charter_trips').select('id,name,hours,start_time,price_fils,max_guests,included').eq('charter_id', c.id).eq('is_active', true).order('price_fils');
+  const aed = (f: number) => `AED ${(f / 100).toLocaleString('en-AE')}`;
   const photo = c.photo_urls?.[0] as string | undefined;
 
   return (
@@ -103,7 +107,7 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
             </div>
             <div className="text-right shrink-0">
               <p className="text-xs text-slate-600 mb-0.5">From</p>
-              <p className="text-2xl font-extrabold text-teal-800">AED {c.price_aed?.toLocaleString()}</p>
+              <p className="text-2xl font-extrabold text-teal-800">AED {(c.price_aed ?? 0).toLocaleString('en-AE')}</p>
               <p className="text-xs text-slate-600">per trip</p>
             </div>
           </div>
@@ -151,7 +155,16 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
             </ul>
           </div>
 
-          <CharterCalendar slug={slug} />
+          {c.description && <p className="mb-6 whitespace-pre-line leading-relaxed text-slate-700">{c.description}</p>}
+          <section className="mb-6" aria-label="Trips">
+            <h2 className="font-serif text-2xl text-[#15313f]">Trips</h2>
+            <ul className="mt-3 divide-y divide-slate-200 border-y border-slate-200">{(trips ?? []).map(t => { const d = depositSplit(t.price_fils, c.deposit_percent); return <li key={t.id} className="flex flex-wrap justify-between gap-3 py-4">
+              <div><h3 className="font-semibold text-[#15313f]">{t.name}</h3><p className="text-sm text-slate-600">{Number(t.hours)} hours from {t.start_time.slice(0, 5)}, up to {t.max_guests} guests</p>{t.included && <p className="mt-1 text-sm text-slate-700">Included: {t.included}</p>}</div>
+              <div className="text-right"><p className="font-semibold text-[#15313f]">{aed(t.price_fils)}</p><p className="text-sm text-slate-600">{aed(d.deposit)} deposit{d.onTheDay > 0 && <>, {aed(d.onTheDay)} on the day</>}</p></div>
+            </li>; })}</ul>
+            <p className="mt-3 text-sm text-slate-600">Meeting point: {c.meeting_point}. {CANCELLATION_TEXT} Online booking is not open yet.</p>
+          </section>
+
 
           {/* Contact */}
           <div className="flex flex-wrap gap-2">

@@ -1,0 +1,43 @@
+/* eslint-disable @next/next/no-img-element */
+'use client';
+import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { getAuthHeaders } from '@/lib/supabase';
+import { DOCUMENTS, type DocKind } from '@/lib/charter-portal';
+
+type Boat = { id: string; slug: string; name: string; location: string; emirate: string; description: string; status: string; photo_urls: string[] | null; deposit_percent: number };
+type Operator = { user_id: string; business_name: string; contact_name: string; phone: string; trade_licence_no: string; status: string; review_note: string | null; documents: { kind: DocKind; expires_on: string; url: string | null }[]; boats: Boat[] };
+type Decide = (kind: 'operator' | 'boat', id: string, status: string, note: string) => Promise<void>;
+
+export default function AdminCharters() {
+  const [list, setList] = useState<Operator[] | null>(null), [message, setMessage] = useState('Loading…'), [busy, setBusy] = useState(false);
+  const load = useCallback(async () => {
+    const r = await fetch('/api/admin/charters', { headers: await getAuthHeaders() }), d = await r.json();
+    if (r.ok) { setList(d.operators); setMessage(d.operators.length ? '' : 'No charter business has applied yet.'); } else setMessage(r.status === 401 ? 'Sign in required.' : d.error);
+  }, []);
+  useEffect(() => { load().catch(() => setMessage('Charters are unavailable.')); }, [load]);
+  const decide: Decide = async (kind, id, status, note) => {
+    setBusy(true); setMessage('');
+    try { const r = await fetch('/api/admin/charters', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(await getAuthHeaders()) }, body: JSON.stringify({ kind, id, status, note }) }); const d = await r.json(); if (!r.ok) throw new Error(d.error); await load(); }
+    catch (e) { setMessage(e instanceof Error ? e.message : 'Could not save.'); }
+    setBusy(false);
+  };
+  return <main className="min-h-screen bg-slate-50 px-5 pb-16 pt-28 text-slate-900"><div className="mx-auto max-w-4xl">
+    <Link href="/admin" className="text-sm text-teal-800 underline">Admin</Link><h1 className="mt-2 font-serif text-4xl">Charters</h1><p className="mt-2 text-slate-700">Check each document against the business before approving. Document links work for five minutes; reload for new ones.</p>
+    {message && <p role="status" className="mt-6">{message}</p>}
+    {list?.map(o => <article key={o.user_id} className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+      <div className="flex flex-wrap justify-between gap-2"><h2 className="font-serif text-2xl">{o.business_name}</h2><span className="text-sm font-medium capitalize text-teal-800">{o.status}</span></div>
+      <p className="text-sm text-slate-600">Licence {o.trade_licence_no} · {o.contact_name} · {o.phone}</p>
+      <ul className="mt-3 space-y-1 text-sm">{(Object.keys(DOCUMENTS) as DocKind[]).map(k => { const d = o.documents.find(x => x.kind === k); return <li key={k}>{d?.url ? <a href={d.url} target="_blank" rel="noopener noreferrer" className="text-teal-800 underline">{DOCUMENTS[k]}</a> : DOCUMENTS[k]}: {d ? `expires ${d.expires_on}` : 'missing'}</li>; })}</ul>
+      <Review busy={busy} options={o.status === 'submitted' ? [['approved', 'Approve business'], ['rejected', 'Ask for changes']] : o.status === 'approved' ? [['suspended', 'Suspend']] : o.status === 'suspended' ? [['approved', 'Lift suspension']] : []} go={(s, n) => decide('operator', o.user_id, s, n)} />
+      {o.boats.map(b => <section key={b.id} className="mt-5 border-t border-slate-200 pt-5"><div className="flex flex-wrap justify-between gap-2"><h3 className="font-semibold">{b.name}</h3><span className="text-sm capitalize text-slate-600">{b.status}</span></div><p className="text-sm text-slate-600">{b.location}, {b.emirate} · {b.deposit_percent}% deposit</p><p className="mt-2 whitespace-pre-line text-sm">{b.description}</p>
+        <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5">{b.photo_urls?.map(u => <img key={u} src={u} alt="" className="aspect-[4/3] w-full rounded-lg object-cover" />)}</div>
+        <Review busy={busy} options={b.status === 'submitted' ? [['published', 'Put live'], ['rejected', 'Ask for changes']] : ['published', 'paused'].includes(b.status) ? [['rejected', 'Take down']] : []} go={(s, n) => decide('boat', b.id, s, n)} /></section>)}
+    </article>)}
+  </div></main>;
+}
+function Review({ options, go, busy }: { options: string[][]; go: (status: string, note: string) => void; busy: boolean }) {
+  const [note, setNote] = useState('');
+  if (!options.length) return null;
+  return <div className="mt-4"><label className="block text-sm">Note to the operator<input value={note} maxLength={500} onChange={e => setNote(e.target.value)} className="mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5" /></label><div className="mt-3 flex flex-wrap gap-3">{options.map(([s, l], i) => <button key={s} type="button" disabled={busy} onClick={() => go(s, note)} className={`coastal-button disabled:opacity-50 ${i ? 'secondary' : ''}`}>{l}</button>)}</div></div>;
+}
