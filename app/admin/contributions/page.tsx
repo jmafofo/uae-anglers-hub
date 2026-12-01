@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
+import { by, useListTools } from '@/components/admin/ListTools';
 import { Shield, Check, X, MapPin, Loader2, ExternalLink, ChevronLeft } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 
@@ -35,6 +36,7 @@ export default function AdminContributionsPage() {
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<'pending' | 'approved' | 'rejected'>('pending');
+  const { list, tools } = useListTools(items, { noun: 'spots', text: c => `${c.name} ${c.emirate ?? ''} ${c.description ?? ''}`, filters: { Emirate: Object.fromEntries(['Abu Dhabi', 'Dubai', 'Sharjah', 'Ajman', 'Umm Al Quwain', 'Ras Al Khaimah', 'Fujairah'].map(e => [e, (c: Contribution) => c.emirate === e])) }, sorts: { 'Oldest first': by(c => c.created_at), 'Newest first': by(c => c.created_at, true), 'Name A to Z': by(c => c.name) } });
 
   const load = useCallback(async (accessToken: string, status: typeof tab) => {
     setError(null);
@@ -161,13 +163,14 @@ export default function AdminContributionsPage() {
           </div>
         )}
 
+        {items.length > 0 && tools}
         {items.length === 0 ? (
           <div className="text-center py-20 text-slate-600 border border-dashed border-slate-200 rounded-2xl">
             <p className="text-lg">No {tab} contributions.</p>
           </div>
         ) : (
           <ul className="space-y-3">
-            {items.map(c => (
+            {list.map(c => (
               <ContributionCard
                 key={c.id}
                 c={c}

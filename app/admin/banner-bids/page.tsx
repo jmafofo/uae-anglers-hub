@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
+import { by, useListTools } from '@/components/admin/ListTools';
 import {
   Shield,
   Loader2,
@@ -62,6 +63,7 @@ export default function AdminBannerBidsPage() {
   const [adminNote, setAdminNote] = useState('');
   const [startDate, setStartDate] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const { list, tools } = useListTools(bids, { noun: 'bids', text: b => `${b.business_name} ${b.business_email} ${b.target_url}`, sorts: { 'Newest first': by(b => b.created_at, true), 'Oldest first': by(b => b.created_at), 'Largest first': by(b => Number(b.total_amount_aed), true), 'Business A to Z': by(b => b.business_name) } });
 
   const load = useCallback(async (accessToken: string) => {
     setError(null);
@@ -133,7 +135,7 @@ export default function AdminBannerBidsPage() {
     await load(token!);
   }
 
-  const filtered = bids.filter((b) => {
+  const filtered = list.filter((b) => {
     if (tab === 'all') return true;
     return b.status === tab;
   });
@@ -213,6 +215,7 @@ export default function AdminBannerBidsPage() {
           ))}
         </div>
 
+        {bids.length > 0 && tools}
         {filtered.length === 0 ? (
           <div className="text-center py-16 text-slate-600 border border-dashed border-slate-200 rounded-2xl">
             <Megaphone className="w-10 h-10 mx-auto mb-3 opacity-30" />

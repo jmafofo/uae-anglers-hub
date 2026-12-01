@@ -1,0 +1,77 @@
+import { getSupabaseAdmin } from '@/lib/supabase-admin';
+import { isHandled, type Issue, type IssueType, type LogEntry } from '@/lib/admin-issues';
+
+type Row = Record<string, unknown>;
+const s = (v: unknown) => (typeof v === 'string' ? v : v == null ? '' : String(v));
+const LIMIT = 200;
+
+/** Everything that needs a person, from every part of the site, with what has been done about it. */
+export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType[]; historyFailed: boolean }> {
+  const db = getSupabaseAdmin(), now = Date.now(), iso = (t: number) => new Date(t).toISOString();
+  const users = new Map<string, { email: string | null; confirmed: boolean; created: string }>();
+  let usersFailed = false;
+  for (let page = 1; page <= 50; page++) {
+    const { data, error } = await db.auth.admin.listUsers({ page, perPage: 1000 });
+    if (error) { usersFailed = true; break; }
+    for (const u of data.users) users.set(u.id, { email: u.email ?? null, confirmed: Boolean(u.email_confirmed_at), created: u.created_at });
+    if (data.users.length < 1000) break;
+  }
+  const failed: IssueType[] = [];
+  const get = async (type: IssueType, q: PromiseLike<{ data: unknown; error: { message: string } | null }>): Promise<Row[]> => {
+    try { const r = await q; if (r.error) throw new Error(r.error.message); return (r.data ?? []) as Row[]; }
+    catch (e) { console.error('[admin issues]', type, e instanceof Error ? e.message : 'failed'); failed.push(type); return []; }
+  };
+  const [reports, charterReports, refunds, overdue, suspended, operators, boats, dealers, videos, bids, spots, ideas, unsent, alerts, failures] = await Promise.all([
+    get('reports', db.from('moderation_reports').select('id,target_type,target_id,category,reason,reporter_id,created_at').eq('status', 'pending').limit(LIMIT)),
+    get('charterReports', db.from('charter_reports').select('id,body,guest_id,created_at,charter_bookings(ref,boat_name)').is('outcome', null).limit(LIMIT)),
+    get('refunds', db.from('commerce_orders').select('id,order_number,title,buyer_id,total_fils,updated_at').eq('status', 'refund_pending').limit(LIMIT)),
+    get('overdue', db.from('commerce_orders').select('id,order_number,title,buyer_id,deliver_by,status').eq('kind', 'gear').in('status', ['paid', 'preparing', 'shipped']).lt('deliver_by', iso(now)).limit(LIMIT)),
+    get('suspended', db.from('business_subscriptions').select('subscription_id,user_id,updated_at').eq('state', 'suspended').limit(LIMIT)),
+    get('charters', db.from('charter_operators').select('user_id,business_name,submitted_at').eq('status', 'submitted').limit(LIMIT)),
+    get('charters', db.from('charters').select('id,name,location,operator_id,created_at').eq('status', 'submitted').limit(LIMIT)),
+    get('dealers', db.from('profiles').select('id,username,display_name,shop_name,verified_retailer,created_at').eq('subscription_tier', 'business').limit(LIMIT)),
+    get('videos', db.from('featured_videos').select('id,title,source_url,user_id,created_at').eq('status', 'pending').limit(LIMIT)),
+    get('bids', db.from('ad_banner_bids').select('id,business_name,business_email,total_amount_aed,user_id,created_at').eq('status', 'pending_approval').limit(LIMIT)),
+    get('spots', db.from('spot_contributions').select('id,name,emirate,description,user_id,created_at').eq('status', 'pending').limit(LIMIT)),
+    get('ideas', db.from('suggestions').select('id,title,body,category,status,user_id,created_at').in('status', ['pending', 'under_review']).limit(LIMIT)),
+    get('unsent', db.from('suggestions').select('id,title,user_id,created_at,suggestion_deliveries(suggestion_id)').is('suggestion_deliveries', null).lt('created_at', iso(now - 3600000)).limit(LIMIT)),
+    get('unalerted', db.rpc('pending_admin_alerts')),
+    get('failures', db.from('signup_errors').select('id,error_message,email_domain,path,created_at').gte('created_at', iso(now - 30 * 86400000)).order('created_at', { ascending: false }).limit(LIMIT)),
+  ]);
+  const log: Row[] = []; let historyFailed = false;
+  for (let from = 0; from < 50000; from += 1000) {
+    const { data, error } = await db.from('admin_issue_log').select('issue_key,action,note,created_at').order('created_at', { ascending: false }).order('id').range(from, from + 999);
+    if (error) { console.error('[admin issues] history', error.message); historyFailed = true; break; }
+    log.push(...data); if (data.length < 1000) break;
+  }
+  const ids = [...new Set([...reports.map(r => s(r.reporter_id)), ...charterReports.map(r => s(r.guest_id)), ...[...refunds, ...overdue].map(r => s(r.buyer_id)), ...[...suspended, ...videos, ...bids, ...spots, ...ideas, ...unsent].map(r => s(r.user_id)), ...operators.map(r => s(r.user_id)), ...boats.map(r => s(r.operator_id)), ...[...users].filter(([, u]) => !u.confirmed).map(([id]) => id)])].filter(Boolean);
+  const names = new Map<string, string>();
+  for (let i = 0; i < ids.length; i += 100) { const { data } = await db.from('profiles').select('id,display_name,username').in('id', ids.slice(i, i + 100)); for (const p of data ?? []) names.set(p.id, p.display_name || p.username || ''); }
+  const history = new Map<string, LogEntry[]>();
+  for (const l of log) { const k = s(l.issue_key); history.set(k, [...(history.get(k) ?? []), { action: l.action as LogEntry['action'], note: s(l.note), at: s(l.created_at) }]); }
+  const make = (type: IssueType, id: string, user: string, x: { title: string; detail?: string; at: unknown; href?: string | null; email?: string | null; who?: string }): Issue => {
+    const key = `${type}:${id}`, entries = history.get(key) ?? [], u = users.get(user);
+    return { key, type, id, title: x.title, detail: x.detail ?? '', who: x.who ?? names.get(user) ?? '', email: x.email ?? u?.email ?? null, at: s(x.at) || iso(now), href: x.href ?? null, handled: isHandled(entries), log: entries };
+  };
+  const booking = (r: Row) => (r.charter_bookings ?? {}) as Row;
+  const issues: Issue[] = [
+    ...reports.map(r => make('reports', s(r.id), s(r.reporter_id), { title: `${s(r.target_type) === 'thread' ? 'Post' : 'Reply'} reported as ${s(r.category).replaceAll('_', ' ')}`, detail: s(r.reason), at: r.created_at, href: '/admin/moderation' })),
+    ...charterReports.map(r => make('charterReports', s(r.id), s(r.guest_id), { title: `${s(booking(r).ref)}: ${s(booking(r).boat_name)}`, detail: s(r.body), at: r.created_at, href: '/admin/charters' })),
+    ...refunds.map(r => make('refunds', s(r.id), s(r.buyer_id), { title: `${s(r.order_number)}: ${s(r.title)}`, detail: `AED ${(Number(r.total_fils) / 100).toLocaleString('en-AE')} being refunded`, at: r.updated_at })),
+    ...overdue.map(r => make('overdue', s(r.id), s(r.buyer_id), { title: `${s(r.order_number)}: ${s(r.title)}`, detail: `Order is ${s(r.status)}; it should have arrived`, at: r.deliver_by })),
+    ...suspended.map(r => make('suspended', s(r.subscription_id), s(r.user_id), { title: 'Business plan payment failed', at: r.updated_at })),
+    ...operators.map(r => make('charters', s(r.user_id), s(r.user_id), { title: `Business: ${s(r.business_name)}`, at: r.submitted_at, href: '/admin/charters' })),
+    ...boats.map(r => make('charters', s(r.id), s(r.operator_id), { title: `Boat: ${s(r.name)}`, detail: s(r.location), at: r.created_at, href: '/admin/charters' })),
+    ...dealers.filter(r => !r.verified_retailer).map(r => make('dealers', s(r.id), s(r.id), { title: s(r.shop_name) || s(r.display_name) || s(r.username) || 'Unnamed dealer', who: s(r.display_name) || s(r.username), at: r.created_at, href: '/admin/dealers' })),
+    ...videos.map(r => make('videos', s(r.id), s(r.user_id), { title: s(r.title) || 'Channel', detail: s(r.source_url), at: r.created_at, href: '/admin/videos' })),
+    ...bids.map(r => make('bids', s(r.id), s(r.user_id), { title: s(r.business_name), detail: `AED ${s(r.total_amount_aed)}`, email: s(r.business_email), at: r.created_at, href: '/admin/banner-bids' })),
+    ...spots.map(r => make('spots', s(r.id), s(r.user_id), { title: [s(r.name), s(r.emirate)].filter(Boolean).join(', '), detail: s(r.description), at: r.created_at, href: '/admin/contributions' })),
+    ...ideas.map(r => make('ideas', s(r.id), s(r.user_id), { title: s(r.title), detail: `${s(r.status).replaceAll('_', ' ')}, ${s(r.category)}. ${s(r.body)}`, at: r.created_at, href: '/suggestions?sort=newest' })),
+    ...unsent.map(r => make('unsent', s(r.id), s(r.user_id), { title: s(r.title), detail: 'support@ has not been emailed about this', at: r.created_at, href: '/suggestions?sort=newest' })),
+    ...alerts.filter(r => Date.parse(s(r.created_at)) < now - 3600000).map(r => make('unalerted', `${s(r.kind)}-${s(r.ref_id)}`, '', { title: s(r.title), detail: `A ${s(r.kind)} support@ has not been emailed about`, at: r.created_at })),
+    ...failures.map(r => make('failures', s(r.id), '', { title: s(r.error_message), detail: [s(r.email_domain) && `Address at ${s(r.email_domain)}`, s(r.path)].filter(Boolean).join(', '), at: r.created_at })),
+    ...[...users].filter(([, u]) => !u.confirmed).map(([id, u]) => make('unconfirmed', id, id, { title: u.email ?? 'No email', at: u.created })),
+  ];
+  if (usersFailed) failed.push('unconfirmed');
+  return { issues, failed: [...new Set(failed)], historyFailed };
+}

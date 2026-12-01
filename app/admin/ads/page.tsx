@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback, type FormEvent } from 'react';
 import Link from 'next/link';
+import { by, useListTools } from '@/components/admin/ListTools';
 import { Megaphone, Shield, Loader2, Plus, Trash2, Power, ChevronLeft, BarChart3, Building2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { emirates } from '@/lib/spots';
@@ -192,6 +193,7 @@ function SponsorsTab({
   const [description, setDescription] = useState('');
   const [logoUrl, setLogoUrl] = useState('');
   const [website, setWebsite] = useState('');
+  const { list, tools } = useListTools(sponsors, { noun: 'sponsors', text: s => `${s.name} ${s.description ?? ''} ${s.emirate ?? ''}`, filters: { Status: { Active: s => s.is_active, Inactive: s => !s.is_active } }, sorts: { 'Newest first': by(s => s.created_at, true), 'Name A to Z': by(s => s.name) } });
   const [whatsapp, setWhatsapp] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -263,11 +265,12 @@ function SponsorsTab({
       </form>
 
       <h2 className="text-sm font-bold text-slate-600 uppercase tracking-wider mb-3">Existing</h2>
+      {sponsors.length > 0 && tools}
       {sponsors.length === 0 ? (
         <p className="text-slate-600 text-sm">No sponsors yet.</p>
       ) : (
         <ul className="space-y-2">
-          {sponsors.map(s => (
+          {list.map(s => (
             <li key={s.id} className="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200">
               {s.logo_url ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
@@ -317,6 +320,7 @@ function CampaignsTab({
   setBusyId: (s: string | null) => void;
   setError: (e: string | null) => void;
 }) {
+  const { list, tools } = useListTools(campaigns, { noun: 'campaigns', text: c => `${c.headline} ${c.body ?? ''} ${c.sponsor?.name ?? ''}`, filters: { Status: { Active: c => c.is_active, Paused: c => !c.is_active }, Placement: Object.fromEntries(PLACEMENTS.map(p => [p.label, (c: Campaign) => c.placement === p.key])) }, sorts: { 'Newest first': by(c => c.starts_at, true), 'Most clicks': by(c => c.clicks_count, true), 'Most spent': by(c => c.spent_aed, true), 'Ending soonest': by(c => c.ends_at ?? '9999') } });
   const [sponsorId, setSponsorId] = useState('');
   const [placement, setPlacement] = useState<Placement>('spot_sidebar');
   const [headline, setHeadline] = useState('');
@@ -464,11 +468,12 @@ function CampaignsTab({
       </form>
 
       <h2 className="text-sm font-bold text-slate-600 uppercase tracking-wider mb-3">Active</h2>
+      {campaigns.length > 0 && tools}
       {campaigns.length === 0 ? (
         <p className="text-slate-600 text-sm">No campaigns yet.</p>
       ) : (
         <ul className="space-y-3">
-          {campaigns.map(c => <CampaignCard key={c.id} c={c} onToggle={() => toggle(c)} onDelete={() => remove(c)} disabled={busyId === c.id} />)}
+          {list.map(c => <CampaignCard key={c.id} c={c} onToggle={() => toggle(c)} onDelete={() => remove(c)} disabled={busyId === c.id} />)}
         </ul>
       )}
     </>

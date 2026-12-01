@@ -1,12 +1,15 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { by, useListTools } from '@/components/admin/ListTools';
 import { getAuthHeaders } from '@/lib/supabase';
 
 type Video = { id: string; kind: string; source_url: string; video_id: string | null; title: string | null; creator: string | null; status: string; profiles: { username: string | null; display_name: string | null } | null };
 const field = 'mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 text-slate-900 [color-scheme:light]';
+const NONE: Video[] = [];
 export default function AdminVideos() {
   const [videos, setVideos] = useState<Video[] | null>(null), [message, setMessage] = useState('Loading videos…'), [signedOut, setSignedOut] = useState(false), [version, setVersion] = useState(0);
+  const { list, tools } = useListTools(videos ?? NONE, { noun: 'videos', text: v => `${v.title ?? ''} ${v.creator ?? ''} ${v.source_url} ${v.profiles?.display_name ?? ''}`, filters: { Status: { Waiting: v => v.status === 'pending', Approved: v => v.status === 'approved', Rejected: v => v.status === 'rejected' } }, sorts: { 'Waiting first': by(v => (v.status === 'pending' ? 0 : 1)), 'Title A to Z': by(v => v.title), 'Creator A to Z': by(v => v.creator) } });
   useEffect(() => {
     let live = true;
     (async () => {
@@ -18,7 +21,8 @@ export default function AdminVideos() {
   }, [version]);
   return <main className="min-h-screen bg-slate-50 px-5 pb-16 pt-28 text-slate-900"><div className="mx-auto max-w-3xl"><h1 className="font-serif text-4xl">Video submissions</h1><p className="mt-2 text-slate-700">Approved videos appear on the home page and can be voted for.</p>
     {message && <p className="mt-6" role="status">{message} {signedOut && <Link href="/login?next=/admin/videos" className="font-medium text-teal-800 underline">Sign in</Link>}</p>}
-    <ul className="mt-6 space-y-4">{videos?.map(v => <Card key={`${v.id}-${v.status}`} v={v} done={() => setVersion(n => n + 1)} />)}</ul></div></main>;
+    {videos && videos.length > 0 && tools}
+    <ul className="mt-6 space-y-4">{list.map(v => <Card key={`${v.id}-${v.status}`} v={v} done={() => setVersion(n => n + 1)} />)}</ul></div></main>;
 }
 function Card({ v, done }: { v: Video; done: () => void }) {
   const [videoUrl, setVideoUrl] = useState(''), [note, setNote] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState('');

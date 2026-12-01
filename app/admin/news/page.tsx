@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import { by, useListTools } from '@/components/admin/ListTools';
 import { Newspaper, Shield, Loader2, Plus, Trash2, Star, ChevronLeft, ExternalLink } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 
@@ -34,6 +35,7 @@ export default function AdminNewsPage() {
   const [gate, setGate] = useState<Gate>('loading');
   const [token, setToken] = useState<string | null>(null);
   const [items, setItems] = useState<NewsItem[]>([]);
+  const { list, tools } = useListTools(items, { noun: 'items', text: n => `${n.headline} ${n.excerpt ?? ''} ${n.source_name ?? ''}`, filters: { Category: Object.fromEntries(CATEGORIES.map(c => [c.label, (n: NewsItem) => n.category === c.key])), Featured: { Featured: n => n.is_featured, 'Not featured': n => !n.is_featured } }, sorts: { 'Newest first': by(n => n.published_at, true), 'Oldest first': by(n => n.published_at), 'Headline A to Z': by(n => n.headline) } });
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -202,11 +204,12 @@ export default function AdminNewsPage() {
         </form>
 
         <h2 className="text-sm font-bold text-slate-600 uppercase tracking-wider mb-3">Published</h2>
+        {items.length > 0 && tools}
         {items.length === 0 ? (
           <p className="text-slate-600 text-sm">No items yet.</p>
         ) : (
           <ul className="space-y-2">
-            {items.map(item => (
+            {list.map(item => (
               <li key={item.id} className="flex gap-3 p-3 rounded-xl bg-white border border-slate-200">
                 {item.hero_image_url ? (
                   /* eslint-disable-next-line @next/next/no-img-element */

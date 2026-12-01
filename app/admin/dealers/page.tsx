@@ -1,16 +1,19 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { by, useListTools } from '@/components/admin/ListTools';
 import { getAuthHeaders } from '@/lib/supabase';
 
 type Dealer = { id: string; username: string | null; display_name: string | null; shop_name: string | null; emirate: string | null; verified_retailer: boolean | null; lastReview: { verified: boolean; licence_number: string | null; note: string | null; created_at: string } | null };
 const field = 'mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 text-slate-900 [color-scheme:light]';
 
+const NONE: Dealer[] = [];
 export default function AdminDealers() {
   const [dealers, setDealers] = useState<Dealer[] | null>(null);
   const [message, setMessage] = useState('Loading dealers…');
   const [signedOut, setSignedOut] = useState(false);
   const [version, setVersion] = useState(0);
+  const { list, tools } = useListTools(dealers ?? NONE, { noun: 'dealers', text: d => `${d.shop_name ?? ''} ${d.display_name ?? ''} ${d.username ?? ''} ${d.emirate ?? ''}`, filters: { Status: { 'Not verified': d => !d.verified_retailer, Verified: d => !!d.verified_retailer } }, sorts: { 'Not verified first': by(d => (d.verified_retailer ? 1 : 0)), 'Name A to Z': by(d => d.shop_name || d.display_name || d.username), Emirate: by(d => d.emirate), 'Last decision': by(d => d.lastReview?.created_at, true) } });
   useEffect(() => {
     let live = true;
     (async () => {
@@ -26,7 +29,8 @@ export default function AdminDealers() {
     <h1 className="font-serif text-4xl">Dealer verification</h1>
     <p className="mt-2 text-slate-700">Check the trade licence before giving a shop the Verified badge.</p>
     {message && <p className="mt-8" role="status">{message} {signedOut && <Link href="/login" className="font-medium text-teal-800 underline">Sign in</Link>}</p>}
-    <ul className="mt-6 space-y-4">{dealers?.map(d => <DealerCard key={`${d.id}-${d.lastReview?.created_at}`} dealer={d} done={() => setVersion(v => v + 1)} />)}</ul>
+    {dealers && dealers.length > 0 && tools}
+    <ul className="mt-6 space-y-4">{list.map(d => <DealerCard key={`${d.id}-${d.lastReview?.created_at}`} dealer={d} done={() => setVersion(v => v + 1)} />)}</ul>
   </div></main>;
 }
 function DealerCard({ dealer: d, done }: { dealer: Dealer; done: () => void }) {

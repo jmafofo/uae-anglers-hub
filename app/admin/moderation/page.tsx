@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
+import { by, useListTools } from '@/components/admin/ListTools';
 import {
   Shield, Check, X, Flag, Loader2, ExternalLink, ChevronLeft, AlertTriangle,
 } from 'lucide-react';
@@ -57,6 +58,7 @@ export default function AdminModerationPage() {
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<ReportStatus>('pending');
+  const { list, tools } = useListTools(reports, { noun: 'reports', text: r => `${r.category} ${r.reason ?? ''} ${r.target?.body ?? ''} ${r.reporter?.display_name ?? ''} ${r.reporter?.username ?? ''} ${r.target?.profiles?.username ?? ''}`, filters: { Reason: Object.fromEntries(Object.entries(CATEGORY_LABEL).map(([k, l]) => [l, (r: Report) => r.category === k])), Type: { Posts: r => r.target_type === 'thread', Replies: r => r.target_type === 'reply' } }, sorts: { 'Oldest first': by(r => r.created_at), 'Newest first': by(r => r.created_at, true), Reason: by(r => r.category) } });
 
   const load = useCallback(async (accessToken: string, status: ReportStatus) => {
     setError(null);
@@ -176,13 +178,14 @@ export default function AdminModerationPage() {
           </div>
         )}
 
+        {reports.length > 0 && tools}
         {reports.length === 0 ? (
           <div className="text-center py-20 text-slate-600 border border-dashed border-slate-200 rounded-2xl">
             <p className="text-lg">No {tab} reports.</p>
           </div>
         ) : (
           <ul className="space-y-3">
-            {reports.map((r) => (
+            {list.map((r) => (
               <ReportCard
                 key={r.id}
                 r={r}

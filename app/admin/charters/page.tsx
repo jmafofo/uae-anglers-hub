@@ -2,6 +2,7 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { by, useListTools } from '@/components/admin/ListTools';
 import { getAuthHeaders } from '@/lib/supabase';
 import { DOCUMENTS, type DocKind } from '@/lib/charter-portal';
 
@@ -11,8 +12,10 @@ type Review = { id: string; charter_id: string; rating: number; body: string; hi
 type Report = { id: string; body: string; outcome: string | null; note: string | null; charter_bookings: { ref: string; boat_name: string; trip_name: string; starts_at: string; deposit_fils: number } };
 type Decide = (kind: 'operator' | 'boat' | 'review' | 'report', id: string, status: string, note: string) => Promise<void>;
 
+const NONE: Operator[] = [];
 export default function AdminCharters() {
   const [list, setList] = useState<Operator[] | null>(null), [reviews, setReviews] = useState<Review[]>([]), [reports, setReports] = useState<Report[]>([]), [message, setMessage] = useState('Loading…'), [busy, setBusy] = useState(false);
+  const { list: shown, tools } = useListTools(list ?? NONE, { noun: 'businesses', text: o => `${o.business_name} ${o.contact_name} ${o.phone} ${o.trade_licence_no} ${o.boats.map(b => `${b.name} ${b.location}`).join(' ')}`, filters: { Status: { Waiting: o => o.status === 'submitted' || o.boats.some(b => b.status === 'submitted'), Approved: o => o.status === 'approved', 'Changes asked': o => o.status === 'rejected', Suspended: o => o.status === 'suspended' } }, sorts: { 'Waiting first': by(o => (o.status === 'submitted' || o.boats.some(b => b.status === 'submitted') ? 0 : 1)), 'Name A to Z': by(o => o.business_name), 'Most boats': by(o => o.boats.length, true) } });
   const load = useCallback(async () => {
     const r = await fetch('/api/admin/charters', { headers: await getAuthHeaders() }), d = await r.json();
     if (r.ok) { setList(d.operators); setReviews(d.reviews); setReports(d.reports); setMessage(d.operators.length ? '' : 'No charter business has applied yet.'); } else setMessage(r.status === 401 ? 'Sign in required.' : d.error);
@@ -28,7 +31,8 @@ export default function AdminCharters() {
     <Link href="/admin" className="text-sm text-teal-800 underline">Admin</Link><h1 className="mt-2 font-serif text-4xl">Charters</h1><p className="mt-2 text-slate-700">Check each document against the business before approving. Document links work for five minutes; reload for new ones.</p>
     {message && <p role="status" className="mt-6">{message}</p>}
     {reports.length > 0 && <section className="mt-8"><h2 className="font-serif text-2xl">Reported problems</h2>{reports.map(r => <article key={r.id} className="mt-3 rounded-2xl border border-slate-200 bg-white p-5"><p className="font-semibold">{r.charter_bookings.ref}: {r.charter_bookings.boat_name}, {r.charter_bookings.trip_name}</p><p className="text-sm text-slate-600">{new Date(r.charter_bookings.starts_at).toLocaleString('en-GB', { timeZone: 'Asia/Dubai', dateStyle: 'medium', timeStyle: 'short' })} · deposit AED {(r.charter_bookings.deposit_fils / 100).toLocaleString('en-AE')}</p><p className="mt-2 whitespace-pre-line">{r.body}</p>{r.outcome ? <p className="mt-2 font-medium capitalize">Decided: {r.outcome} refund. {r.note}</p> : <ReviewForm busy={busy} options={[['full', 'Full refund'], ['half', 'Half refund'], ['none', 'No refund']]} go={(s, n) => decide('report', r.id, s, n)} />}</article>)}</section>}
-    {list?.map(o => <article key={o.user_id} className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+    {list && list.length > 0 && tools}
+    {shown.map(o => <article key={o.user_id} className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
       <div className="flex flex-wrap justify-between gap-2"><h2 className="font-serif text-2xl">{o.business_name}</h2><span className="text-sm font-medium capitalize text-teal-800">{o.status}</span></div>
       <p className="text-sm text-slate-600">Licence {o.trade_licence_no} · {o.contact_name} · {o.phone}</p>
       <ul className="mt-3 space-y-1 text-sm">{(Object.keys(DOCUMENTS) as DocKind[]).map(k => { const d = o.documents.find(x => x.kind === k); return <li key={k}>{d?.url ? <a href={d.url} target="_blank" rel="noopener noreferrer" className="text-teal-800 underline">{DOCUMENTS[k]}</a> : DOCUMENTS[k]}: {d ? `expires ${d.expires_on}` : 'missing'}</li>; })}</ul>
