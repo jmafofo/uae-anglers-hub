@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Cloud, Wind, Waves, Sun, Moon, ShieldAlert } from 'lucide-react';
 import { EMIRATES } from '@/lib/emirates';
+import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import WeatherWidget from '@/components/WeatherWidget';
 
@@ -16,7 +17,9 @@ export default function WeatherPage() {
         title="Fishing conditions"
         intro="Live weather and marine data for all seven emirates. Updated every 30 minutes."
         photo={{ src: '/strips/uaq-coastline.jpg', alt: 'Clouds over the beach at Umm Al Quwain', caption: 'Umm Al Quwain' }}
-      />
+      >
+        <Link href="/weekly-updates" className="font-medium text-teal-800 underline">Moon, sea and rule changes for the week ahead</Link>
+      </PageHero>
       <div className="mx-auto max-w-3xl px-4 pt-10">
         {/* Emirate selector */}
         <div className="flex flex-wrap gap-2 mb-8">

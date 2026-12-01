@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { getSupabase, getAuthHeaders } from '@/lib/supabase';
 import { EMIRATES } from '@/lib/emirates';
+import WeeklyUpdateSetting from '@/components/WeeklyUpdateSetting';
 
 type Tab = 'profile' | 'notifications' | 'blocks';
 type Gate = 'loading' | 'signed-out' | 'ready';
@@ -51,9 +52,11 @@ export default function SettingsPage() {
       const { data: { session } } = await sb.auth.getSession();
       if (!session) {
         // Round-trip through /login to bring them back here after sign-in
-        router.replace('/login?next=/settings');
+        router.replace(`/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
         return;
       }
+      const asked = new URLSearchParams(window.location.search).get('tab');
+      if (asked === 'notifications' || asked === 'blocks') setTab(asked);
       setGate('ready');
     })();
   }, [router]);
@@ -88,7 +91,7 @@ export default function SettingsPage() {
         </div>
 
         {tab === 'profile'       && <ProfileTab />}
-        {tab === 'notifications' && <NotificationsTab />}
+        {tab === 'notifications' && <><WeeklyUpdateSetting /><NotificationsTab /></>}
         {tab === 'blocks'        && <BlocksTab />}
       </div>
     </div>

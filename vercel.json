@@ -3,6 +3,14 @@
     {
       "path": "/api/cron/retention",
       "schedule": "*/30 * * * *"
+    },
+    {
+      "path": "/api/cron/weekly",
+      "schedule": "0 5 * * 3"
+    },
+    {
+      "path": "/api/cron/weekly",
+      "schedule": "0,30 12-15 * * 4"
     }
   ]
 }

@@ -192,6 +192,7 @@ export default function AdminNewsPage() {
             </Field>
             <Field label="Source URL">
               <input value={sourceUrl} onChange={e => setSourceUrl(e.target.value)} type="url" placeholder="https://…" className={inputClass} />
+              {category === 'regulation' && <p className="mt-1 text-xs text-slate-700">Rule changes go into the next weekly email only with a link to the official notice (EAD, MOCCAE, WAM or a government site).</p>}
             </Field>
           </div>
           {error && <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-sm">{error}</div>}
