@@ -5,7 +5,7 @@ import { getAuthHeaders } from '@/lib/supabase';
 import { STATUS_TEXT, timeLeft, type BookingStatus } from '@/lib/charter-bookings';
 import { CANCELLATION_TEXT, daysBefore } from '@/lib/charter-portal';
 
-type Detail = { role: 'guest' | 'operator'; ref: string; boat: string; slug?: string; trip: string; startsAt: string; endsAt: string; guests: number; note: string; status: BookingStatus; expiresAt: string | null; proposedAt: string | null; price: number; deposit: number; commission: number; cancelledBy: string | null; refund: number | null; with?: string; contact: { name?: string; phone?: string; meetingPoint?: string } | null; messages: { id: string; mine: boolean; body: string; at: string }[]; review: { rating: number; body: string; reply: string | null } | null; report: { body: string; outcome: 'full' | 'half' | 'none' | null; note: string | null } | null };
+type Detail = { role: 'guest' | 'operator'; ref: string; boat: string; slug?: string; trip: string; startsAt: string; endsAt: string; guests: number; note: string; status: BookingStatus; expiresAt: string | null; proposedAt: string | null; price: number; deposit: number; commission: number; cancelledBy: string | null; refund: number | null; with?: string; contact: { name?: string; phone?: string; meetingPoint?: string } | null; messages: { id: string; mine: boolean; body: string; at: string }[]; canPay?: boolean; review: { rating: number; body: string; reply: string | null } | null; report: { body: string; outcome: 'full' | 'half' | 'none' | null; note: string | null } | null };
 const aed = (f: number) => `AED ${(f / 100).toLocaleString('en-AE')}`;
 const when = (d: string) => new Date(d).toLocaleString('en-GB', { timeZone: 'Asia/Dubai', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const card = 'mt-5 rounded-2xl border border-slate-200 bg-white p-6';
@@ -24,6 +24,11 @@ export default function BookingPage({ params }: { params: Promise<{ id: string }
     try { const r = await fetch(`/api/charter-bookings/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(await getAuthHeaders()) }, body: JSON.stringify(body) }), d = await r.json(); if (!r.ok) throw new Error(d.error); setConfirm(false); await load(); setBusy(false); return true; }
     catch (e) { setMessage(e instanceof Error && e.message ? e.message : 'Please try again.'); setBusy(false); return false; }
   }
+  async function pay() {
+    setBusy(true); setMessage('');
+    try { const r = await fetch(`/api/charter-bookings/${id}/pay`, { method: 'POST', headers: await getAuthHeaders() }), d = await r.json(); if (!r.ok) throw new Error(d.error); window.location.assign(d.url); }
+    catch (e) { setMessage(e instanceof Error && e.message ? e.message : 'Please try again.'); setBusy(false); }
+  }
   if (!b) return <main className="min-h-screen bg-slate-50 px-5 pt-28"><p role="status" className="mx-auto max-w-3xl">{message === 'out' ? <Link href={`/login?next=/charter-bookings/${id}`} className="text-teal-800 underline">Sign in to see this booking</Link> : message}</p></main>;
   const guest = b.role === 'guest', open = ['requested', 'accepted', 'confirmed', 'rescheduling'].includes(b.status), closed = ['declined', 'expired', 'cancelled'].includes(b.status);
   const days = daysBefore(new Date(now), new Date(b.startsAt));
@@ -36,15 +41,16 @@ export default function BookingPage({ params }: { params: Promise<{ id: string }
     {message && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-red-800">{message}</p>}
     <section className={card}><dl className="grid gap-4 sm:grid-cols-2">
       <div><dt className="text-sm text-slate-600">Starts, UAE time</dt><dd>{when(b.startsAt)}</dd></div><div><dt className="text-sm text-slate-600">Guests</dt><dd>{b.guests}</dd></div>
-      <div><dt className="text-sm text-slate-600">Deposit</dt><dd>{aed(b.deposit)}{!guest && <span className="block text-sm text-slate-600">{aed(b.deposit - b.commission)} to you before card fees</span>}</dd></div><div><dt className="text-sm text-slate-600">On the day</dt><dd>{aed(b.price - b.deposit)}</dd></div>
+      <div><dt className="text-sm text-slate-600">Deposit</dt><dd>{aed(b.deposit)}{!guest && <span className="block text-sm text-slate-600">{aed(b.deposit - b.commission)} to you 48 hours after the trip</span>}</dd></div><div><dt className="text-sm text-slate-600">On the day</dt><dd>{aed(b.price - b.deposit)}</dd></div>
       {b.note && <div className="sm:col-span-2"><dt className="text-sm text-slate-600">Guest’s note</dt><dd className="whitespace-pre-line">{b.note}</dd></div>}
       {b.contact && <div className="sm:col-span-2"><dt className="text-sm text-slate-600">Operator contact and meeting point</dt><dd>{b.contact.name}, <a className="text-teal-800 underline" href={`tel:${b.contact.phone}`}>{b.contact.phone}</a>. {b.contact.meetingPoint}</dd></div>}
     </dl>
-      {['requested', 'accepted'].includes(b.status) && <p className="mt-5 rounded-lg bg-[#f1f6f5] p-3 font-medium" role="timer">{timeLeft(b.expiresAt, now)} {b.status === 'requested' ? (guest ? 'for the operator to answer' : 'to answer') : (guest ? 'to pay the deposit. Payment is not open yet' : 'for the guest to pay the deposit')}.</p>}
+      {['requested', 'accepted'].includes(b.status) && <p className="mt-5 rounded-lg bg-[#f1f6f5] p-3 font-medium" role="timer">{timeLeft(b.expiresAt, now)} {b.status === 'requested' ? (guest ? 'for the operator to answer' : 'to answer') : (guest ? 'to pay the deposit' : 'for the guest to pay the deposit')}.</p>}
       {b.status === 'rescheduling' && b.proposedAt && <p className="mt-5 rounded-lg bg-[#f1f6f5] p-3">New date offered because of weather: <strong>{when(b.proposedAt)}</strong></p>}
       {b.status === 'cancelled' && <p className="mt-5">Cancelled by {b.cancelledBy === 'weather' ? 'agreement: no new date worked' : b.cancelledBy}.{b.refund !== null && ` Refund due to the guest: ${aed(b.refund)}.`}</p>}
       {open && now > 0 && <div className="mt-5 flex flex-wrap gap-3">
         {!guest && b.status === 'requested' && <><button disabled={busy} onClick={() => act({ action: 'accept' })} className="coastal-button disabled:opacity-50">Accept</button><button disabled={busy} onClick={() => act({ action: 'decline' })} className="coastal-button secondary disabled:opacity-50">Decline</button></>}
+        {b.canPay && <button disabled={busy} onClick={pay} className="coastal-button disabled:opacity-50">Pay {aed(b.deposit)} deposit</button>}
         {guest && b.status === 'rescheduling' && <button disabled={busy} onClick={() => act({ action: 'acceptDate' })} className="coastal-button disabled:opacity-50">Accept new date</button>}
         {!(b.status === 'requested' && !guest) && !confirm && <button onClick={() => setConfirm(true)} className="coastal-button secondary">{b.status === 'rescheduling' ? 'No date works' : b.status === 'requested' ? 'Withdraw request' : 'Cancel booking'}</button>}
         {confirm && <div className="w-full rounded-lg border border-red-200 bg-red-50 p-4"><p>{['requested', 'accepted'].includes(b.status) ? 'No deposit has been paid, so nothing is owed.' : cost}</p><div className="mt-3 flex gap-3"><button disabled={busy} onClick={() => act({ action: 'cancel' })} className="coastal-button disabled:opacity-50">Yes, cancel it</button><button onClick={() => setConfirm(false)} className="coastal-button secondary">Keep it</button></div></div>}

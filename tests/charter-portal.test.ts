@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cancellationSplit, daysBefore, depositSplit, fileKind, operatorAction, slugify } from '../lib/charter-portal';
-test('a 25% deposit keeps 7.5% of the trip price and passes on the rest', () => {
-  assert.deepEqual(depositSplit(200000), { deposit: 50000, commission: 15000, toOperator: 35000, onTheDay: 150000 });
-  assert.deepEqual(depositSplit(200000, 100), { deposit: 200000, commission: 15000, toOperator: 185000, onTheDay: 0 });
+test('a 25% deposit keeps 10% of the trip price and passes on the rest', () => {
+  assert.deepEqual(depositSplit(200000), { deposit: 50000, commission: 20000, toOperator: 30000, onTheDay: 150000 });
+  assert.deepEqual(depositSplit(200000, 40), { deposit: 80000, commission: 20000, toOperator: 60000, onTheDay: 120000 });
   for (const p of [10001, 33333, 99999]) { const s = depositSplit(p); assert.equal(s.commission + s.toOperator + s.onTheDay, p); assert.ok(s.toOperator > 0); }
-  for (const bad of [24, 101, 25.5, NaN]) assert.throws(() => depositSplit(1000, bad));
+  for (const bad of [24, 41, 25.5, NaN]) assert.throws(() => depositSplit(1000, bad));
   assert.throws(() => depositSplit(0));
 });
 test('files are judged by their bytes', () => {
@@ -28,7 +28,7 @@ test('cancellations follow the three-day rules, and the deposit always adds up',
   const c = (d: number) => cancellationSplit(200000, 25, { by: 'guest', daysBefore: d });
   for (const d of [3, 4, 30]) assert.deepEqual(c(d), { guestBack: 50000, operatorKeeps: 0, platformKeeps: 0 });
   assert.deepEqual(c(2), { guestBack: 25000, operatorKeeps: 25000, platformKeeps: 0 });
-  for (const d of [1, 0, -1]) assert.deepEqual(c(d), { guestBack: 0, operatorKeeps: 35000, platformKeeps: 15000 });
+  for (const d of [1, 0, -1]) assert.deepEqual(c(d), { guestBack: 0, operatorKeeps: 30000, platformKeeps: 20000 });
   assert.equal(cancellationSplit(200000, 25, { by: 'operator' }).guestBack, 50000);
   for (const price of [10001, 33333, 99999]) for (const d of [0, 2, 3]) { const x = cancellationSplit(price, 25, { by: 'guest', daysBefore: d }); assert.equal(x.guestBack + x.operatorKeeps + x.platformKeeps, depositSplit(price).deposit); }
 });

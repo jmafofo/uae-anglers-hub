@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { getAuthHeaders } from '@/lib/supabase';
-import { CANCELLATION_TEXT, DOCUMENTS, depositSplit, type DocKind } from '@/lib/charter-portal';
+import { CANCELLATION_TEXT, DOCUMENTS, OPERATOR_TERMS, depositSplit, type DocKind } from '@/lib/charter-portal';
 import { EMIRATES } from '@/lib/emirates';
 
 type Trip = { id: string; name: string; hours: number; start_time: string; price_fils: number; max_guests: number; included: string };
 type Block = { id: string; starts_on: string; ends_on: string };
 type Boat = { id: string; slug: string; name: string; location: string; emirate: string; coast: string; description: string | null; meeting_point: string | null; boat_length_ft: number | null; boat_year: number | null; capacity: number | null; target_species: string[] | null; photo_urls: string[] | null; deposit_percent: number; instant_book: boolean; notice_hours: number; status: string; review_note: string | null; trips: Trip[]; blocks: Block[] };
-type Data = { operator: { business_name: string; contact_name: string; phone: string; trade_licence_no: string; status: string; review_note: string | null } | null; documents: { kind: DocKind; expires_on: string }[]; boats: Boat[] };
+type Data = { payoutsOpen?: boolean; operator: { business_name: string; contact_name: string; phone: string; trade_licence_no: string; status: string; review_note: string | null; payouts_ready?: boolean } | null; documents: { kind: DocKind; expires_on: string }[]; boats: Boat[] };
 type Act = (body: Record<string, unknown>) => Promise<boolean>;
 
 const field = 'mt-1 block w-full rounded-lg border border-slate-400 bg-white p-2.5 text-slate-900 [color-scheme:light]';
@@ -43,13 +43,18 @@ export default function OperatorPortal() {
   const act: Act = async body => send('/api/operator', { headers: { 'Content-Type': 'application/json', ...(await getAuthHeaders()) }, body: JSON.stringify(body) });
   const upload = async (url: string, form: FormData) => send(url, { headers: await getAuthHeaders(), body: form });
 
+  const openPayouts = async () => {
+    setBusy(true); setNote('');
+    try { const r = await fetch('/api/operator/payouts', { method: 'POST', headers: await getAuthHeaders() }), d = await r.json(); if (!r.ok) throw new Error(d.error); window.location.assign(d.url); }
+    catch (e) { setNote(e instanceof Error && e.message ? e.message : 'Please try again.'); setBusy(false); }
+  };
   const op = data?.operator, editable = !op || ['draft', 'rejected'].includes(op.status);
   return <main className="min-h-screen bg-slate-50 px-5 pb-24 pt-28 text-slate-900"><div className="mx-auto max-w-4xl">
     <p className="coastal-eyebrow">Charter operators</p>
     <h1 className="mt-2 font-serif text-4xl text-[#15313f]">{op ? op.business_name : 'Register your charter'}</h1>
     {state === 'loading' && <p className="mt-8" role="status">Loading…</p>}
     {state === 'error' && <p className="mt-8" role="alert">Your charter account is unavailable. Please try again.</p>}
-    {state === 'out' && <div className={card}><p>List your boat with your own trips and prices. When online booking opens, guests will pay a deposit of at least 25%. UAEAngler keeps 7.5% of the trip price and the rest is yours, less card fees.</p><div className="mt-5 flex flex-wrap gap-3"><Link href="/signup?next=/operator" className="coastal-button">Create an account</Link><Link href="/login?next=/operator" className="coastal-button secondary">Sign in</Link></div></div>}
+    {state === 'out' && <div className={card}><p>List your boat with your own trips and prices. When online booking opens, guests will pay a deposit of at least 25%. {OPERATOR_TERMS}</p><div className="mt-5 flex flex-wrap gap-3"><Link href="/signup?next=/operator" className="coastal-button">Create an account</Link><Link href="/login?next=/operator" className="coastal-button secondary">Sign in</Link></div></div>}
     {state === 'ready' && data && <>
       {op?.status === 'approved' && <p className="mt-3"><Link href="/charter-bookings" className="coastal-button secondary">Bookings and messages</Link></p>}
       {op && <p className="mt-3 font-medium">{STATUS[op.status]}{op.review_note && <span className="block font-normal text-slate-700">{op.review_note}</span>}</p>}
@@ -72,6 +77,8 @@ export default function OperatorPortal() {
         </li>; })}</ul>
         {editable && <button disabled={busy} onClick={() => act({ action: 'submit' })} className="coastal-button mt-4 disabled:opacity-50">Submit for approval</button>}
       </section>}
+      {op?.status === 'approved' && data.payoutsOpen && <section className={card}><h2 className="font-serif text-2xl">Getting paid</h2><p className="mt-1 text-slate-700">{op.payouts_ready ? 'Your payout account is ready.' : 'Add your bank and identity details on Stripe’s secure form. UAEAngler does not see or store them. Have your trade licence, memorandum of association, proof of bank account, owners’ passports and, if you act for the company, its authorisation.'}</p>
+        <p className="mt-2 text-sm text-slate-700">{OPERATOR_TERMS}</p><button disabled={busy} onClick={openPayouts} className="coastal-button secondary mt-4 disabled:opacity-50">{op.payouts_ready ? 'Update on Stripe' : 'Set up payouts'}</button></section>}
       {op && <section><h2 className="mt-10 font-serif text-2xl">3. Boats</h2><p className="mt-1 text-sm text-slate-600">You can prepare boats now. They go live once your business and the boat are approved.</p>
         {data.boats.map(b => <BoatCard key={b.id} b={b} act={act} upload={upload} busy={busy} />)}
         <details className={card}><summary className="cursor-pointer font-medium text-teal-800">Add a boat</summary><BoatForm key={data.boats.length} act={act} busy={busy} /></details>
@@ -93,7 +100,7 @@ function BoatForm({ b, act, busy }: { b?: Boat; act: Act; busy: boolean }) {
     <Field label="Fish you target, separated by commas" name="species" required defaultValue={b?.target_species?.join(', ')} />
     <label className="block text-sm sm:col-span-2">About the boat and crew<textarea name="description" required minLength={40} maxLength={3000} rows={5} defaultValue={b?.description ?? ''} className={field} /></label>
     <Field label="Meeting point" name="meetingPoint" required maxLength={200} defaultValue={b?.meeting_point ?? ''} />
-    <Field label="Deposit, %" name="depositPercent" type="number" min={25} max={100} required defaultValue={b?.deposit_percent ?? 25} hint="At least 25% of the trip price." />
+    <Field label="Deposit, %" name="depositPercent" type="number" min={25} max={40} required defaultValue={b?.deposit_percent ?? 25} hint="25% to 40% of the trip price." />
     <Field label="Shortest notice, hours" name="noticeHours" type="number" min={0} max={168} required defaultValue={b?.notice_hours ?? 24} />
     <label className="flex items-center gap-3 text-sm sm:col-span-2"><input type="checkbox" name="instantBook" defaultChecked={b?.instant_book} className="h-5 w-5 accent-[#23675e]" />Confirm bookings instantly. Otherwise you have 24 hours to accept each request.</label>
     <p className="text-sm text-slate-700 sm:col-span-2"><strong>Cancellation, the same for every boat.</strong> {CANCELLATION_TEXT}</p>
@@ -111,7 +118,7 @@ function TripForm({ boatId, t, act, busy }: { boatId: string; t?: Trip; act: Act
     <Field label="Price for the whole boat, AED" name="priceAed" type="number" min={100} max={100000} required value={price || ''} onChange={e => setPrice(Number(e.target.value))} />
     <Field label="Most guests" name="guests" type="number" min={1} max={50} required defaultValue={t?.max_guests ?? ''} />
     <Field label="Included" name="included" maxLength={500} placeholder="Tackle, bait, water" defaultValue={t?.included} />
-    {s && <p className="text-sm text-slate-700 sm:col-span-3">At a 25% deposit: the guest pays {aed(s.deposit)} online. UAEAngler keeps {aed(s.commission)}, {aed(s.toOperator)} goes to you before card fees, and you collect {aed(s.onTheDay)} on the day.</p>}
+    {s && <p className="text-sm text-slate-700 sm:col-span-3">At a 25% deposit: the guest pays {aed(s.deposit)} online. UAEAngler keeps {aed(s.commission)}, {aed(s.toOperator)} goes to you 48 hours after the trip, and you collect {aed(s.onTheDay)} on the day.</p>}
     <div className="sm:col-span-3"><button disabled={busy} className="coastal-button secondary disabled:opacity-50">{t ? 'Save trip' : 'Add trip'}</button></div>
   </form>;
 }

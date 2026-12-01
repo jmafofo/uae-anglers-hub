@@ -21,7 +21,8 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     try { const r = await q; if (r.error) throw new Error(r.error.message); return (r.data ?? []) as Row[]; }
     catch (e) { console.error('[admin issues]', type, e instanceof Error ? e.message : 'failed'); failed.push(type); return []; }
   };
-  const [reports, charterReports, refunds, overdue, suspended, operators, boats, dealers, videos, bids, spots, ideas, unsent, alerts, failures] = await Promise.all([
+  const [charterMoney, reports, charterReports, refunds, overdue, suspended, operators, boats, dealers, videos, bids, spots, ideas, unsent, alerts, failures] = await Promise.all([
+    get('charterMoney', db.from('charter_payments').select('booking_id,last_error,amount_fils,next_attempt_at,paid_at,charter_bookings(ref,boat_name,guest_id,updated_at)').not('last_error', 'is', null).or('refunded_at.is.null,paid_out_at.is.null').limit(LIMIT)),
     get('reports', db.from('moderation_reports').select('id,target_type,target_id,category,reason,reporter_id,created_at').eq('status', 'pending').limit(LIMIT)),
     get('charterReports', db.from('charter_reports').select('id,body,guest_id,created_at,charter_bookings(ref,boat_name)').is('outcome', null).limit(LIMIT)),
     get('refunds', db.from('commerce_orders').select('id,order_number,title,buyer_id,total_fils,updated_at').eq('status', 'refund_pending').limit(LIMIT)),
@@ -44,7 +45,7 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     if (error) { console.error('[admin issues] history', error.message); historyFailed = true; break; }
     log.push(...data); if (data.length < 1000) break;
   }
-  const ids = [...new Set([...reports.map(r => s(r.reporter_id)), ...charterReports.map(r => s(r.guest_id)), ...[...refunds, ...overdue].map(r => s(r.buyer_id)), ...[...suspended, ...videos, ...bids, ...spots, ...ideas, ...unsent].map(r => s(r.user_id)), ...operators.map(r => s(r.user_id)), ...boats.map(r => s(r.operator_id)), ...[...users].filter(([, u]) => !u.confirmed).map(([id]) => id)])].filter(Boolean);
+  const ids = [...new Set([...charterMoney.map(r => s(((r.charter_bookings ?? {}) as Row).guest_id)), ...reports.map(r => s(r.reporter_id)), ...charterReports.map(r => s(r.guest_id)), ...[...refunds, ...overdue].map(r => s(r.buyer_id)), ...[...suspended, ...videos, ...bids, ...spots, ...ideas, ...unsent].map(r => s(r.user_id)), ...operators.map(r => s(r.user_id)), ...boats.map(r => s(r.operator_id)), ...[...users].filter(([, u]) => !u.confirmed).map(([id]) => id)])].filter(Boolean);
   const names = new Map<string, string>();
   for (let i = 0; i < ids.length; i += 100) { const { data } = await db.from('profiles').select('id,display_name,username').in('id', ids.slice(i, i + 100)); for (const p of data ?? []) names.set(p.id, p.display_name || p.username || ''); }
   const history = new Map<string, LogEntry[]>();
@@ -55,6 +56,7 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
   };
   const booking = (r: Row) => (r.charter_bookings ?? {}) as Row;
   const issues: Issue[] = [
+    ...charterMoney.map(r => make('charterMoney', s(r.booking_id), s(booking(r).guest_id), { title: `${s(booking(r).ref)}: ${s(booking(r).boat_name)}`, detail: `Tried again every 30 minutes. ${s(r.last_error)}`, at: booking(r).updated_at })),
     ...reports.map(r => make('reports', s(r.id), s(r.reporter_id), { title: `${s(r.target_type) === 'thread' ? 'Post' : 'Reply'} reported as ${s(r.category).replaceAll('_', ' ')}`, detail: s(r.reason), at: r.created_at, href: '/admin/moderation' })),
     ...charterReports.map(r => make('charterReports', s(r.id), s(r.guest_id), { title: `${s(booking(r).ref)}: ${s(booking(r).boat_name)}`, detail: s(r.body), at: r.created_at, href: '/admin/charters' })),
     ...refunds.map(r => make('refunds', s(r.id), s(r.buyer_id), { title: `${s(r.order_number)}: ${s(r.title)}`, detail: `AED ${(Number(r.total_fils) / 100).toLocaleString('en-AE')} being refunded`, at: r.updated_at })),

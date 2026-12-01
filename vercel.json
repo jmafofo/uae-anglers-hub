@@ -5,6 +5,10 @@
       "schedule": "*/30 * * * *"
     },
     {
+      "path": "/api/cron/charters",
+      "schedule": "10,40 * * * *"
+    },
+    {
       "path": "/api/cron/weekly",
       "schedule": "0 5 * * 3"
     },

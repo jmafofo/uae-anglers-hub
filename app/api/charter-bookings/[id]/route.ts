@@ -4,6 +4,7 @@ import { requireAuth } from '@/lib/api-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { bookingAction, contactsShared, maskContacts } from '@/lib/charter-bookings';
 import { sendCharterReviewAlert } from '@/lib/email';
+import { paymentsOpen } from '@/lib/charter-payments';
 import { notifyBooking } from '@/lib/charter-notify';
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -35,7 +36,7 @@ export async function GET(req: NextRequest, ctx: Ctx) {
     price: b.price_fils, deposit: b.deposit_fils, commission: b.commission_fils, cancelledBy: b.cancelled_by, refund: b.refund_fils,
     with: role === 'guest' ? operator.data?.business_name : guest.data?.display_name || guest.data?.username || 'Guest',
     contact: share && role === 'guest' ? { name: operator.data?.contact_name, phone: operator.data?.phone, meetingPoint: boat.data?.meeting_point } : null,
-    messages: messages.data.map(m => ({ id: m.id, mine: m.sender_id === me, body: m.body, at: m.created_at })), review: review.data, report: report.data,
+    messages: messages.data.map(m => ({ id: m.id, mine: m.sender_id === me, body: m.body, at: m.created_at })), canPay: role === 'guest' && b.status === 'accepted' && paymentsOpen(), review: review.data, report: report.data,
   });
 }
 export async function POST(req: NextRequest, ctx: Ctx) {

@@ -1,16 +1,15 @@
 import { z } from 'zod';
-import { CHARTER_COMMISSION_BPS } from './commerce';
 
 export const DOCUMENTS = { trade_licence: 'Trade licence', captain_licence: 'Captain’s licence', boat_registration: 'Boat registration', insurance: 'Boat insurance' } as const;
 export type DocKind = keyof typeof DOCUMENTS;
-export const MIN_DEPOSIT = 25;
+export const MIN_DEPOSIT = 25, MAX_DEPOSIT = 40, COMMISSION_PERCENT = 10;
 
 /** The guest pays the deposit online. UAEAngler keeps its commission on the full price out of it;
  *  the rest of the deposit goes to the operator, and the balance is paid to the operator on the day. */
 export function depositSplit(priceFils: number, percent: number = MIN_DEPOSIT) {
   if (!Number.isSafeInteger(priceFils) || priceFils <= 0) throw new Error('Invalid trip price');
-  if (!Number.isInteger(percent) || percent < MIN_DEPOSIT || percent > 100) throw new Error('Deposit must be 25% to 100%');
-  const deposit = Math.round(priceFils * percent / 100), commission = Math.round(priceFils * CHARTER_COMMISSION_BPS / 10000);
+  if (!Number.isInteger(percent) || percent < MIN_DEPOSIT || percent > MAX_DEPOSIT) throw new Error('Deposit must be 25% to 40%');
+  const deposit = Math.round(priceFils * percent / 100), commission = Math.round(priceFils * COMMISSION_PERCENT / 100);
   return { deposit, commission, toOperator: deposit - commission, onTheDay: priceFils - deposit };
 }
 
@@ -30,6 +29,8 @@ export function cancellationSplit(priceFils: number, percent: number, c: Cancell
 }
 export const CANCELLATION_TEXT = 'Cancel 3 or more days before the trip for a full refund of your deposit. Cancel 2 days before and half the deposit is refunded. Cancel 1 day before or on the day and the deposit is not refunded. If bad weather stops the trip, you agree a new date with the operator, or your deposit is refunded in full if no date works. If the operator cancels for any other reason, your deposit is refunded in full.';
 
+export const OPERATOR_TERMS = 'UAEAngler keeps 10% of the trip price, which covers the card fee. The rest of the deposit is released to your bank 48 hours after the trip. If you cancel, or do not turn up and the guest is refunded in full, the card fee on that deposit is taken from your next one.';
+
 /** What the bytes are, whatever the file says it is. */
 export function fileKind(b: Uint8Array): 'application/pdf' | 'image/jpeg' | 'image/png' | 'image/webp' | null {
   const at = (i: number, s: string) => [...s].every((c, n) => b[i + n] === c.charCodeAt(0));
@@ -48,7 +49,7 @@ const date = z.iso.date();
 export const operatorAction = z.discriminatedUnion('action', [
   z.object({ action: z.literal('profile'), businessName: text(2, 100), contactName: text(2, 100), phone: z.string().trim().transform(p => p.replace(/[\s()-]/g, '')).pipe(z.string().regex(/^\+[1-9][0-9]{7,14}$/, 'Use the full number with country code, such as +971501234567')), tradeLicenceNo: text(3, 60) }),
   z.object({ action: z.literal('submit') }),
-  z.object({ action: z.literal('boat'), id: z.uuid().optional(), name: text(3, 80), marina: text(2, 80), emirate: z.enum(['Abu Dhabi', 'Dubai', 'Sharjah', 'Ajman', 'Umm Al Quwain', 'Ras Al Khaimah', 'Fujairah']), coast: z.enum(['Persian Gulf', 'Gulf of Oman']), description: text(40, 3000), meetingPoint: text(3, 200), lengthFt: z.number().int().min(10).max(300), year: z.number().int().min(1960).max(2100), guests: z.number().int().min(1).max(50), species: z.array(text(2, 40)).min(1).max(12), depositPercent: z.number().int().min(MIN_DEPOSIT).max(100), instantBook: z.boolean(), noticeHours: z.number().int().min(0).max(168) }),
+  z.object({ action: z.literal('boat'), id: z.uuid().optional(), name: text(3, 80), marina: text(2, 80), emirate: z.enum(['Abu Dhabi', 'Dubai', 'Sharjah', 'Ajman', 'Umm Al Quwain', 'Ras Al Khaimah', 'Fujairah']), coast: z.enum(['Persian Gulf', 'Gulf of Oman']), description: text(40, 3000), meetingPoint: text(3, 200), lengthFt: z.number().int().min(10).max(300), year: z.number().int().min(1960).max(2100), guests: z.number().int().min(1).max(50), species: z.array(text(2, 40)).min(1).max(12), depositPercent: z.number().int().min(MIN_DEPOSIT).max(MAX_DEPOSIT), instantBook: z.boolean(), noticeHours: z.number().int().min(0).max(168) }),
   z.object({ action: z.literal('boatStatus'), id: z.uuid(), status: z.enum(['submitted', 'paused', 'published']) }),
   z.object({ action: z.literal('photoRemove'), id: z.uuid(), url: z.url() }),
   z.object({ action: z.literal('trip'), id: z.uuid().optional(), boatId: z.uuid(), name: text(3, 80), hours: z.number().min(1).max(72), startTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/), priceAed: z.number().min(100).max(100000), guests: z.number().int().min(1).max(50), included: z.string().trim().max(500) }),

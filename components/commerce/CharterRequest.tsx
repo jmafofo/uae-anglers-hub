@@ -37,7 +37,7 @@ export default function CharterRequest({ slug, trips, depositPercent, instant }:
     {!signedIn ? <p className="mt-3"><Link href={`/login?next=/charters/${slug}`} className="coastal-button">Sign in to continue</Link></p> :
     <form onSubmit={submit} onChange={() => setKey('')} className="mt-4 grid gap-4 sm:grid-cols-3">
       <label className="text-sm">Trip<select value={trip.id} onChange={e => { setTripId(e.target.value); setGuests(1); }} className={field}>{trips.map(t => <option key={t.id} value={t.id}>{t.name}, {aed(t.price_fils)}</option>)}</select></label>
-      <label className="text-sm">Date<input type="date" required value={date} min={new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10)} onChange={e => setDate(e.target.value)} className={field} /></label>
+      <label className="text-sm">Date<input type="date" required value={date} min={new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10)} max={new Date(Date.now() + 80 * 864e5).toISOString().slice(0, 10)} onChange={e => setDate(e.target.value)} className={field} /></label>
       <label className="text-sm">Guests<select value={guests} onChange={e => setGuests(Number(e.target.value))} className={field}>{Array.from({ length: trip.max_guests }, (_, i) => <option key={i + 1}>{i + 1}</option>)}</select></label>
       <label className="text-sm sm:col-span-3">Anything the captain should know?<textarea value={note} maxLength={1000} rows={2} onChange={e => setNote(e.target.value)} className={field} /></label>
       {busyDay && <p role="alert" className="text-sm font-medium text-red-700 sm:col-span-3">The boat is not free then. Choose another date.</p>}

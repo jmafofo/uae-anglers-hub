@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/api-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { DOCUMENTS, operatorAction, slugify } from '@/lib/charter-portal';
+import { paymentsOpen } from '@/lib/charter-payments';
 import { sendCharterReviewAlert } from '@/lib/email';
 
 const fail = (error: string, status = 400) => NextResponse.json({ error }, { status });
@@ -9,7 +10,7 @@ export async function GET(req: NextRequest) {
   const auth = await requireAuth(req); if (!auth.ok) return auth.response;
   const db = getSupabaseAdmin(), me = auth.user.id;
   const [op, docs, boats] = await Promise.all([
-    db.from('charter_operators').select('business_name,contact_name,phone,trade_licence_no,status,review_note').eq('user_id', me).maybeSingle(),
+    db.from('charter_operators').select('business_name,contact_name,phone,trade_licence_no,status,review_note,payouts_ready').eq('user_id', me).maybeSingle(),
     db.from('charter_operator_documents').select('kind,expires_on,uploaded_at').eq('user_id', me),
     db.from('charters').select('id,slug,name,location,emirate,coast,description,meeting_point,boat_length_ft,boat_year,capacity,target_species,photo_urls,deposit_percent,instant_book,notice_hours,status,review_note').eq('operator_id', me).order('created_at'),
   ]);
@@ -20,7 +21,7 @@ export async function GET(req: NextRequest) {
     db.from('charter_blocks').select('id,charter_id,starts_on,ends_on').in('charter_id', ids).gte('ends_on', new Date().toISOString().slice(0, 10)).order('starts_on'),
   ]) : [{ data: [], error: null }, { data: [], error: null }];
   if (trips.error || blocks.error) return fail('Your charter account is unavailable. Please try again.', 503);
-  return NextResponse.json({ operator: op.data, documents: docs.data, boats: boats.data.map(b => ({ ...b, trips: trips.data.filter(t => t.charter_id === b.id), blocks: blocks.data.filter(x => x.charter_id === b.id) })) });
+  return NextResponse.json({ payoutsOpen: paymentsOpen(), operator: op.data, documents: docs.data, boats: boats.data.map(b => ({ ...b, trips: trips.data.filter(t => t.charter_id === b.id), blocks: blocks.data.filter(x => x.charter_id === b.id) })) });
 }
 
 export async function POST(req: NextRequest) {
