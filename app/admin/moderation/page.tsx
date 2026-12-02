@@ -30,7 +30,7 @@ type ReplyTarget = {
 
 interface Report {
   id: string;
-  target_type: 'thread' | 'reply';
+  target_type: 'thread' | 'reply' | 'catch_comment' | 'post' | 'post_comment';
   target_id: string;
   category: 'spam' | 'abuse' | 'wrong_category' | 'misinformation' | 'other';
   reason: string | null;
@@ -215,8 +215,8 @@ function ReportCard({
   const targetAuthor = r.target?.profiles?.display_name ?? r.target?.profiles?.username ?? 'Unknown';
   const targetTitle = r.target_type === 'thread'
     ? (r.target as ThreadTarget | null)?.title ?? '[thread missing]'
-    : 'Reply';
-  const threadId = r.target_type === 'thread' ? r.target_id : (r.target as ReplyTarget | null)?.thread_id;
+    : ({ reply: 'Reply', catch_comment: 'Catch comment', post: 'Feed post', post_comment: 'Feed comment' } as Record<string, string>)[r.target_type] ?? 'Reply';
+  const threadId = r.target_type === 'thread' ? r.target_id : r.target_type === 'reply' ? (r.target as ReplyTarget | null)?.thread_id : undefined;
   const targetBody = r.target?.body ?? '';
   const alreadyHidden = Boolean(r.target?.deleted_at);
 
@@ -227,7 +227,7 @@ function ReportCard({
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-500/10 text-red-700 border border-red-500/30">
             <Flag className="w-3 h-3" /> {CATEGORY_LABEL[r.category]}
           </span>
-          <span className="text-slate-600 capitalize">{r.target_type}</span>
+          <span className="text-slate-600 capitalize">{r.target_type.replace('_', ' ')}</span>
           {alreadyHidden && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-800 border border-amber-500/30">
               <AlertTriangle className="w-3 h-3" /> auto-hidden

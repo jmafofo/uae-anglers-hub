@@ -22,7 +22,7 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     try { const r = await q; if (r.error) throw new Error(r.error.message); return (r.data ?? []) as Row[]; }
     catch (e) { console.error('[admin issues]', type, e instanceof Error ? e.message : 'failed'); failed.push(type); return []; }
   };
-  const [charterMoney, reports, charterReports, refunds, overdue, suspended, operators, boats, dealers, documents, ending, dealerEnding, videos, bids, spots, ideas, unsent, alerts, failures] = await Promise.all([
+  const [charterMoney, reports, charterReports, refunds, overdue, suspended, operators, boats, dealers, documents, ending, dealerEnding, videos, bids, spots, ideas, unsent, alerts, failures, deletions] = await Promise.all([
     get('charterMoney', db.from('charter_payments').select('booking_id,last_error,amount_fils,next_attempt_at,paid_at,charter_bookings(ref,boat_name,guest_id,updated_at)').not('last_error', 'is', null).or('refunded_at.is.null,paid_out_at.is.null').limit(LIMIT)),
     get('reports', db.from('moderation_reports').select('id,target_type,target_id,category,reason,reporter_id,created_at').eq('status', 'pending').limit(LIMIT)),
     get('charterReports', db.from('charter_reports').select('id,body,guest_id,created_at,charter_bookings(ref,boat_name)').is('outcome', null).limit(LIMIT)),
@@ -42,6 +42,7 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     get('unsent', db.from('suggestions').select('id,title,user_id,created_at,suggestion_deliveries(suggestion_id)').is('suggestion_deliveries', null).lt('created_at', iso(now - 3600000)).limit(LIMIT)),
     get('unalerted', db.rpc('pending_admin_alerts')),
     get('failures', db.from('signup_errors').select('id,error_message,email_domain,path,created_at').gte('created_at', iso(now - 30 * 86400000)).order('created_at', { ascending: false }).limit(LIMIT)),
+    get('deletions', db.from('account_deletion_requests').select('user_id,email,requested_at,last_error').eq('status', 'pending').limit(LIMIT)),
   ]);
   const log: Row[] = []; let historyFailed = false;
   for (let from = 0; from < 50000; from += 1000) {
@@ -62,7 +63,7 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
   const docName = (r: Row) => DOCUMENTS[s(r.kind) as DocKind] ?? s(r.kind), boatName = (r: Row) => s(((r.charters ?? {}) as Row).name);
   const issues: Issue[] = [
     ...charterMoney.map(r => make('charterMoney', s(r.booking_id), s(booking(r).guest_id), { title: `${s(booking(r).ref)}: ${s(booking(r).boat_name)}`, detail: `Tried again every 30 minutes. ${s(r.last_error)}`, at: booking(r).updated_at })),
-    ...reports.map(r => make('reports', s(r.id), s(r.reporter_id), { title: `${s(r.target_type) === 'thread' ? 'Post' : 'Reply'} reported as ${s(r.category).replaceAll('_', ' ')}`, detail: s(r.reason), at: r.created_at, href: '/admin/moderation' })),
+    ...reports.map(r => make('reports', s(r.id), s(r.reporter_id), { title: `${({ thread: 'Forum post', reply: 'Forum reply', catch_comment: 'Catch comment', post: 'Feed post', post_comment: 'Feed comment' } as Record<string, string>)[s(r.target_type)] ?? 'Post'} reported as ${s(r.category).replaceAll('_', ' ')}`, detail: s(r.reason), at: r.created_at, href: '/admin/moderation' })),
     ...charterReports.map(r => make('charterReports', s(r.id), s(r.guest_id), { title: `${s(booking(r).ref)}: ${s(booking(r).boat_name)}`, detail: s(r.body), at: r.created_at, href: '/admin/charters' })),
     ...refunds.map(r => make('refunds', s(r.id), s(r.buyer_id), { title: `${s(r.order_number)}: ${s(r.title)}`, detail: `AED ${(Number(r.total_fils) / 100).toLocaleString('en-AE')} being refunded`, at: r.updated_at })),
     ...overdue.map(r => make('overdue', s(r.id), s(r.buyer_id), { title: `${s(r.order_number)}: ${s(r.title)}`, detail: `Order is ${s(r.status)}; it should have arrived`, at: r.deliver_by })),
@@ -79,6 +80,7 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     ...ideas.map(r => make('ideas', s(r.id), s(r.user_id), { title: s(r.title), detail: `${s(r.status).replaceAll('_', ' ')}, ${s(r.category)}. ${s(r.body)}`, at: r.created_at, href: '/suggestions?sort=newest' })),
     ...unsent.map(r => make('unsent', s(r.id), s(r.user_id), { title: s(r.title), detail: 'support@ has not been emailed about this', at: r.created_at, href: '/suggestions?sort=newest' })),
     ...alerts.filter(r => Date.parse(s(r.created_at)) < now - 3600000).map(r => make('unalerted', `${s(r.kind)}-${s(r.ref_id)}`, '', { title: s(r.title), detail: `A ${s(r.kind)} support@ has not been emailed about`, at: r.created_at })),
+    ...deletions.map(r => make('deletions', s(r.user_id), s(r.user_id), { title: `Delete the account of ${s(r.email) || 'a member'}`, detail: `Could not be removed automatically: ${s(r.last_error)}`, at: r.requested_at, email: s(r.email) || null, href: '/admin' })),
     ...failures.map(r => make('failures', s(r.id), '', { title: s(r.error_message), detail: [s(r.email_domain) && `Address at ${s(r.email_domain)}`, s(r.path)].filter(Boolean).join(', '), at: r.created_at })),
     ...[...users].filter(([, u]) => !u.confirmed).map(([id, u]) => make('unconfirmed', id, id, { title: u.email ?? 'No email', at: u.created })),
   ];

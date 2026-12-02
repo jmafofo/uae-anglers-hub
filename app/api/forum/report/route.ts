@@ -6,7 +6,7 @@
  * just records the report.
  *
  * Body (JSON):
- *   target_type  'thread' | 'reply'                                       required
+ *   target_type  'thread' | 'reply' | 'catch_comment' | 'post' | 'post_comment'  required
  *   target_id    uuid                                                     required
  *   category     'spam' | 'abuse' | 'wrong_category' | 'misinformation' | 'other'
  *                                                                        required
@@ -18,7 +18,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth, getUserSupabase } from '@/lib/api-auth';
 
-const TARGETS    = ['thread', 'reply'] as const;
+const TARGETS    = ['thread', 'reply', 'catch_comment', 'post', 'post_comment'] as const;
 const CATEGORIES = ['spam', 'abuse', 'wrong_category', 'misinformation', 'other'] as const;
 const REASON_MAX = 500;
 

@@ -68,7 +68,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   }
 
   const now = new Date().toISOString();
-  const table = report.target_type === 'thread' ? 'forum_threads' : 'forum_replies';
+  const TABLES: Record<string, string> = { thread: 'forum_threads', reply: 'forum_replies', catch_comment: 'catch_comments', post: 'posts', post_comment: 'post_comments' };
+  const table = TABLES[report.target_type as string];
+  if (!table) return NextResponse.json({ error: 'Unknown report type' }, { status: 400 });
 
   if (body.action === 'uphold') {
     // Soft-delete the target

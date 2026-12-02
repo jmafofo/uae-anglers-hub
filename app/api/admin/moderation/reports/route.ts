@@ -13,6 +13,7 @@
  * Auth: Bearer token + profiles.is_admin must be true.
  */
 
+import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth, getUserSupabase } from '@/lib/api-auth';
 
@@ -84,9 +85,25 @@ export async function GET(req: NextRequest) {
   const threadMap = new Map((threadsRes.data ?? []).map((t) => [(t as ThreadRow).id, t]));
   const replyMap  = new Map((repliesRes.data ?? []).map((r) => [(r as ReplyRow).id, r]));
 
+  // Feed posts, feed comments and catch comments, read with the service role so hidden ones still show.
+  const admin = getSupabaseAdmin();
+  const other = { post: ['posts', 'caption'], post_comment: ['post_comments', 'body'], catch_comment: ['catch_comments', 'body'] } as const;
+  const otherMap = new Map<string, unknown>();
+  await Promise.all(Object.entries(other).map(async ([type, [table, field]]) => {
+    const ids = (reports ?? []).filter((r) => r.target_type === type).map((r) => r.target_id);
+    if (!ids.length) return;
+    const { data, error: e } = await admin.from(table).select(`id, ${field}, user_id, deleted_at`).in('id', ids);
+    if (e) { console.error('[admin/moderation/reports]', type, e.message); return; }
+    const rows = (data ?? []) as unknown as Record<string, unknown>[];
+    const people = rows.length ? (await admin.from('profiles').select('id, username, display_name').in('id', rows.map((x) => x.user_id as string))).data ?? [] : [];
+    for (const x of rows) otherMap.set(x.id as string, { id: x.id, body: x[field] ?? '', user_id: x.user_id, deleted_at: x.deleted_at, profiles: people.find((p) => p.id === x.user_id) ?? null });
+  }));
+
   const enriched = (reports ?? []).map((r) => ({
     ...r,
-    target: r.target_type === 'thread' ? threadMap.get(r.target_id) ?? null : replyMap.get(r.target_id) ?? null,
+    target: r.target_type === 'thread' ? threadMap.get(r.target_id) ?? null
+      : r.target_type === 'reply' ? replyMap.get(r.target_id) ?? null
+      : otherMap.get(r.target_id) ?? null,
   }));
 
   return NextResponse.json({ reports: enriched });
