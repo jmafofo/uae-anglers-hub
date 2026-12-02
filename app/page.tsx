@@ -12,6 +12,7 @@ import { HeroSection } from './(home)/sections/HeroSection';
 import SpotCard from '@/components/SpotCard';
 import GoogleAd from '@/components/GoogleAd';
 import { TodayPanel } from '@/components/home/TodayPanel';
+import { OceanSentinelBand } from '@/components/home/OceanSentinelBand';
 import { publicMetadata, SITE_URL, SITE_DESCRIPTION, SOCIAL_IMAGE, SOCIAL_TITLE, SOCIAL_DESCRIPTION } from '@/lib/seo';
 
 const homeMetadata = publicMetadata('/', 'Fishing Spots, Tackle & Charters in the UAE', SITE_DESCRIPTION);
@@ -44,6 +45,7 @@ export default function HomePage() {
         ].map(({ href, icon: Icon, title, detail }) => <Link key={href} href={href} className="flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-teal-50"><Icon size={25} strokeWidth={1.5} className="shrink-0 text-teal-800" /><div><h2 className="text-sm font-semibold text-slate-900">{title}</h2><p className="mt-1 text-sm text-slate-500">{detail}</p></div></Link>)}
       </div>
     </section>
+    <OceanSentinelBand />
     <section className="coastal-wrap coastal-section">
       <div className="coastal-section-heading"><div><p className="coastal-eyebrow">A coastline worth exploring</p><h2>Where will the water take you?</h2><p>Quiet shores, city breakwaters, and a new favourite waiting to happen.</p></div><Link className="coastal-text-link" href="/spots">View all {fishingSpots.length} spots</Link></div>
       <div className="mb-8 flex flex-wrap gap-2">{emirates.map(em => <Link key={em} href={`/fishing/${em.toLowerCase().replaceAll(' ', '-')}`} className="coastal-chip">{em}</Link>)}</div>
