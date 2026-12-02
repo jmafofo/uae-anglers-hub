@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {charterAmounts,gearAmounts,dealerRentalAmount,canSellerTransition,isOverdueDelivery,hasRealDiscount,pickPromotion} from '../lib/commerce';
 test('charter commission is deducted from listed total in fils',()=>{
- assert.deepEqual(charterAmounts(200000),{totalFils:200000,commissionFils:15000,operatorFils:185000});
- assert.equal(charterAmounts(19999).commissionFils,1500);
+ assert.deepEqual(charterAmounts(200000),{totalFils:200000,commissionFils:20000,operatorFils:180000});
+ assert.equal(charterAmounts(19999).commissionFils,2000);
  for(const value of [0,-1,NaN,Infinity,99.5])assert.throws(()=>charterAmounts(value));
 });
 test('seller cannot declare delivery or skip payment',()=>{

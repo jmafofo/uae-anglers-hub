@@ -5,12 +5,7 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { Fish, WifiOff, Database, Link as LinkIcon, ChevronRight, Smartphone, Star, X, Bell, Check, Download, BadgeCheck, BookOpen, Camera, RefreshCw, MapPin, Image as ImageIcon, House, Map as MapIcon, List } from 'lucide-react';
 
-// Direct APK download — update this URL once you upload the APK to your preferred host
-// The APK has been built locally and is available at:
-// ~/Desktop/OceanSentinel-v1.0.1.apk (89 MB)
-// EAS remote builds are currently broken due to a Gradle incompatibility.
-// Upload the APK to Google Drive / Dropbox / etc. and paste the public link here.
-const ANDROID_APK_URL = 'https://expo.dev/artifacts/eas/vP2xhbwXSyiQjMGsTngPCr.apk';
+import { APP_STORE_URL, GOOGLE_PLAY_URL, ANDROID_APK_URL, FREE_IDS_PER_DAY } from '@/lib/ocean-sentinel';
 import { fishSpecies } from '@/lib/species';
 import { getSupabase } from '@/lib/supabase';
 
@@ -237,8 +232,20 @@ const APP_SCREENS = [
   { label: 'Camera Capture', desc: 'Point & shoot with GPS lock',            Screen: PhoneCameraScreen },
   { label: 'Species Result', desc: 'Top-3 candidates with visual evidence',  Screen: PhoneResultScreen },
   { label: 'Species Detail', desc: 'Full info: diet, habitat, conservation', Screen: PhoneDetailScreen },
-  { label: 'My Catches',     desc: 'Personal catch history & cloud sync',    Screen: PhoneCatchesScreen },
+  { label: 'My Catches',     desc: 'Your catches, saved to your UAEAngler account',    Screen: PhoneCatchesScreen },
 ];
+
+function StoreButton({ href, small, big }: { href: string; small: string; big: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-white border border-slate-300 hover:border-teal-700 rounded-xl px-5 py-3 transition-all">
+      <Smartphone className="h-6 w-6 text-teal-800" strokeWidth={1.5} />
+      <div className="text-left">
+        <p className="text-xs text-slate-600">{small}</p>
+        <p className="text-[#15313f] font-bold text-sm">{big}</p>
+      </div>
+    </a>
+  );
+}
 
 export default function OceanSentinelPage() {
   const speciesCount = fishSpecies.length;
@@ -283,12 +290,12 @@ export default function OceanSentinelPage() {
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           {justSubscribed && (
             <div className="inline-flex items-center gap-2 bg-teal-500/20 border border-teal-500/50 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-4">
-              <Check className="w-4 h-4" /> Premium activated — enjoy an ad-free experience!
+              <Check className="w-4 h-4" /> Premium activated: unlimited identifications are on.
             </div>
           )}
           <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-6">
             <Smartphone className="w-4 h-4" />
-            Now Available on Android
+            Available on iPhone and Android
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif tracking-tight text-[#15313f] mb-4">
             Ocean Sentinel
@@ -296,39 +303,17 @@ export default function OceanSentinelPage() {
           <p className="text-2xl font-semibold text-teal-800 mb-5">AI Fish Identification App</p>
           <p className="text-slate-600 text-lg max-w-2xl mx-auto mb-8">
             Photograph a fish, get the species name in seconds — with GPS-matched results filtered
-            to your exact UAE coast. Navigate to 30+ fishing spots, follow fellow anglers, and get
+            to your exact UAE coast. Find your way to fishing spots, follow fellow anglers, and get
             real-time push notifications. Powered by Claude Vision AI, built for the angling community.
           </p>
 
           {/* Download buttons */}
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-4">
-            <a
-              href={ANDROID_APK_URL}
-              target="_blank" rel="noopener noreferrer"
-              
-              className="flex items-center gap-3 bg-teal-500/15 border border-teal-500/40 hover:border-teal-700 hover:bg-teal-500/25 rounded-xl px-5 py-3 transition-all group"
-            >
-              <Smartphone className="h-6 w-6 text-teal-800" strokeWidth={1.5} />
-              <div className="text-left">
-                <p className="text-xs text-slate-600">Direct download</p>
-                <p className="text-[#15313f] font-bold text-sm">Android APK</p>
-              </div>
-              <Download className="ml-auto w-4 h-4 text-teal-800 group-hover:text-teal-800" />
-            </a>
-            <div className="flex items-center gap-3 bg-white border border-slate-200 rounded-xl px-5 py-3 opacity-60 cursor-not-allowed">
-              <Smartphone className="h-6 w-6 text-slate-600" strokeWidth={1.5} />
-              <div className="text-left">
-                <p className="text-xs text-slate-600">Download on the</p>
-                <p className="text-[#15313f] font-bold text-sm">App Store</p>
-              </div>
-              <span className="ml-auto text-xs bg-yellow-500/20 text-yellow-800 border border-yellow-500/30 px-2 py-0.5 rounded-full">Soon</span>
-            </div>
+            {APP_STORE_URL && <StoreButton href={APP_STORE_URL} small="Download on the" big="App Store" />}
+            <StoreButton href={GOOGLE_PLAY_URL || ANDROID_APK_URL} small={GOOGLE_PLAY_URL ? 'Get it on' : 'Download for'} big={GOOGLE_PLAY_URL ? 'Google Play' : 'Android'} />
           </div>
-          <p className="text-slate-600 text-xs mb-2">
-            Android: enable <span className="text-slate-600">Install from unknown sources</span> before installing · iOS coming after App Store review
-          </p>
           <a href="#pricing" className="text-teal-800 hover:text-teal-800 transition-colors text-sm underline underline-offset-2">
-            View pricing — free with ads, or AED&nbsp;39/yr ad-free →
+            View pricing: free, or AED&nbsp;39/yr for unlimited →
           </a>
         </div>
       </section>
@@ -384,7 +369,7 @@ export default function OceanSentinelPage() {
               {
                 icon: WifiOff,
                 title: 'GPS Spot Navigation',
-                desc: 'Browse 30+ UAE fishing spots with live distance, bearing, and ETA. Turn-by-turn navigation with real-time polyline tracking on hybrid maps.',
+                desc: 'Browse UAE fishing spots with live distance, bearing, and ETA. Turn-by-turn navigation with real-time polyline tracking on hybrid maps.',
                 color: 'text-teal-800 bg-teal-500/10',
                 badge: 'New',
               },
@@ -462,7 +447,7 @@ export default function OceanSentinelPage() {
         {/* Pricing */}
         <section id="pricing">
           <h2 className="text-2xl font-bold text-[#15313f] mb-3 text-center">Simple Pricing</h2>
-          <p className="text-slate-600 text-center text-sm mb-10">Use the app for free, go premium to drop the ads.</p>
+          <p className="text-slate-600 text-center text-sm mb-10">Use the app for free, or go premium for unlimited identifications.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
             {/* Free */}
             <div className="p-7 rounded-2xl bg-white border border-slate-200 flex flex-col">
@@ -471,14 +456,13 @@ export default function OceanSentinelPage() {
               <p className="text-slate-600 text-xs mb-6">Forever free</p>
               <ul className="space-y-2.5 text-sm text-slate-700 flex-1 mb-8">
                 {[
-                  'Fish identification (Claude Vision AI)',
+                  `${FREE_IDS_PER_DAY} fish identifications a day`,
                   `${speciesCount}+ UAE species database`,
                   'GPS coast filtering',
-                  '30+ fishing spots with navigation',
+                  'Fishing spots with directions',
                   'Community feed & social features',
                   'Push notifications',
-                  'Catch history (local)',
-                  'Banner ads shown',
+                  'Catches saved to your UAEAngler account',
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-teal-800 mt-0.5 shrink-0" />
@@ -487,7 +471,7 @@ export default function OceanSentinelPage() {
                 ))}
               </ul>
               <a
-                href={ANDROID_APK_URL}
+                href={GOOGLE_PLAY_URL || ANDROID_APK_URL}
                 target="_blank" rel="noopener noreferrer"
                 
                 className="block text-center bg-slate-100 hover:bg-slate-100 border border-slate-200 text-[#15313f] font-semibold rounded-xl py-3 text-sm transition-all"
@@ -506,13 +490,10 @@ export default function OceanSentinelPage() {
               <ul className="space-y-2.5 text-sm text-slate-700 flex-1 mb-8">
                 {[
                   'Everything in Free',
-                  'Ad-free experience',
                   'Unlimited identifications',
-                  'Cloud sync catch history',
-                  'Priority identification queue',
-                  'Community feed (unlimited)',
-                  'GPS navigation (offline maps)',
-                  'Early access to new features',
+                  'Unlimited questions to the UAEAngler assistant',
+                  'No sponsor ads on uaeangler.com',
+                  'Your live position on trip guides',
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-teal-800 mt-0.5 shrink-0" />
@@ -525,7 +506,7 @@ export default function OceanSentinelPage() {
                 className="flex items-center justify-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white font-semibold rounded-xl py-3 text-sm transition-all"
               >
                 <BadgeCheck className="w-4 h-4" />
-                Go Ad-Free — AED 39/yr
+                Go Premium · AED 39/yr
               </button>
             </div>
           </div>

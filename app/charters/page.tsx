@@ -99,7 +99,11 @@ export default async function ChartersPage({ searchParams }: { searchParams: Pro
         <section className="border-t border-slate-200 py-12">
           <h2 className="coastal-heading">Registered operators</h2>
           {error ? <p role="alert" className="mt-6 rounded-xl border border-slate-200 bg-white p-8">Operators couldn’t be loaded. Please try again shortly.</p>
-            : charters.length === 0 ? <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">{all.length ? 'No registered operator matches these filters.' : 'No operator has registered yet. Registered boats will appear here with their own photos, prices and calendar.'}</p>
+            : charters.length === 0 ? (all.length ? <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">No registered operator matches these filters.</p>
+              : <div className="mt-6 grid gap-6 rounded-2xl border border-slate-200 bg-white p-8 lg:grid-cols-[1.4fr_1fr]">
+                  <div><p className="coastal-eyebrow">Opening this season</p><h3 className="mt-3 font-serif text-2xl text-[#15313f]">Only checked boats, from the first listing.</h3><p className="mt-3 max-w-xl leading-relaxed text-slate-600">Every operator listed here sends their trade licence, and each boat its navigation certificate, insurance, safe manning document and captain’s licence, before it appears. Registration is open to UAE operators now.</p></div>
+                  <div className="flex flex-col justify-center gap-3"><Link href={REGISTER_HREF} className="coastal-button">Register your boat</Link><Link href="/weekly-updates" className="rounded-xl border border-slate-300 px-6 py-3 text-center text-sm font-semibold text-[#15313f] hover:bg-slate-50">Get the weekly fishing update</Link></div>
+                </div>)
             : <div className="mt-8 grid gap-6 lg:grid-cols-2">
               {charters.map(c => <Link key={c.id} href={`/charters/${c.slug}`} className="coastal-card group">
                 {c.photo_urls?.[0] && <div className="relative aspect-[16/9] overflow-hidden bg-slate-200"><img src={c.photo_urls[0]} alt={c.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" /></div>}

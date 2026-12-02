@@ -1,6 +1,6 @@
 /** AED amounts are stored as integer fils; never calculate commission in floats. */
 /** Must match reserve_commerce_order in the database. */
-export const CHARTER_COMMISSION_BPS = 750;
+export const CHARTER_COMMISSION_BPS = 1000;
 export const GEAR_COMMISSION_BPS = 1000; // individuals; dealers pay none
 export const percent = (bps: number) => `${bps / 100}%`;
 export function charterAmounts(totalFils: number) {

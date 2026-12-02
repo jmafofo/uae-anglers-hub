@@ -105,14 +105,14 @@ export async function TodayPanel() {
         </div>
 
         <div className="ms-auto flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-          <Link href="/community" className="flex items-center gap-1.5 text-[#5b6b77] hover:text-[#23675e]">
+          {catchesToday > 0 && <Link href="/community" className="flex items-center gap-1.5 text-[#5b6b77] hover:text-[#23675e]">
             <Camera size={15} className="text-[#23675e]" />
-            <strong className="text-[#18333f]">{catchesToday}</strong> catches logged today
-          </Link>
-          <Link href="/trips" className="flex items-center gap-1.5 text-[#5b6b77] hover:text-[#23675e]">
+            <strong className="text-[#18333f]">{catchesToday}</strong> {catchesToday === 1 ? 'catch' : 'catches'} logged today
+          </Link>}
+          {tripsThisWeek > 0 && <Link href="/trips" className="flex items-center gap-1.5 text-[#5b6b77] hover:text-[#23675e]">
             <CalendarDays size={15} className="text-[#23675e]" />
-            <strong className="text-[#18333f]">{tripsThisWeek}</strong> expeditions this week
-          </Link>
+            <strong className="text-[#18333f]">{tripsThisWeek}</strong> {tripsThisWeek === 1 ? 'expedition' : 'expeditions'} this week
+          </Link>}
           <Link
             href="/weather"
             className="inline-flex items-center gap-1.5 rounded-lg border border-[#23675e] bg-[#23675e] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#174e47]"
