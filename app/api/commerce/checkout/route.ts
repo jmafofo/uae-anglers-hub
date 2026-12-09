@@ -3,10 +3,12 @@ import { z } from 'zod';
 import { requireAuthUniversal } from '@/lib/api-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { getStripe } from '@/lib/stripe';
+import { transferGroup } from '@/lib/commerce-payouts';
 const input = z.object({ kind:z.enum(['gear','charter']), itemId:z.uuid(), quantity:z.number().int().min(1).max(20), requestKey:z.uuid() });
 export async function POST(req:NextRequest) {
   const auth=await requireAuthUniversal(req); if(!auth.ok) return auth.response;
-  if(process.env.COMMERCE_CHECKOUT_ENABLED!=='true') return NextResponse.json({error:'Online checkout is not open yet. Please contact the seller.'},{status:503});
+  // Never take money that nothing is switched on to release or refund.
+  if(process.env.COMMERCE_CHECKOUT_ENABLED!=='true'||process.env.COMMERCE_PAYOUTS_ENABLED!=='true') return NextResponse.json({error:'Online checkout is not open yet. Please contact the seller.'},{status:503});
   const parsed=input.safeParse(await req.json().catch(()=>null)); if(!parsed.success) return NextResponse.json({error:'Invalid checkout details'},{status:400});
   const db=getSupabaseAdmin(); const body=parsed.data;
   // Verify the connected seller before reserving scarce stock or a departure.
@@ -19,7 +21,7 @@ export async function POST(req:NextRequest) {
     const {data:merchant}=await db.from('commerce_merchants').select('stripe_account_id').eq('user_id',sellerId).eq('enabled',true).maybeSingle();
     if(!merchant?.stripe_account_id) return NextResponse.json({error:'Seller checkout is not open yet.'},{status:503});
     const account=await getStripe().accounts.retrieve(merchant.stripe_account_id);
-    if(!account.charges_enabled||!account.payouts_enabled) return NextResponse.json({error:'The seller’s payment account is not ready.'},{status:503});
+    if(account.capabilities?.transfers!=='active'||!account.payouts_enabled) return NextResponse.json({error:'The seller’s payment account is not ready.'},{status:503});
   } catch { return NextResponse.json({error:'Seller payments could not be verified. Please try again later.'},{status:503}); }
   const {data:order,error}=await db.rpc('reserve_commerce_order',{p_buyer:auth.user.id,p_request:body.requestKey,p_kind:body.kind,p_item:body.itemId,p_quantity:body.quantity});
   if(error||!order) return NextResponse.json({error:error?.message??'Unable to reserve this item'},{status:409});
@@ -34,7 +36,8 @@ export async function POST(req:NextRequest) {
       line_items:[{price_data:{currency:'aed',unit_amount:order.total_fils,product_data:{name:order.title,description:order.kind==='charter'?`Private trip · ${order.quantity} guests`:`${order.quantity} item(s) · includes AED ${(order.shipping_fils/100).toFixed(2)} delivery`}},quantity:1}],
       ...(order.kind==='gear'?{shipping_address_collection:{allowed_countries:['AE' as const]}}:{}),
       phone_number_collection:{enabled:true},
-      payment_intent_data:{application_fee_amount:order.commission_fils,transfer_data:{destination:order.stripe_account_id},metadata:{commerceOrderId:order.id}},
+      // Charged to the platform and held; the seller is paid by a separate transfer on release.
+      payment_intent_data:{transfer_group:transferGroup(order.id),metadata:{commerceOrderId:order.id}},
       expires_at:Math.floor(new Date(order.created_at).getTime()/1000)+3600,
       success_url:`${origin}/orders/${order.id}?checkout=complete`,cancel_url:`${origin}/orders/${order.id}?checkout=cancelled`,
     },{idempotencyKey:`commerce-order-${order.id}`});

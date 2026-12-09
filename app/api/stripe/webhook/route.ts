@@ -35,6 +35,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
+  if (event.type === 'charge.dispute.created' || event.type === 'charge.dispute.closed' || event.type === 'charge.refunded') {
+    const item = event.data.object;
+    const pi = typeof item.payment_intent === 'string' ? item.payment_intent : item.payment_intent?.id;
+    if (pi) {
+      const dispute = item.object === 'dispute' ? item : null;
+      const { data: handled, error } = await sb.rpc('handle_commerce_card_event', { p_event: event.id, p_type: event.type, p_payment_intent: pi, p_dispute: dispute?.id ?? null, p_outcome: event.type === 'charge.dispute.closed' ? dispute?.status ?? null : dispute?.reason ?? null });
+      if (error) { console.error('[commerce webhook]', error); return NextResponse.json({ error: 'Payment update failed' }, { status: 500 }); }
+      if (handled) return NextResponse.json({ ok: true });
+    }
+  }
+
   // The RPC commits fulfillment and its deduplication record together. A
   // database error rolls both back so Stripe can safely retry this event.
   const { data: result, error } = await sb.rpc('fulfill_stripe_event', {
