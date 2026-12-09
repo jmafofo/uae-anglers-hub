@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: SOCIAL_IMAGE,
-        type: 'image/png',
+        type: 'image/jpeg',
         width: 1200,
         height: 630,
         alt: SITE_NAME,

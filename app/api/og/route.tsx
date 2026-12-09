@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og';
 import { NextRequest } from 'next/server';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import sharp from 'sharp';
 
 export const runtime = 'nodejs';
 
@@ -13,7 +14,7 @@ export async function GET(request: NextRequest) {
     readFile(path.join(process.cwd(), 'public/videos/hero-golden-hour.jpg')),
     readFile(path.join(process.cwd(), 'public/logo-icon.png')),
   ]);
-  return new ImageResponse(
+  const image = new ImageResponse(
     <div style={{ width: '100%', height: '100%', display: 'flex', background: '#f6f5ee', color: '#143441', position: 'relative' }}>
       <div style={{ position: 'absolute', right: 0, top: 0, width: 555, height: 630, display: 'flex' }}>
         {/* ImageResponse renders plain image elements into the social card. */}
@@ -35,6 +36,15 @@ export async function GET(request: NextRequest) {
         </div>
       </div>
     </div>,
-    { width: 1200, height: 630, headers: { 'Cache-Control': 'public, max-age=86400, s-maxage=604800' } },
+    { width: 1200, height: 630 },
   );
+  // Chat apps such as WhatsApp skip large previews, so send a compact JPEG rather than the renderer's PNG.
+  const png = Buffer.from(await image.arrayBuffer());
+  const cache = 'public, max-age=86400, s-maxage=604800';
+  try {
+    const jpeg = await sharp(png).jpeg({ quality: 80, mozjpeg: true }).toBuffer();
+    return new Response(new Uint8Array(jpeg), { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': cache } });
+  } catch {
+    return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png', 'Cache-Control': cache } });
+  }
 }

@@ -56,6 +56,6 @@ export async function GET(req: NextRequest) {
     return new Response(new Uint8Array(jpeg), { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=300, s-maxage=3600' } });
   } catch (e) {
     console.error('[og vote]', e instanceof Error ? e.message : 'render failed');
-    return Response.redirect('https://uaeangler.com/api/og?v=2', 302);
+    return Response.redirect('https://uaeangler.com/api/og?v=3', 302);
   }
 }
