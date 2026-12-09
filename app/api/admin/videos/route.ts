@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { requireAuth } from '@/lib/api-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { lookupVideo, parseYouTube } from '@/lib/youtube';
+import { channelUploads, resolveChannelId } from '@/lib/channel-uploads';
 
 async function requireAdmin(req: NextRequest) {
   const auth = await requireAuth(req);
@@ -22,13 +23,21 @@ export async function POST(req: NextRequest) {
   const body = input.safeParse(await req.json().catch(() => null));
   if (!body.success) return NextResponse.json({ error: 'Check the details.' }, { status: 400 });
   const b = body.data, db = getSupabaseAdmin();
-  const { data: current } = await db.from('featured_videos').select('video_id').eq('id', b.id).maybeSingle();
+  const { data: current } = await db.from('featured_videos').select('kind,source_url,video_id').eq('id', b.id).maybeSingle();
   if (!current) return NextResponse.json({ error: 'Not found' }, { status: 404 });
   const change: Record<string, unknown> = { status: b.status, review_note: b.note || null, reviewed_by: auth.user.id, reviewed_at: new Date().toISOString() };
   if (b.status === 'approved') {
     const link = b.videoUrl ? parseYouTube(b.videoUrl) : null;
-    const videoId = link?.kind === 'video' ? link.id : b.videoUrl ? null : current.video_id;
-    if (!videoId) return NextResponse.json({ error: 'Choose a video from this channel first.' }, { status: 400 });
+    if (b.videoUrl && link?.kind !== 'video') return NextResponse.json({ error: 'That isn’t a YouTube video link.' }, { status: 400 });
+    let videoId = link?.kind === 'video' ? link.id : current.video_id;
+    if (current.kind === 'channel') {
+      // A featured channel is followed: its newest uploads lead the home page.
+      const channelId = await resolveChannelId(current.source_url);
+      if (!channelId) return NextResponse.json({ error: 'YouTube didn’t find this channel. Try again, or decline it.' }, { status: 409 });
+      change.channel_id = channelId;
+      if (!videoId) videoId = (await channelUploads(channelId, true))[0]?.videoId ?? null;
+    }
+    if (!videoId) return NextResponse.json({ error: 'This channel has no public uploads yet. Paste a video from it.' }, { status: 400 });
     const found = await lookupVideo(videoId);
     if (typeof found === 'string') return NextResponse.json({ error: found === 'error' ? 'YouTube didn’t respond. Try again.' : 'That video is no longer available to show.' }, { status: 409 });
     Object.assign(change, { video_id: videoId, title: found.title, creator: found.creator });

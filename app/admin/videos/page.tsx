@@ -19,7 +19,7 @@ export default function AdminVideos() {
     })().catch(() => live && setMessage('Videos are unavailable'));
     return () => { live = false; };
   }, [version]);
-  return <main className="min-h-screen bg-slate-50 px-5 pb-16 pt-28 text-slate-900"><div className="mx-auto max-w-3xl"><h1 className="font-serif text-4xl">Video submissions</h1><p className="mt-2 text-slate-700">Approved videos appear on the home page and can be voted for.</p>
+  return <main className="min-h-screen bg-slate-50 px-5 pb-16 pt-28 text-slate-900"><div className="mx-auto max-w-3xl"><h1 className="font-serif text-4xl">Video submissions</h1><p className="mt-2 text-slate-700">Approved videos appear on the home page and can be voted for. An approved channel is followed: its 2 newest uploads lead the home page.</p>
     {message && <p className="mt-6" role="status">{message} {signedOut && <Link href="/login?next=/admin/videos" className="font-medium text-teal-800 underline">Sign in</Link>}</p>}
     {videos && videos.length > 0 && tools}
     <ul className="mt-6 space-y-4">{list.map(v => <Card key={`${v.id}-${v.status}`} v={v} done={() => setVersion(n => n + 1)} />)}</ul></div></main>;
@@ -35,8 +35,8 @@ function Card({ v, done }: { v: Video; done: () => void }) {
   return <li className="rounded-2xl border border-slate-200 bg-white p-6"><div className="flex justify-between gap-3"><h2 className="font-semibold">{v.title ?? 'Channel'}</h2><span className="text-sm text-slate-700">{pending ? 'Waiting' : 'Featured'}</span></div>
     <p className="mt-1 text-sm text-slate-700">{v.creator}{v.creator && ' · '}{v.profiles ? `sent by ${v.profiles.display_name || v.profiles.username || 'a member'}` : 'chosen by UAEAngler'}</p>
     <a href={v.source_url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block break-all text-sm text-teal-800 underline">{v.source_url}</a>
-    {pending && v.kind === 'channel' && <label className="mt-3 block text-sm">Video from this channel to feature<input value={videoUrl} onChange={e => setVideoUrl(e.target.value)} placeholder="https://www.youtube.com/watch?v=…" className={field} /></label>}
+    {pending && v.kind === 'channel' && <label className="mt-3 block text-sm">Video from this channel to put up for the vote (optional: their newest upload is used if left empty)<input value={videoUrl} onChange={e => setVideoUrl(e.target.value)} placeholder="https://www.youtube.com/watch?v=…" className={field} /></label>}
     <label className="mt-3 block text-sm">Note to the member (they can see this)<input value={note} maxLength={500} onChange={e => setNote(e.target.value)} className={field} /></label>
-    <div className="mt-4 flex gap-3">{pending && <button type="button" disabled={busy || (v.kind === 'channel' && !videoUrl.trim())} onClick={() => save('approved')} className="coastal-button disabled:opacity-50">Approve</button>}<button type="button" disabled={busy} onClick={() => save('rejected')} className="coastal-button secondary disabled:opacity-50">{pending ? 'Decline' : 'Remove'}</button></div>
+    <div className="mt-4 flex gap-3">{pending && <button type="button" disabled={busy} onClick={() => save('approved')} className="coastal-button disabled:opacity-50">Approve</button>}<button type="button" disabled={busy} onClick={() => save('rejected')} className="coastal-button secondary disabled:opacity-50">{pending ? 'Decline' : 'Remove'}</button></div>
     {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}</li>;
 }

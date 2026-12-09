@@ -16,3 +16,12 @@ test('months follow UAE time and a month with no votes has no winner', () => {
   const r = { id: 'a', videoId: 'x', title: 't', creator: 'c' };
   assert.equal(winner([]), null); assert.equal(winner([{ ...r, likes: 0 }]), null); assert.equal(winner([{ ...r, likes: 2 }])?.id, 'a');
 });
+test('channel feeds give the newest uploads first and skip broken entries', async () => {
+  const { parseFeed } = await import('../lib/channel-uploads');
+  const entry = (id: string, title: string, at: string) => `<entry><id>yt:video:${id}</id><yt:videoId>${id}</yt:videoId><title>${title}</title><author><name>Ashfaq Fishing</name><uri>x</uri></author><published>${at}</published></entry>`;
+  const xml = `<feed><title>Ashfaq Fishing</title>${entry('gUicluXly5c', 'Older', '2026-12-08T04:15:06+00:00')}${entry('amMZsl0ZJc0', 'Kingfish &amp; jigs &#128512;', '2026-12-08T18:24:00+00:00')}${entry('bad', 'No id', '2026-12-09T00:00:00+00:00')}${entry('q0hxf5yMiA0', '', '2026-12-01T00:00:00+00:00')}</feed>`;
+  assert.deepEqual(parseFeed(xml), [
+    { videoId: 'amMZsl0ZJc0', title: 'Kingfish & jigs 😀', creator: 'Ashfaq Fishing', published: '2026-12-08T18:24:00+00:00' },
+    { videoId: 'gUicluXly5c', title: 'Older', creator: 'Ashfaq Fishing', published: '2026-12-08T04:15:06+00:00' },
+  ]);
+});

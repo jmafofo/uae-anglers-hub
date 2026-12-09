@@ -5,6 +5,7 @@ import Link from 'next/link';
 import LikeButton from '@/components/LikeButton';
 import { getAuthHeaders } from '@/lib/supabase';
 import type { RankedVideo } from '@/lib/video-month';
+import type { Upload } from '@/lib/channel-uploads';
 import type { FilmBrand } from '@/lib/home-advertising';
 import { emitShowcase } from '@/lib/showcase-sync';
 import { ExternalLink, Play, Pause, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -17,8 +18,15 @@ const CURATED = [
   { id: 'q0hxf5yMiA0', creator: 'Ashfaq Fishing', title: 'Kingfish fishing at Ajman Corniche', source: 'https://www.youtube.com/watch?v=q0hxf5yMiA0' },
 ];
 
-export default function FishingShowcase({ brands = [], videos = [] }: { brands?: FilmBrand[]; videos?: RankedVideo[] }) {
-  const clips = videos.length ? videos.map(v => ({ id: v.videoId, creator: v.creator, title: v.title, source: `https://www.youtube.com/watch?v=${v.videoId}` })) : CURATED;
+type Clip = { id: string; creator: string; title: string; source: string; vote?: RankedVideo };
+
+export default function FishingShowcase({ brands = [], videos = [], latest = [] }: { brands?: FilmBrand[]; videos?: RankedVideo[]; latest?: Upload[] }) {
+  // Newest uploads from featured channels lead; the voted films follow.
+  const voted = new Map(videos.map(v => [v.videoId, v]));
+  const fresh: Clip[] = latest.map(u => ({ id: u.videoId, creator: u.creator, title: u.title, source: `https://www.youtube.com/watch?v=${u.videoId}`, vote: voted.get(u.videoId) }));
+  const seen = new Set(fresh.map(c => c.id));
+  const rest: Clip[] = videos.filter(v => !seen.has(v.videoId)).map(v => ({ id: v.videoId, creator: v.creator, title: v.title, source: `https://www.youtube.com/watch?v=${v.videoId}`, vote: v }));
+  const clips: Clip[] = fresh.length || rest.length ? [...fresh, ...rest] : CURATED;
   const count = clips.length;
   const [votes, setVotes] = useState<Record<string, { likes: number; liked: boolean }>>({});
   useEffect(() => {
@@ -49,7 +57,7 @@ export default function FishingShowcase({ brands = [], videos = [] }: { brands?:
     return () => window.clearInterval(timer);
   }, [rotating, count]);
   const clip = clips[index % count];
-  const video = videos[index % count];
+  const video = clip.vote;
   // Announce the playing clip (and its paid brands) so the hero spotlight
   // and the merchandise ticker can sync to it.
   useEffect(() => {
