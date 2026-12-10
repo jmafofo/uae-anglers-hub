@@ -4,7 +4,7 @@ import { Download, Smartphone, Apple, Check, ShieldCheck } from 'lucide-react';
 import { ANDROID_APK_URL, APP_STORE_URL, GOOGLE_PLAY_URL, ANDROID_VERSION, ANDROID_SIZE, ANDROID_WHATS_NEW, PREMIUM_PRICE } from '@/lib/ocean-sentinel';
 
 export const metadata: Metadata = {
-  title: 'Downloads — Ocean Sentinel app for UAE anglers | UAEAngler',
+  title: 'Downloads — Ocean Sentinel app for UAE anglers',
   description: 'Download Ocean Sentinel, the free UAEAngler phone app: fishing spots with directions, the fish biting index, go fishing alerts, catch log and AI fish identification.',
   alternates: { canonical: 'https://uaeangler.com/downloads' },
 };
