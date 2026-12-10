@@ -26,8 +26,7 @@ function errorText(body: string) {
 
 /** The AI models the site calls, by feature. */
 const MODELS: [string, string][] = [
-  ['claude-sonnet-4-6', 'Fish identification'],
-  ['claude-sonnet-4-5', 'Water pollution check'],
+  ['claude-sonnet-4-6', 'Fish identification and water pollution check'],
   ['claude-haiku-4-5-20251001', 'Fishing assistant'],
 ];
 
