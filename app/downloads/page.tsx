@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Download, Smartphone, Apple, Check, ShieldCheck } from 'lucide-react';
-import { ANDROID_APK_URL, APP_STORE_URL, GOOGLE_PLAY_URL, ANDROID_VERSION, ANDROID_SIZE, ANDROID_WHATS_NEW, PREMIUM_PRICE } from '@/lib/ocean-sentinel';
+import { ANDROID_APK_URL, APP_STORE_URL, GOOGLE_PLAY_URL, ANDROID_VERSION, ANDROID_SIZE, ANDROID_WHATS_NEW, PREMIUM_PRICE, PREMIUM_YEARLY_PRICE } from '@/lib/ocean-sentinel';
 
 export const metadata: Metadata = {
   title: 'Downloads — Ocean Sentinel app for UAE anglers',
@@ -46,7 +46,7 @@ export default function DownloadsPage() {
             ? <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="coastal-button mt-6 inline-flex"><Download size={18} />Get it on the App Store</a>
             : <p className="mt-4 text-sm text-slate-600">Coming to the App Store soon. Until then, everything in the app is also here on uaeangler.com, on the same account.</p>}
           <div className="mt-8 rounded-xl bg-[#f1f6f5] p-5">
-            <p className="text-sm font-semibold text-[#15313f]">Premium, {PREMIUM_PRICE}</p>
+            <p className="text-sm font-semibold text-[#15313f]">Premium, {PREMIUM_PRICE} or {PREMIUM_YEARLY_PRICE}</p>
             <p className="mt-1 text-sm text-slate-600">AI fish identification, the fishing assistant and AI water checks. Pay here on the website and Premium switches on in the app straight away.</p>
             <Link href="/ocean-sentinel#pricing" className="mt-3 inline-block text-sm font-semibold text-teal-800 underline">See Premium</Link>
           </div>

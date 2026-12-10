@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getStripe } from '@/lib/stripe';
 import { createClient } from '@supabase/supabase-js';
+import { PREMIUM_YEARLY_FILS } from '@/lib/ocean-sentinel';
 
 function adminSupabase() {
   return createClient(
@@ -50,7 +51,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const { type, qty = 1, listingId } = await req.json();
+  const { type, qty = 1, listingId, plan } = await req.json();
   const userId = user.id;
   const origin = req.headers.get('origin') ?? 'https://uaeangler.com';
   const customerParam = await resolveCustomerParam(userId, user.email);
@@ -64,14 +65,24 @@ export async function POST(req: NextRequest) {
         { status: 500 }
       );
     }
-    const session = await getStripe().checkout.sessions.create({
+    const stripe = getStripe();
+    // The yearly plan is the same Premium product, billed once a year.
+    let lineItem: { price: string; quantity: number } | { price_data: { currency: string; product: string; unit_amount: number; recurring: { interval: 'year' } }; quantity: number };
+    if (plan === 'year') {
+      const monthly = await stripe.prices.retrieve(priceId);
+      const product = typeof monthly.product === 'string' ? monthly.product : monthly.product.id;
+      lineItem = { price_data: { currency: 'aed', product, unit_amount: PREMIUM_YEARLY_FILS, recurring: { interval: 'year' } }, quantity: 1 };
+    } else {
+      lineItem = { price: priceId, quantity: 1 };
+    }
+    const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
-      line_items: [{ price: priceId, quantity: 1 }],
+      line_items: [lineItem],
       success_url: `${origin}/ocean-sentinel?subscribed=1`,
       cancel_url: `${origin}/ocean-sentinel#pricing`,
       ...customerParam,
-      metadata: { userId, type: 'ocean_sentinel' },
-      subscription_data: { metadata: { userId, type: 'ocean_sentinel' } },
+      metadata: { userId, type: 'ocean_sentinel', plan: plan === 'year' ? 'year' : 'month' },
+      subscription_data: { metadata: { userId, type: 'ocean_sentinel', plan: plan === 'year' ? 'year' : 'month' } },
     });
     return NextResponse.json({ url: session.url });
   }

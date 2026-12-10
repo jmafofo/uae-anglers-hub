@@ -1,4 +1,5 @@
 'use client';
+import ShareLinks from '@/components/ShareLinks';
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
@@ -22,6 +23,7 @@ interface CatchRow {
   bait: string | null;
   notes: string | null;
   comment_count: number;
+  is_public: boolean | null;
   profiles: { display_name: string; username: string } | null;
 }
 
@@ -248,6 +250,13 @@ export default function CatchDetailPage() {
                 </div>
                 by {c.profiles.display_name}
               </Link>
+            )}
+            {c.is_public && (
+              <ShareLinks
+                className="mt-4 pt-4 border-t border-slate-200"
+                text={`${c.species}${c.weight_kg ? `, ${c.weight_kg} kg` : ''}${c.location_name ? ` at ${c.location_name}` : ''}${c.profiles?.display_name ? `, caught by ${c.profiles.display_name}` : ''}. See it on UAEAngler:`}
+                url={`https://uaeangler.com/catches/${c.id}`}
+              />
             )}
           </div>
         </article>

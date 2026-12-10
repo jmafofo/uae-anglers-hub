@@ -1,6 +1,8 @@
 import { Moon, Waves } from 'lucide-react';
 import { biteForecast, type BiteDay } from '@/lib/bite-index';
 import { SpotAlertButton } from '@/components/SpotAlertButton';
+import ShareLinks from '@/components/ShareLinks';
+import { SITE_URL } from '@/lib/seo';
 
 const tone: Record<BiteDay['label'], string> = {
   Excellent: 'bg-teal-700', Good: 'bg-teal-500', Fair: 'bg-amber-400', Poor: 'bg-slate-300',
@@ -43,6 +45,12 @@ export async function BiteForecast({ lat, lon, name, slug }: { lat: number; lon:
           </li>
         ))}
       </ol>
+      <ShareLinks
+        className="mt-5"
+        label="Tell your fishing group"
+        text={`Best day to fish at ${name} this week: ${dayName(best.date, days.indexOf(best))}${best.best[0] ? `, ${best.best[0].start}–${best.best[0].end}` : ''} (biting index ${best.score}, ${best.label.toLowerCase()}).`}
+        url={`${SITE_URL}/spots/${slug}`}
+      />
       <p className="mt-3 text-xs text-slate-500">From tide movement, moon timing, dawn and dusk, moon phase and pressure, cut for wind and waves. A guide, not a promise. Tide times are modelled and can differ from local tables.</p>
     </section>
   );

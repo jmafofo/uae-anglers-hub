@@ -1,3 +1,5 @@
+import ShareLinks from '@/components/ShareLinks';
+import { SITE_URL } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -138,6 +140,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
                   {species.dangerLevel !== 'none' && <span className="flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3 py-1.5 text-sm text-amber-900"><AlertTriangle size={16} />{species.dangerLevel}</span>}
                 </div>
                 {species.conservationScope && <p className="mt-3 text-xs text-slate-600">{species.conservationScope}</p>}
+                <ShareLinks className="mt-6" text={`${species.name}${species.localName ? ` (${species.localName})` : ''}: how to identify it, where it's caught in the UAE and the rules, on UAEAngler.`} url={`${SITE_URL}/species/${species.slug}`} />
               </div>
             </div>
             {((speciesPhotos as Record<string, string[]>)[species.slug]?.length ?? 0) > 1 && <div className="mt-6 flex flex-wrap gap-4" aria-label="More identification photos">

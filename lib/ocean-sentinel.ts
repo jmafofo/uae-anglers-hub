@@ -6,6 +6,9 @@ export const GOOGLE_PLAY_URL = '';
 export const ANDROID_APK_URL = 'https://expo.dev/artifacts/eas/_zrQvILmdBwadgzHoin77Q5KhSAEC3wwukJE0Pln95M.apk';
 /** Premium is sold on the website only and unlocks the app on the same account. */
 export const PREMIUM_PRICE = 'AED 25 a month';
+/** The yearly plan: 10 months' price for 12 months. Amount in fils for Stripe. */
+export const PREMIUM_YEARLY_PRICE = 'AED 250 a year';
+export const PREMIUM_YEARLY_FILS = 25000;
 /** Shown on /downloads. Update with each new Android build. */
 export const ANDROID_VERSION = '1.0.8';
 export const ANDROID_SIZE = '92 MB';

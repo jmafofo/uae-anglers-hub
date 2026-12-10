@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { PREMIUM_PRICE } from '@/lib/ocean-sentinel';
+import { PREMIUM_PRICE, PREMIUM_YEARLY_PRICE } from '@/lib/ocean-sentinel';
 
 /** Features that call the AI are for Ocean Sentinel Premium members only. Admins can use them to test. */
 export async function premiumRequired(sb: SupabaseClient, userId: string, feature: string): Promise<NextResponse | null> {
@@ -9,6 +9,6 @@ export async function premiumRequired(sb: SupabaseClient, userId: string, featur
   return NextResponse.json({
     error: `${feature} is part of Ocean Sentinel Premium.`,
     premiumRequired: true,
-    upgrade: `Subscribe at uaeangler.com/ocean-sentinel (${PREMIUM_PRICE}). Premium turns on in the app as soon as payment is received.`,
+    upgrade: `Subscribe at uaeangler.com/ocean-sentinel (${PREMIUM_PRICE}, or ${PREMIUM_YEARLY_PRICE}). Premium turns on in the app as soon as payment is received.`,
   }, { status: 402 });
 }

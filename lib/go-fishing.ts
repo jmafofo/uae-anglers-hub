@@ -12,7 +12,26 @@ export const forecastKey = (lat: number, lon: number) => `${lat.toFixed(2)},${lo
  * One alert per angler: their best followed spot for `date`, if it scores at
  * least ALERT_SCORE with a safe window and they have not had an alert for that date.
  */
-export function pickAlerts(follows: Follow[], forecasts: Map<string, BiteDay[]>, date: string): Alert[] {
+export type RecentCatch = { species: string; latitude: number; longitude: number };
+export const NEARBY_KM = 10;
+
+function km(aLat: number, aLon: number, bLat: number, bLon: number) {
+  const r = Math.PI / 180, x = (bLon - aLon) * r * Math.cos(((aLat + bLat) / 2) * r), y = (bLat - aLat) * r;
+  return Math.sqrt(x * x + y * y) * 6371;
+}
+
+/** The species caught most often within NEARBY_KM of a spot, most frequent first. */
+export function caughtNearby(catches: RecentCatch[], lat: number, lon: number, max = 3): string[] {
+  const n = new Map<string, number>();
+  for (const c of catches) {
+    const name = c.species?.trim();
+    if (!name || name === 'Unknown' || km(lat, lon, c.latitude, c.longitude) > NEARBY_KM) continue;
+    n.set(name, (n.get(name) ?? 0) + 1);
+  }
+  return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, max).map(([s]) => s);
+}
+
+export function pickAlerts(follows: Follow[], forecasts: Map<string, BiteDay[]>, date: string, recent: RecentCatch[] = []): Alert[] {
   const best = new Map<string, { f: Follow; d: BiteDay }>();
   const alreadySent = new Set(follows.filter(f => f.last_sent_for === date).map(f => f.user_id));
   for (const f of follows) {
@@ -25,10 +44,11 @@ export function pickAlerts(follows: Follow[], forecasts: Map<string, BiteDay[]>,
   return [...best.values()].map(({ f, d }) => {
     const w = d.best[0];
     const why = w.reasons.slice(0, 2).join(' and ').toLowerCase();
+    const nearby = caughtNearby(recent, f.latitude, f.longitude);
     return {
       userId: f.user_id, followId: f.id, date, spotKey: f.spot_key,
       title: `Go fishing tomorrow: ${f.name}`,
-      body: `Biting index ${d.score} (${d.label}). Best ${w.start}–${w.end}${why ? `, ${why}` : ''}.`,
+      body: `Biting index ${d.score} (${d.label}). Best ${w.start}–${w.end}${why ? `, ${why}` : ''}.${nearby.length ? ` Caught nearby this week: ${nearby.join(', ')}.` : ''}`,
     };
   });
 }

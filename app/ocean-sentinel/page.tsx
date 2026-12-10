@@ -257,7 +257,7 @@ export default function OceanSentinelPage() {
     }
   }, []);
 
-  async function handleSubscribe() {
+  async function handleSubscribe(plan: 'month' | 'year' = 'month') {
     // Redirect to login first if not authenticated; the checkout handles the rest
     const { data: { session } } = await getSupabase().auth.getSession();
     const token = session?.access_token;
@@ -268,7 +268,7 @@ export default function OceanSentinelPage() {
     const res = await fetch('/api/stripe/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ type: 'ocean_sentinel' }),
+      body: JSON.stringify({ type: 'ocean_sentinel', plan }),
     });
     const { url, error } = await res.json();
     if (url) window.location.href = url;
@@ -485,7 +485,7 @@ export default function OceanSentinelPage() {
               </div>
               <p className="text-teal-800 text-sm font-semibold mb-1">Premium</p>
               <p className="text-4xl font-extrabold text-[#15313f] mb-1">AED 25</p>
-              <p className="text-slate-600 text-xs mb-6">a month · cancel anytime</p>
+              <p className="text-slate-600 text-xs mb-6">a month · cancel anytime · or AED 250 a year, 2 months free</p>
               <ul className="space-y-2.5 text-sm text-slate-700 flex-1 mb-8">
                 {[
                   'Everything in Free',
@@ -501,13 +501,21 @@ export default function OceanSentinelPage() {
                   </li>
                 ))}
               </ul>
-              <button
-                onClick={handleSubscribe}
-                className="flex items-center justify-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white font-semibold rounded-xl py-3 text-sm transition-all"
-              >
-                <BadgeCheck className="w-4 h-4" />
-                Go Premium · AED 25 a month
-              </button>
+              <div className="grid gap-2">
+                <button
+                  onClick={() => handleSubscribe('year')}
+                  className="flex flex-col items-center justify-center bg-[#23675e] hover:bg-[#174e47] text-white font-semibold rounded-xl py-3 text-sm transition-all"
+                >
+                  <span className="flex items-center gap-2"><BadgeCheck className="w-4 h-4" />Go Premium yearly · AED 250</span>
+                  <span className="text-xs font-normal text-teal-50">2 months free, about AED 21 a month</span>
+                </button>
+                <button
+                  onClick={() => handleSubscribe('month')}
+                  className="flex items-center justify-center gap-2 border border-[#23675e] bg-white hover:bg-teal-50 text-[#23675e] font-semibold rounded-xl py-3 text-sm transition-all"
+                >
+                  Monthly · AED 25 a month
+                </button>
+              </div>
             </div>
           </div>
         </section>

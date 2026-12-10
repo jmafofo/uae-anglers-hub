@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { isCronRequest } from '@/lib/cron-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { biteForecast, type BiteDay } from '@/lib/bite-index';
-import { forecastKey, pickAlerts, type Follow } from '@/lib/go-fishing';
+import { forecastKey, pickAlerts, type Follow, type RecentCatch } from '@/lib/go-fishing';
 import { sendPushNotifications } from '@/lib/push';
 
 export const dynamic = 'force-dynamic';
@@ -25,7 +25,13 @@ export async function GET(req: NextRequest) {
     try { forecasts.set(k, (await biteForecast(f.latitude, f.longitude)).days); } catch { forecasts.set(k, []); }
   }
 
-  const alerts = pickAlerts(follows, forecasts, tomorrow);
+  // Public, identified catches with a position from the last 7 days, to say what is biting near each spot.
+  const { data: recentRows } = await db.from('catches').select('species,latitude,longitude')
+    .eq('is_public', true).not('latitude', 'is', null).not('longitude', 'is', null)
+    .gte('caught_at', new Date(Date.now() - 7 * 86_400_000).toISOString()).limit(2000);
+  const recent = (recentRows ?? []) as RecentCatch[];
+
+  const alerts = pickAlerts(follows, forecasts, tomorrow, recent);
   let sent = 0;
   for (const a of alerts) {
     const { data: tokens } = await db.from('push_tokens').select('expo_push_token').eq('user_id', a.userId);
