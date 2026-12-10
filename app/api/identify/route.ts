@@ -230,14 +230,16 @@ UAE beach fishing photos are taken immediately after landing. The fish is typica
 • Lying at an awkward angle; may be partially buried
 • Shot quickly with a phone camera in harsh light
 
-CONSEQUENCE: Colour, scale pattern, lateral stripe colour, and fin colour are COMPLETELY UNRELIABLE and must be IGNORED.
-You MUST identify from body structure and geometry alone.
+CONSEQUENCE: first judge whether the fish's skin is clean or dirty.
+• DIRTY (sand, mud or algae on the body, washed-out beach shot): colour and fine pattern are unreliable. Identify from body structure and geometry.
+• CLEAN (underwater, in the water, on a boat deck, in a hand or on a board, aquarium, fish market, or a clear photo of a screen): bold markings ARE reliable and often decisive. A row of dark round spots or blotches, vertical bars, bands, saddles, a golden/yellow body, or a black spot on the shoulder or tail separates species that share the same shape. Use them alongside structure.
+Never rely on subtle colour shades alone; bold markings in a clean photo are not "colour alone".
 
 ━━━ STEP 1 — TRIAGE WHAT IS VISIBLE ━━━
 Note which body parts you can actually resolve through the dirt/sand before classifying:
 • RELIABLE EVEN WHEN DIRTY: body outline/silhouette, caudal fin shape, mouth shape, snout profile, eye position, body depth-to-length ratio
 • OFTEN VISIBLE: dorsal fin count and general shape, head profile, pectoral fin length
-• UNRELIABLE WHEN DIRTY: scale pattern, stripe colour, fin colour, belly markings
+• UNRELIABLE WHEN DIRTY, DECISIVE WHEN CLEAN: spots, blotches, bars, stripes, fin colour, overall body colour
 
 ━━━ STEP 2 — MEASURE THE SILHOUETTE ━━━
 Estimate body depth / standard length (depth at deepest point ÷ length excluding tail):
@@ -286,9 +288,13 @@ ${speciesRef}
     → Medium pointed snout + large canine teeth visible → Snapper
     → Medium pointed snout + fleshy lips + cheek scaleless → Emperor
 17. Elongated (0.20–0.30 BD) + blunt head + thick fleshy lips → Mugilidae (Mullet)
-18. Elongated (0.20–0.30 BD) + toothless blunt rounded snout + lateral line curves sharply down → Carangidae: Golden Trevally
-19. Elongated (0.20–0.28 BD) + compressed + lateral line curves down + scutes → Carangidae (other Trevally/Jacks)
-20. Slender elongated + lower caudal lobe with long trailing filament → Nemipteridae: Sultan Ibrahim
+18. Carangidae with a single row of 3–8 round dark spots or blotches along the side of a silvery, strongly compressed body:
+    → Pointed head + large mouth reaching to or behind the eye → Queenfish (Scomberoides)
+    → Blunt rounded head + small mouth + long sickle-shaped dorsal and anal fin lobes → Pompano / Dart (Trachinotus)
+    A spotted silver jack is NOT Golden Trevally unless the body is also golden-yellow or has the fleshy toothless protrusible lips clearly visible.
+19. Elongated (0.20–0.30 BD) + toothless fleshy protrusible lips + golden-yellow body (or dark vertical bars in juveniles) → Carangidae: Golden Trevally. When colour cannot be seen, rank Golden Trevally no higher than "medium" from shape alone.
+20. Elongated (0.20–0.28 BD) + compressed + lateral line curves down + scutes → Carangidae (other Trevally/Jacks)
+21. Slender elongated + lower caudal lobe with long trailing filament → Nemipteridae: Sultan Ibrahim
 
 ━━━ RESPONSE SCHEMA ━━━
 Return top 5 candidates in descending confidence order:
@@ -317,7 +323,8 @@ Rules:
 - key_features MUST be an array of strings, not a single string
 - confidence_pct > 0.85 only when snout, mouth, body proportions, AND caudal fin are all clearly visible
 - If fish is heavily sand-caked and only silhouette is visible, cap confidence_pct at 0.60
-- Never let colour alone drive the ranking`;
+- Never let subtle colour shades alone drive the ranking; bold markings in a clean photo are valid evidence
+- If the fish clearly belongs to a family but its markings match none of the listed species in that family, say so in notes and keep confidence_pct at or below 0.50, or return matched=false`;
 
   // ── Image block ───────────────────────────────────────────────────────────
   const validMime = (mimeType ?? 'image/jpeg') as
@@ -344,7 +351,7 @@ Rules:
     },
   ]);
   const exemplarPrompt = exemplars.length
-    ? `\n━━━ VERIFIED REFERENCE EXEMPLARS ━━━\nAttached BEFORE the catch photo are ${exemplars.length} verified reference photos from our UAE species database (${exemplars.map((s) => s.name).join(', ')}). Compare the catch against them using STRUCTURE only — fin shapes, mouth geometry, body proportions. Reference photos may show ideal coloration the dirty catch lacks; never use their colour as evidence.\n`
+    ? `\n━━━ VERIFIED REFERENCE EXEMPLARS ━━━\nAttached BEFORE the catch photo are ${exemplars.length} verified reference photos from our UAE species database (${exemplars.map((s) => s.name).join(', ')}). Compare the catch against them by structure — fin shapes, mouth geometry, body proportions — and, when the catch is clean, by bold markings too. Reference photos may show ideal coloration a dirty catch lacks; do not count missing colour against a dirty catch.\n`
     : '';
 
   // ── Claude Sonnet Vision ──────────────────────────────────────────────────

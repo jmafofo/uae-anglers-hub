@@ -2097,13 +2097,13 @@ export const speciesMorphologyMap: Record<string, string> = {
   'arabian-pandora': 'BD~0.32; slender elongated sparid; pointed snout; small terminal mouth; caudal forked; more elongated than other UAE sparids',
 
   // Carangidae — Trevally, Jacks, Queenfish, Scads
-  'golden-trevally': 'BD~0.32; moderately deep carangid; toothless very blunt rounded snout (unique — no other UAE trevally has this); lateral line curves sharply downward; caudal deeply forked; enlarged scutes on posterior lateral line',
+  'golden-trevally': 'BD~0.32; moderately deep carangid; toothless fleshy protrusible lips on a blunt snout (pompanos and darts are blunt too, but have small firm mouths); lateral line curves sharply downward; caudal deeply forked; scutes on posterior lateral line. MARKINGS when clean: golden-yellow body and fins; juveniles have bold black vertical bars; adults may carry a few irregular scattered black spots, never a neat row',
   'greater-amberjack': 'BD~0.25; elongated robust; single continuous narrow dorsal fin; deeply forked lunate caudal; caudal peduncle very narrow with keels; lateral line curves only slightly; large head',
   'blacktip-trevally': 'BD~0.30; moderate depth; oval compressed carangid build; blunt head; deeply forked caudal; curved lateral line with scutes',
   'malabar-trevally': 'BD~0.28; moderate depth; compressed oval; blunt head; forked caudal; typical carangid build',
-  'queenfish': 'BD~0.20; elongated compressed; small head; large terminal mouth; two separate dorsal fins; deeply forked caudal; very slender elongated body',
-  'needlescaled-queenfish': 'BD~0.18; very slender elongated; small head; large mouth; two dorsal fins; forked caudal; more slender than S. commersonnianus',
-  'snubnose-pompano': 'BD~0.42; very deep disc-shaped carangid; very blunt rounded head (profile nearly vertical); deeply forked caudal; no scutes on lateral line',
+  'queenfish': 'BD~0.20; elongated compressed; pointed head; large terminal mouth reaching behind the eye; two separate dorsal fins; deeply forked caudal; very slender elongated body. MARKINGS when clean: silvery with a row of 5–8 large round dark blotches along and above the lateral line',
+  'needlescaled-queenfish': 'BD~0.18; very slender elongated; small head; large mouth; two dorsal fins; forked caudal; more slender than S. commersonnianus. MARKINGS when clean: silvery with a row of 5–8 smaller dark oval spots on or just above the lateral line',
+  'snubnose-pompano': 'BD~0.42; very deep disc-shaped carangid; very blunt rounded head (profile nearly vertical); small firm mouth; deeply forked caudal with long sickle-shaped dorsal and anal lobes; no scutes on lateral line. MARKINGS when clean: plain silvery, no spots',
   'indian-pompano': 'BD~0.38; deep carangid; blunt rounded head; forked caudal; smaller than Snubnose Pompano',
   'indian-threadfish': 'BD~0.35; deep carangid; blunt rounded head; juveniles have very long trailing dorsal/anal fin filaments; adults have forked caudal; steep forehead',
   'yellow-scad': 'BD~0.20; small slender carangid; small head; yellow lateral stripe (may be visible); forked caudal',
