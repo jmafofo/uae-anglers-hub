@@ -3,13 +3,14 @@
 // the direct download instead.
 export const APP_STORE_URL = '';
 export const GOOGLE_PLAY_URL = '';
-export const ANDROID_APK_URL = 'https://expo.dev/artifacts/eas/K_SyuevN2j_N5CHh4iT2iciv6eM_a9zEE0gOnU6jJx0.apk';
+export const ANDROID_APK_URL = 'https://expo.dev/artifacts/eas/eXQ0fPVjQ7ogbYm2EdldYV2q5zm5zMo3ah2TN2KFO0o.apk';
 /** Premium is sold on the website only and unlocks the app on the same account. */
 export const PREMIUM_PRICE = 'AED 25 a month';
 /** Shown on /downloads. Update with each new Android build. */
-export const ANDROID_VERSION = '1.0.5';
+export const ANDROID_VERSION = '1.0.6';
 export const ANDROID_SIZE = '89 MB';
 export const ANDROID_WHATS_NEW = [
+  'The water pollution check now says why if it cannot run, and Profile shows the app version',
   'Taking a photo no longer leaves a white screen',
   'All 106 UAE species, one Scan Fish button, and Forgot password on the sign-in screen',
   'New UAEAngler icon, and Continue with Google now signs you in',
