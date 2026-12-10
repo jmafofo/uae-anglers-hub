@@ -4,10 +4,11 @@ export type Check = { name: string; uses: string; status: 'ok' | 'fail' | 'missi
 
 const env = (k: string) => (process.env[k] ?? '').trim();
 /** Describes a saved key without revealing it: its public prefix and length. */
-function shape(key: string, expected: string) {
+function shape(key: string, expected: string | string[]) {
+  const want = Array.isArray(expected) ? expected : [expected];
   const prefix = key.match(/^[a-z]+[_-](?:[a-z]+[_-])?/i)?.[0] ?? key.slice(0, 3);
-  const ok = key.startsWith(expected);
-  return ` Saved key starts with "${prefix}" and is ${key.length} characters${ok ? '' : `; it should start with "${expected}"`}.`;
+  const ok = want.some(w => key.startsWith(w));
+  return ` Saved key starts with "${prefix}" and is ${key.length} characters${ok ? '' : `; it should start with "${want.join('" or "')}"`}.`;
 }
 const short = (s: string) => s.replace(/\s+/g, ' ').slice(0, 160);
 
@@ -49,7 +50,7 @@ export async function runHealthChecks(): Promise<Check[]> {
   if (!sk) out.push({ name: 'Stripe', uses: 'Payments', status: 'missing', detail: 'STRIPE_SECRET_KEY is not set' });
   else {
     const r = await call('https://api.stripe.com/v1/balance', { headers: { Authorization: `Bearer ${sk}` } });
-    out.push({ name: 'Stripe', uses: 'Payments', status: r.ok ? 'ok' : 'fail', detail: r.ok ? `Key accepted (${sk.startsWith('sk_live') ? 'live' : 'test'} mode)` : `HTTP ${r.status}: ${errorText(r.body)}.${shape(sk, 'sk_live_')}` });
+    out.push({ name: 'Stripe', uses: 'Payments', status: r.ok ? 'ok' : 'fail', detail: r.ok ? `Key accepted (${/^(sk|rk)_live_/.test(sk) ? 'live' : 'test'} mode)` : `HTTP ${r.status}: ${errorText(r.body)}.${shape(sk, ['sk_live_', 'rk_live_'])}` });
     for (const [k, uses] of [['STRIPE_PRICE_OCEAN_SENTINEL', 'Premium AED 25 a month'], ['STRIPE_PRICE_BUSINESS', 'Dealer plan']] as const) {
       const id = env(k);
       if (!id) { out.push({ name: k, uses, status: 'missing', detail: 'Not set' }); continue; }
