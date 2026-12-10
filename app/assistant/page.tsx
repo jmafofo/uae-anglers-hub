@@ -106,7 +106,9 @@ export default function AssistantPage() {
         const data = await res.json().catch(() => ({}));
         const msg = res.status === 429
           ? `Rate limit reached. Try again in about ${data.retryAfterSec ?? 60}s.`
-          : data.error || 'Sorry, I could not connect. Please try again.';
+          : data.premiumRequired
+            ? `${data.error} ${data.upgrade}`
+            : data.error || 'Sorry, I could not connect. Please try again.';
         setMessages((m) => [...m, { role: 'assistant', content: msg }]);
         return;
       }

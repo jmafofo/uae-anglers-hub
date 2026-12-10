@@ -21,11 +21,11 @@
  *   { status, unnamed_key, confidence, reasoning, location_context }
  *
  * Auth: Bearer token required. Guests are rejected — vision calls are
- * expensive, and the daily-quota ledger needs a user_id to attribute
- * usage to. Free users get 5 calls/day; Ocean Sentinel premium is
- * unlimited.
+ * expensive and need a user_id. Only Ocean Sentinel Premium members
+ * can identify (see lib/premium.ts).
  */
 
+import { premiumRequired } from '@/lib/premium';
 import { NextRequest, NextResponse } from 'next/server';
 import type { ImageBlockParam } from '@anthropic-ai/sdk/resources/messages';
 import Anthropic from '@anthropic-ai/sdk';
@@ -41,7 +41,6 @@ const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 // Guests (unauthenticated) get the same cap tracked by a separate
 // mechanism upstream (e.g. IP rate limit at the CDN) — this route
 // simply refuses to write audit rows for guests.
-const FREE_IDENTIFY_PER_DAY = 5;
 
 function adminSupabase() {
   return createClient(
@@ -147,7 +146,7 @@ export async function POST(req: NextRequest) {
   const authHeader = req.headers.get('authorization');
   if (!authHeader?.startsWith('Bearer ')) {
     return NextResponse.json(
-      { error: 'Sign in to identify fish. Free accounts get 5 identifications per day.' },
+      { error: 'Sign in to identify fish. Identification is part of Ocean Sentinel Premium.' },
       { status: 401 },
     );
   }
@@ -163,29 +162,8 @@ export async function POST(req: NextRequest) {
   }
   const userId = user.id;
 
-  const { data: profile } = await sb
-    .from('profiles')
-    .select('ocean_sentinel_premium')
-    .eq('id', userId)
-    .single();
-  const isPremium = Boolean(profile?.ocean_sentinel_premium);
-
-  // ── Free-tier daily quota ───────────────────────────────────────────────
-  if (!isPremium) {
-    const { data: countRaw } = await sb.rpc('identify_count_today', { p_user_id: userId });
-    const used = Number(countRaw ?? 0);
-    if (used >= FREE_IDENTIFY_PER_DAY) {
-      return NextResponse.json(
-        {
-          error: 'Daily identify limit reached',
-          limit: FREE_IDENTIFY_PER_DAY,
-          used,
-          upgrade: 'Subscribe to Ocean Sentinel for unlimited identifications.',
-        },
-        { status: 402 },
-      );
-    }
-  }
+  const locked = await premiumRequired(sb, userId, 'Fish identification');
+  if (locked) return locked;
 
   // ── Parse body ────────────────────────────────────────────────────────────
   let body: {
@@ -504,9 +482,8 @@ Rules:
       })),
     );
 
-    // Free tier gets the winner + top-3 alternates; premium gets the full
-    // ranked list.
-    const publicCandidates = isPremium ? resolvedCandidates : resolvedCandidates.slice(0, 3);
+    // Only Premium members reach this point, so they get the full ranked list.
+    const publicCandidates = resolvedCandidates;
 
     return NextResponse.json({
       status:           'identified',
@@ -521,7 +498,7 @@ Rules:
       location_context: coast ? `${coast}, UAE` : null,
       image_quality:    parsed.image_quality ?? null,
       notes:            parsed.notes ?? null,
-      premium:          isPremium,
+      premium:          true,
       // Ocean Sentinel metadata loop
       exif:             exif,
       reference_exemplars: exemplars.map((s) => s.name),
@@ -546,6 +523,6 @@ Rules:
     location_context: coast ? `${coast}, UAE` : null,
     image_quality:    parsed.image_quality ?? null,
     notes:            parsed.notes ?? null,
-    premium:          isPremium,
+    premium:          true,
   });
 }

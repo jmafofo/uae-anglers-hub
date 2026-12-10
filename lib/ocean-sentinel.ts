@@ -4,4 +4,5 @@
 export const APP_STORE_URL = '';
 export const GOOGLE_PLAY_URL = '';
 export const ANDROID_APK_URL = 'https://expo.dev/artifacts/eas/vP2xhbwXSyiQjMGsTngPCr.apk';
-export const FREE_IDS_PER_DAY = 5;
+/** Premium is sold on the website only and unlocks the app on the same account. */
+export const PREMIUM_PRICE = 'AED 25 a month';

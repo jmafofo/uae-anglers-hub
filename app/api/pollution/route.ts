@@ -25,7 +25,8 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
-import { requireAuth } from '@/lib/api-auth';
+import { requireAuth, getUserSupabase } from '@/lib/api-auth';
+import { premiumRequired } from '@/lib/premium';
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -61,6 +62,8 @@ export async function POST(req: NextRequest) {
   // Auth required — vision calls are expensive
   const auth = await requireAuth(req);
   if (!auth.ok) return auth.response;
+  const locked = await premiumRequired(getUserSupabase(auth.token), auth.user.id, 'Water pollution checks');
+  if (locked) return locked;
 
   let body: Record<string, unknown>;
   try {

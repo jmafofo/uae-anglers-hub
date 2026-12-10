@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Camera, MapPin, BookOpen, Smartphone } from 'lucide-react';
 
-import { APP_STORE_URL, GOOGLE_PLAY_URL, FREE_IDS_PER_DAY } from '@/lib/ocean-sentinel';
+import { APP_STORE_URL, GOOGLE_PLAY_URL, PREMIUM_PRICE } from '@/lib/ocean-sentinel';
 
 const points = [
   { icon: Camera, text: 'Photograph a fish and get its name in seconds' },
@@ -31,7 +31,7 @@ export function OceanSentinelBand() {
           {APP_STORE_URL && <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-[#15313f] hover:bg-slate-50">App Store</a>}
           {GOOGLE_PLAY_URL && <a href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-[#15313f] hover:bg-slate-50">Google Play</a>}
         </div>
-        <p className="mt-4 text-xs text-slate-500">Free to use, with {FREE_IDS_PER_DAY} identifications a day · AED 39 a year for unlimited</p>
+        <p className="mt-4 text-xs text-slate-500">Free download · AI fish identification with Premium, {PREMIUM_PRICE}</p>
       </div>
     </div>
   </section>;

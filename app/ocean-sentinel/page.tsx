@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { Fish, WifiOff, Database, Link as LinkIcon, ChevronRight, Smartphone, Star, X, Bell, Check, Download, BadgeCheck, BookOpen, Camera, RefreshCw, MapPin, Image as ImageIcon, House, Map as MapIcon, List } from 'lucide-react';
 
-import { APP_STORE_URL, GOOGLE_PLAY_URL, ANDROID_APK_URL, FREE_IDS_PER_DAY } from '@/lib/ocean-sentinel';
+import { APP_STORE_URL, GOOGLE_PLAY_URL, ANDROID_APK_URL } from '@/lib/ocean-sentinel';
 import { fishSpecies } from '@/lib/species';
 import { getSupabase } from '@/lib/supabase';
 
@@ -290,7 +290,7 @@ export default function OceanSentinelPage() {
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           {justSubscribed && (
             <div className="inline-flex items-center gap-2 bg-teal-500/20 border border-teal-500/50 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-4">
-              <Check className="w-4 h-4" /> Premium activated: unlimited identifications are on.
+              <Check className="w-4 h-4" /> Premium is on. Sign in to Ocean Sentinel with this account and the AI tools unlock straight away.
             </div>
           )}
           <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-6">
@@ -313,7 +313,7 @@ export default function OceanSentinelPage() {
             <StoreButton href={GOOGLE_PLAY_URL || ANDROID_APK_URL} small={GOOGLE_PLAY_URL ? 'Get it on' : 'Download for'} big={GOOGLE_PLAY_URL ? 'Google Play' : 'Android'} />
           </div>
           <a href="#pricing" className="text-teal-800 hover:text-teal-800 transition-colors text-sm underline underline-offset-2">
-            View pricing: free, or AED&nbsp;39/yr for unlimited →
+            View pricing: free download, AI tools from AED&nbsp;25 a month →
           </a>
         </div>
       </section>
@@ -447,22 +447,21 @@ export default function OceanSentinelPage() {
         {/* Pricing */}
         <section id="pricing">
           <h2 className="text-2xl font-bold text-[#15313f] mb-3 text-center">Simple Pricing</h2>
-          <p className="text-slate-600 text-center text-sm mb-10">Use the app for free, or go premium for unlimited identifications.</p>
+          <p className="text-slate-600 text-center text-sm mb-10">The app is free to download. The AI tools are part of Premium, paid here on the website. Premium unlocks the app on the same account as soon as payment is received.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
             {/* Free */}
             <div className="p-7 rounded-2xl bg-white border border-slate-200 flex flex-col">
               <p className="text-slate-600 text-sm font-semibold mb-1">Free</p>
               <p className="text-4xl font-extrabold text-[#15313f] mb-1">AED 0</p>
-              <p className="text-slate-600 text-xs mb-6">Forever free</p>
+              <p className="text-slate-600 text-xs mb-6">Free download</p>
               <ul className="space-y-2.5 text-sm text-slate-700 flex-1 mb-8">
                 {[
-                  `${FREE_IDS_PER_DAY} fish identifications a day`,
-                  `${speciesCount}+ UAE species database`,
-                  'GPS coast filtering',
+                  `${speciesCount}+ UAE species guide to browse`,
                   'Fishing spots with directions',
+                  'Weather outlook',
+                  'Log your catches to your UAEAngler account',
                   'Community feed & social features',
                   'Push notifications',
-                  'Catches saved to your UAEAngler account',
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-teal-800 mt-0.5 shrink-0" />
@@ -485,13 +484,14 @@ export default function OceanSentinelPage() {
                 BEST VALUE
               </div>
               <p className="text-teal-800 text-sm font-semibold mb-1">Premium</p>
-              <p className="text-4xl font-extrabold text-[#15313f] mb-1">AED 39</p>
-              <p className="text-slate-600 text-xs mb-6">per year · cancel anytime</p>
+              <p className="text-4xl font-extrabold text-[#15313f] mb-1">AED 25</p>
+              <p className="text-slate-600 text-xs mb-6">a month · cancel anytime</p>
               <ul className="space-y-2.5 text-sm text-slate-700 flex-1 mb-8">
                 {[
                   'Everything in Free',
-                  'Unlimited identifications',
-                  'Unlimited questions to the UAEAngler assistant',
+                  'AI fish identification from a photo',
+                  'The UAEAngler fishing assistant',
+                  'AI water pollution checks',
                   'No sponsor ads on uaeangler.com',
                   'Your live position on trip guides',
                 ].map((f) => (
@@ -506,7 +506,7 @@ export default function OceanSentinelPage() {
                 className="flex items-center justify-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white font-semibold rounded-xl py-3 text-sm transition-all"
               >
                 <BadgeCheck className="w-4 h-4" />
-                Go Premium · AED 39/yr
+                Go Premium · AED 25 a month
               </button>
             </div>
           </div>
