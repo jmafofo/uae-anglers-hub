@@ -8,7 +8,7 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = ['', '/about', '/contact', '/spots', '/species', '/weather', '/regulations',
     '/beginners-guide', '/charters', '/shop', '/dealers/join', '/videos', '/videos/submit', '/catch-of-the-month', '/community', '/advertise', '/assistant',
-    '/conservation', '/research', '/research/biogenome', '/ocean-sentinel',
+    '/conservation', '/research', '/research/biogenome', '/ocean-sentinel', '/downloads',
     '/privacy-policy', '/terms-of-service', '/editorial-policy', '/species/photo-credits'];
   const entries: MetadataRoute.Sitemap = [
     ...paths.map(path => ({ url: SITE_URL + path })),
