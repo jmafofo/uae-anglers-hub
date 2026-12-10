@@ -1,5 +1,6 @@
 import { Moon, Waves } from 'lucide-react';
 import { biteForecast, type BiteDay } from '@/lib/bite-index';
+import { SpotAlertButton } from '@/components/SpotAlertButton';
 
 const tone: Record<BiteDay['label'], string> = {
   Excellent: 'bg-teal-700', Good: 'bg-teal-500', Fair: 'bg-amber-400', Poor: 'bg-slate-300',
@@ -12,7 +13,7 @@ function dayName(date: string, i: number) {
 }
 
 /** 7-day fish biting index for a spot. Renders nothing if the forecast is unavailable. */
-export async function BiteForecast({ lat, lon, name }: { lat: number; lon: number; name: string }) {
+export async function BiteForecast({ lat, lon, name, slug }: { lat: number; lon: number; name: string; slug: string }) {
   let days: BiteDay[];
   try { days = (await biteForecast(lat, lon)).days; } catch { return null; }
   const best = days.reduce((a, b) => (b.score > a.score ? b : a), days[0]);
@@ -23,6 +24,7 @@ export async function BiteForecast({ lat, lon, name }: { lat: number; lon: numbe
         Best day at {name} this week: <strong className="text-[#15313f]">{dayName(best.date, days.indexOf(best))}</strong>
         {best.best[0] && <>, {best.best[0].start}–{best.best[0].end}</>}.
       </p>
+      <SpotAlertButton spotKey={slug} name={name} latitude={lat} longitude={lon} />
       <ol className="grid gap-2">
         {days.map((d, i) => (
           <li key={d.date} className="grid grid-cols-[6.5rem_1fr] items-center gap-3 rounded-xl bg-white border border-slate-200 px-4 py-3 sm:grid-cols-[7rem_10rem_1fr]">

@@ -258,7 +258,7 @@ export default async function SpotPage({ params }: PageProps) {
           </div>
         </div>
 
-        <BiteForecast lat={spot.latitude} lon={spot.longitude} name={spot.name} />
+        <BiteForecast lat={spot.latitude} lon={spot.longitude} name={spot.name} slug={spot.slug} />
 
         {/* About this spot */}
         {spot.description && (
