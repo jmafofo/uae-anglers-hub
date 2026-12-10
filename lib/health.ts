@@ -76,7 +76,8 @@ export async function runHealthChecks(): Promise<Check[]> {
   }
 
   const gm = env('GOOGLE_MAPS_API_KEY');
-  if (!gm) out.push({ name: 'Google Maps', uses: 'Spot photos from Google', status: 'missing', detail: 'GOOGLE_MAPS_API_KEY is not set' });
+  // Optional: no page calls /api/spot-photo today (spot photos come from Wikimedia Commons).
+  if (!gm) out.push({ name: 'Google Maps', uses: 'Optional, not used by any page yet', status: 'ok', detail: 'Not needed: spot photos come from Wikimedia Commons' });
   else {
     const r = await call(`https://maps.googleapis.com/maps/api/geocode/json?address=Dubai&key=${encodeURIComponent(gm)}`, {});
     const s = r.ok ? JSON.parse(r.body).status : `HTTP ${r.status}`;
