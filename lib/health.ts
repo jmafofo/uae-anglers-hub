@@ -3,6 +3,12 @@ import { getSupabaseAdmin } from '@/lib/supabase-admin';
 export type Check = { name: string; uses: string; status: 'ok' | 'fail' | 'missing'; detail: string };
 
 const env = (k: string) => (process.env[k] ?? '').trim();
+/** Describes a saved key without revealing it: its public prefix and length. */
+function shape(key: string, expected: string) {
+  const prefix = key.match(/^[a-z]+[_-](?:[a-z]+[_-])?/i)?.[0] ?? key.slice(0, 3);
+  const ok = key.startsWith(expected);
+  return ` Saved key starts with "${prefix}" and is ${key.length} characters${ok ? '' : `; it should start with "${expected}"`}.`;
+}
 const short = (s: string) => s.replace(/\s+/g, ' ').slice(0, 160);
 
 async function call(url: string, init: RequestInit): Promise<{ ok: boolean; status: number; body: string }> {
@@ -37,14 +43,14 @@ export async function runHealthChecks(): Promise<Check[]> {
       headers: { 'x-api-key': ak, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
       body: JSON.stringify({ model, max_tokens: 1, messages: [{ role: 'user', content: 'ping' }] }),
     });
-    out.push({ name: `Anthropic AI (${model})`, uses, status: r.ok ? 'ok' : 'fail', detail: r.ok ? 'Key accepted, model answered' : `HTTP ${r.status}: ${errorText(r.body)}` });
+    out.push({ name: `Anthropic AI (${model})`, uses, status: r.ok ? 'ok' : 'fail', detail: r.ok ? 'Key accepted, model answered' : `HTTP ${r.status}: ${errorText(r.body)}.${shape(ak, 'sk-ant-')}` });
   }
 
   const sk = env('STRIPE_SECRET_KEY');
   if (!sk) out.push({ name: 'Stripe', uses: 'Payments', status: 'missing', detail: 'STRIPE_SECRET_KEY is not set' });
   else {
     const r = await call('https://api.stripe.com/v1/balance', { headers: { Authorization: `Bearer ${sk}` } });
-    out.push({ name: 'Stripe', uses: 'Payments', status: r.ok ? 'ok' : 'fail', detail: r.ok ? `Key accepted (${sk.startsWith('sk_live') ? 'live' : 'test'} mode)` : `HTTP ${r.status}: ${errorText(r.body)}` });
+    out.push({ name: 'Stripe', uses: 'Payments', status: r.ok ? 'ok' : 'fail', detail: r.ok ? `Key accepted (${sk.startsWith('sk_live') ? 'live' : 'test'} mode)` : `HTTP ${r.status}: ${errorText(r.body)}.${shape(sk, 'sk_live_')}` });
     for (const [k, uses] of [['STRIPE_PRICE_OCEAN_SENTINEL', 'Premium AED 25 a month'], ['STRIPE_PRICE_BUSINESS', 'Dealer plan']] as const) {
       const id = env(k);
       if (!id) { out.push({ name: k, uses, status: 'missing', detail: 'Not set' }); continue; }
