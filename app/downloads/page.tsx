@@ -44,7 +44,7 @@ export default function DownloadsPage() {
           <div className="flex items-center gap-3"><Apple className="text-teal-800" size={24} /><h2 id="ios-heading" className="text-xl font-semibold text-[#15313f]">Ocean Sentinel for iPhone</h2></div>
           {APP_STORE_URL
             ? <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="coastal-button mt-6 inline-flex"><Download size={18} />Get it on the App Store</a>
-            : <p className="mt-4 text-sm text-slate-600">Coming to the App Store soon. Until then, everything in the app is also here on uaeangler.com, on the same account.</p>}
+            : <p className="mt-4 text-sm text-slate-600">Coming to the App Store soon. The Android download does not install on iPhone. Until then, everything in the app is also here on uaeangler.com, on the same account.</p>}
           <div className="mt-8 rounded-xl bg-[#f1f6f5] p-5">
             <p className="text-sm font-semibold text-[#15313f]">Premium, {PREMIUM_PRICE} or {PREMIUM_YEARLY_PRICE}</p>
             <p className="mt-1 text-sm text-slate-600">AI fish identification, the fishing assistant and AI water checks. Pay here on the website and Premium switches on in the app straight away.</p>

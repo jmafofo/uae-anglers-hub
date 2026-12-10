@@ -295,7 +295,7 @@ export default function OceanSentinelPage() {
           )}
           <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-6">
             <Smartphone className="w-4 h-4" />
-            Available on iPhone and Android
+            {APP_STORE_URL ? 'Available on iPhone and Android' : 'Available on Android · iPhone coming soon'}
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif tracking-tight text-[#15313f] mb-4">
             Ocean Sentinel
@@ -312,6 +312,7 @@ export default function OceanSentinelPage() {
             {APP_STORE_URL && <StoreButton href={APP_STORE_URL} small="Download on the" big="App Store" />}
             <StoreButton href={GOOGLE_PLAY_URL || ANDROID_APK_URL} small={GOOGLE_PLAY_URL ? 'Get it on' : 'Download for'} big={GOOGLE_PLAY_URL ? 'Google Play' : 'Android'} />
           </div>
+          {!APP_STORE_URL && <p className="text-slate-600 text-sm mb-3">The Android download does not install on iPhone. The iPhone app is coming to the App Store soon.</p>}
           <a href="#pricing" className="text-teal-800 hover:text-teal-800 transition-colors text-sm underline underline-offset-2">
             View pricing: free download, AI tools from AED&nbsp;25 a month →
           </a>
@@ -469,14 +470,12 @@ export default function OceanSentinelPage() {
                   </li>
                 ))}
               </ul>
-              <a
-                href={GOOGLE_PLAY_URL || ANDROID_APK_URL}
-                target="_blank" rel="noopener noreferrer"
-                
+              <Link
+                href="/downloads"
                 className="block text-center bg-slate-100 hover:bg-slate-100 border border-slate-200 text-[#15313f] font-semibold rounded-xl py-3 text-sm transition-all"
               >
                 Download Free
-              </a>
+              </Link>
             </div>
             {/* Premium */}
             <div className="p-7 rounded-2xl bg-gradient-to-br from-teal-50 to-teal-50 border border-teal-500/40 flex flex-col relative">
