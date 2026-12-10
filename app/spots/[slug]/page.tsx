@@ -9,6 +9,7 @@ import { fishingSpots, getSpotBySlug, getSpotPhoto, isConfirmed, getNearbyPhoto,
 import { CreatorWaypoints } from '@/components/CreatorWaypoints';
 import Byline from '@/components/Byline';
 import { AdSlot } from '@/components/AdSlot';
+import { BiteForecast } from '@/components/BiteForecast';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -256,6 +257,8 @@ export default async function SpotPage({ params }: PageProps) {
             </div>
           </div>
         </div>
+
+        <BiteForecast lat={spot.latitude} lon={spot.longitude} name={spot.name} />
 
         {/* About this spot */}
         {spot.description && (
