@@ -24,6 +24,16 @@ export default function HealthPage() {
     return () => { live = false; };
   }, [run]);
 
+  const [push, setPush] = useState<{ phone: string; n: number; ok: boolean; error: string | null }[] | null>(null);
+  const [pushNote, setPushNote] = useState('');
+  async function testPush() {
+    setPush(null); setPushNote('Sending…');
+    const r = await fetch('/api/admin/push-test', { method: 'POST', headers: await getAuthHeaders() });
+    const d = await r.json().catch(() => ({}));
+    setPushNote(r.ok ? d.note ?? '' : d.error ?? 'Could not send.');
+    if (r.ok) setPush(d.results);
+  }
+
   const failing = checks?.filter(c => c.status !== 'ok').length ?? 0;
   return (
     <main className="mx-auto max-w-4xl px-4 pb-16 sm:px-6">
@@ -42,6 +52,15 @@ export default function HealthPage() {
           ))}
         </ul>
       </>}
+      <section className="mt-10">
+        <h2 className="text-lg font-semibold text-[#15313f]">Phone notifications</h2>
+        <p className="mt-1 text-sm text-slate-600">Sends a test notification to the phones signed in to your account, and shows what Apple or Google answered.</p>
+        <button onClick={testPush} className="mt-3 rounded-lg bg-[#23675e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#174e47]">Send me a test notification</button>
+        {pushNote && <p className="mt-3 text-sm text-slate-700">{pushNote}</p>}
+        {push && push.length > 0 && <ul className="mt-3 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+          {push.map(p => <li key={p.n} className="flex items-center justify-between px-4 py-3 text-sm"><span>{p.phone} {p.n}{p.error ? <span className="ml-2 text-xs text-slate-600">{p.error}</span> : null}</span><span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${p.ok ? BADGE.ok : BADGE.fail}`}>{p.ok ? 'Sent' : 'Failed'}</span></li>)}
+        </ul>}
+      </section>
     </main>
   );
 }

@@ -43,8 +43,8 @@ export async function sendPushNotifications(
   title: string,
   body: string,
   data?: object
-): Promise<void> {
-  if (!tokens.length) return;
+): Promise<{ token: string; ticket: ExpoPushTicket }[]> {
+  if (!tokens.length) return [];
 
   const batches: string[][] = [];
   for (let i = 0; i < tokens.length; i += BATCH_SIZE) {
@@ -113,6 +113,7 @@ export async function sendPushNotifications(
   if (invalidTokens.length > 0) {
     await deleteInvalidTokens(invalidTokens);
   }
+  return allTickets;
 }
 
 async function deleteInvalidTokens(tokens: string[]): Promise<void> {
