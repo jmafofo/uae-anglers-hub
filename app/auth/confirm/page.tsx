@@ -1,24 +1,18 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useT } from '@/components/I18nProvider';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { safeNext, takeNext } from '@/lib/safe-next';
 
-const FRIENDLY_ERRORS: Record<string, string> = {
-  provider_not_enabled: 'Google sign-in is not available right now. Please use email and password.',
-  access_denied: 'Sign-in was cancelled. Please try again.',
-  invalid_request: 'Something went wrong with the sign-in link. Please try again.',
-  invalid_grant: 'The sign-in link has expired. Please try again.',
-  unhandled_error: 'Something went wrong. Please try again.',
-};
+const FRIENDLY_ERRORS = ['provider_not_enabled', 'access_denied', 'invalid_request', 'invalid_grant', 'unhandled_error'];
 
-function friendlyError(raw: string): string {
+/** A known sign-in error in the reader's language; anything else as the server wrote it. */
+function friendlyError(raw: string, t: (key: string) => string): string {
   const lower = raw.toLowerCase();
-  for (const [key, msg] of Object.entries(FRIENDLY_ERRORS)) {
-    if (lower.includes(key)) return msg;
-  }
-  return raw;
+  const key = FRIENDLY_ERRORS.find(k => lower.includes(k));
+  return key ? t(`auth2.err_${key}`) : raw;
 }
 
 function logStorage(label: string) {
@@ -37,8 +31,11 @@ function logStorage(label: string) {
 
 export default function ConfirmPage() {
   const router = useRouter();
+  const { t, dir } = useT();
+  const tRef = useRef(t);
+  tRef.current = t;
   const [status, setStatus] = useState<'loading' | 'error'>('loading');
-  const [message, setMessage] = useState('Confirming your sign-in…');
+  const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -62,7 +59,7 @@ export default function ConfirmPage() {
 
     if (errorParam) {
       const raw = errorDesc ?? errorParam;
-      const msg = friendlyError(raw);
+      const msg = friendlyError(raw, tRef.current);
       console.error('[auth/confirm] OAuth error from provider:', raw);
       router.replace(`/login?error=${encodeURIComponent(msg)}`);
       return;
@@ -103,7 +100,7 @@ export default function ConfirmPage() {
         const remembered = takeNext();
         router.replace(next === '/' ? remembered : next);
       } catch (err) {
-        const msg = err instanceof Error ? friendlyError(err.message) : 'Confirmation failed.';
+        const msg = err instanceof Error ? friendlyError(err.message, tRef.current) : tRef.current('auth2.confirm_failed');
         console.error('[auth/confirm] confirmation error:', msg, err);
         setStatus('error');
         setMessage(msg);
@@ -117,12 +114,12 @@ export default function ConfirmPage() {
   }, [router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 pt-14">
+    <div dir={dir} className="min-h-screen flex items-center justify-center px-4 pt-14">
       <div className="text-center">
         {status === 'loading' ? (
           <>
             <div className="w-8 h-8 border-2 border-teal-700 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-            <p className="text-slate-600 text-sm">{message}</p>
+            <p className="text-slate-600 text-sm">{message ?? t('auth2.confirming')}</p>
           </>
         ) : (
           <>
@@ -130,7 +127,7 @@ export default function ConfirmPage() {
               <span className="text-red-700 text-2xl">!</span>
             </div>
             <p className="text-red-700 text-sm">{message}</p>
-            <p className="text-slate-600 text-xs mt-2">Redirecting…</p>
+            <p className="text-slate-600 text-xs mt-2">{t('auth2.redirecting')}</p>
           </>
         )}
       </div>

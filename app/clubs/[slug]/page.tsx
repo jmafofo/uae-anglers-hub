@@ -1,4 +1,6 @@
 'use client';
+import { intlLocale } from '@/lib/i18n/config';
+import { useT } from '@/components/I18nProvider';
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
@@ -33,6 +35,8 @@ interface TripPost {
 }
 
 export default function ClubDetailPage() {
+  const { t, dir, locale } = useT();
+  const dateTag = locale === 'en' ? 'en-AE' : intlLocale(locale);
   const { slug } = useParams<{ slug: string }>();
   const router = useRouter();
   const [club, setClub] = useState<Club | null>(null);
@@ -54,7 +58,7 @@ export default function ClubDetailPage() {
       const res = await fetch(`/api/clubs/${slug}`);
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || 'Failed to load club');
+        setError(data.error || t('club.load_failed'));
         setLoading(false);
         return;
       }
@@ -69,7 +73,7 @@ export default function ClubDetailPage() {
         setPosts(postsData.posts ?? []);
       }
     } catch {
-      setError('Network error');
+      setError(t('club.network'));
     }
     setLoading(false);
   }
@@ -104,16 +108,16 @@ export default function ClubDetailPage() {
         load();
       } else {
         const data = await res.json().catch(() => ({}));
-        setError(data.error || 'Failed to join');
+        setError(data.error || t('club.join_failed'));
       }
     } catch {
-      setError('Network error');
+      setError(t('club.network'));
     }
   }
 
-  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Loading club...</div>;
+  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">{t('club.loading')}</div>;
   if (error && !club) return <div className="min-h-screen pt-20 flex items-center justify-center text-red-700">{error}</div>;
-  if (!club) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Club not found.</div>;
+  if (!club) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">{t('club.not_found')}</div>;
 
   const isMember = me?.status === 'active';
   const isOwner = me?.role === 'owner';
@@ -123,7 +127,7 @@ export default function ClubDetailPage() {
     <div className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-3xl mx-auto">
         <Link href="/clubs" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
-          <ArrowLeft className="w-4 h-4" /> Clubs
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t('club.clubs')}
         </Link>
 
         {/* Club Header */}
@@ -143,9 +147,9 @@ export default function ClubDetailPage() {
                   <div className="flex items-center gap-3 text-sm text-slate-600 mt-1">
                     <span className="flex items-center gap-1">
                       <Users className="w-3.5 h-3.5" />
-                      {club.member_count} member{club.member_count !== 1 ? 's' : ''}
+                      {t(club.member_count === 1 ? 'club.member_one' : 'club.members_n', { n: club.member_count })}
                     </span>
-                    <span className="capitalize">{club.visibility}</span>
+                    <span>{t(`club.vis_${club.visibility}`)}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
@@ -155,7 +159,7 @@ export default function ClubDetailPage() {
                       className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-teal-500/40 text-slate-700 hover:text-[#15313f] text-sm transition-colors"
                     >
                       <Settings className="w-3.5 h-3.5" />
-                      Settings
+                      {t('club.settings')}
                     </Link>
                   )}
                 </div>
@@ -172,13 +176,13 @@ export default function ClubDetailPage() {
                     className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold transition-colors"
                   >
                     <Check className="w-3.5 h-3.5" />
-                    Accept Invite
+                    {t('club.accept_invite')}
                   </button>
                 </div>
               )}
               {!isMember && !me && (
                 <div className="mt-4 p-3 rounded-lg bg-white border border-slate-200 text-sm text-slate-600">
-                  This is a private club. You need an invite to join.
+                  {t('club.private_invite')}
                 </div>
               )}
             </div>
@@ -187,7 +191,7 @@ export default function ClubDetailPage() {
 
         {/* Members */}
         <div className="mb-8">
-          <h2 className="text-lg font-bold text-[#15313f] mb-3">Members</h2>
+          <h2 className="text-lg font-bold text-[#15313f] mb-3">{t('club.members')}</h2>
           <div className="flex flex-wrap gap-2">
             {members.map((m) => (
               <Link
@@ -205,7 +209,7 @@ export default function ClubDetailPage() {
                 <span className="text-sm text-slate-700">{m.display_name || m.username}</span>
                 {m.role !== 'member' && (
                   <span className="text-[10px] uppercase tracking-wider text-teal-800 bg-teal-500/10 px-1.5 py-0.5 rounded">
-                    {m.role}
+                    {t(`club.role_${m.role}`)}
                   </span>
                 )}
               </Link>
@@ -216,14 +220,14 @@ export default function ClubDetailPage() {
         {/* Trip Posts */}
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-[#15313f]">Trips</h2>
+            <h2 className="text-lg font-bold text-[#15313f]">{t('club.trips')}</h2>
             {isMember && (
               <button
                 onClick={() => router.push(`/feed?create=trip&club=${club.id}`)}
                 className="flex items-center gap-1.5 text-sm text-teal-800 hover:text-teal-800 transition-colors"
               >
                 <UserPlus className="w-3.5 h-3.5" />
-                Plan a trip
+                {t('lounge.plan_trip')}
               </button>
             )}
           </div>
@@ -231,9 +235,9 @@ export default function ClubDetailPage() {
           {posts.length === 0 ? (
             <div className="text-center py-12 rounded-xl bg-white border border-slate-200">
               <Calendar className="w-8 h-8 text-slate-600 mx-auto mb-3" />
-              <p className="text-slate-600 text-sm">No trips planned yet.</p>
+              <p className="text-slate-600 text-sm">{t('club.no_trips')}</p>
               {isMember && (
-                <p className="text-slate-600 text-xs mt-1">Create a post to plan your first trip.</p>
+                <p className="text-slate-600 text-xs mt-1">{t('club.no_trips_hint')}</p>
               )}
             </div>
           ) : (
@@ -253,7 +257,7 @@ export default function ClubDetailPage() {
                       <Link href={`/profile/${post.profile?.username}`} className="text-sm font-medium text-[#15313f] hover:text-teal-800 transition-colors">
                         {post.profile?.display_name || post.profile?.username}
                       </Link>
-                      <p className="text-xs text-slate-600">{new Date(post.created_at).toLocaleDateString('en-AE')}</p>
+                      <p className="text-xs text-slate-600">{new Date(post.created_at).toLocaleDateString(dateTag)}</p>
                     </div>
                   </div>
 
@@ -271,21 +275,21 @@ export default function ClubDetailPage() {
                         post.trip.status === 'cancelled' ? 'bg-red-500/10 text-red-700' :
                         'bg-white text-slate-600'
                       }`}>
-                        {post.trip.status}
+                        {t(`club.trip_${post.trip.status}`)}
                       </span>
                     </div>
                     {(post.trip.start_date || post.trip.end_date) && (
                       <div className="flex items-center gap-1.5 text-xs text-slate-600 mb-1">
                         <Calendar className="w-3 h-3" />
-                        {post.trip.start_date && new Date(post.trip.start_date).toLocaleDateString('en-AE', { day: 'numeric', month: 'short' })}
+                        {post.trip.start_date && new Date(post.trip.start_date).toLocaleDateString(dateTag, { day: 'numeric', month: 'short' })}
                         {post.trip.start_date && post.trip.end_date && ' — '}
-                        {post.trip.end_date && new Date(post.trip.end_date).toLocaleDateString('en-AE', { day: 'numeric', month: 'short', year: 'numeric' })}
+                        {post.trip.end_date && new Date(post.trip.end_date).toLocaleDateString(dateTag, { day: 'numeric', month: 'short', year: 'numeric' })}
                       </div>
                     )}
                     <div className="flex items-center gap-4 text-xs text-slate-600">
                       <span className="flex items-center gap-1">
                         <Users className="w-3 h-3" />
-                        {post.trip.rsvp_count} going
+                        {t('lounge.going_n', { n: post.trip.rsvp_count })}
                         {post.trip.max_participants ? ` / ${post.trip.max_participants}` : ''}
                       </span>
                       {post.trip.price_estimate && (
@@ -312,7 +316,7 @@ export default function ClubDetailPage() {
                         }`}
                       >
                         {post.trip.my_rsvp === 'confirmed' ? <Check className="w-3 h-3" /> : <Circle className="w-3 h-3" />}
-                        Going
+                        {t('lounge.going')}
                       </button>
                       <button
                         onClick={() => handleRsvp(post.trip_id, 'interested')}
@@ -324,7 +328,7 @@ export default function ClubDetailPage() {
                         }`}
                       >
                         {post.trip.my_rsvp === 'interested' ? <CircleDot className="w-3 h-3" /> : <Circle className="w-3 h-3" />}
-                        Interested
+                        {t('club.interested')}
                       </button>
                       <button
                         onClick={() => handleRsvp(post.trip_id, 'declined')}
@@ -336,7 +340,7 @@ export default function ClubDetailPage() {
                         }`}
                       >
                         {post.trip.my_rsvp === 'declined' ? <X className="w-3 h-3" /> : <Circle className="w-3 h-3" />}
-                        Can&apos;t go
+                        {t('club.cant_go')}
                       </button>
                     </div>
                   )}

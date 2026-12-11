@@ -1,3 +1,6 @@
+import { intlLocale } from '@/lib/i18n/config';
+import { categoryName, categoryDescription } from '@/lib/i18n/forum';
+import { getT } from '@/lib/i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -91,18 +94,19 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
     (profilesData ?? []).map((p) => [p.id, p as { display_name: string; username: string }])
   );
 
+  const { t, dir, locale } = await getT();
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
+    <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-3xl mx-auto">
         <Link href="/forum" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
-          <ArrowLeft className="w-4 h-4" /> Back to Forum
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t('forum.back')}
         </Link>
 
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div className="flex min-w-0 items-center gap-3">
             <div>
-              <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">{cat.name}</h1>
-              <p className="text-slate-600 text-sm">{cat.description}</p>
+              <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">{categoryName(t, cat)}</h1>
+              <p className="text-slate-600 text-sm">{categoryDescription(t, cat)}</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -112,53 +116,53 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
               className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
             >
               <Plus className="w-4 h-4" />
-              New Thread
+              {t('forum.new_thread')}
             </Link>
           </div>
         </div>
 
         <div className="space-y-3">
-          {(threads ?? []).map((t) => (
+          {(threads ?? []).map((th) => (
             <Link
-              key={t.id}
-              href={`/forum/thread/${t.id}`}
+              key={th.id}
+              href={`/forum/thread/${th.id}`}
               className="group flex items-start gap-4 p-5 rounded-xl bg-white border border-slate-200 hover:border-teal-500/40 transition-all"
             >
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  {t.is_pinned && (
+                  {th.is_pinned && (
                     <span className="text-xs bg-teal-500/10 text-teal-800 border border-teal-500/20 px-2 py-0.5 rounded-full">
-                      Pinned
+                      {t('forum.pinned')}
                     </span>
                   )}
                   <h2 className="font-semibold text-[#15313f] group-hover:text-teal-800 transition-colors truncate">
-                    {t.title}
+                    {th.title}
                   </h2>
                 </div>
-                <p className="text-slate-600 text-sm truncate">{t.body.slice(0, 100)}...</p>
+                <p className="text-slate-600 text-sm truncate">{th.body.slice(0, 100)}...</p>
                 <div className="flex items-center gap-4 mt-2 text-xs text-slate-600">
-                  <span>by {profileMap.get(t.user_id)?.display_name ?? 'Angler'}</span>
+                  <span>{t('forum.by', { name: profileMap.get(th.user_id)?.display_name ?? t('community.angler') })}</span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-3 h-3" />
-                    {new Date(t.updated_at).toLocaleDateString('en-AE', { day: 'numeric', month: 'short' })}
+                    {new Date(th.updated_at).toLocaleDateString(locale === 'en' ? 'en-AE' : intlLocale(locale), { day: 'numeric', month: 'short' })}
                   </span>
-                  {t.visibility !== 'public' && (
-                    <span className="flex items-center gap-1 capitalize">
-                      {VISIBILITY_ICON[t.visibility]}
-                      {t.visibility}
+                  {th.visibility !== 'public' && (
+                    <span className="flex items-center gap-1">
+                      {VISIBILITY_ICON[th.visibility]}
+                      {t(`forum.vis_${th.visibility}`)}
                     </span>
                   )}
                 </div>
               </div>
               <div className="flex flex-col items-end gap-2 shrink-0 text-xs text-slate-600">
                 <span className="flex items-center gap-1">
-                  <MessageSquare className="w-3.5 h-3.5" /> {t.reply_count}
+                  <MessageSquare className="w-3.5 h-3.5" /> {th.reply_count}
                 </span>
                 <span className="flex items-center gap-1">
-                  <ThumbsUp className="w-3.5 h-3.5" /> {t.upvotes}
+                  <ThumbsUp className="w-3.5 h-3.5" /> {th.upvotes}
                 </span>
                 <span className="flex items-center gap-1 text-teal-800 group-hover:text-teal-800 transition-colors mt-1">
-                  View <ArrowRight className="w-3 h-3" />
+                  {t('forum.view')} <ArrowRight className="w-3 h-3 rtl:rotate-180" />
                 </span>
               </div>
             </Link>
@@ -167,10 +171,10 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
           {(!threads || threads.length === 0) && (
             <div className="text-center py-16 text-slate-600">
               <MessageSquare className="w-10 h-10 mx-auto mb-3 opacity-30" />
-              <p className="mb-4">{page > 1 ? 'No more threads on this page.' : 'No threads yet. Start the conversation!'}</p>
+              <p className="mb-4">{page > 1 ? t('forum.no_more') : t('forum.none_yet')}</p>
               {page === 1 && (
                 <Link href={`/forum/new?category=${cat.id}`} className="text-teal-800 hover:underline text-sm">
-                  Post the first thread
+                  {t('forum.post_first')}
                 </Link>
               )}
             </div>
@@ -178,7 +182,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
         </div>
 
         {(hasPrev || hasNext) && (
-          <nav className="flex items-center justify-between mt-8" aria-label="Pagination">
+          <nav className="flex items-center justify-between mt-8" aria-label={t('forum.pagination')}>
             <Link
               href={hasPrev ? `/forum/${slug}?page=${page - 1}` : '#'}
               aria-disabled={!hasPrev}
@@ -189,9 +193,9 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
                   : 'border-slate-200 text-slate-600 cursor-not-allowed'
               }`}
             >
-              <ChevronLeft className="w-3.5 h-3.5" /> Previous
+              <ChevronLeft className="w-3.5 h-3.5 rtl:rotate-180" /> {t('forum.prev')}
             </Link>
-            <span className="text-xs text-slate-600">Page {page}</span>
+            <span className="text-xs text-slate-600">{t('forum.page', { n: page })}</span>
             <Link
               href={hasNext ? `/forum/${slug}?page=${page + 1}` : '#'}
               aria-disabled={!hasNext}
@@ -202,7 +206,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
                   : 'border-slate-200 text-slate-600 cursor-not-allowed'
               }`}
             >
-              Next <ChevronRight className="w-3.5 h-3.5" />
+              {t('forum.next')} <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
             </Link>
           </nav>
         )}

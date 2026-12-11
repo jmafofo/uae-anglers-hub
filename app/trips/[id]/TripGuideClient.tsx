@@ -6,11 +6,18 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, CalendarDays, Check, HelpCircle, Loader2, Lock, MapPin, Navigation, Thermometer, Users, Wind, Award } from 'lucide-react';
 import type { User } from '@supabase/supabase-js';
 import { getSupabase } from '@/lib/supabase';
+import { useT } from '@/components/I18nProvider';
+import { intlLocale } from '@/lib/i18n/config';
 import { eventDateLabel, windVerdict, type ExpeditionEvent, type Rsvp, type RsvpStatus } from '@/lib/events';
+
+function GuideLoading() {
+  const { t } = useT();
+  return <div className="flex h-full items-center justify-center bg-[#e7edef] text-sm text-[#5b6b77]">{t('trips.loading_guide')}</div>;
+}
 
 const TripGuideMap = dynamic(() => import('@/components/map/TripGuideMap'), {
   ssr: false,
-  loading: () => <div className="flex h-full items-center justify-center bg-[#e7edef] text-sm text-[#5b6b77]">Loading guide…</div>,
+  loading: () => <GuideLoading />,
 });
 
 function haversineKm(aLat: number, aLng: number, bLat: number, bLng: number): number {
@@ -24,6 +31,8 @@ function haversineKm(aLat: number, aLng: number, bLat: number, bLng: number): nu
 interface Conditions { temp: number; windKmh: number }
 
 export default function TripGuideClient({ eventId }: { eventId: string }) {
+  const { t, dir, locale } = useT();
+  const il = intlLocale(locale);
   const [user, setUser] = useState<User | null>(null);
   const [checked, setChecked] = useState(false);
   const [premium, setPremium] = useState(false);
@@ -104,19 +113,19 @@ export default function TripGuideClient({ eventId }: { eventId: string }) {
 
   if (checked && !user) {
     return (
-      <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#f7f9fa] px-6 text-center">
+      <div dir={dir} className="flex min-h-[70vh] flex-col items-center justify-center bg-[#f7f9fa] px-6 text-center">
         <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#e7f2ee] text-[#23675e]"><Lock size={24} /></div>
-        <h1 className="font-serif text-3xl tracking-[-0.02em] text-[#18333f]">Sign in for the trip guide</h1>
-        <Link href={`/login?next=/trips/${eventId}`} className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-[#23675e] px-6 text-sm font-semibold text-white hover:bg-[#174e47]">Sign in</Link>
+        <h1 className="font-serif text-3xl tracking-[-0.02em] text-[#18333f]">{t('trips.signin_guide')}</h1>
+        <Link href={`/login?next=/trips/${eventId}`} className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-[#23675e] px-6 text-sm font-semibold text-white hover:bg-[#174e47]">{t('trips.sign_in')}</Link>
       </div>
     );
   }
 
   if (notFound) {
     return (
-      <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#f7f9fa] px-6 text-center">
-        <h1 className="font-serif text-3xl tracking-[-0.02em] text-[#18333f]">Trip not found</h1>
-        <Link href="/trips" className="mt-4 text-sm font-semibold text-[#23675e] underline underline-offset-4">All expeditions</Link>
+      <div dir={dir} className="flex min-h-[70vh] flex-col items-center justify-center bg-[#f7f9fa] px-6 text-center">
+        <h1 className="font-serif text-3xl tracking-[-0.02em] text-[#18333f]">{t('trips.not_found')}</h1>
+        <Link href="/trips" className="mt-4 text-sm font-semibold text-[#23675e] underline underline-offset-4">{t('trips.all')}</Link>
       </div>
     );
   }
@@ -129,24 +138,24 @@ export default function TripGuideClient({ eventId }: { eventId: string }) {
   const verdict = conditions ? windVerdict(conditions.windKmh) : null;
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-[#f7f9fa]">
+    <div dir={dir} className="flex min-h-[100dvh] flex-col bg-[#f7f9fa]">
       <div className="border-b border-[#e1e7eb] bg-white/95 px-4 py-3 backdrop-blur-md">
         <div className="mx-auto flex max-w-3xl items-center gap-3">
-          <Link href="/trips" aria-label="Back to expeditions" className="rounded-full p-2 text-[#5b6b77] hover:bg-[#f0f4f5]">
-            <ArrowLeft size={18} />
+          <Link href="/trips" aria-label={t('trips.back')} className="rounded-full p-2 text-[#5b6b77] hover:bg-[#f0f4f5]">
+            <ArrowLeft size={18} className="rtl:rotate-180" />
           </Link>
           <div className="min-w-0">
             <h1 className="truncate font-serif text-xl leading-tight tracking-[-0.02em] text-[#18333f]">{event?.title ?? '…'}</h1>
             {event && (
               <p className="flex items-center gap-1.5 text-xs text-[#5b6b77]">
-                <CalendarDays size={11} /> {eventDateLabel(event.starts_at)}
-                <MapPin size={11} className="ms-1" /> {event.location_name ?? 'Dropped pin'}
+                <CalendarDays size={11} /> {eventDateLabel(event.starts_at, il)}
+                <MapPin size={11} className="ms-1" /> {event.location_name ?? t('trips.dropped_pin')}
               </p>
             )}
           </div>
           {premium && (
             <span className="ms-auto inline-flex items-center gap-1 rounded-full border border-[#d4af5a]/60 bg-[#faf3e3] px-2.5 py-1 text-xs font-semibold text-[#8a651c]">
-              <Award size={12} /> Sentinel guide
+              <Award size={12} /> {t('trips.sentinel_guide')}
             </span>
           )}
         </div>
@@ -156,10 +165,10 @@ export default function TripGuideClient({ eventId }: { eventId: string }) {
         {/* Guide panel */}
         {meeting && premium ? (
           <div className="relative h-72 overflow-hidden rounded-2xl border border-[#e1e7eb] sm:h-96">
-            <TripGuideMap meeting={meeting} meetingLabel={event?.location_name ?? 'Meeting point'} userPos={userPos} />
+            <TripGuideMap meeting={meeting} meetingLabel={event?.location_name ?? t('trips.meeting_point')} userPos={userPos} />
             {distanceKm != null && (
-              <div className="absolute bottom-3 left-3 z-[500] rounded-full border border-[#e1e7eb] bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#18333f] backdrop-blur-sm">
-                {distanceKm < 1 ? `${Math.round(distanceKm * 1000)} m` : `${distanceKm.toFixed(1)} km`} from the meeting point
+              <div className="absolute bottom-3 start-3 z-[500] rounded-full border border-[#e1e7eb] bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#18333f] backdrop-blur-sm">
+                {t('trips.from_meeting', { distance: distanceKm < 1 ? `${Math.round(distanceKm * 1000)} m` : `${distanceKm.toFixed(1)} km` })}
               </div>
             )}
           </div>
@@ -169,15 +178,14 @@ export default function TripGuideClient({ eventId }: { eventId: string }) {
               <Award size={13} /> Ocean Sentinel · Premium
             </p>
             <h2 className="mt-2 font-serif text-2xl tracking-[-0.02em] text-[#18333f]">
-              Let Sentinel guide you to the water.
+              {t('trips.upsell_title')}
             </h2>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-[#5b6b77]">
-              Live GPS guide to the meeting point, distance as you approach, and the conditions
-              forecast for trip time. Upgrade to unlock it for this trip and every one after.
+              {t('trips.upsell_body')}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href="/ocean-sentinel" className="inline-flex min-h-11 items-center rounded-lg bg-[#b8892d] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#8a651c]">
-                Upgrade to Sentinel
+                {t('trips.upgrade')}
               </Link>
               <a
                 href={`https://www.google.com/maps/dir/?api=1&destination=${meeting[0]},${meeting[1]}`}
@@ -185,7 +193,7 @@ export default function TripGuideClient({ eventId }: { eventId: string }) {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[#cbd5dc] px-5 text-sm font-semibold text-[#18333f] hover:bg-[#eaf1f2]"
               >
-                <Navigation size={14} /> Basic directions
+                <Navigation size={14} /> {t('trips.basic_directions')}
               </a>
             </div>
           </div>
@@ -194,18 +202,18 @@ export default function TripGuideClient({ eventId }: { eventId: string }) {
         {/* Conditions at trip time */}
         {conditions && verdict && (
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-[#e1e7eb] bg-white p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#27685f]">Forecast for trip time</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#27685f]">{t('trips.forecast')}</p>
             <span className="flex items-center gap-1.5 text-sm text-[#18333f]"><Thermometer size={14} className="text-[#23675e]" /> {Math.round(conditions.temp)}°C</span>
             <span className="flex items-center gap-1.5 text-sm text-[#18333f]"><Wind size={14} className="text-[#23675e]" /> {Math.round(conditions.windKmh)} km/h</span>
             <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
               verdict.tone === 'good' ? 'bg-[#e7f2ee] text-[#205b52]' : verdict.tone === 'fair' ? 'bg-[#faf3e3] text-[#8a651c]' : 'bg-red-50 text-red-700'
-            }`}>{verdict.label}</span>
+            }`}>{t(`today.wind_${verdict.tone}`)}</span>
           </div>
         )}
 
         {/* RSVP */}
         <div className="flex items-center gap-2 rounded-2xl border border-[#e1e7eb] bg-white p-4">
-          <span className="flex items-center gap-1.5 text-sm text-[#5b6b77]"><Users size={15} /> {going} going</span>
+          <span className="flex items-center gap-1.5 text-sm text-[#5b6b77]"><Users size={15} /> {t('trips.going_n', { n: going })}</span>
           <div className="ms-auto flex gap-2">
             <button
               type="button"
@@ -213,7 +221,7 @@ export default function TripGuideClient({ eventId }: { eventId: string }) {
               aria-pressed={mine === 'going'}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${mine === 'going' ? 'border-[#6f9f94] bg-[#e7f2ee] text-[#205b52]' : 'border-[#dce4e8] text-[#4a5d68] hover:border-[#a8c9c2]'}`}
             >
-              <Check size={12} /> Going
+              <Check size={12} /> {t('trips.btn_going')}
             </button>
             <button
               type="button"
@@ -221,21 +229,21 @@ export default function TripGuideClient({ eventId }: { eventId: string }) {
               aria-pressed={mine === 'maybe'}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${mine === 'maybe' ? 'border-[#6f9f94] bg-[#e7f2ee] text-[#205b52]' : 'border-[#dce4e8] text-[#4a5d68] hover:border-[#a8c9c2]'}`}
             >
-              <HelpCircle size={12} /> Maybe
+              <HelpCircle size={12} /> {t('trips.btn_maybe')}
             </button>
           </div>
         </div>
 
         {event?.description && (
           <div className="rounded-2xl border border-[#e1e7eb] bg-white p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#27685f]">Plan</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#27685f]">{t('trips.plan')}</p>
             <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-[#18333f]">{event.description}</p>
           </div>
         )}
 
         {event && !premium && (
           <p className="pb-4 text-center text-xs text-[#7a8891]">
-            <Loader2 size={11} className="me-1 inline animate-spin" /> Live GPS guide is an Ocean Sentinel feature
+            <Loader2 size={11} className="me-1 inline animate-spin" /> {t('trips.gps_feature')}
           </p>
         )}
       </div>

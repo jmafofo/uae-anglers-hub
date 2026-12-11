@@ -1,6 +1,7 @@
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { isCurrentPaidBooking, isHttpsUrl, type PaidBooking, type SponsoredProduct } from '@/lib/home-advertising';
 import GearCarousel from './GearCarousel';
+import { getT } from '@/lib/i18n/server';
 
 export async function SponsoredGear() {
   const products: SponsoredProduct[] = [];
@@ -39,6 +40,7 @@ export async function SponsoredGear() {
   // No paid inventory: fall back to real marketplace listings so the rail
   // is never dead space — labelled honestly as organic marketplace content.
   const organic: SponsoredProduct[] = [];
+  const { t } = await getT();
   try {
     const db = getSupabaseAdmin();
     const { data } = await db.from('listings')
@@ -57,7 +59,7 @@ export async function SponsoredGear() {
         image,
         dealer: (seller as { display_name?: string; username?: string } | null)?.display_name
           ?? (seller as { username?: string } | null)?.username
-          ?? 'UAE angler',
+          ?? t('listing.default_angler'),
         emirate: listing.emirate,
       });
       if (organic.length >= 12) break;

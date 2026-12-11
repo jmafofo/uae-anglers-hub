@@ -1,3 +1,4 @@
+import { getT } from '@/lib/i18n/server';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Users, MessageSquare, MessageCircle, ChevronRight, Rss, ArrowRight, Eye, Lock, UserCheck, Camera, TrendingUp } from 'lucide-react';
@@ -22,29 +23,29 @@ const SECTIONS = [
   {
     href: '/community/feed',
     icon: Rss,
-    label: 'Following Feed',
-    desc: 'Catches and updates from anglers you follow',
+    label: 'community.sec_feed',
+    desc: 'community.sec_feed_desc',
     accent: 'teal',
   },
   {
     href: '/forum',
     icon: MessageSquare,
-    label: 'Forum',
-    desc: 'General discussion, techniques, gear & spot reports',
+    label: 'community.sec_forum',
+    desc: 'community.sec_forum_desc',
     accent: 'blue',
   },
   {
     href: '/community/messages',
     icon: MessageCircle,
-    label: 'Messages',
-    desc: 'Direct messages and group chats with fellow anglers',
+    label: 'community.sec_messages',
+    desc: 'community.sec_messages_desc',
     accent: 'indigo',
   },
   {
     href: '/catches',
     icon: Camera,
-    label: 'Catches',
-    desc: 'Community catch feed — the latest from UAE waters',
+    label: 'community.sec_catches',
+    desc: 'community.sec_catches_desc',
     accent: 'green',
   },
 ];
@@ -80,6 +81,7 @@ async function getSupabaseServer() {
 
 export default async function CommunityPage() {
   const supabase = await getSupabaseServer();
+  const { t, dir } = await getT();
 
   // Fetch recent catches for the preview strip
   const { data: recentCatches } = await supabase
@@ -124,8 +126,8 @@ export default async function CommunityPage() {
     .limit(4);
 
   return (
-    <div className="min-h-screen pb-16">
-      <PageHero eyebrow="Community" title="Good company on the water" intro="Follow UAE anglers, share catches, ask questions and plan your next trip together." photo={{ src: '/strips/marbella-resort-area.jpg', alt: 'Khalid Lagoon, Sharjah', caption: 'Khalid Lagoon, Sharjah' }} />
+    <div dir={dir} className="min-h-screen pb-16">
+      <PageHero eyebrow={t('community.title')} title={t('community.hero_title')} intro={t('community.hero_intro')} photo={{ src: '/strips/marbella-resort-area.jpg', alt: 'Khalid Lagoon, Sharjah', caption: 'Khalid Lagoon, Sharjah' }} />
       <div className="mx-auto max-w-6xl px-4 pt-10">
         <OnlineNow className="mb-8 lg:hidden" />
 
@@ -146,10 +148,10 @@ export default async function CommunityPage() {
                       <Icon className={`w-5 h-5 ${a.icon}`} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-bold text-[#15313f] group-hover:text-teal-800 transition-colors">{label}</p>
-                      <p className="text-sm text-slate-600 truncate">{desc}</p>
+                      <p className="font-bold text-[#15313f] group-hover:text-teal-800 transition-colors">{t(label)}</p>
+                      <p className="text-sm text-slate-600 truncate">{t(desc)}</p>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-teal-800 transition-colors shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-teal-800 transition-colors shrink-0 rtl:rotate-180" />
                   </Link>
                 );
               })}
@@ -161,17 +163,17 @@ export default async function CommunityPage() {
               {/* Recent catches */}
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-sm font-semibold text-slate-600 uppercase tracking-widest">Recent Catches</h2>
+                  <h2 className="text-sm font-semibold text-slate-600 uppercase tracking-widest">{t('community.recent_catches')}</h2>
                   <Link href="/catches" className="text-xs text-teal-800 hover:text-teal-800 transition-colors flex items-center gap-1">
-                    All catches <ArrowRight className="w-3 h-3" />
+                    {t('community.all_catches')} <ArrowRight className="w-3 h-3 rtl:rotate-180" />
                   </Link>
                 </div>
                 <div className="space-y-3">
                   {!recentCatches || recentCatches.length === 0 ? (
                     <div className="py-8 text-center rounded-xl bg-white border border-slate-200">
                       <Camera className="w-8 h-8 mx-auto mb-2 text-slate-600" />
-                      <p className="text-sm text-slate-600">No catches yet — be the first!</p>
-                      <Link href="/log-catch" className="text-xs text-teal-800 hover:underline mt-1 block">Log a catch →</Link>
+                      <p className="text-sm text-slate-600">{t('community.no_catches')}</p>
+                      <Link href="/log-catch" className="text-xs text-teal-800 hover:underline mt-1 block">{t('community.log_catch')}</Link>
                     </div>
                   ) : (
                     recentCatches.map((c) => {
@@ -185,7 +187,7 @@ export default async function CommunityPage() {
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-semibold text-[#15313f] truncate">{c.species}</p>
                             <p className="text-xs text-slate-600">
-                              {profile?.display_name ?? 'Angler'}{c.emirate ? ` · ${c.emirate}` : ''}
+                              {profile?.display_name ?? t('community.angler')}{c.emirate ? ` · ${c.emirate}` : ''}
                             </p>
                           </div>
                         </Link>
@@ -198,39 +200,39 @@ export default async function CommunityPage() {
               {/* Recent forum threads */}
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-sm font-semibold text-slate-600 uppercase tracking-widest">Forum Activity</h2>
+                  <h2 className="text-sm font-semibold text-slate-600 uppercase tracking-widest">{t('community.forum_activity')}</h2>
                   <Link href="/forum/all" className="text-xs text-teal-800 hover:text-teal-800 transition-colors flex items-center gap-1">
-                    All threads <ArrowRight className="w-3 h-3" />
+                    {t('community.all_threads')} <ArrowRight className="w-3 h-3 rtl:rotate-180" />
                   </Link>
                 </div>
                 <div className="space-y-3">
                   {!recentThreads || recentThreads.length === 0 ? (
                     <div className="py-8 text-center rounded-xl bg-white border border-slate-200">
                       <MessageSquare className="w-8 h-8 mx-auto mb-2 text-slate-600" />
-                      <p className="text-sm text-slate-600">No public threads yet — start a discussion!</p>
-                      <Link href="/forum/new" className="text-xs text-teal-800 hover:underline mt-1 block">New thread →</Link>
-                      <Link href="/forum/all" className="text-xs text-slate-600 hover:underline mt-1 block">Browse all topics →</Link>
+                      <p className="text-sm text-slate-600">{t('community.no_threads')}</p>
+                      <Link href="/forum/new" className="text-xs text-teal-800 hover:underline mt-1 block">{t('community.new_thread')}</Link>
+                      <Link href="/forum/all" className="text-xs text-slate-600 hover:underline mt-1 block">{t('community.browse_topics_arrow')}</Link>
                     </div>
                   ) : (
-                    recentThreads.map((t) => {
-                      const profile = t.profiles as unknown as { display_name: string } | null;
+                    recentThreads.map((th) => {
+                      const profile = th.profiles as unknown as { display_name: string } | null;
                       return (
                         <Link
-                          key={t.id}
-                          href={`/forum/thread/${t.id}`}
+                          key={th.id}
+                          href={`/forum/thread/${th.id}`}
                           className="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500/30 transition-colors group"
                         >
                           <div className="w-9 h-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center shrink-0 mt-0.5">
                             <MessageSquare className="w-4 h-4 text-teal-800" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm font-semibold text-[#15313f] group-hover:text-teal-800 transition-colors line-clamp-1">{t.title}</p>
+                            <p className="text-sm font-semibold text-[#15313f] group-hover:text-teal-800 transition-colors line-clamp-1">{th.title}</p>
                             <div className="flex items-center gap-2 mt-0.5">
-                              <p className="text-xs text-slate-600">{profile?.display_name ?? 'Angler'}</p>
-                              {t.visibility !== 'public' && (
+                              <p className="text-xs text-slate-600">{profile?.display_name ?? t('community.angler')}</p>
+                              {th.visibility !== 'public' && (
                                 <span className="flex items-center gap-1 text-xs text-slate-600">
-                                  {VISIBILITY_ICON[t.visibility]}
-                                  <span className="capitalize">{t.visibility}</span>
+                                  {VISIBILITY_ICON[th.visibility]}
+                                  <span>{t(`forum.vis_${th.visibility}`)}</span>
                                 </span>
                               )}
                             </div>
@@ -250,18 +252,18 @@ export default async function CommunityPage() {
             <OnlineNow className="hidden lg:block" />
 
             <div className="rounded-2xl bg-white border border-slate-200 p-5">
-              <h3 className="text-sm font-semibold text-[#15313f] mb-5">Trending topics</h3>
+              <h3 className="text-sm font-semibold text-[#15313f] mb-5">{t('community.trending')}</h3>
 
               {/* Build a list of up to 4 items: threads first, then categories to fill */}
               {(() => {
-                const threadItems = (trendingThreads ?? []).slice(0, 4).map((t, i) => {
-                  const profile = t.profiles as unknown as { display_name: string } | null;
+                const threadItems = (trendingThreads ?? []).slice(0, 4).map((th, i) => {
+                  const profile = th.profiles as unknown as { display_name: string } | null;
                   return {
-                    key: t.id,
-                    href: `/forum/thread/${t.id}`,
+                    key: th.id,
+                    href: `/forum/thread/${th.id}`,
                     rank: i + 1,
-                    title: t.title,
-                    meta: `${profile?.display_name ?? 'Angler'} · ${t.reply_count} replies · ${t.upvotes} upvotes`,
+                    title: th.title,
+                    meta: `${profile?.display_name ?? t('community.angler')} · ${t('forum.replies_n', { n: th.reply_count })} · ${t('forum.upvotes_n', { n: th.upvotes })}`,
                     accent: 'teal' as const,
                   };
                 });
@@ -271,7 +273,7 @@ export default async function CommunityPage() {
                   href: `/forum/${cat.slug}`,
                   rank: threadItems.length + i + 1,
                   title: cat.name,
-                  meta: `${(cat.thread_count ?? 0)} threads`,
+                  meta: t('forum.threads_n', { n: cat.thread_count ?? 0 }),
                   accent: 'amber' as const,
                 }));
 
@@ -281,8 +283,8 @@ export default async function CommunityPage() {
                   return (
                     <div className="text-center py-8">
                       <TrendingUp className="w-8 h-8 mx-auto mb-2 text-slate-600" />
-                      <p className="text-sm text-slate-600">No trending topics yet.</p>
-                      <Link href="/forum/new" className="text-xs text-teal-800 hover:underline mt-2 block">Start the first →</Link>
+                      <p className="text-sm text-slate-600">{t('community.no_trending')}</p>
+                      <Link href="/forum/new" className="text-xs text-teal-800 hover:underline mt-2 block">{t('community.start_first')}</Link>
                     </div>
                   );
                 }
@@ -324,7 +326,7 @@ export default async function CommunityPage() {
                 href="/forum/all"
                 className="mt-5 pt-4 border-t border-slate-200 text-xs text-teal-800 hover:text-teal-800 transition-colors flex items-center justify-center gap-1"
               >
-                Browse all topics <ArrowRight className="w-3 h-3" />
+                {t('community.browse_topics')} <ArrowRight className="w-3 h-3 rtl:rotate-180" />
               </Link>
             </div>
           </div>

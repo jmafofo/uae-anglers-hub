@@ -1,3 +1,5 @@
+import { intlLocale } from '@/lib/i18n/config';
+import { getT } from '@/lib/i18n/server';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MapPin, MessageSquare, Camera } from 'lucide-react';
@@ -57,20 +59,21 @@ export default async function CatchesPage() {
     .order('caught_at', { ascending: false })
     .limit(50);
 
+  const { t, dir, locale } = await getT();
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
+    <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-5xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Community Catches</h1>
-            <p className="text-slate-600">Latest catches from UAE anglers</p>
+            <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">{t('catches.title')}</h1>
+            <p className="text-slate-600">{t('catches.subtitle')}</p>
           </div>
           <Link
             href="/log-catch"
             className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
           >
             <Camera className="w-4 h-4" />
-            Log Yours
+            {t('catches.log_yours')}
           </Link>
         </div>
 
@@ -82,13 +85,13 @@ export default async function CatchesPage() {
         {!catches || catches.length === 0 ? (
           <div className="text-center py-24 text-slate-600">
             <Camera className="w-12 h-12 mx-auto mb-4 opacity-20" />
-            <p className="text-lg mb-2">No catches yet.</p>
-            <p className="text-sm mb-6">Be the first to log a catch!</p>
+            <p className="text-lg mb-2">{t('catches.none')}</p>
+            <p className="text-sm mb-6">{t('catches.be_first')}</p>
             <Link
               href="/log-catch"
               className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-5 py-3 rounded-lg font-semibold text-sm"
             >
-              Log a Catch
+              {t('catches.log_a')}
             </Link>
           </div>
         ) : (
@@ -108,7 +111,7 @@ export default async function CatchesPage() {
                       className="w-full h-full object-cover"
                     />
                     {(c.photo_urls?.length ?? 0) > 1 && (
-                      <span className="absolute top-2 right-2 bg-black/60 text-white text-xs px-2 py-0.5 rounded-full">
+                      <span className="absolute top-2 end-2 bg-black/60 text-white text-xs px-2 py-0.5 rounded-full">
                         +{(c.photo_urls!.length - 1)}
                       </span>
                     )}
@@ -122,8 +125,8 @@ export default async function CatchesPage() {
                         <p className="text-teal-800 text-sm font-medium">{c.weight_kg} kg</p>
                       )}
                     </div>
-                    <span className="text-xs text-slate-600 shrink-0 ml-2">
-                      {new Date(c.caught_at).toLocaleDateString('en-AE', {
+                    <span className="text-xs text-slate-600 shrink-0 ms-2">
+                      {new Date(c.caught_at).toLocaleDateString(locale === 'en' ? 'en-AE' : intlLocale(locale), {
                         day: 'numeric',
                         month: 'short',
                       })}
@@ -138,7 +141,7 @@ export default async function CatchesPage() {
                     </p>
                   )}
                   {c.bait && (
-                    <p className="text-xs text-slate-600">Bait: {c.bait}</p>
+                    <p className="text-xs text-slate-600">{t('catches.bait', { bait: c.bait })}</p>
                   )}
 
                   <div className="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between gap-2">

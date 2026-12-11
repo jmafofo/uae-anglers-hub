@@ -1,3 +1,5 @@
+import { intlLocale } from '@/lib/i18n/config';
+import { getT } from '@/lib/i18n/server';
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -57,10 +59,10 @@ type PageProps = {
 };
 
 const PERIODS: { key: Period; label: string }[] = [
-  { key: 'week',  label: 'This week'  },
-  { key: 'month', label: 'This month' },
-  { key: 'year',  label: 'This year'  },
-  { key: 'all',   label: 'All time'   },
+  { key: 'week',  label: 'fame.p_week'  },
+  { key: 'month', label: 'fame.p_month' },
+  { key: 'year',  label: 'fame.p_year'  },
+  { key: 'all',   label: 'fame.p_all'   },
 ];
 
 function coerce<T extends string>(v: string | undefined, allowed: readonly T[], fallback: T): T {
@@ -107,26 +109,26 @@ export default async function HallOfFamePage({ searchParams }: PageProps) {
     entries = (data ?? []) as Entry[];
   }
   const [king, ...rest] = entries;
-  const periodLabel = PERIODS.find(p => p.key === period)!.label.toLowerCase();
 
   // Reign tracking (weekly, by weight — the crown's official metric)
   const reigns = period === 'week' && metric === 'weight' ? await getWeeklyKings(8) : [];
   const currentReign = king && reigns[0]?.userId === king.user_id ? reignLength(reigns, king.user_id) : 0;
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://uaeangler.com';
   const msLeft = Date.parse(week.end) - Date.now();
-  const defenseLeft = msLeft > 0 ? `${Math.floor(msLeft / 86400000)}d ${Math.floor((msLeft % 86400000) / 3600000)}h` : null;
+  const { t, dir } = await getT();
+  const defenseLeft = msLeft > 0 ? t('fame.time_left', { d: Math.floor(msLeft / 86400000), h: Math.floor((msLeft % 86400000) / 3600000) }) : null;
 
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
+    <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
           <div className="flex items-center gap-2 text-teal-800 text-sm font-medium mb-1">
             <Trophy className="w-4 h-4" />
-            Hall of Fame
+            {t('fame.title')}
           </div>
-          <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Biggest catches</h1>
+          <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">{t('fame.biggest')}</h1>
           <p className="text-slate-600">
-            The top angler {periodLabel} leads the board.
+            {t(`fame.lead_${period}`)}
           </p>
         </div>
 
@@ -142,7 +144,7 @@ export default async function HallOfFamePage({ searchParams }: PageProps) {
                   : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100')
               }
             >
-              {p.label}
+              {t(p.label)}
             </Link>
           ))}
           <div className="mx-2 w-px bg-slate-100" />
@@ -158,7 +160,7 @@ export default async function HallOfFamePage({ searchParams }: PageProps) {
               }
             >
               {m === 'weight' ? <Scale className="w-3.5 h-3.5" /> : <Ruler className="w-3.5 h-3.5" />}
-              {m === 'weight' ? 'Heaviest' : 'Longest'}
+              {m === 'weight' ? t('fame.heaviest') : t('fame.longest')}
             </Link>
           ))}
         </div>
@@ -166,8 +168,8 @@ export default async function HallOfFamePage({ searchParams }: PageProps) {
         {entries.length === 0 ? (
           <div className="text-center py-24 text-slate-600 border border-dashed border-slate-200 rounded-2xl">
             <Camera className="w-12 h-12 mx-auto mb-4 opacity-20" />
-            <p className="text-lg mb-1">No eligible catches {periodLabel}.</p>
-            <p className="text-sm">Log an identified public catch with a weight to enter the leaderboard.</p>
+            <p className="text-lg mb-1">{t(`fame.none_${period}`)}</p>
+            <p className="text-sm">{t('fame.enter_hint')}</p>
           </div>
         ) : (
           <>
@@ -179,8 +181,8 @@ export default async function HallOfFamePage({ searchParams }: PageProps) {
                 defenseLeft={period === 'week' ? defenseLeft : null}
                 shareText={
                   period === 'week'
-                    ? `${king.display_name ?? king.username ?? 'An angler'} leads the UAEAngler Hall of Fame: ${metricValue(king, metric)} ${king.species ?? ''}!`
-                    : `Hall of Fame: ${king.display_name ?? king.username ?? 'An angler'} — ${metricValue(king, metric)} ${king.species ?? ''} on UAE Anglers`
+                    ? t('fame.share_week', { name: king.display_name ?? king.username ?? t('fame.an_angler'), value: metricValue(king, metric), species: king.species ?? '' })
+                    : t('fame.share_other', { name: king.display_name ?? king.username ?? t('fame.an_angler'), value: metricValue(king, metric), species: king.species ?? '' })
                 }
                 shareUrl={`${appUrl}/hall-of-fame`}
               />
@@ -200,7 +202,7 @@ export default async function HallOfFamePage({ searchParams }: PageProps) {
   );
 }
 
-function KingPodium({
+async function KingPodium({
   entry,
   metric,
   reign,
@@ -215,7 +217,8 @@ function KingPodium({
   shareText: string;
   shareUrl: string;
 }) {
-  const name = entry.display_name ?? entry.username ?? 'Anonymous angler';
+  const { t } = await getT();
+  const name = entry.display_name ?? entry.username ?? t('fame.anonymous');
   return (
     <Link
       href={entry.username ? `/profile/${entry.username}` : `#`}
@@ -236,17 +239,17 @@ function KingPodium({
           </div>
         </div>
 
-        <div className="flex-1 text-center md:text-left">
+        <div className="flex-1 text-center md:text-start">
           <div className="text-amber-800 text-xs font-bold tracking-wider mb-1">
-            First place
-            {reign > 1 && <span className="ml-2 rounded-full bg-amber-500/20 px-2 py-0.5 text-amber-800">Reigning · week {reign}</span>}
-            {reign === 1 && <span className="ml-2 rounded-full bg-amber-500/20 px-2 py-0.5 text-amber-800">New leader</span>}
+            {t('fame.first')}
+            {reign > 1 && <span className="ms-2 rounded-full bg-amber-500/20 px-2 py-0.5 text-amber-800">{t('fame.reigning', { n: reign })}</span>}
+            {reign === 1 && <span className="ms-2 rounded-full bg-amber-500/20 px-2 py-0.5 text-amber-800">{t('fame.new_leader')}</span>}
           </div>
           <h2 className="text-2xl md:text-3xl font-extrabold text-[#15313f] mb-1">{name}</h2>
           <div className="text-amber-800 text-sm mb-3">
-            {entry.species ?? 'Unknown species'}
+            {entry.species ?? t('fame.unknown_species')}
             {entry.scientific_name && (
-              <em className="text-slate-600 ml-1">({entry.scientific_name})</em>
+              <em className="text-slate-600 ms-1">({entry.scientific_name})</em>
             )}
           </div>
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 text-sm">
@@ -263,7 +266,7 @@ function KingPodium({
             {defenseLeft && (
               <span className="inline-flex items-center gap-1.5 text-slate-600">
                 <Timer className="w-3.5 h-3.5 text-amber-800" />
-                Board resets in {defenseLeft}
+                {t('fame.resets_in', { time: defenseLeft })}
               </span>
             )}
           </div>
@@ -273,18 +276,19 @@ function KingPodium({
         </div>
 
         {entry.photo_url && (
-          <img src={entry.photo_url} alt={`${name}'s catch`} className="h-44 w-full shrink-0 rounded-xl object-cover md:h-48 md:w-64" />
+          <img src={entry.photo_url} alt={t('fame.catch_of', { name })} className="h-44 w-full shrink-0 rounded-xl object-cover md:h-48 md:w-64" />
         )}
       </div>
     </Link>
   );
 }
 
-function PreviousReigns({ reigns }: { reigns: CrownReign[] }) {
+async function PreviousReigns({ reigns }: { reigns: CrownReign[] }) {
+  const { t } = await getT();
   return (
     <section className="mt-10">
       <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-wider text-amber-800 uppercase">
-        <Award className="h-4 w-4" /> Previous reigns
+        <Award className="h-4 w-4" /> {t('fame.previous')}
       </h2>
       <div className="flex gap-3 overflow-x-auto pb-2">
         {reigns.map(r => (
@@ -302,7 +306,7 @@ function PreviousReigns({ reigns }: { reigns: CrownReign[] }) {
               )}
             </div>
             <div className="truncate font-semibold text-[#15313f] group-hover:text-amber-800">{r.name}</div>
-            <div className="truncate text-xs text-slate-600">{r.species ?? 'Unknown'}{r.weightKg != null ? ` · ${r.weightKg} kg` : ''}</div>
+            <div className="truncate text-xs text-slate-600">{r.species ?? t('fame.unknown')}{r.weightKg != null ? ` · ${r.weightKg} kg` : ''}</div>
             <div className="mt-1.5 text-[11px] text-slate-600">{r.weekLabel}</div>
           </Link>
         ))}
@@ -311,8 +315,9 @@ function PreviousReigns({ reigns }: { reigns: CrownReign[] }) {
   );
 }
 
-function RankRow({ entry, metric }: { entry: Entry; metric: Metric }) {
-  const name = entry.display_name ?? entry.username ?? 'Anonymous angler';
+async function RankRow({ entry, metric }: { entry: Entry; metric: Metric }) {
+  const { t, locale } = await getT();
+  const name = entry.display_name ?? entry.username ?? t('fame.anonymous');
   return (
     <li>
       <Link
@@ -331,13 +336,13 @@ function RankRow({ entry, metric }: { entry: Entry; metric: Metric }) {
         <div className="flex-1 min-w-0">
           <div className="text-[#15313f] font-semibold truncate">{name}</div>
           <div className="text-slate-600 text-sm truncate">
-            {entry.species ?? 'Unknown'}{entry.catch_emirate ? ` · ${entry.catch_emirate}` : ''}
+            {entry.species ?? t('fame.unknown')}{entry.catch_emirate ? ` · ${entry.catch_emirate}` : ''}
           </div>
         </div>
-        <div className="text-right shrink-0">
+        <div className="text-end shrink-0">
           <div className="text-teal-800 font-bold">{metricValue(entry, metric)}</div>
           <div className="text-slate-600 text-xs">
-            {new Date(entry.caught_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
+            {new Date(entry.caught_at).toLocaleDateString(locale === 'en' ? 'en-GB' : intlLocale(locale), { day: 'numeric', month: 'short' })}
           </div>
         </div>
       </Link>

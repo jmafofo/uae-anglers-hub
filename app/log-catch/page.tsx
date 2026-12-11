@@ -1,4 +1,5 @@
 'use client';
+import { useT } from '@/components/I18nProvider';
 
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
@@ -20,7 +21,13 @@ const COMMON_BAITS = [
   'Lure', 'Jig', 'Popper', 'Soft plastic', 'Other',
 ];
 
+const BAIT_KEYS: Record<string, string> = {
+  'Live bait': 'logcatch.b_live', 'Dead bait': 'logcatch.b_dead', Squid: 'logcatch.b_squid', Shrimp: 'logcatch.b_shrimp', Sardine: 'logcatch.b_sardine',
+  Lure: 'logcatch.b_lure', Jig: 'logcatch.b_jig', Popper: 'logcatch.b_popper', 'Soft plastic': 'logcatch.b_soft', Other: 'logcatch.b_other',
+};
+
 export default function LogCatchPage() {
+  const { t, dir } = useT();
   const router = useRouter();
   const fileRef = useRef<HTMLInputElement>(null);
   const [authed, setAuthed] = useState(false);
@@ -62,7 +69,7 @@ export default function LogCatchPage() {
     const remainingSlots = 5 - photoFiles.length;
     const toAdd = files.slice(0, remainingSlots);
     if (toAdd.length < files.length) {
-      setPhotoError('Maximum 5 photos allowed');
+      setPhotoError(t('logcatch.max_photos'));
     } else {
       setPhotoError(null);
     }
@@ -102,7 +109,7 @@ export default function LogCatchPage() {
     e.preventDefault();
     if (!form.species) return;
     if (photoFiles.length === 0) {
-      setPhotoError('At least 1 photo is required');
+      setPhotoError(t('logcatch.photo_required'));
       return;
     }
     setPhotoError(null);
@@ -152,22 +159,22 @@ export default function LogCatchPage() {
 
   if (success) {
     return (
-      <div className="min-h-screen pt-20 flex items-center justify-center px-4">
+      <div dir={dir} className="min-h-screen pt-20 flex items-center justify-center px-4">
         <div className="text-center">
           <div className="w-16 h-16 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mx-auto mb-5">
             <Check className="w-8 h-8 text-teal-800" />
           </div>
-          <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-2">Catch Logged!</h1>
-          <p className="text-slate-600 mb-6">Your catch has been saved successfully.</p>
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-2">{t('logcatch.logged')}</h1>
+          <p className="text-slate-600 mb-6">{t('logcatch.saved')}</p>
           <div className="flex gap-3 justify-center">
             <button
               onClick={() => { setSuccess(false); setPreviews([]); setPhotoFiles([]); setPhotoError(null); setForm({ ...form, species: '', weight_kg: '', length_cm: '', bait: '', notes: '' }); }}
               className="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:text-[#15313f] text-sm"
             >
-              Log Another
+              {t('logcatch.another')}
             </button>
             <button onClick={() => router.push('/dashboard')} className="px-5 py-2.5 rounded-lg bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold">
-              View Dashboard
+              {t('logcatch.view_dashboard')}
             </button>
           </div>
         </div>
@@ -176,19 +183,19 @@ export default function LogCatchPage() {
   }
 
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
+    <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-xl mx-auto">
         <div className="flex items-center gap-2 mb-8">
           <Camera className="w-5 h-5 text-teal-800" />
-          <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">Log a Catch</h1>
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">{t('catches.log_a')}</h1>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Photo upload */}
           <div>
             <label className="block text-sm text-slate-700 mb-2">
-              Photos <span className="text-teal-800">*</span>{' '}
-              <span className="text-slate-600 text-xs">({photoFiles.length}/5, at least 1 required)</span>
+              {t('logcatch.photos')} <span className="text-teal-800">*</span>{' '}
+              <span className="text-slate-600 text-xs">{t('logcatch.photos_count', { n: photoFiles.length })}</span>
             </label>
             {photoError && (
               <p className="text-xs text-red-700 mb-2">{photoError}</p>
@@ -206,13 +213,13 @@ export default function LogCatchPage() {
                 {previews.map((src, i) => (
                   <div key={src} className="relative aspect-square rounded-xl overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt={`Preview ${i + 1}`} className="w-full h-full object-cover" />
-                    <div className="absolute top-1.5 right-1.5 flex items-center gap-1">
+                    <img src={src} alt={t('logcatch.preview', { n: i + 1 })} className="w-full h-full object-cover" />
+                    <div className="absolute top-1.5 end-1.5 flex items-center gap-1">
                       <button
                         type="button"
                         onClick={() => setCropIndex(i)}
                         className="w-6 h-6 rounded-full bg-black/60 flex items-center justify-center text-white hover:bg-teal-800"
-                        title="Crop"
+                        title={t('logcatch.crop')}
                       >
                         <Crop className="w-3 h-3" />
                       </button>
@@ -220,7 +227,7 @@ export default function LogCatchPage() {
                         type="button"
                         onClick={() => removePhoto(i)}
                         className="w-6 h-6 rounded-full bg-black/60 flex items-center justify-center text-white hover:bg-black/80"
-                        title="Remove"
+                        title={t('logcatch.remove')}
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -234,7 +241,7 @@ export default function LogCatchPage() {
                     className="aspect-square rounded-xl border-2 border-dashed border-slate-300 hover:border-teal-500/50 flex flex-col items-center justify-center gap-1 text-slate-600 hover:text-teal-800 transition-colors"
                   >
                     <Upload className="w-5 h-5" />
-                    <span className="text-xs">Add</span>
+                    <span className="text-xs">{t('msg.add')}</span>
                   </button>
                 )}
               </div>
@@ -245,15 +252,15 @@ export default function LogCatchPage() {
                 className="w-full h-32 rounded-xl border-2 border-dashed border-slate-300 hover:border-teal-500/50 flex flex-col items-center justify-center gap-2 text-slate-600 hover:text-teal-800 transition-colors"
               >
                 <Upload className="w-6 h-6" />
-                <span className="text-sm">Tap to upload photos</span>
-                <span className="text-xs text-slate-600">At least 1 photo required</span>
+                <span className="text-sm">{t('logcatch.tap_upload')}</span>
+                <span className="text-xs text-slate-600">{t('logcatch.one_required')}</span>
               </button>
             )}
           </div>
 
           {/* Species */}
           <div>
-            <label className="block text-sm text-slate-700 mb-1.5">Species *</label>
+            <label className="block text-sm text-slate-700 mb-1.5">{t('logcatch.species')}</label>
             <div className="flex flex-wrap gap-2 mb-2">
               {COMMON_SPECIES.slice(0, 8).map((s) => (
                 <button
@@ -275,7 +282,7 @@ export default function LogCatchPage() {
               value={form.species}
               onChange={(e) => setForm({ ...form, species: e.target.value })}
               list="catch-species"
-              placeholder="Search English, Arabic, local or scientific name..."
+              placeholder={t('logcatch.species_ph')}
               className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
             />
             <datalist id="catch-species">
@@ -286,7 +293,7 @@ export default function LogCatchPage() {
             {/* Scientific name suggestion */}
             {suggestedScientificName && !form.scientific_name && (
               <p className="mt-1.5 text-xs text-slate-600">
-                Scientific name:{' '}
+                {t('logcatch.scientific')}{' '}
                 <button
                   type="button"
                   onClick={() => setForm({ ...form, scientific_name: suggestedScientificName })}
@@ -294,7 +301,7 @@ export default function LogCatchPage() {
                 >
                   {suggestedScientificName}
                 </button>
-                {' '}(tap to use)
+                {' '}{t('logcatch.tap_use')}
               </p>
             )}
             {form.scientific_name && (
@@ -314,26 +321,26 @@ export default function LogCatchPage() {
           {/* Weight & Length */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm text-slate-700 mb-1.5">Weight (kg)</label>
+              <label className="block text-sm text-slate-700 mb-1.5">{t('logcatch.weight')}</label>
               <input
                 type="number"
                 step="0.1"
                 min="0"
                 value={form.weight_kg}
                 onChange={(e) => setForm({ ...form, weight_kg: e.target.value })}
-                placeholder="e.g. 2.5"
+                placeholder={t('logcatch.weight_ph')}
                 className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
               />
             </div>
             <div>
-              <label className="block text-sm text-slate-700 mb-1.5">Length (cm)</label>
+              <label className="block text-sm text-slate-700 mb-1.5">{t('logcatch.length')}</label>
               <input
                 type="number"
                 step="1"
                 min="0"
                 value={form.length_cm}
                 onChange={(e) => setForm({ ...form, length_cm: e.target.value })}
-                placeholder="e.g. 45"
+                placeholder={t('logcatch.length_ph')}
                 className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
               />
             </div>
@@ -341,7 +348,7 @@ export default function LogCatchPage() {
 
           {/* Bait */}
           <div>
-            <label className="block text-sm text-slate-700 mb-1.5">Bait / Lure</label>
+            <label className="block text-sm text-slate-700 mb-1.5">{t('logcatch.bait')}</label>
             <div className="flex flex-wrap gap-2 mb-2">
               {COMMON_BAITS.slice(0, 6).map((b) => (
                 <button
@@ -354,7 +361,7 @@ export default function LogCatchPage() {
                       : 'border-slate-300 text-slate-600 hover:border-teal-500/40'
                   }`}
                 >
-                  {b}
+                  {t(BAIT_KEYS[b] ?? b)}
                 </button>
               ))}
             </div>
@@ -362,7 +369,7 @@ export default function LogCatchPage() {
               type="text"
               value={form.bait}
               onChange={(e) => setForm({ ...form, bait: e.target.value })}
-              placeholder="Or describe your bait..."
+              placeholder={t('logcatch.bait_ph')}
               className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
             />
           </div>
@@ -371,25 +378,25 @@ export default function LogCatchPage() {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm text-slate-700 mb-1.5">
-                <MapPin className="w-3.5 h-3.5 inline mr-1" />
-                Location name
+                <MapPin className="w-3.5 h-3.5 inline me-1" />
+                {t('logcatch.location')}
               </label>
               <input
                 type="text"
                 value={form.location_name}
                 onChange={(e) => setForm({ ...form, location_name: e.target.value })}
-                placeholder="e.g. Jumeirah Beach"
+                placeholder={t('logcatch.location_ph')}
                 className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
               />
             </div>
             <div>
-              <label className="block text-sm text-slate-700 mb-1.5">Emirate</label>
+              <label className="block text-sm text-slate-700 mb-1.5">{t('logcatch.emirate')}</label>
               <select
                 value={form.emirate}
                 onChange={(e) => setForm({ ...form, emirate: e.target.value })}
                 className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] outline-none text-sm"
               >
-                <option value="">Select...</option>
+                <option value="">{t('logcatch.select')}</option>
                 {emirates.map((em) => (
                   <option key={em} value={em}>{em}</option>
                 ))}
@@ -399,7 +406,7 @@ export default function LogCatchPage() {
 
           {/* Date */}
           <div>
-            <label className="block text-sm text-slate-700 mb-1.5">Date & Time Caught</label>
+            <label className="block text-sm text-slate-700 mb-1.5">{t('logcatch.when')}</label>
             <input
               type="datetime-local"
               value={form.caught_at}
@@ -410,12 +417,12 @@ export default function LogCatchPage() {
 
           {/* Notes */}
           <div>
-            <label className="block text-sm text-slate-700 mb-1.5">Notes (optional)</label>
+            <label className="block text-sm text-slate-700 mb-1.5">{t('logcatch.notes')}</label>
             <textarea
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
               rows={3}
-              placeholder="Conditions, tips, anything worth remembering..."
+              placeholder={t('logcatch.notes_ph')}
               className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm resize-none"
             />
           </div>
@@ -423,8 +430,8 @@ export default function LogCatchPage() {
           {/* Visibility toggle */}
           <div className="flex items-center justify-between p-4 rounded-xl bg-white border border-slate-200">
             <div>
-              <p className="text-sm font-medium text-[#15313f]">Make this catch public</p>
-              <p className="text-xs text-slate-600 mt-0.5">Visible to the community on your profile</p>
+              <p className="text-sm font-medium text-[#15313f]">{t('logcatch.public')}</p>
+              <p className="text-xs text-slate-600 mt-0.5">{t('logcatch.public_hint')}</p>
             </div>
             <button
               type="button"
@@ -435,7 +442,7 @@ export default function LogCatchPage() {
             >
               <span
                 className={`absolute left-0 top-0.5 w-5 h-5 rounded-full bg-white transition-transform ${
-                  form.is_public ? 'translate-x-5' : 'translate-x-0.5'
+                  form.is_public ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0.5 rtl:-translate-x-0.5'
                 }`}
               />
             </button>
@@ -446,7 +453,7 @@ export default function LogCatchPage() {
             disabled={loading || !form.species || photoFiles.length === 0}
             className="w-full py-4 rounded-xl bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-base transition-colors"
           >
-            {loading ? 'Saving...' : 'Log Catch'}
+            {loading ? t('community.saving') : t('logcatch.submit')}
           </button>
         </form>
       </div>

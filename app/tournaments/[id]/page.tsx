@@ -5,6 +5,8 @@ import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Trophy, Calendar, MapPin, Users, Check } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
+import { useT } from '@/components/I18nProvider';
+import { intlLocale } from '@/lib/i18n/config';
 
 interface Tournament {
   id: string; title: string; description: string; emirate: string; location_name: string;
@@ -21,6 +23,8 @@ interface Participant {
 export default function TournamentDetailPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
+  const { t: tx, dir, locale } = useT();
+  const il = intlLocale(locale);
   const [tournament, setTournament] = useState<Tournament | null>(null);
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
@@ -59,25 +63,25 @@ export default function TournamentDetailPage() {
     setJoining(false);
   }
 
-  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Loading tournament...</div>;
-  if (!tournament) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Tournament not found.</div>;
+  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">{tx('tourn.loading')}</div>;
+  if (!tournament) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">{tx('tourn.not_found')}</div>;
 
   const isActive = tournament.status === 'active';
   const isUpcoming = tournament.status === 'upcoming';
 
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
+    <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-3xl mx-auto">
         <Link href="/tournaments" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
-          <ArrowLeft className="w-4 h-4" /> Tournaments
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {tx('tourn.back')}
         </Link>
 
         {/* Header */}
         <div className="p-6 rounded-2xl bg-white border border-slate-200 mb-6">
           <div className="flex items-start justify-between mb-4">
-            <h1 className="text-2xl font-serif tracking-tight text-[#15313f] flex-1 pr-4">{tournament.title}</h1>
-            <span className={`text-xs border px-3 py-1 rounded-full capitalize shrink-0 ${isActive ? 'bg-teal-500/10 text-teal-800 border-teal-500/20' : isUpcoming ? 'bg-teal-500/10 text-teal-800 border-teal-500/20' : 'bg-white text-slate-600 border-slate-200'}`}>
-              {tournament.status}
+            <h1 className="text-2xl font-serif tracking-tight text-[#15313f] flex-1 pe-4">{tournament.title}</h1>
+            <span className={`text-xs border px-3 py-1 rounded-full shrink-0 ${isActive ? 'bg-teal-500/10 text-teal-800 border-teal-500/20' : isUpcoming ? 'bg-teal-500/10 text-teal-800 border-teal-500/20' : 'bg-white text-slate-600 border-slate-200'}`}>
+              {tx(`tourn.status_${tournament.status}`) === `tourn.status_${tournament.status}` ? tournament.status : tx(`tourn.status_${tournament.status}`)}
             </span>
           </div>
 
@@ -85,18 +89,18 @@ export default function TournamentDetailPage() {
 
           <div className="grid grid-cols-2 gap-3 text-sm">
             {[
-              { icon: Calendar, label: 'Start', value: new Date(tournament.start_date).toLocaleDateString('en-AE', { day: 'numeric', month: 'long', year: 'numeric' }) },
-              { icon: Calendar, label: 'End', value: new Date(tournament.end_date).toLocaleDateString('en-AE', { day: 'numeric', month: 'long', year: 'numeric' }) },
-              ...(tournament.emirate ? [{ icon: MapPin, label: 'Emirates', value: tournament.emirate }] : []),
-              { icon: Users, label: 'Participants', value: `${tournament.participant_count}${tournament.max_participants ? ` / ${tournament.max_participants}` : ''}` },
-              ...(tournament.target_species ? [{ icon: Trophy, label: 'Target Species', value: tournament.target_species }] : []),
-              { icon: Trophy, label: 'Scoring', value: tournament.scoring_type.replace('_', ' ') },
+              { icon: Calendar, label: tx('tourn.start'), value: new Date(tournament.start_date).toLocaleDateString(il, { day: 'numeric', month: 'long', year: 'numeric' }) },
+              { icon: Calendar, label: tx('tourn.end'), value: new Date(tournament.end_date).toLocaleDateString(il, { day: 'numeric', month: 'long', year: 'numeric' }) },
+              ...(tournament.emirate ? [{ icon: MapPin, label: tx('tourn.emirates'), value: tournament.emirate }] : []),
+              { icon: Users, label: tx('tourn.participants'), value: `${tournament.participant_count}${tournament.max_participants ? ` / ${tournament.max_participants}` : ''}` },
+              ...(tournament.target_species ? [{ icon: Trophy, label: tx('tourn.target_species'), value: tournament.target_species }] : []),
+              { icon: Trophy, label: tx('tourn.scoring'), value: tx(`tourn.scoring_${tournament.scoring_type}`) === `tourn.scoring_${tournament.scoring_type}` ? tournament.scoring_type.replace('_', ' ') : tx(`tourn.scoring_${tournament.scoring_type}`) },
             ].map(({ icon: Icon, label, value }) => (
               <div key={label} className="flex items-start gap-2">
                 <Icon className="w-4 h-4 text-teal-800 mt-0.5 shrink-0" />
                 <div>
                   <div className="text-slate-600 text-xs">{label}</div>
-                  <div className="text-[#15313f] capitalize">{value}</div>
+                  <div className="text-[#15313f]">{value}</div>
                 </div>
               </div>
             ))}
@@ -115,23 +119,23 @@ export default function TournamentDetailPage() {
               disabled={joining}
               className="mt-5 w-full py-3 rounded-xl bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 text-white font-bold transition-colors"
             >
-              {joining ? 'Joining...' : 'Join Tournament'}
+              {joining ? tx('tourn.joining') : tx('tourn.join')}
             </button>
           )}
           {joined && (
             <div className="mt-5 flex items-center justify-center gap-2 py-3 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-800 font-semibold text-sm">
-              <Check className="w-4 h-4" /> You&apos;re registered
+              <Check className="w-4 h-4" /> {tx('tourn.registered')}
             </div>
           )}
         </div>
 
         {/* Leaderboard */}
         <h2 className="text-xl font-bold text-[#15313f] mb-4 flex items-center gap-2">
-          <Trophy className="w-5 h-5 text-yellow-800" /> Leaderboard
+          <Trophy className="w-5 h-5 text-yellow-800" /> {tx('tourn.leaderboard')}
         </h2>
 
         {participants.length === 0 ? (
-          <div className="text-center py-10 text-slate-600 text-sm">No participants yet.</div>
+          <div className="text-center py-10 text-slate-600 text-sm">{tx('tourn.no_participants')}</div>
         ) : (
           <div className="space-y-2">
             {participants.map((p, i) => (
@@ -142,9 +146,9 @@ export default function TournamentDetailPage() {
                 <Link href={`/profile/${(p.profiles as { username: string })?.username}`} className="flex-1 font-semibold text-[#15313f] hover:text-teal-800 transition-colors">
                   {(p.profiles as { display_name: string })?.display_name}
                 </Link>
-                <div className="text-right">
-                  <div className="text-teal-800 font-bold">{p.total_score} kg</div>
-                  <div className="text-slate-600 text-xs">{p.catch_count} catches</div>
+                <div className="text-end">
+                  <div className="text-teal-800 font-bold">{tx('tourn.score_kg', { n: p.total_score })}</div>
+                  <div className="text-slate-600 text-xs">{tx(p.catch_count === 1 ? 'tourn.catches_one' : 'tourn.catches', { n: p.catch_count })}</div>
                 </div>
               </div>
             ))}

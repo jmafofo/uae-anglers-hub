@@ -1,4 +1,7 @@
 'use client';
+import { forumErrorText } from '@/lib/i18n/forum';
+import { intlLocale } from '@/lib/i18n/config';
+import { useT } from '@/components/I18nProvider';
 import ShareLinks from '@/components/ShareLinks';
 
 import { useEffect, useState } from 'react';
@@ -6,7 +9,7 @@ import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, MapPin, MessageSquare, Send, Pencil, Trash2, Check, X, Camera } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
-import { renderBodyWithMentions, friendlyForumError } from '@/lib/forum';
+import { renderBodyWithMentions } from '@/lib/forum';
 import ReportButton from '@/components/ReportButton';
 
 interface CatchRow {
@@ -38,6 +41,8 @@ interface Comment {
 }
 
 export default function CatchDetailPage() {
+  const { t, dir, locale } = useT();
+  const dateTag = locale === 'en' ? 'en-AE' : intlLocale(locale);
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const [c, setC] = useState<CatchRow | null>(null);
@@ -77,7 +82,7 @@ export default function CatchDetailPage() {
         .eq('id', id)
         .single();
       if (catchErr || !catchRow) {
-        setError('Catch not found.');
+        setError(t('catches.not_found_dot'));
         setLoading(false);
         return;
       }
@@ -105,7 +110,7 @@ export default function CatchDetailPage() {
       .select('*, profiles!catch_comments_user_id_fkey(display_name, username)').single();
     setPosting(false);
     if (insertErr) {
-      setCommentError(friendlyForumError(insertErr) ?? insertErr.message ?? 'Could not post comment.');
+      setCommentError(forumErrorText(t, insertErr) ?? insertErr.message ?? t('catches.comment_failed'));
       return;
     }
     if (data) {
@@ -135,7 +140,7 @@ export default function CatchDetailPage() {
   }
 
   async function deleteComment(commentId: string) {
-    if (!confirm('Delete this comment?')) return;
+    if (!confirm(t('catches.confirm_delete_comment'))) return;
     const sb = getSupabase();
     const { error: delErr } = await sb.from('catch_comments').delete().eq('id', commentId);
     if (delErr) { setCommentError(delErr.message); return; }
@@ -149,26 +154,26 @@ export default function CatchDetailPage() {
       return (
         <>
           <span className="block text-xs italic text-red-700 mb-2">
-            [Removed by moderator — visible to you only]
+            {t('forum.removed_you_only')}
           </span>
           {renderBodyWithMentions(row.body)}
         </>
       );
     }
-    return <span className="italic text-slate-600">[This comment was removed by a moderator]</span>;
+    return <span className="italic text-slate-600">{t('catches.comment_removed')}</span>;
   }
 
-  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Loading catch…</div>;
+  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">{t('catches.loading')}</div>;
   if (error || !c) {
     return (
-      <div className="min-h-screen pt-20 px-4 pb-16">
+      <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
         <div className="max-w-3xl mx-auto">
           <Link href="/catches" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Back to Catches
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t('catches.back')}
           </Link>
           <div className="p-10 text-center rounded-2xl bg-white border border-slate-200">
             <Camera className="w-10 h-10 mx-auto mb-3 text-slate-600" />
-            <p className="text-[#15313f]">{error ?? 'Catch not found'}</p>
+            <p className="text-[#15313f]">{error ?? t('catches.not_found')}</p>
           </div>
         </div>
       </div>
@@ -176,13 +181,13 @@ export default function CatchDetailPage() {
   }
 
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
+    <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-3xl mx-auto">
         <Link href="/catches" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
-          <ArrowLeft className="w-4 h-4" /> Back to Catches
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t('catches.back')}
         </Link>
 
-        <article className="rounded-2xl bg-white border border-slate-200 overflow-hidden mb-6" aria-label="Catch">
+        <article className="rounded-2xl bg-white border border-slate-200 overflow-hidden mb-6" aria-label={t('profile.kind_catch')}>
           {(c.photo_urls?.length ? c.photo_urls : c.photo_url ? [c.photo_url] : []).length > 0 && (
             <div className="bg-slate-100 overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -198,7 +203,7 @@ export default function CatchDetailPage() {
                     wrapper.classList.add('flex', 'items-center', 'justify-center', 'h-72', 'bg-white');
                     const fallback = document.createElement('div');
                     fallback.className = 'text-center text-slate-600';
-                    fallback.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mx-auto mb-2 opacity-30"><path d="M6.5 12h.01M12 12h.01M17.5 12h.01M3 12c0-4.97 4.03-9 9-9s9 4.03 9 9-4.03 9-9 9-9-4.03-9-9Z"/><path d="M9 15l2 2 4-4"/></svg><p class="text-sm">Photo unavailable</p>';
+                    fallback.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mx-auto mb-2 opacity-30"><path d="M6.5 12h.01M12 12h.01M17.5 12h.01M3 12c0-4.97 4.03-9 9-9s9 4.03 9 9-4.03 9-9 9-9-4.03-9-9Z"/><path d="M9 15l2 2 4-4"/></svg><p class="text-sm">' + t('catches.photo_unavailable') + '</p>';
                     wrapper.appendChild(fallback);
                   }
                 }}
@@ -227,7 +232,7 @@ export default function CatchDetailPage() {
                 {c.weight_kg && <p className="text-teal-800 text-sm font-medium">{c.weight_kg} kg</p>}
               </div>
               <span className="text-xs text-slate-600 shrink-0">
-                {new Date(c.caught_at).toLocaleDateString('en-AE', { day: 'numeric', month: 'long', year: 'numeric' })}
+                {new Date(c.caught_at).toLocaleDateString(dateTag, { day: 'numeric', month: 'long', year: 'numeric' })}
               </span>
             </div>
             {c.location_name && (
@@ -236,7 +241,7 @@ export default function CatchDetailPage() {
                 {c.location_name}{c.emirate && `, ${c.emirate}`}
               </p>
             )}
-            {c.bait && <p className="text-xs text-slate-600">Bait: {c.bait}</p>}
+            {c.bait && <p className="text-xs text-slate-600">{t('catches.bait', { bait: c.bait })}</p>}
             {c.notes && (
               <p className="text-sm text-slate-700 mt-3 whitespace-pre-wrap leading-relaxed">{c.notes}</p>
             )}
@@ -248,13 +253,13 @@ export default function CatchDetailPage() {
                 <div className="w-6 h-6 rounded-full bg-teal-700 flex items-center justify-center text-white text-[10px] font-bold">
                   {c.profiles.display_name?.[0]?.toUpperCase()}
                 </div>
-                by {c.profiles.display_name}
+                {t('forum.by', { name: c.profiles.display_name })}
               </Link>
             )}
             {c.is_public && (
               <ShareLinks
                 className="mt-4 pt-4 border-t border-slate-200"
-                text={`${c.species}${c.weight_kg ? `, ${c.weight_kg} kg` : ''}${c.location_name ? ` at ${c.location_name}` : ''}${c.profiles?.display_name ? `, caught by ${c.profiles.display_name}` : ''}. See it on UAEAngler:`}
+                text={t(c.location_name ? (c.profiles?.display_name ? 'catches.share_place_by' : 'catches.share_place') : (c.profiles?.display_name ? 'catches.share_by' : 'catches.share_plain'), { fish: `${c.species}${c.weight_kg ? `, ${c.weight_kg} kg` : ''}`, place: c.location_name ?? '', name: c.profiles?.display_name ?? '' })}
                 url={`https://uaeangler.com/catches/${c.id}`}
               />
             )}
@@ -262,14 +267,14 @@ export default function CatchDetailPage() {
         </article>
 
         {/* Comments */}
-        <section aria-label="Comments" className="space-y-4 mb-6">
+        <section aria-label={t('catches.comments')} className="space-y-4 mb-6">
           <h2 className="text-sm font-semibold text-[#15313f] flex items-center gap-2">
             <MessageSquare className="w-4 h-4 text-teal-800" />
-            {c.comment_count} {c.comment_count === 1 ? 'comment' : 'comments'}
+            {t(c.comment_count === 1 ? 'catches.comment_one' : 'catches.comments_n', { n: c.comment_count })}
           </h2>
 
           {comments.length === 0 ? (
-            <p className="text-sm text-slate-600 italic">No comments yet — be the first.</p>
+            <p className="text-sm text-slate-600 italic">{t('catches.no_comments')}</p>
           ) : (
             comments.map((cm) => {
               const isAuthor = userId && cm.user_id === userId;
@@ -279,7 +284,7 @@ export default function CatchDetailPage() {
                 <article
                   key={cm.id}
                   className="p-4 rounded-xl bg-white border border-slate-200"
-                  aria-label={`Comment by ${cm.profiles?.display_name ?? 'anonymous'}`}
+                  aria-label={t('catches.comment_by', { name: cm.profiles?.display_name ?? t('forum.anonymous') })}
                 >
                   {isEditing ? (
                     <div className="space-y-3">
@@ -287,23 +292,23 @@ export default function CatchDetailPage() {
                         value={editDraft}
                         onChange={(e) => setEditDraft(e.target.value)}
                         rows={3}
-                        aria-label="Edit comment"
+                        aria-label={t('catches.edit_comment')}
                         className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] outline-none text-sm resize-none"
                       />
                       <div className="flex justify-end gap-2">
                         <button onClick={() => setEditingId(null)} disabled={saveBusy} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-[#15313f] text-xs">
-                          <X className="w-3 h-3" /> Cancel
+                          <X className="w-3 h-3" /> {t('community.cancel')}
                         </button>
                         <button onClick={() => saveEdit(cm.id)} disabled={saveBusy || !editDraft.trim()} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 text-white text-xs font-semibold">
-                          <Check className="w-3 h-3" /> Save
+                          <Check className="w-3 h-3" /> {t('community.save')}
                         </button>
                       </div>
                     </div>
                   ) : isBlocked ? (
                     <div className="flex items-center justify-between gap-3 text-xs italic text-slate-600 py-1">
-                      <span>Comment from a blocked user is hidden.</span>
+                      <span>{t('catches.blocked_comment')}</span>
                       <button onClick={() => setRevealed((s) => new Set(s).add(cm.id))} className="text-teal-800 hover:underline not-italic">
-                        Show anyway
+                        {t('forum.show_anyway')}
                       </button>
                     </div>
                   ) : (
@@ -316,18 +321,18 @@ export default function CatchDetailPage() {
                       <Link href={`/profile/${cm.profiles?.username}`} className="text-teal-800 hover:underline">
                         {cm.profiles?.display_name}
                       </Link>{' '}
-                      · {new Date(cm.created_at).toLocaleDateString('en-AE', { day: 'numeric', month: 'short' })}
+                      · {new Date(cm.created_at).toLocaleDateString(dateTag, { day: 'numeric', month: 'short' })}
                       {cm.edited_at && (
-                        <span className="italic ml-2" title={new Date(cm.edited_at).toLocaleString()}>(edited)</span>
+                        <span className="italic ms-2" title={new Date(cm.edited_at).toLocaleString(dateTag)}>({t('msg.edited')})</span>
                       )}
                     </span>
                     <div className="flex items-center gap-3">
                       {isAuthor && !isEditing && !cm.deleted_at && (
                         <>
-                          <button onClick={() => { setEditingId(cm.id); setEditDraft(cm.body); }} aria-label="Edit comment" className="text-slate-600 hover:text-teal-800 transition-colors">
+                          <button onClick={() => { setEditingId(cm.id); setEditDraft(cm.body); }} aria-label={t('catches.edit_comment')} className="text-slate-600 hover:text-teal-800 transition-colors">
                             <Pencil className="w-3 h-3" />
                           </button>
-                          <button onClick={() => deleteComment(cm.id)} aria-label="Delete comment" className="text-slate-600 hover:text-red-700 transition-colors">
+                          <button onClick={() => deleteComment(cm.id)} aria-label={t('catches.delete_comment')} className="text-slate-600 hover:text-red-700 transition-colors">
                             <Trash2 className="w-3 h-3" />
                           </button>
                         </>
@@ -349,7 +354,7 @@ export default function CatchDetailPage() {
 
         {/* Comment form */}
         <form onSubmit={submitComment} className="p-4 rounded-xl bg-white border border-slate-200">
-          <h3 className="font-semibold text-[#15313f] mb-3 text-sm">Leave a comment</h3>
+          <h3 className="font-semibold text-[#15313f] mb-3 text-sm">{t('catches.leave_comment')}</h3>
           {commentError && (
             <div className="mb-3 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-xs">
               {commentError}
@@ -360,19 +365,19 @@ export default function CatchDetailPage() {
             onChange={(e) => setNewComment(e.target.value.slice(0, 2000))}
             rows={3}
             maxLength={2000}
-            placeholder={userId ? 'Use @username to tag someone' : 'Sign in to comment'}
+            placeholder={userId ? t('catches.comment_ph') : t('catches.signin_comment')}
             disabled={!userId}
-            aria-label="Comment body"
+            aria-label={t('catches.comment_body')}
             className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2.5 text-[#15313f] placeholder-slate-500 outline-none text-sm resize-none disabled:opacity-50"
           />
           <div className="flex justify-end mt-3">
             {userId ? (
               <button type="submit" disabled={posting || !newComment.trim()} className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg text-sm font-semibold">
-                <Send className="w-3.5 h-3.5" /> {posting ? 'Posting…' : 'Post comment'}
+                <Send className="w-3.5 h-3.5 rtl:-scale-x-100" /> {posting ? t('forum.posting') : t('catches.post_comment')}
               </button>
             ) : (
               <Link href="/login" className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-4 py-2 rounded-lg text-sm font-semibold">
-                Sign in to comment
+                {t('catches.signin_comment')}
               </Link>
             )}
           </div>

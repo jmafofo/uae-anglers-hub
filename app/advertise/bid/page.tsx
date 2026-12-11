@@ -16,6 +16,7 @@ import {
   CreditCard,
 } from 'lucide-react';
 import { getSupabase, getAuthHeaders } from '@/lib/supabase';
+import { useT } from '@/components/I18nProvider';
 
 interface Slot {
   id: string;
@@ -40,6 +41,7 @@ function formatPrice(aed: number) {
 function BidFormContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { t } = useT();
   const slotId = searchParams.get('slot');
 
   const [slot, setSlot] = useState<Slot | null>(null);
@@ -106,7 +108,7 @@ function BidFormContent() {
 
       const bidData = await bidRes.json().catch(() => ({}));
       if (!bidRes.ok) {
-        setError(bidData.error || 'Could not create bid. Please check your details.');
+        setError(bidData.error || t('ads.err_bid'));
         setSubmitting(false);
         return;
       }
@@ -120,7 +122,7 @@ function BidFormContent() {
 
       const checkoutData = await checkoutRes.json().catch(() => ({}));
       if (!checkoutRes.ok) {
-        setError(checkoutData.error || 'Could not start checkout. Please try again.');
+        setError(checkoutData.error || t('ads.err_checkout'));
         setSubmitting(false);
         return;
       }
@@ -128,7 +130,7 @@ function BidFormContent() {
       // Redirect to Stripe
       window.location.href = checkoutData.url;
     } catch {
-      setError('Something went wrong. Please try again.');
+      setError(t('ads.err_generic'));
       setSubmitting(false);
     }
   }
@@ -149,10 +151,10 @@ function BidFormContent() {
     return (
       <div className="text-center py-20">
         <AlertCircle className="w-10 h-10 text-red-700 mx-auto mb-3" />
-        <h1 className="text-xl font-serif tracking-tight text-[#15313f] mb-2">Slot not found</h1>
-        <p className="text-slate-600 text-sm mb-4">This ad placement does not exist or is no longer available.</p>
+        <h1 className="text-xl font-serif tracking-tight text-[#15313f] mb-2">{t('ads.slot_not_found')}</h1>
+        <p className="text-slate-600 text-sm mb-4">{t('ads.slot_not_found_text')}</p>
         <Link href="/advertise" className="text-teal-800 hover:text-teal-800 text-sm font-semibold">
-          ← Back to Advertising
+          <span className="inline-block rtl:rotate-180">←</span> {t('ads.back_advertising')}
         </Link>
       </div>
     );
@@ -164,87 +166,90 @@ function BidFormContent() {
         href="/advertise"
         className="inline-flex items-center gap-1 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors"
       >
-        <ArrowLeft className="w-4 h-4" /> Back
+        <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t('ads.back')}
       </Link>
 
       <div className="rounded-2xl bg-white border border-slate-200 p-6 mb-6">
-        <h1 className="text-xl font-serif tracking-tight text-[#15313f] mb-1">Bid on {slot.label}</h1>
+        <h1 className="text-xl font-serif tracking-tight text-[#15313f] mb-1">{t('ads.bid_on', { slot: slot.label })}</h1>
         <p className="text-sm text-slate-600 mb-4">{slot.description}</p>
         <div className="flex items-center gap-2 text-xs">
           <span className="px-2 py-1 rounded-md bg-white text-slate-600 border border-slate-200">
             {slot.width_px}×{slot.height_px}px
           </span>
           <span className="px-2 py-1 rounded-md bg-white text-teal-800 border border-teal-500/20">
-            {formatPrice(slot.base_price_per_day)}/day
+            {t('ads.price_per_day', { price: formatPrice(slot.base_price_per_day) })}
           </span>
         </div>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <Field label="Business name" icon={<Building2 className="w-4 h-4" />} required>
+        <Field label={t('ads.field_business_name')} icon={<Building2 className="w-4 h-4" />} required>
           <input
             type="text"
             required
             value={form.business_name}
             onChange={(e) => setForm({ ...form, business_name: e.target.value })}
-            placeholder="e.g. Abu Dhabi Fishing Tours"
+            placeholder={t('ads.business_placeholder')}
             className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-2.5 text-[#15313f] outline-none text-sm"
           />
         </Field>
 
-        <Field label="Business email" icon={<Mail className="w-4 h-4" />} required>
+        <Field label={t('ads.field_business_email')} icon={<Mail className="w-4 h-4" />} required>
           <input
             type="email"
             required
             value={form.business_email}
             onChange={(e) => setForm({ ...form, business_email: e.target.value })}
             placeholder="contact@yourbusiness.com"
+            dir="ltr"
             className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-2.5 text-[#15313f] outline-none text-sm"
           />
         </Field>
 
         {isImageSlot && (
-          <Field label="Ad image URL" icon={<ImageIcon className="w-4 h-4" />} required>
+          <Field label={t('ads.field_image_url')} icon={<ImageIcon className="w-4 h-4" />} required>
             <input
               type="url"
               required
               value={form.image_url}
               onChange={(e) => setForm({ ...form, image_url: e.target.value })}
               placeholder="https://your-site.com/banner.jpg"
+            dir="ltr"
               className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-2.5 text-[#15313f] outline-none text-sm"
             />
             <p className="text-[10px] text-slate-600 mt-1">
-              Image must be exactly {slot.width_px}×{slot.height_px}px
+              {t('ads.image_size', { size: `${slot.width_px}×${slot.height_px}px` })}
             </p>
           </Field>
         )}
 
         {isTextSlot && (
-          <Field label="Marquee text" icon={<Type className="w-4 h-4" />} required>
+          <Field label={t('ads.field_marquee_text')} icon={<Type className="w-4 h-4" />} required>
             <input
               type="text"
               required
               maxLength={120}
               value={form.marquee_text}
               onChange={(e) => setForm({ ...form, marquee_text: e.target.value })}
-              placeholder="Your scrolling message…"
+              placeholder={t('ads.marquee_placeholder')}
               className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-2.5 text-[#15313f] outline-none text-sm"
             />
           </Field>
         )}
 
-        <Field label="Target URL" icon={<Globe className="w-4 h-4" />} required>
+        <Field label={t('ads.field_target_url')} icon={<Globe className="w-4 h-4" />} required>
           <input
             type="url"
             required
             value={form.target_url}
             onChange={(e) => setForm({ ...form, target_url: e.target.value })}
             placeholder="https://your-site.com/landing-page"
+            dir="ltr"
             className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-2.5 text-[#15313f] outline-none text-sm"
           />
         </Field>
 
-        <Field label="Duration" icon={<CalendarDays className="w-4 h-4" />} required>
+        <Field label={t('ads.field_duration')} icon={<CalendarDays className="w-4 h-4" />} required>
           <div className="flex items-center gap-3">
             <input
               type="range"
@@ -254,8 +259,8 @@ function BidFormContent() {
               onChange={(e) => setForm({ ...form, duration_days: Number(e.target.value) })}
               className="flex-1 accent-teal-800"
             />
-            <span className="text-sm text-[#15313f] font-semibold w-16 text-right">
-              {form.duration_days} day{form.duration_days !== 1 ? 's' : ''}
+            <span className="text-sm text-[#15313f] font-semibold min-w-16 text-end">
+              {form.duration_days === 1 ? t('ads.one_day') : t('ads.n_days', { n: form.duration_days })}
             </span>
           </div>
         </Field>
@@ -263,11 +268,11 @@ function BidFormContent() {
         {/* Total */}
         <div className="rounded-xl bg-teal-500/5 border border-teal-500/15 p-4">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-slate-600">Total</span>
+            <span className="text-sm text-slate-600">{t('ads.total')}</span>
             <span className="text-xl font-extrabold text-teal-800">{formatPrice(total)}</span>
           </div>
           <p className="text-[10px] text-slate-600 mt-1">
-            Payment authorized on checkout. Charged only after admin approval.
+{t('ads.payment_note')}
           </p>
         </div>
 
@@ -288,7 +293,7 @@ function BidFormContent() {
           ) : (
             <CreditCard className="w-4 h-4" />
           )}
-          {submitting ? 'Processing…' : 'Proceed to Payment'}
+          {submitting ? t('ads.processing') : t('ads.proceed')}
         </button>
       </form>
     </div>
@@ -319,8 +324,9 @@ function Field({
 }
 
 export default function BidPage() {
+  const { dir } = useT();
   return (
-    <div className="min-h-screen pt-20 pb-24 px-4">
+    <div dir={dir} className="min-h-screen pt-20 pb-24 px-4">
       <Suspense
         fallback={
           <div className="text-center py-20">

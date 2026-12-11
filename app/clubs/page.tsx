@@ -1,3 +1,4 @@
+import { getT } from '@/lib/i18n/server';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Anchor, Plus, Users, Lock } from 'lucide-react';
@@ -39,20 +40,21 @@ export default async function ClubsPage() {
     .eq('visibility', 'public')
     .order('member_count', { ascending: false });
 
+  const { t, dir } = await getT();
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
+    <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Fishing Clubs</h1>
-            <p className="text-slate-600">Private groups for serious anglers</p>
+            <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">{t('club.title')}</h1>
+            <p className="text-slate-600">{t('club.subtitle')}</p>
           </div>
           <Link
             href="/clubs/new"
             className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
           >
             <Plus className="w-4 h-4" />
-            Create Club
+            {t('club.create')}
           </Link>
         </div>
 
@@ -61,16 +63,16 @@ export default async function ClubsPage() {
             <div className="w-16 h-16 rounded-2xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center mx-auto mb-4">
               <Anchor className="w-8 h-8 text-teal-800" />
             </div>
-            <h2 className="text-xl font-bold text-[#15313f] mb-2">No public clubs yet</h2>
+            <h2 className="text-xl font-bold text-[#15313f] mb-2">{t('club.none')}</h2>
             <p className="text-slate-600 mb-6 max-w-md mx-auto">
-              Clubs are private by default. Create your own or get invited to one.
+              {t('club.none_text')}
             </p>
             <Link
               href="/clubs/new"
               className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
             >
               <Plus className="w-4 h-4" />
-              Create a Club
+              {t('club.create_a')}
             </Link>
           </div>
         ) : (
@@ -104,7 +106,7 @@ export default async function ClubsPage() {
                     <div className="flex items-center gap-3 text-xs text-slate-600">
                       <span className="flex items-center gap-1">
                         <Users className="w-3 h-3" />
-                        {c.member_count} member{c.member_count !== 1 ? 's' : ''}
+                        {t(c.member_count === 1 ? 'club.member_one' : 'club.members_n', { n: c.member_count })}
                       </span>
                       <span>by {c.profiles?.display_name || c.profiles?.username}</span>
                     </div>

@@ -1,15 +1,16 @@
 'use client';
+import { useT } from '@/components/I18nProvider';
 
 import { useState } from 'react';
 import { Flag, X, Check, Loader2 } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
 
 const CATEGORIES = [
-  { value: 'spam',            label: 'Spam or promotional' },
-  { value: 'abuse',           label: 'Abuse, harassment or threats' },
-  { value: 'wrong_category',  label: 'Wrong category' },
-  { value: 'misinformation',  label: 'Misinformation' },
-  { value: 'other',           label: 'Other (please explain)' },
+  { value: 'spam',            label: 'forum.report_spam' },
+  { value: 'abuse',           label: 'forum.report_abuse' },
+  { value: 'wrong_category',  label: 'forum.report_wrong_category' },
+  { value: 'misinformation',  label: 'forum.report_misinformation' },
+  { value: 'other',           label: 'forum.report_other' },
 ] as const;
 
 const REASON_MAX = 500;
@@ -23,7 +24,8 @@ interface ReportButtonProps {
   label?: string;
 }
 
-const TARGET_LABEL: Record<ReportButtonProps['targetType'], string> = {
+// Which phrase names the thing being reported.
+const TARGET_KEY: Record<ReportButtonProps['targetType'], string> = {
   thread:        'thread',
   reply:         'reply',
   catch_comment: 'comment',
@@ -36,6 +38,7 @@ const TARGET_LABEL: Record<ReportButtonProps['targetType'], string> = {
 export default function ReportButton({
   targetType, targetId, className, label,
 }: ReportButtonProps) {
+  const { t, dir } = useT();
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState<typeof CATEGORIES[number]['value']>('spam');
   const [reason, setReason] = useState('');
@@ -49,7 +52,7 @@ export default function ReportButton({
     const sb = getSupabase();
     const { data: { session } } = await sb.auth.getSession();
     if (!session) {
-      setError('Sign in to report.');
+      setError(t('forum.report_signin'));
       setSubmitting(false);
       return;
     }
@@ -69,7 +72,7 @@ export default function ReportButton({
     const body = await res.json().catch(() => ({}));
     setSubmitting(false);
     if (!res.ok) {
-      setError(body.error || 'Could not submit report.');
+      setError(body.error || t('forum.report_failed'));
       return;
     }
     setDone(true);
@@ -91,7 +94,7 @@ export default function ReportButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={`Report ${TARGET_LABEL[targetType]}`}
+        aria-label={t(`forum.report_${TARGET_KEY[targetType]}`)}
         className={
           className ??
           'inline-flex items-center gap-1 text-slate-600 hover:text-red-700 transition-colors'
@@ -106,6 +109,7 @@ export default function ReportButton({
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4"
           role="dialog"
           aria-modal="true"
+          dir={dir}
           aria-labelledby="report-modal-title"
           onClick={close}
         >
@@ -115,11 +119,11 @@ export default function ReportButton({
           >
             <div className="flex items-center justify-between mb-4">
               <h2 id="report-modal-title" className="text-[#15313f] font-bold text-base">
-                {done ? 'Report submitted' : `Report this ${TARGET_LABEL[targetType]}`}
+                {done ? t('forum.report_submitted') : t(`forum.report_this_${TARGET_KEY[targetType]}`)}
               </h2>
               <button
                 onClick={close}
-                aria-label="Close"
+                aria-label={t('community.close')}
                 className="text-slate-600 hover:text-[#15313f] transition-colors"
               >
                 <X className="w-4 h-4" />
@@ -132,13 +136,13 @@ export default function ReportButton({
                   <Check className="w-5 h-5 text-teal-800" />
                 </div>
                 <p className="text-slate-700 text-sm">
-                  Thanks — a moderator will review this shortly.
+                  {t('forum.report_thanks')}
                 </p>
                 <button
                   onClick={close}
                   className="mt-5 px-4 py-2 rounded-lg bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold"
                 >
-                  Close
+                  {t('community.close')}
                 </button>
               </div>
             ) : (
@@ -150,7 +154,7 @@ export default function ReportButton({
                 )}
 
                 <fieldset className="space-y-2">
-                  <legend className="text-xs font-medium text-slate-600 mb-1">Reason</legend>
+                  <legend className="text-xs font-medium text-slate-600 mb-1">{t('forum.report_reason')}</legend>
                   {CATEGORIES.map((c) => (
                     <label
                       key={c.value}
@@ -168,14 +172,14 @@ export default function ReportButton({
                         onChange={() => setCategory(c.value)}
                         className="accent-teal-800"
                       />
-                      {c.label}
+                      {t(c.label)}
                     </label>
                   ))}
                 </fieldset>
 
                 <div>
                   <label htmlFor="report-reason" className="block text-xs font-medium text-slate-600 mb-1">
-                    Additional context (optional)
+                    {t('forum.report_context')}
                   </label>
                   <textarea
                     id="report-reason"
@@ -183,10 +187,10 @@ export default function ReportButton({
                     onChange={(e) => setReason(e.target.value.slice(0, REASON_MAX))}
                     rows={3}
                     maxLength={REASON_MAX}
-                    placeholder="What should the moderator know?"
+                    placeholder={t('forum.report_ph')}
                     className="w-full bg-white border border-slate-200 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] placeholder-slate-500 outline-none text-sm resize-none"
                   />
-                  <p className="text-[10px] text-slate-600 mt-1 text-right">
+                  <p className="text-[10px] text-slate-600 mt-1 text-end">
                     {reason.length}/{REASON_MAX}
                   </p>
                 </div>
@@ -197,7 +201,7 @@ export default function ReportButton({
                     disabled={submitting}
                     className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-[#15313f] text-sm"
                   >
-                    Cancel
+                    {t('community.cancel')}
                   </button>
                   <button
                     onClick={submit}
@@ -205,7 +209,7 @@ export default function ReportButton({
                     className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 disabled:bg-red-700 text-white text-sm font-semibold"
                   >
                     {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Flag className="w-3.5 h-3.5" />}
-                    Submit report
+                    {t('forum.report_submit')}
                   </button>
                 </div>
               </div>

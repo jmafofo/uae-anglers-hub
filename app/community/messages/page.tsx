@@ -1,4 +1,5 @@
 'use client';
+import { useT } from '@/components/I18nProvider';
 
 import { useCallback, useEffect, useState, Suspense } from 'react';
 import Link from 'next/link';
@@ -27,6 +28,7 @@ export default function MessagesPageWrapper() {
 }
 
 function MessagesPage() {
+  const { t, dir } = useT();
   const router = useRouter();
   const searchParams = useSearchParams();
   const initialConv = searchParams.get('c');
@@ -92,10 +94,10 @@ function MessagesPage() {
       const sb = getSupabase();
       const { data: target } = await sb
         .from('profiles').select('id').eq('username', to.replace(/^@/, '').toLowerCase()).maybeSingle();
-      if (!target) { setStartError('That member could not be found.'); return; }
+      if (!target) { setStartError(t('msg.member_not_found')); return; }
       const { data: convId, error } = await sb.rpc('get_or_create_dm', { p_other_user_id: target.id });
       if (error) {
-        setStartError(/does not accept/.test(error.message) ? 'This member isn’t accepting messages from you.' : 'The chat could not be opened. Please try again.');
+        setStartError(/does not accept/.test(error.message) ? t('msg.not_accepting') : t('msg.open_failed'));
         return;
       }
       setStartError(null);
@@ -182,7 +184,7 @@ function MessagesPage() {
     });
     if (!res.ok) {
       const json = await res.json().catch(() => ({}));
-      throw new Error(json.error || 'Failed to send');
+      throw new Error(json.error || t('msg.send_failed'));
     }
     const json = await res.json();
     const msg = json.message as MessageRow;
@@ -205,7 +207,7 @@ function MessagesPage() {
     });
     if (!res.ok) {
       const json = await res.json().catch(() => ({}));
-      throw new Error(json.error || 'Failed to edit');
+      throw new Error(json.error || t('msg.edit_failed'));
     }
     const json = await res.json();
     const updated = json.message as MessageRow;
@@ -222,7 +224,7 @@ function MessagesPage() {
       setMessages((prev) => prev.map((x) => (x.id === id ? { ...x, deleted_at: new Date().toISOString() } : x)));
     } else {
       const json = await res.json().catch(() => ({}));
-      alert(json.error || 'Could not delete message.');
+      alert(json.error || t('msg.delete_msg_failed'));
     }
   }
 
@@ -240,7 +242,7 @@ function MessagesPage() {
       if (activeId === conv.id) selectConversation(null);
     } else {
       const body = await res.json().catch(() => ({}));
-      alert(body.error || 'Could not delete conversation.');
+      alert(body.error || t('msg.delete_convo_failed'));
     }
   }
 
@@ -260,13 +262,13 @@ function MessagesPage() {
 
   if (!userId) {
     return (
-      <div className="min-h-screen pt-14 flex items-center justify-center px-4">
+      <div dir={dir} className="min-h-screen pt-14 flex items-center justify-center px-4">
         <div className="max-w-md text-center bg-white border border-slate-200 rounded-2xl p-8">
           <MessageCircle className="w-10 h-10 text-teal-800 mx-auto mb-3" />
-          <h1 className="text-[#15313f] font-serif tracking-tight text-lg mb-2">Sign in to message</h1>
-          <p className="text-slate-600 text-sm mb-5">Direct messages are for signed-in anglers.</p>
+          <h1 className="text-[#15313f] font-serif tracking-tight text-lg mb-2">{t('msg.signin_title')}</h1>
+          <p className="text-slate-600 text-sm mb-5">{t('msg.signin_text')}</p>
           <Link href={`/login?next=${encodeURIComponent(`/community/messages${searchParams.get('to') ? `?to=${searchParams.get('to')}` : ''}`)}`} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold">
-            Sign in
+            {t('nav.sign_in')}
           </Link>
         </div>
       </div>
@@ -276,16 +278,16 @@ function MessagesPage() {
   const activeConv = conversations.find((c) => c.id === activeId);
 
   return (
-    <div className="min-h-screen pt-14 flex flex-col">
+    <div dir={dir} className="min-h-screen pt-14 flex flex-col">
       {/* Sub-nav breadcrumb */}
       <div className="border-b border-slate-200 bg-white backdrop-blur-md px-4 py-3">
         <div className="max-w-5xl mx-auto flex items-center gap-3">
           <Link href="/community" className="flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-            Community
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
+            {t('community.title')}
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-          <span className="text-sm text-[#15313f] font-semibold">Messages</span>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-600 rtl:rotate-180" />
+          <span className="text-sm text-[#15313f] font-semibold">{t('msg.title')}</span>
         </div>
       </div>
 
@@ -327,9 +329,9 @@ function MessagesPage() {
             <div className="w-14 h-14 rounded-2xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center mb-5">
               <MessageCircle className="w-7 h-7 text-teal-800" />
             </div>
-            <p className="text-[#15313f] font-bold text-lg mb-2">Select a conversation</p>
+            <p className="text-[#15313f] font-bold text-lg mb-2">{t('msg.select')}</p>
             <p className="text-slate-600 text-sm max-w-xs">
-              Pick a thread on the left, or press Chat beside anyone who&apos;s online.
+              {t('msg.select_hint')}
             </p>
           </div>
         )}

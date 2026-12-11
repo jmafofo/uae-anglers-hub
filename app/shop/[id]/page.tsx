@@ -10,6 +10,8 @@ import { PROMOTION_LABELS } from '@/lib/commerce';
 import { getListingPromotions } from '@/lib/promotions';
 import { publicMetadata, productSchema, jsonLd, breadcrumbs } from '@/lib/seo';
 import { PremiumBadge } from '@/components/ui';
+import { getT } from '@/lib/i18n/server';
+import { categoryLabel, conditionLabel, promoLabel } from '@/lib/i18n/shop';
 
 interface PageProps { params: Promise<{ id: string }> }
 
@@ -62,6 +64,7 @@ export default async function ListingPage({ params }: PageProps) {
     .single();
   if (!raw) notFound();
   const l = raw as unknown as Listing;
+  const { t, dir } = await getT();
 
   // Dealer shipping terms (if the seller is a commerce merchant)
   const { data: merchant } = await getSupabaseAdmin()
@@ -72,7 +75,7 @@ export default async function ListingPage({ params }: PageProps) {
   const hasStorefront = Boolean(merchant?.enabled && merchant.seller_class === 'dealer');
   const isVerified = l.profiles?.verified_retailer === true; // an admin checked the trade licence
   const isDealer = hasStorefront || isVerified || l.profiles?.subscription_tier === 'business';
-  const sellerName = l.profiles?.shop_name ?? l.profiles?.display_name ?? 'UAEAngler seller';
+  const sellerName = l.profiles?.shop_name ?? l.profiles?.display_name ?? t('listing.default_seller');
 
   const promo = (await getListingPromotions([l]))[l.id] ?? null;
   const previousPrice = promo?.previousPrice ?? null;
@@ -95,17 +98,17 @@ export default async function ListingPage({ params }: PageProps) {
   }>;
 
   return (
-    <div className="min-h-screen bg-[#f7f9fa] pb-16 pt-24 text-[#182e3c]">
+    <div dir={dir} className="min-h-screen bg-[#f7f9fa] pb-16 pt-24 text-[#182e3c]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(productSchema(l)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs([{ name: 'UAEAngler', path: '/' }, { name: 'Fishing tackle', path: '/shop' }, { name: l.title, path: `/shop/${id}` }])) }} />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Breadcrumbs */}
         <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-[#7a8891]">
-          <Link href="/shop" className="hover:text-[#23675e]">Marketplace</Link>
-          <ChevronRight size={12} />
-          <Link href={`/shop?category=${encodeURIComponent(l.category)}`} className="hover:text-[#23675e]">{l.category}</Link>
-          <ChevronRight size={12} />
+          <Link href="/shop" className="hover:text-[#23675e]">{t('listing.breadcrumb_marketplace')}</Link>
+          <ChevronRight size={12} className="rtl:rotate-180" />
+          <Link href={`/shop?category=${encodeURIComponent(l.category)}`} className="hover:text-[#23675e]">{categoryLabel(t, l.category)}</Link>
+          <ChevronRight size={12} className="rtl:rotate-180" />
           <span className="line-clamp-1 max-w-64 text-[#4a5d68]">{l.title}</span>
         </nav>
 
@@ -114,7 +117,7 @@ export default async function ListingPage({ params }: PageProps) {
           <div>
             {l.is_boosted && (
               <span className="mb-3 inline-flex items-center gap-1 rounded-full border border-[#d4af5a]/60 bg-[#faf3e3] px-3 py-1 text-xs font-semibold text-[#8a651c]">
-                Featured listing
+                {t('listing.featured_listing')}
               </span>
             )}
             <ListingGallery photos={l.photos ?? []} title={l.title} />
@@ -127,10 +130,10 @@ export default async function ListingPage({ params }: PageProps) {
               <div className="mt-3 flex flex-wrap gap-2">
                 {l.brand && <span className="rounded-full border border-[#dce4e8] bg-white px-3 py-1 text-xs font-semibold text-[#18333f]">{l.brand}</span>}
                 <span className="inline-flex items-center gap-1 rounded-full border border-[#dce4e8] bg-white px-3 py-1 text-xs font-medium text-[#4a5d68]">
-                  <Tag size={11} /> {l.category}
+                  <Tag size={11} /> {categoryLabel(t, l.category)}
                 </span>
                 <span className="rounded-full border border-[#dce4e8] bg-white px-3 py-1 text-xs font-medium text-[#4a5d68]">
-                  {CONDITIONS[l.condition] ?? l.condition}
+                  {conditionLabel(t, l.condition, CONDITIONS[l.condition] ?? l.condition)}
                 </span>
                 {l.emirate && (
                   <span className="inline-flex items-center gap-1 rounded-full border border-[#dce4e8] bg-white px-3 py-1 text-xs font-medium text-[#4a5d68]">
@@ -139,12 +142,12 @@ export default async function ListingPage({ params }: PageProps) {
                 )}
                 {promo && (
                   <span className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
-                    <Tag size={11} /> {PROMOTION_LABELS[promo.tag]}
+                    <Tag size={11} /> {promoLabel(t, promo.tag, PROMOTION_LABELS[promo.tag])}
                   </span>
                 )}
                 {l.stock_quantity <= 3 && !l.is_sold && (
                   <span className="rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
-                    Only {l.stock_quantity} left
+                    {t('listing.only_left', { n: l.stock_quantity })}
                   </span>
                 )}
               </div>
@@ -152,35 +155,35 @@ export default async function ListingPage({ params }: PageProps) {
 
             <div className="rounded-2xl border border-[#e1e7eb] bg-white p-5">
               <p className="font-serif text-[clamp(1.8rem,3vw,2.4rem)] tracking-[-0.03em] text-[#15313f]">
-                {l.price != null ? `AED ${Number(l.price).toLocaleString('en-AE', { maximumFractionDigits: 2 })}` : 'Price on request'}
+                {l.price != null ? `AED ${Number(l.price).toLocaleString('en-AE', { maximumFractionDigits: 2 })}` : t('listing.price_on_request')}
               </p>
               {previousPrice != null && (
                 <p className="mt-1 text-sm text-[#5b6b77]">
-                  <s><span className="sr-only">Was </span>AED {previousPrice.toLocaleString('en-AE')}</s>
-                  <span className="ml-2 font-semibold text-red-700">Save AED {(previousPrice - l.price!).toLocaleString('en-AE', { maximumFractionDigits: 2 })}</span>
+                  <s><span className="sr-only">{t('listing.was')}</span>AED {previousPrice.toLocaleString('en-AE')}</s>
+                  <span className="ms-2 font-semibold text-red-700">{t('listing.save', { amount: (previousPrice - l.price!).toLocaleString('en-AE', { maximumFractionDigits: 2 }) })}</span>
                 </p>
               )}
               {l.is_sold ? (
-                <p className="mt-3 rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">This item has been sold</p>
+                <p className="mt-3 rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{t('listing.sold')}</p>
               ) : (
                 <div className="mt-4 flex flex-col gap-2.5">
                   <CheckoutButton kind="gear" itemId={id} enabled={process.env.COMMERCE_CHECKOUT_ENABLED === 'true'} />
                   {l.contact_whatsapp && (
                     <a
-                      href={`https://wa.me/${l.contact_whatsapp.replace(/\D/g, '')}?text=Hi, I'm interested in your listing: ${encodeURIComponent(l.title)}`}
+                      href={`https://wa.me/${l.contact_whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(t('listing.whatsapp_text', { title: l.title }))}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#25d366] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1fb457]"
                     >
-                      <MessageCircle size={16} /> WhatsApp seller
+                      <MessageCircle size={16} /> {t('listing.whatsapp_seller')}
                     </a>
                   )}
                   {l.contact_email && (
                     <a
-                      href={`mailto:${l.contact_email}?subject=Interested in: ${encodeURIComponent(l.title)}`}
+                      href={`mailto:${l.contact_email}?subject=${encodeURIComponent(t('listing.email_subject', { title: l.title }))}`}
                       className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#cbd5dc] px-5 text-sm font-semibold text-[#18333f] transition-colors hover:bg-[#eaf1f2]"
                     >
-                      <Mail size={16} /> Email seller
+                      <Mail size={16} /> {t('listing.email_seller')}
                     </a>
                   )}
                 </div>
@@ -191,17 +194,17 @@ export default async function ListingPage({ params }: PageProps) {
                 {merchant?.delivery_days && (
                   <p className="flex items-center gap-2.5">
                     <Truck size={15} className="shrink-0 text-[#23675e]" />
-                    Ships within {merchant.delivery_days} day{merchant.delivery_days === 1 ? '' : 's'}
+                    {t(merchant.delivery_days === 1 ? 'listing.ships_within_one' : 'listing.ships_within', { n: merchant.delivery_days })}
                   </p>
                 )}
                 {/* Do not promise held payments here until checkout actually holds them: it currently pays the seller at once. */}
                 <p className="flex items-center gap-2.5">
                   <ShieldCheck size={15} className="shrink-0 text-[#23675e]" />
-                  {process.env.COMMERCE_CHECKOUT_ENABLED === 'true' ? 'Secure card payment' : 'Online payment is not open yet. Check the item before paying a seller directly.'}
+                  {process.env.COMMERCE_CHECKOUT_ENABLED === 'true' ? t('listing.secure_payment') : t('listing.payment_not_open')}
                 </p>
                 <p className="flex items-center gap-2.5">
                   <Package size={15} className="shrink-0 text-[#23675e]" />
-                  Photos provided by the seller
+                  {t('listing.photos_by_seller')}
                 </p>
               </div>
             </div>
@@ -222,14 +225,14 @@ export default async function ListingPage({ params }: PageProps) {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="truncate font-semibold text-[#18333f] group-hover:text-[#23675e]">{sellerName}</p>
-                  {isDealer && <PremiumBadge label={isVerified ? 'Verified Dealer' : 'Dealer'} />}
+                  {isDealer && <PremiumBadge label={isVerified ? t('listing.verified_dealer') : t('listing.dealer')} />}
                 </div>
                 <p className="mt-0.5 flex items-center gap-1 text-xs text-[#7a8891]">
                   <Store size={11} />
-                  {hasStorefront ? 'Visit dealer storefront' : 'View seller profile'}
+                  {hasStorefront ? t('listing.visit_storefront') : t('listing.view_profile')}
                 </p>
               </div>
-              <ChevronRight size={17} className="shrink-0 text-[#a8c9c2] transition-transform group-hover:translate-x-0.5" />
+              <ChevronRight size={17} className="shrink-0 text-[#a8c9c2] transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
             </Link>
           </div>
         </div>
@@ -237,7 +240,7 @@ export default async function ListingPage({ params }: PageProps) {
         {/* Description */}
         {l.description && (
           <section className="mt-10 max-w-3xl">
-            <h2 className="font-serif text-2xl tracking-[-0.02em] text-[#18333f]">About this item</h2>
+            <h2 className="font-serif text-2xl tracking-[-0.02em] text-[#18333f]">{t('listing.about')}</h2>
             <p className="mt-3 whitespace-pre-wrap leading-relaxed text-[#4a5d68]">{l.description}</p>
           </section>
         )}
@@ -246,9 +249,9 @@ export default async function ListingPage({ params }: PageProps) {
         {related.length > 0 && (
           <section className="mt-12">
             <div className="mb-4 flex items-end justify-between">
-              <h2 className="font-serif text-2xl tracking-[-0.02em] text-[#18333f]">More {l.category.toLowerCase()} gear</h2>
+              <h2 className="font-serif text-2xl tracking-[-0.02em] text-[#18333f]">{t('listing.more_in', { category: categoryLabel(t, l.category, l.category) })}</h2>
               <Link href={`/shop?category=${encodeURIComponent(l.category)}`} className="text-sm font-semibold text-[#23675e] underline underline-offset-4">
-                View all
+                {t('listing.view_all')}
               </Link>
             </div>
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -264,14 +267,14 @@ export default async function ListingPage({ params }: PageProps) {
                         <Package size={36} className="text-[#dce4e8]" />
                       )}
                       {r.is_boosted && (
-                        <span className="absolute left-2 top-2 rounded-full bg-[#faf3e3] px-2 py-0.5 text-[10px] font-semibold text-[#8a651c]">Featured</span>
+                        <span className="absolute start-2 top-2 rounded-full bg-[#faf3e3] px-2 py-0.5 text-[10px] font-semibold text-[#8a651c]">{t('listing.featured')}</span>
                       )}
                     </div>
                     <div className="border-t border-[#eef2f3] p-3.5">
-                      <p className="truncate text-xs text-[#7a8891]">{seller?.shop_name ?? seller?.display_name ?? 'UAEAngler seller'}</p>
+                      <p className="truncate text-xs text-[#7a8891]">{seller?.shop_name ?? seller?.display_name ?? t('listing.default_seller')}</p>
                       <h3 className="mt-1 line-clamp-2 min-h-10 text-sm font-medium text-[#18333f] group-hover:text-[#23675e]">{r.title}</h3>
                       <p className="mt-2 font-serif text-lg tracking-tight text-[#18333f]">
-                        {r.price != null ? `AED ${Number(r.price).toLocaleString('en-AE')}` : 'Ask for price'}
+                        {r.price != null ? `AED ${Number(r.price).toLocaleString('en-AE')}` : t('listing.ask_price')}
                       </p>
                     </div>
                   </Link>

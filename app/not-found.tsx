@@ -1,23 +1,25 @@
 import Link from 'next/link';
 import { Anchor, ArrowLeft } from 'lucide-react';
+import { getT } from '@/lib/i18n/server';
 
-export default function NotFound() {
+export default async function NotFound() {
+  const { t, dir } = await getT();
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 pt-14">
+    <div dir={dir} className="min-h-screen flex items-center justify-center px-4 pt-14">
       <div className="text-center max-w-md">
         <div className="w-16 h-16 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mx-auto mb-5">
           <Anchor className="w-8 h-8 text-teal-800" />
         </div>
         <h1 className="text-4xl font-serif tracking-tight text-[#15313f] mb-2">404</h1>
         <p className="text-slate-600 text-sm mb-6">
-          This page has drifted out to sea. Let&apos;s get you back to shore.
+          {t('err.not_found')}
         </p>
         <Link
           href="/"
           className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold px-5 py-2.5 rounded-md transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" />
-          Back to home
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
+          {t('legal.back_home')}
         </Link>
       </div>
     </div>

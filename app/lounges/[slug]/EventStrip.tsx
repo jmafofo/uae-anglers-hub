@@ -1,4 +1,6 @@
 'use client';
+import { intlLocale } from '@/lib/i18n/config';
+import { useT } from '@/components/I18nProvider';
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -17,6 +19,7 @@ export default function EventStrip({
   conversationId: string;
   userId: string;
 }) {
+  const { t, locale } = useT();
   const [events, setEvents] = useState<ExpeditionEvent[]>([]);
   const [rsvps, setRsvps] = useState<Map<string, Rsvp[]>>(new Map());
 
@@ -83,10 +86,10 @@ export default function EventStrip({
               <div key={e.id} className="w-64 shrink-0 rounded-xl border border-[#e1e7eb] bg-white p-3.5 shadow-sm">
                 <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#27685f]">
                   <CalendarDays size={11} />
-                  {eventDateLabel(e.starts_at)}
+                  {eventDateLabel(e.starts_at, locale === 'en' ? 'en-AE' : intlLocale(locale))}
                 </p>
                 <h3 className="mt-1 truncate font-serif text-lg tracking-[-0.02em] text-[#18333f]">{e.title}</h3>
-                <p className="mt-0.5 truncate text-xs text-[#5b6b77]">{e.location_name ?? 'Dropped pin'}</p>
+                <p className="mt-0.5 truncate text-xs text-[#5b6b77]">{e.location_name ?? t('lounge.dropped_pin')}</p>
                 <div className="mt-2.5 flex items-center gap-1.5">
                   <button
                     type="button"
@@ -96,7 +99,7 @@ export default function EventStrip({
                       mine === 'going' ? 'border-[#6f9f94] bg-[#e7f2ee] text-[#205b52]' : 'border-[#dce4e8] text-[#4a5d68] hover:border-[#a8c9c2]'
                     }`}
                   >
-                    <Check size={11} /> Going{going > 0 ? ` · ${going}` : ''}
+                    <Check size={11} /> {t('lounge.going')}{going > 0 ? ` · ${going}` : ''}
                   </button>
                   <button
                     type="button"
@@ -106,19 +109,19 @@ export default function EventStrip({
                       mine === 'maybe' ? 'border-[#6f9f94] bg-[#e7f2ee] text-[#205b52]' : 'border-[#dce4e8] text-[#4a5d68] hover:border-[#a8c9c2]'
                     }`}
                   >
-                    <HelpCircle size={11} /> Maybe
+                    <HelpCircle size={11} /> {t('lounge.maybe')}
                   </button>
                   <Link
                     href={`/trips/${e.id}`}
-                    aria-label={`Open guide for ${e.title}`}
+                    aria-label={t('lounge.open_guide', { title: e.title })}
                     className="ms-auto inline-flex items-center gap-1 rounded-full border border-[#dce4e8] px-2.5 py-1 text-xs font-semibold text-[#23675e] hover:border-[#a8c9c2]"
                   >
-                    <Navigation size={11} /> Guide
+                    <Navigation size={11} /> {t('lounge.guide')}
                   </Link>
                 </div>
                 {going > 0 && (
                   <p className="mt-1.5 flex items-center gap-1 text-[11px] text-[#7a8891]">
-                    <Users size={10} /> {going} going
+                    <Users size={10} /> {t('lounge.going_n', { n: going })}
                   </p>
                 )}
               </div>

@@ -1,4 +1,5 @@
 'use client';
+import { useT } from '@/components/I18nProvider';
 
 import { useState } from 'react';
 import { Heart, MessageCircle } from 'lucide-react';
@@ -10,14 +11,15 @@ interface PostGridProps {
   emptyMessage?: string;
 }
 
-export default function PostGrid({ posts, emptyMessage = 'No posts yet' }: PostGridProps) {
+export default function PostGrid({ posts, emptyMessage }: PostGridProps) {
+  const { t } = useT();
   const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
   const selectedPost = posts.find((p) => p.id === selectedPostId);
 
   if (posts.length === 0) {
     return (
       <div className="text-center py-16 text-slate-600">
-        <p>{emptyMessage}</p>
+        <p>{emptyMessage ?? t('post.none')}</p>
       </div>
     );
   }
@@ -49,7 +51,7 @@ export default function PostGrid({ posts, emptyMessage = 'No posts yet' }: PostG
             </div>
             {/* Multiple media indicator */}
             {post.media.length > 1 && (
-              <div className="absolute top-2 right-2 text-[#15313f]">
+              <div className="absolute top-2 end-2 text-[#15313f]">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <rect x="3" y="3" width="18" height="18" rx="2" />
                   <rect x="7" y="7" width="18" height="18" rx="2" />

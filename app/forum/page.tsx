@@ -1,3 +1,5 @@
+import { categoryName, categoryDescription } from '@/lib/i18n/forum';
+import { getT } from '@/lib/i18n/server';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MessageSquare, Plus, ChevronRight, TrendingUp } from 'lucide-react';
@@ -41,13 +43,14 @@ export default async function ForumPage() {
     .select('*')
     .order('created_at');
 
+  const { t, dir } = await getT();
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
+    <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-3xl mx-auto">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Community Forum</h1>
-            <p className="text-slate-600">Discuss spots, share catches, ask questions</p>
+            <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">{t('forum.title')}</h1>
+            <p className="text-slate-600">{t('forum.subtitle')}</p>
           </div>
           <div className="flex items-center gap-2">
             <div className="hidden sm:block max-w-[300px]">
@@ -58,14 +61,14 @@ export default async function ForumPage() {
               className="flex items-center gap-2 bg-white hover:bg-slate-100 border border-slate-200 text-[#15313f] px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
             >
               <TrendingUp className="w-4 h-4 text-amber-800" />
-              All Threads
+              {t('forum.all_threads')}
             </Link>
             <Link
               href="/forum/new"
               className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
             >
               <Plus className="w-4 h-4" />
-              New Thread
+              {t('forum.new_thread')}
             </Link>
           </div>
         </div>
@@ -79,15 +82,15 @@ export default async function ForumPage() {
             >
               <div className="flex-1 min-w-0">
                 <h2 className="font-semibold text-[#15313f] group-hover:text-teal-800 transition-colors">
-                  {cat.name}
+                  {categoryName(t, cat)}
                 </h2>
-                <p className="text-slate-600 text-sm mt-0.5">{cat.description}</p>
+                <p className="text-slate-600 text-sm mt-0.5">{categoryDescription(t, cat)}</p>
               </div>
-              <div className="text-right shrink-0">
+              <div className="text-end shrink-0">
                 <div className="text-[#15313f] font-semibold">{cat.thread_count}</div>
-                <div className="text-slate-600 text-xs">threads</div>
+                <div className="text-slate-600 text-xs">{t('forum.threads')}</div>
               </div>
-              <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-teal-800 transition-colors shrink-0" />
+              <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-teal-800 transition-colors shrink-0 rtl:rotate-180" />
             </Link>
           ))}
         </div>
@@ -95,7 +98,7 @@ export default async function ForumPage() {
         {(!categories || categories.length === 0) && (
           <div className="text-center py-16 text-slate-600">
             <MessageSquare className="w-10 h-10 mx-auto mb-3 opacity-30" />
-            <p>Forum is being set up. Run the schema in Supabase first.</p>
+            <p>{t('forum.setting_up')}</p>
           </div>
         )}
       </div>

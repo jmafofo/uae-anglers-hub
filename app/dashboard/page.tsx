@@ -1,4 +1,6 @@
 'use client';
+import { intlLocale } from '@/lib/i18n/config';
+import { useT } from '@/components/I18nProvider';
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -29,6 +31,7 @@ interface Catch {
 }
 
 export default function DashboardPage() {
+  const { t, dir, locale } = useT();
   const router = useRouter();
   const [user, setUser] = useState<SupabaseUser | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -73,14 +76,14 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">
-        Loading your dashboard...
+      <div dir={dir} className="min-h-screen pt-20 flex items-center justify-center text-slate-600">
+        {t('dash.loading')}
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
+    <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-4xl mx-auto">
         {/* Profile bar */}
         <div className="flex items-center justify-between mb-8 p-5 rounded-2xl bg-white border border-slate-200">
@@ -99,14 +102,14 @@ export default function DashboardPage() {
               className="flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm transition-colors"
             >
               <User className="w-4 h-4" />
-              <span className="hidden sm:inline">Public profile</span>
+              <span className="hidden sm:inline">{t('dash.public_profile')}</span>
             </Link>
             <button
               onClick={handleSignOut}
               className="flex items-center gap-1.5 text-slate-600 hover:text-red-700 text-sm transition-colors"
             >
               <LogOut className="w-4 h-4" />
-              <span className="hidden sm:inline">Sign out</span>
+              <span className="hidden sm:inline">{t('dash.sign_out')}</span>
             </button>
           </div>
         </div>
@@ -114,14 +117,14 @@ export default function DashboardPage() {
         {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
           {[
-            { label: 'Total Catches', value: profile?.total_catches ?? 0, icon: Camera },
-            { label: 'Emirate', value: profile?.emirate ?? '—', icon: MapPin },
+            { label: t('dash.total_catches'), value: profile?.total_catches ?? 0, icon: Camera },
+            { label: t('logcatch.emirate'), value: profile?.emirate ?? '—', icon: MapPin },
             {
-              label: 'Member Since',
+              label: t('dash.member_since'),
               value: profile ? new Date(profile.created_at).getFullYear() : '—',
               icon: Settings,
             },
-            { label: 'Invites', value: profile?.referral_count ?? 0, icon: Users },
+            { label: t('dash.invites'), value: profile?.referral_count ?? 0, icon: Users },
           ].map(({ label, value, icon: Icon }) => (
             <div key={label} className="p-4 rounded-xl bg-white border border-slate-200 text-center">
               <Icon className="w-5 h-5 text-teal-800 mx-auto mb-2" />
@@ -135,14 +138,14 @@ export default function DashboardPage() {
         <div className="rounded-2xl bg-teal-500/5 border border-teal-500/15 p-5 mb-8">
           <div className="flex items-center gap-2 mb-3">
             <Share2 className="w-4 h-4 text-teal-800" />
-            <p className="text-teal-800 text-xs font-semibold uppercase tracking-wider">Invite Friends</p>
+            <p className="text-teal-800 text-xs font-semibold uppercase tracking-wider">{t('dash.invite_friends')}</p>
           </div>
           <p className="text-sm text-slate-600 mb-3">
-            Share your personal link. When someone signs up using it, they&apos;ll be connected as your referral.
+            {t('dash.invite_text')}
           </p>
           <div className="flex items-center gap-2">
             <div className="flex-1 min-w-0 bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-slate-700 truncate">
-              {inviteLink || 'Loading...'}
+              {inviteLink || t('community.loading')}
             </div>
             <button
               onClick={() => {
@@ -154,7 +157,7 @@ export default function DashboardPage() {
               className="shrink-0 flex items-center gap-1.5 bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-medium px-4 py-2.5 rounded-lg transition-colors"
             >
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-              {copied ? 'Copied' : 'Copy'}
+              {copied ? t('share.copied') : t('dash.copy')}
             </button>
           </div>
         </div>
@@ -165,16 +168,16 @@ export default function DashboardPage() {
           className="flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-[#23675e] hover:bg-[#174e47] text-white font-bold text-base transition-colors mb-8"
         >
           <Plus className="w-5 h-5" />
-          Log a New Catch
+          {t('dash.log_new')}
         </Link>
 
         {/* Catch history */}
-        <h2 className="text-xl font-bold text-[#15313f] mb-5">Your Catch History</h2>
+        <h2 className="text-xl font-bold text-[#15313f] mb-5">{t('dash.history')}</h2>
 
         {catches.length === 0 ? (
           <div className="text-center py-16 text-slate-600">
             <Camera className="w-10 h-10 mx-auto mb-3 opacity-30" />
-            <p>No catches yet. Log your first one!</p>
+            <p>{t('dash.no_catches')}</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -207,9 +210,9 @@ export default function DashboardPage() {
                     )}
                   </div>
                 </div>
-                <div className="text-right shrink-0">
+                <div className="text-end shrink-0">
                   <p className="text-xs text-slate-600">
-                    {new Date(c.caught_at).toLocaleDateString('en-AE', {
+                    {new Date(c.caught_at).toLocaleDateString(locale === 'en' ? 'en-AE' : intlLocale(locale), {
                       day: 'numeric',
                       month: 'short',
                     })}
@@ -221,7 +224,7 @@ export default function DashboardPage() {
                         : 'bg-white text-slate-600 border border-slate-200'
                     }`}
                   >
-                    {c.is_public ? 'Public' : 'Private'}
+                    {c.is_public ? t('forum.vis_public') : t('forum.vis_private')}
                   </span>
                 </div>
               </div>

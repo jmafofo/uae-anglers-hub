@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Package } from 'lucide-react';
+import { useT } from '@/components/I18nProvider';
 
 /**
  * Amazon-style product gallery: large main image (original aspect, on
@@ -9,6 +10,7 @@ import { ChevronLeft, ChevronRight, Package } from 'lucide-react';
  */
 export default function ListingGallery({ photos, title }: { photos: string[]; title: string }) {
   const [index, setIndex] = useState(0);
+  const { t } = useT();
 
   if (photos.length === 0) {
     return (
@@ -30,7 +32,7 @@ export default function ListingGallery({ photos, title }: { photos: string[]; ti
         <img
           key={photos[index]}
           src={photos[index]}
-          alt={`${title} — photo ${index + 1}`}
+          alt={t('listing.photo_alt', { title, n: index + 1 })}
           className="max-h-full max-w-full object-contain [animation:gallery-in_.3s_ease-out]"
         />
         {photos.length > 1 && (
@@ -38,25 +40,25 @@ export default function ListingGallery({ photos, title }: { photos: string[]; ti
             <button
               type="button"
               onClick={() => setIndex((i) => (i - 1 + photos.length) % photos.length)}
-              aria-label="Previous photo"
-              className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-[#e1e7eb] bg-white/90 p-2 text-[#4a5d68] shadow-sm transition-colors hover:bg-white"
+              aria-label={t('listing.prev_photo')}
+              className="absolute start-3 top-1/2 -translate-y-1/2 rounded-full border border-[#e1e7eb] bg-white/90 p-2 text-[#4a5d68] shadow-sm transition-colors hover:bg-white"
             >
-              <ChevronLeft size={17} />
+              <ChevronLeft size={17} className="rtl:rotate-180" />
             </button>
             <button
               type="button"
               onClick={() => setIndex((i) => (i + 1) % photos.length)}
-              aria-label="Next photo"
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-[#e1e7eb] bg-white/90 p-2 text-[#4a5d68] shadow-sm transition-colors hover:bg-white"
+              aria-label={t('listing.next_photo')}
+              className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full border border-[#e1e7eb] bg-white/90 p-2 text-[#4a5d68] shadow-sm transition-colors hover:bg-white"
             >
-              <ChevronRight size={17} />
+              <ChevronRight size={17} className="rtl:rotate-180" />
             </button>
           </>
         )}
       </div>
 
       {photos.length > 1 && (
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Product photos">
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label={t('listing.photos_aria')}>
           {photos.map((url, i) => (
             <button
               key={url + i}

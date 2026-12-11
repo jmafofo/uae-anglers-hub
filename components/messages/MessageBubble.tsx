@@ -1,4 +1,6 @@
 'use client';
+import { intlLocale } from '@/lib/i18n/config';
+import { useT } from '@/components/I18nProvider';
 
 import { useState } from 'react';
 import { Check, X, Pencil, Trash2, MoreVertical, Loader2 } from 'lucide-react';
@@ -21,6 +23,7 @@ export default function MessageBubble({
   onEdit,
   onDelete,
 }: MessageBubbleProps) {
+  const { t, locale } = useT();
   const [isEditing, setIsEditing] = useState(false);
   const [editDraft, setEditDraft] = useState('');
   const [editSaving, setEditSaving] = useState(false);
@@ -93,22 +96,22 @@ export default function MessageBubble({
               </button>
             </form>
           ) : message.deleted_at ? (
-            <span className="italic opacity-60">[deleted]</span>
+            <span className="italic opacity-60">{t('msg.deleted')}</span>
           ) : isFlagged ? (
-            <span className="italic opacity-60">[This message was removed]</span>
+            <span className="italic opacity-60">{t('msg.removed')}</span>
           ) : (
             message.body
           )}
 
           <p className={`text-[10px] mt-1 ${isMine ? 'text-white/90' : 'text-slate-600'}`}>
-            {new Date(message.created_at).toLocaleTimeString('en-AE', { hour: 'numeric', minute: '2-digit' })}
-            {message.edited_at && !message.deleted_at && !isFlagged && ' · edited'}
+            {new Date(message.created_at).toLocaleTimeString(locale === 'en' ? 'en-AE' : intlLocale(locale), { hour: 'numeric', minute: '2-digit' })}
+            {message.edited_at && !message.deleted_at && !isFlagged && ` · ${t('msg.edited')}`}
           </p>
         </div>
 
         {/* Message actions */}
         {showActions && (
-          <div className="absolute -top-2 right-0 opacity-0 group-hover/message:opacity-100 focus-within:opacity-100 transition-opacity">
+          <div className="absolute -top-2 end-0 opacity-0 group-hover/message:opacity-100 focus-within:opacity-100 transition-opacity">
             <div className="relative">
               <button
                 onClick={() => setMenuOpen((o) => !o)}
@@ -118,18 +121,18 @@ export default function MessageBubble({
               </button>
               {menuOpen && (
                 <>
-                  <div className="absolute right-0 mt-1 w-24 rounded-lg border border-slate-200 bg-white shadow-xl overflow-hidden z-10">
+                  <div className="absolute end-0 mt-1 min-w-24 rounded-lg border border-slate-200 bg-white shadow-xl overflow-hidden z-10">
                     <button
                       onClick={startEdit}
                       className="w-full flex items-center gap-2 px-3 py-2 text-left text-xs text-slate-700 hover:bg-slate-100 hover:text-[#15313f]"
                     >
-                      <Pencil className="w-3 h-3" /> Edit
+                      <Pencil className="w-3 h-3" /> {t('community.edit')}
                     </button>
                     <button
                       onClick={handleDelete}
                       className="w-full flex items-center gap-2 px-3 py-2 text-left text-xs text-red-700 hover:bg-red-500/10"
                     >
-                      <Trash2 className="w-3 h-3" /> Delete
+                      <Trash2 className="w-3 h-3" /> {t('community.delete')}
                     </button>
                   </div>
                   <button

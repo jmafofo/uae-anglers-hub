@@ -1,4 +1,6 @@
 'use client';
+import { longAgo } from '@/lib/i18n/time';
+import { useT } from '@/components/I18nProvider';
 
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
@@ -28,6 +30,7 @@ interface SuggestedAngler {
 }
 
 export default function FeedPage() {
+  const { t, dir, locale } = useT();
   const [catches, setCatches] = useState<FeedCatch[]>([]);
   const [suggested, setSuggested] = useState<SuggestedAngler[]>([]);
   const [loading, setLoading] = useState(true);
@@ -79,19 +82,13 @@ export default function FeedPage() {
   }, []);
 
   function timeAgo(iso: string) {
-    const diff = now - new Date(iso).getTime();
-    const m = Math.floor(diff / 60000);
-    if (m < 1) return 'just now';
-    if (m < 60) return `${m}m ago`;
-    const h = Math.floor(m / 60);
-    if (h < 24) return `${h}h ago`;
-    return `${Math.floor(h / 24)}d ago`;
+    return longAgo(iso, locale, now);
   }
 
   const showEmptyState = !loading && catches.length === 0;
 
   return (
-    <div className="min-h-screen pt-14 pb-16">
+    <div dir={dir} className="min-h-screen pt-14 pb-16">
       {showEmptyState && (
         <Head>
           <meta name="robots" content="noindex, follow" />
@@ -102,11 +99,11 @@ export default function FeedPage() {
       <div className="border-b border-slate-200 bg-white backdrop-blur-md px-4 py-3 mb-6">
         <div className="max-w-4xl mx-auto flex items-center gap-3">
           <Link href="/community" className="flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-            Community
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
+            {t('community.title')}
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-          <span className="text-sm text-[#15313f] font-semibold">Following Feed</span>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-600 rtl:rotate-180" />
+          <span className="text-sm text-[#15313f] font-semibold">{t('feed.following')}</span>
         </div>
       </div>
 
@@ -120,9 +117,9 @@ export default function FeedPage() {
                 <Rss className="w-4 h-4 text-teal-800" />
               </div>
               <div>
-                <h1 className="text-xl font-serif tracking-tight text-[#15313f]">Your Following Feed</h1>
+                <h1 className="text-xl font-serif tracking-tight text-[#15313f]">{t('feed.your_following')}</h1>
                 <p className="text-xs text-slate-600">
-                  {loading ? 'Loading…' : `Activity from ${followingCount} angler${followingCount !== 1 ? 's' : ''} you follow`}
+                  {loading ? t('community.loading') : t(followingCount === 1 ? 'feed.activity_one' : 'feed.activity', { n: followingCount })}
                 </p>
               </div>
             </div>
@@ -138,16 +135,16 @@ export default function FeedPage() {
                 <div className="w-14 h-14 rounded-2xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center mx-auto mb-4">
                   <Users className="w-7 h-7 text-teal-800" />
                 </div>
-                <h2 className="text-[#15313f] font-bold text-lg mb-2">No Following Yet</h2>
+                <h2 className="text-[#15313f] font-bold text-lg mb-2">{t('feed.no_following')}</h2>
                 <p className="text-slate-600 text-sm mb-6 max-w-xs mx-auto">
-                  Start following other anglers to see their catches and activity here.
+                  {t('feed.no_following_text')}
                 </p>
                 <Link
                   href="/catches"
                   className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors"
                 >
                   <UserPlus className="w-4 h-4" />
-                  Discover Anglers
+                  {t('feed.discover')}
                 </Link>
               </div>
             ) : (
@@ -170,7 +167,7 @@ export default function FeedPage() {
                           <div>
                             <p className="font-bold text-[#15313f]">{c.species}</p>
                             <p className="text-xs text-slate-600">
-                              {profile?.display_name ?? 'Angler'}
+                              {profile?.display_name ?? t('community.angler')}
                               {c.weight_kg ? ` · ${c.weight_kg} kg` : ''}
                               {c.length_cm ? ` · ${c.length_cm} cm` : ''}
                             </p>
@@ -197,7 +194,7 @@ export default function FeedPage() {
             <div className="rounded-2xl bg-white border border-slate-200 p-5">
               <div className="flex items-center gap-2 mb-4">
                 <UserPlus className="w-4 h-4 text-teal-800" />
-                <h3 className="text-sm font-semibold text-[#15313f]">Suggested Anglers</h3>
+                <h3 className="text-sm font-semibold text-[#15313f]">{t('feed.suggested')}</h3>
               </div>
               <div className="space-y-3">
                 {suggested.map((a) => (
@@ -213,7 +210,7 @@ export default function FeedPage() {
                       <p className="text-sm font-medium text-[#15313f] group-hover:text-teal-800 transition-colors truncate">
                         {a.display_name ?? a.username}
                       </p>
-                      <p className="text-xs text-slate-600">{a.total_catches ?? 0} catches</p>
+                      <p className="text-xs text-slate-600">{t('feed.catches_n', { n: a.total_catches ?? 0 })}</p>
                     </div>
                   </Link>
                 ))}
@@ -222,9 +219,9 @@ export default function FeedPage() {
 
             {/* Pro tip */}
             <div className="rounded-2xl bg-teal-500/5 border border-teal-500/15 p-5">
-              <p className="text-teal-800 text-xs font-semibold uppercase tracking-wider mb-2">Pro Tip</p>
+              <p className="text-teal-800 text-xs font-semibold uppercase tracking-wider mb-2">{t('feed.pro_tip')}</p>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Follow active anglers to get inspired by their catches and learn new techniques from their posts!
+                {t('feed.pro_tip_text')}
               </p>
             </div>
           </div>

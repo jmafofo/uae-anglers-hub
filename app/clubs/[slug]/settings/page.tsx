@@ -1,4 +1,5 @@
 'use client';
+import { useT } from '@/components/I18nProvider';
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
@@ -11,6 +12,7 @@ interface Member {
 }
 
 export default function ClubSettingsPage() {
+  const { t, dir } = useT();
   const { slug } = useParams<{ slug: string }>();
   const router = useRouter();
   const [members, setMembers] = useState<Member[]>([]);
@@ -33,10 +35,10 @@ export default function ClubSettingsPage() {
       if (res.ok) {
         setMembers(data.members ?? []);
       } else {
-        setError(data.error || 'Failed to load members');
+        setError(data.error || t('club.load_members_failed'));
       }
     } catch {
-      setError('Network error');
+      setError(t('club.network'));
     }
     setLoading(false);
   }
@@ -55,19 +57,19 @@ export default function ClubSettingsPage() {
       });
       const data = await res.json();
       if (res.ok) {
-        setInviteSuccess(`Invited @${inviteUsername.trim()}`);
+        setInviteSuccess(t('club.invited', { name: inviteUsername.trim() }));
         setInviteUsername('');
       } else {
-        setInviteError(data.error || 'Failed to invite');
+        setInviteError(data.error || t('club.invite_failed'));
       }
     } catch {
-      setInviteError('Network error');
+      setInviteError(t('club.network'));
     }
     setInviteLoading(false);
   }
 
   async function handleRemove(userId: string) {
-    if (!confirm('Remove this member from the club?')) return;
+    if (!confirm(t('club.confirm_remove'))) return;
     try {
       const res = await fetch(`/api/clubs/${slug}/members/${userId}`, { method: 'DELETE' });
       if (res.ok) {
@@ -93,30 +95,30 @@ export default function ClubSettingsPage() {
     }
   }
 
-  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Loading...</div>;
+  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">{t('community.loading')}</div>;
   if (error) return <div className="min-h-screen pt-20 flex items-center justify-center text-red-700">{error}</div>;
 
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
+    <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-2xl mx-auto">
         <Link href={`/clubs/${slug}`} className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
-          <ArrowLeft className="w-4 h-4" /> Back to Club
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t('club.back')}
         </Link>
 
-        <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-6">Club Settings</h1>
+        <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-6">{t('club.settings_title')}</h1>
 
         {/* Invite Members */}
         <div className="p-5 rounded-xl bg-white border border-slate-200 mb-6">
           <h2 className="text-lg font-bold text-[#15313f] mb-4 flex items-center gap-2">
             <UserPlus className="w-4 h-4 text-teal-800" />
-            Invite Members
+            {t('club.invite_members')}
           </h2>
           <form onSubmit={handleInvite} className="flex gap-2">
             <input
               type="text"
               value={inviteUsername}
               onChange={(e) => setInviteUsername(e.target.value)}
-              placeholder="Enter username"
+              placeholder={t('club.enter_username')}
               className="flex-1 px-4 py-2 rounded-lg bg-white border border-slate-200 text-[#15313f] placeholder-slate-500 focus:outline-none focus:border-teal-500/50 transition-colors text-sm"
             />
             <button
@@ -124,7 +126,7 @@ export default function ClubSettingsPage() {
               disabled={inviteLoading || !inviteUsername.trim()}
               className="px-4 py-2 rounded-lg bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 text-white text-sm font-semibold transition-colors"
             >
-              {inviteLoading ? '...' : 'Invite'}
+              {inviteLoading ? '...' : t('club.invite')}
             </button>
           </form>
           {inviteError && <p className="text-red-700 text-sm mt-2">{inviteError}</p>}
@@ -135,7 +137,7 @@ export default function ClubSettingsPage() {
         <div className="p-5 rounded-xl bg-white border border-slate-200">
           <h2 className="text-lg font-bold text-[#15313f] mb-4 flex items-center gap-2">
             <Users className="w-4 h-4 text-teal-800" />
-            Members ({members.length})
+            {t('club.members_count', { n: members.length })}
           </h2>
 
           <div className="space-y-2">
@@ -167,14 +169,14 @@ export default function ClubSettingsPage() {
                     onChange={(e) => handleChangeRole(m.id, e.target.value)}
                     className="px-2 py-1 rounded bg-white border border-slate-200 text-xs text-slate-700 focus:outline-none"
                   >
-                    <option value="member">Member</option>
-                    <option value="admin">Admin</option>
-                    <option value="owner">Owner</option>
+                    <option value="member">{t('club.opt_member')}</option>
+                    <option value="admin">{t('club.opt_admin')}</option>
+                    <option value="owner">{t('club.opt_owner')}</option>
                   </select>
                   <button
                     onClick={() => handleRemove(m.id)}
                     className="p-1.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-700 hover:bg-red-500/20 transition-colors"
-                    title="Remove member"
+                    title={t('club.remove_member')}
                   >
                     <UserX className="w-3.5 h-3.5" />
                   </button>

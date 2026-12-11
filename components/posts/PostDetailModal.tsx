@@ -1,4 +1,6 @@
 'use client';
+import { shortAgo } from '@/lib/i18n/time';
+import { useT } from '@/components/I18nProvider';
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -24,19 +26,10 @@ interface PostDetailModalProps {
   onClose: () => void;
 }
 
-function timeAgo(iso: string) {
-  const diff = Date.now() - new Date(iso).getTime();
-  const m = Math.floor(diff / 60000);
-  if (m < 1) return 'now';
-  if (m < 60) return `${m}m`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h`;
-  const d = Math.floor(h / 24);
-  if (d < 7) return `${d}d`;
-  return new Date(iso).toLocaleDateString('en-AE', { day: 'numeric', month: 'short' });
-}
 
 export default function PostDetailModal({ post, onClose }: PostDetailModalProps) {
+  const { t, locale } = useT();
+  const timeAgo = (iso: string) => shortAgo(iso, locale, 7);
   const [liked, setLiked] = useState(post.has_liked);
   const [likesCount, setLikesCount] = useState(post.likes_count);
   const [comments, setComments] = useState<CommentItem[]>([]);
@@ -147,7 +140,7 @@ export default function PostDetailModal({ post, onClose }: PostDetailModalProps)
         <button
           onClick={onClose}
           className="absolute top-3 right-3 z-20 p-1.5 rounded-full bg-black/50 hover:bg-black/70 text-white transition-colors"
-          aria-label="Close"
+          aria-label={t('community.close')}
         >
           <X className="w-4 h-4" />
         </button>
@@ -242,7 +235,7 @@ export default function PostDetailModal({ post, onClose }: PostDetailModalProps)
               </button>
             </div>
             {likesCount > 0 && (
-              <p className="text-sm font-semibold text-[#15313f] mb-1">{likesCount.toLocaleString()} like{likesCount !== 1 ? 's' : ''}</p>
+              <p className="text-sm font-semibold text-[#15313f] mb-1">{t(likesCount === 1 ? 'post.like_one' : 'post.likes', { n: likesCount.toLocaleString() })}</p>
             )}
 
             {/* Comment input */}
@@ -251,7 +244,7 @@ export default function PostDetailModal({ post, onClose }: PostDetailModalProps)
                 type="text"
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
-                placeholder="Add a comment..."
+                placeholder={t('post.add_comment')}
                 maxLength={1000}
                 className="flex-1 bg-transparent text-sm text-[#15313f] placeholder:text-slate-600 focus:outline-none"
               />

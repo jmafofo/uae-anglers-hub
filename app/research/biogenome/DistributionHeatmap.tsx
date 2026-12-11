@@ -1,5 +1,6 @@
 'use client';
 
+import { useT } from '@/components/I18nProvider';
 import { useState } from 'react';
 
 // UAE marine regions with approximate centre coordinates and water body labels
@@ -87,6 +88,10 @@ const GAP = 6;
 export default function DistributionHeatmap() {
   const [mode, setMode] = useState<HeatmapMode>('species');
   const [hovered, setHovered] = useState<string | null>(null);
+  const { t } = useT();
+  /** Region sub-labels and water bodies are fixed English values; shown through phrase keys. */
+  const sub = (s: string) => t(`bio.sub_${s.toLowerCase().replace(/ /g, '_')}`);
+  const water = (w: string) => t(w === 'persian-gulf' ? 'bio.water_arabian_gulf' : w === 'gulf-of-oman' ? 'bio.water_gulf_of_oman' : 'bio.water_both');
 
   const counts = mode === 'species' ? REGION_SPECIES_COUNTS : REGION_FAMILIES;
   const maxVal = Math.max(...Object.values(counts));
@@ -99,7 +104,7 @@ export default function DistributionHeatmap() {
     <div>
       {/* Mode toggle */}
       <div className="flex items-center gap-2 mb-4">
-        <span className="text-xs text-slate-600">Show:</span>
+        <span className="text-xs text-slate-600">{t('bio.show')}</span>
         {(['species', 'families'] as HeatmapMode[]).map((m) => (
           <button
             key={m}
@@ -110,7 +115,7 @@ export default function DistributionHeatmap() {
                 : 'border-slate-300 text-slate-600 hover:border-teal-500/40'
             }`}
           >
-            {m === 'species' ? 'Species Richness' : 'Family Diversity'}
+            {m === 'species' ? t('bio.richness') : t('bio.diversity')}
           </button>
         ))}
       </div>
@@ -136,10 +141,10 @@ export default function DistributionHeatmap() {
         >
           {/* Water body labels */}
           <text x={PAD_LEFT + 2 * (CELL_W + GAP)} y={14} fill="rgba(56,189,248,0.5)" fontSize={9} textAnchor="middle" fontWeight={600} letterSpacing={2}>
-            PERSIAN GULF
+            {t('bio.label_arabian_gulf')}
           </text>
           <text x={PAD_LEFT + 5.5 * (CELL_W + GAP)} y={14} fill="rgba(99,102,241,0.5)" fontSize={9} textAnchor="middle" fontWeight={600} letterSpacing={2}>
-            GULF OF OMAN
+            {t('bio.label_gulf_of_oman')}
           </text>
 
           {UAE_REGIONS.map((region) => {
@@ -201,7 +206,7 @@ export default function DistributionHeatmap() {
                   textAnchor="middle"
                   opacity={0.7}
                 >
-                  {region.sub}
+                  {sub(region.sub)}
                 </text>
               </g>
             );
@@ -215,20 +220,20 @@ export default function DistributionHeatmap() {
         return (
           <div className="mt-3 p-3 rounded-xl bg-white border border-slate-200 text-sm flex items-center gap-4">
             <div>
-              <span className="text-slate-600 text-xs">Region</span>
-              <p className="text-[#15313f] font-semibold">{r.label} — {r.sub}</p>
+              <span className="text-slate-600 text-xs">{t('bio.region')}</span>
+              <p className="text-[#15313f] font-semibold">{r.label} — {sub(r.sub)}</p>
             </div>
             <div>
-              <span className="text-slate-600 text-xs">Species</span>
+              <span className="text-slate-600 text-xs">{t('bio.species')}</span>
               <p className="text-teal-800 font-bold">{REGION_SPECIES_COUNTS[r.id]}</p>
             </div>
             <div>
-              <span className="text-slate-600 text-xs">Families</span>
+              <span className="text-slate-600 text-xs">{t('bio.families')}</span>
               <p className="text-sky-700 font-bold">{REGION_FAMILIES[r.id]}</p>
             </div>
             <div>
-              <span className="text-slate-600 text-xs">Water Body</span>
-              <p className="text-slate-700 capitalize">{r.waterBody.replace('-', ' ')}</p>
+              <span className="text-slate-600 text-xs">{t('bio.water_body')}</span>
+              <p className="text-slate-700">{water(r.waterBody)}</p>
             </div>
           </div>
         );

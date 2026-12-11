@@ -1,4 +1,6 @@
 'use client';
+import { shortAgo } from '@/lib/i18n/time';
+import { useT } from '@/components/I18nProvider';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -25,19 +27,10 @@ interface PostCardProps {
   post: PostItem;
 }
 
-function timeAgo(iso: string) {
-  const diff = Date.now() - new Date(iso).getTime();
-  const m = Math.floor(diff / 60000);
-  if (m < 1) return 'now';
-  if (m < 60) return `${m}m`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h`;
-  const d = Math.floor(h / 24);
-  if (d < 7) return `${d}d`;
-  return new Date(iso).toLocaleDateString('en-AE', { day: 'numeric', month: 'short' });
-}
 
 export default function PostCard({ post }: PostCardProps) {
+  const { t, locale } = useT();
+  const timeAgo = (iso: string) => shortAgo(iso, locale, 7);
   const [liked, setLiked] = useState(post.has_liked);
   const [likesCount, setLikesCount] = useState(post.likes_count);
   const [saved, setSaved] = useState(false);
@@ -175,7 +168,7 @@ export default function PostCard({ post }: PostCardProps) {
         </div>
 
         {likesCount > 0 && (
-          <p className="text-sm font-semibold text-[#15313f] mt-2">{likesCount.toLocaleString()} like{likesCount !== 1 ? 's' : ''}</p>
+          <p className="text-sm font-semibold text-[#15313f] mt-2">{t(likesCount === 1 ? 'post.like_one' : 'post.likes', { n: likesCount.toLocaleString() })}</p>
         )}
 
         {/* Caption */}
@@ -194,7 +187,7 @@ export default function PostCard({ post }: PostCardProps) {
             onClick={loadComments}
             className="text-sm text-slate-600 hover:text-slate-600 mt-2 transition-colors"
           >
-            View all {post.comments_count} comment{post.comments_count !== 1 ? 's' : ''}
+            {t(post.comments_count === 1 ? 'post.view_comment_one' : 'post.view_comments', { n: post.comments_count })}
           </button>
         )}
 
@@ -222,7 +215,7 @@ export default function PostCard({ post }: PostCardProps) {
             type="text"
             value={commentText}
             onChange={(e) => setCommentText(e.target.value)}
-            placeholder="Add a comment..."
+            placeholder={t('post.add_comment')}
             maxLength={1000}
             className="flex-1 bg-transparent text-sm text-[#15313f] placeholder:text-slate-600 focus:outline-none"
           />

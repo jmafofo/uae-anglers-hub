@@ -2,18 +2,21 @@
 
 import { useState } from 'react';
 import { CheckCircle2, Loader2 } from 'lucide-react';
+import { useT } from '@/components/I18nProvider';
 
+/** Values stay English (they go into the email); labels are translated. */
 const subjects = [
-  'General enquiry',
-  'Support',
-  'Partnership / advertising',
-  'Press / media',
-  'Other',
+  { value: 'General enquiry', key: 'contact.subject_general' },
+  { value: 'Support', key: 'contact.subject_support' },
+  { value: 'Partnership / advertising', key: 'contact.subject_partners' },
+  { value: 'Press / media', key: 'contact.subject_press' },
+  { value: 'Other', key: 'contact.subject_other' },
 ];
 
 export default function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState<string | null>(null);
+  const { t } = useT();
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,7 +42,7 @@ export default function ContactForm() {
 
     if (!res.ok) {
       setStatus('error');
-      setError(typeof json.error === 'string' ? json.error : 'We could not send your message.');
+      setError(typeof json.error === 'string' ? json.error : t('contact.err_send'));
       return;
     }
 
@@ -47,7 +50,7 @@ export default function ContactForm() {
     setStatus('sent');
     } catch {
       setStatus('error');
-      setError('Connection interrupted. Please try again or email info@uaeangler.com.');
+      setError(t('contact.err_connection'));
     }
   }
 
@@ -58,7 +61,7 @@ export default function ContactForm() {
     >
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">
-          Name
+          {t('contact.name')}
         </label>
         <input
           id="name"
@@ -67,12 +70,12 @@ export default function ContactForm() {
           required
           minLength={2}
           className="w-full rounded-lg bg-white border border-slate-200 px-4 py-2.5 text-[#15313f] placeholder-slate-500 focus:border-teal-700 focus:ring-1 focus:ring-teal-700 outline-none transition-colors"
-          placeholder="Your name"
+          placeholder={t('contact.name_placeholder')}
         />
       </div>
       <div>
         <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
-          Email
+          {t('contact.email')}
         </label>
         <input
           id="email"
@@ -81,11 +84,12 @@ export default function ContactForm() {
           required
           className="w-full rounded-lg bg-white border border-slate-200 px-4 py-2.5 text-[#15313f] placeholder-slate-500 focus:border-teal-700 focus:ring-1 focus:ring-teal-700 outline-none transition-colors"
           placeholder="you@example.com"
+          dir="ltr"
         />
       </div>
       <div>
         <label htmlFor="subject" className="block text-sm font-medium text-slate-700 mb-1">
-          Subject
+          {t('contact.subject')}
         </label>
         <select
           id="subject"
@@ -94,18 +98,18 @@ export default function ContactForm() {
           className="w-full rounded-lg bg-white border border-slate-200 px-4 py-2.5 text-[#15313f] focus:border-teal-700 focus:ring-1 focus:ring-teal-700 outline-none transition-colors"
         >
           <option value="" className="bg-white">
-            Select a topic
+            {t('contact.subject_pick')}
           </option>
           {subjects.map((subject) => (
-            <option key={subject} value={subject} className="bg-white">
-              {subject}
+            <option key={subject.value} value={subject.value} className="bg-white">
+              {t(subject.key)}
             </option>
           ))}
         </select>
       </div>
       <div>
         <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-1">
-          Message
+          {t('contact.message')}
         </label>
         <textarea
           id="message"
@@ -114,7 +118,7 @@ export default function ContactForm() {
           required
           minLength={20}
           className="w-full rounded-lg bg-white border border-slate-200 px-4 py-2.5 text-[#15313f] placeholder-slate-500 focus:border-teal-700 focus:ring-1 focus:ring-teal-700 outline-none transition-colors resize-y"
-          placeholder="How can we help?"
+          placeholder={t('contact.message_placeholder')}
         />
       </div>
       <button
@@ -123,12 +127,12 @@ export default function ContactForm() {
         className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold px-6 py-2.5 transition-colors"
       >
         {status === 'sending' && <Loader2 className="w-4 h-4 animate-spin" />}
-        Send message
+        {t('contact.send')}
       </button>
       {status === 'sent' && (
         <p className="inline-flex items-center gap-2 text-teal-800 text-sm">
           <CheckCircle2 className="w-4 h-4" />
-          Message sent. We will reply by email.
+          {t('contact.sent')}
         </p>
       )}
       {status === 'error' && (

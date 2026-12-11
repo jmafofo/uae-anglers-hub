@@ -4,6 +4,8 @@ import { ChevronRight, Dna, Globe, BookOpen } from 'lucide-react';
 import { uniqueBy } from '@/lib/discovery';
 import { getSupabase } from '@/lib/supabase';
 import BiogenomeClient, { type BiogenomeEntry } from './BiogenomeClient';
+import { getT } from '@/lib/i18n/server';
+import { rich } from '@/lib/i18n/rich';
 
 export const revalidate = 3600;
 
@@ -33,9 +35,10 @@ async function getEntries(): Promise<BiogenomeEntry[]> {
 
 export default async function BiogenomePage() {
   const entries = await getEntries();
+  const { t, dir } = await getT();
 
   return (
-    <div className="min-h-screen">
+    <div dir={dir} className="min-h-screen">
       {/* Hero */}
       <section
         className="relative pt-28 pb-16 px-4"
@@ -48,36 +51,28 @@ export default async function BiogenomePage() {
         <div className="relative z-10 max-w-4xl mx-auto">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-slate-600 text-sm mb-6">
-            <Link href="/research" className="hover:text-teal-800 transition-colors">Research</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-slate-700">Earth Biogenome Project</span>
+            <Link href="/research" className="hover:text-teal-800 transition-colors">{t('bio.crumb_research')}</Link>
+            <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
+            <span className="text-slate-700">{t('research2.ebp_badge')}</span>
           </div>
 
           <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-6">
             <Dna className="w-4 h-4" />
-            Earth Biogenome Project — UAE
+            {t('bio.badge')}
           </div>
 
           <h1 className="text-4xl sm:text-5xl font-serif tracking-tight text-[#15313f] mb-4">
-            UAE Marine Species
+            {t('bio.title_1')}
             <br />
             <span className="text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(135deg, #4338ca, #0f766e)' }}>
-              Genome Database
+              {t('bio.title_2')}
             </span>
           </h1>
 
           <p className="text-slate-600 text-lg max-w-2xl mb-8 leading-relaxed">
-            Tracking the sequencing status and genomic data for UAE marine fish species
-            under the{' '}
-            <a
-              href="https://www.earthbiogenome.org/"
-              target="_blank" rel="noopener noreferrer"
-              
-              className="text-teal-800 hover:text-teal-800 underline underline-offset-2"
-            >
-              Earth Biogenome Project
-            </a>
-            . Explore the phylogenetic tree, distribution heatmap, and search the sequencing database.
+            {rich(t('bio.intro'), {
+              link: c => <a href="https://www.earthbiogenome.org/" target="_blank" rel="noopener noreferrer" className="text-teal-800 hover:text-teal-800 underline underline-offset-2">{c}</a>,
+            })}
           </p>
 
           {/* EBP context */}
@@ -85,18 +80,18 @@ export default async function BiogenomePage() {
             {[
               {
                 icon: <Globe className="w-5 h-5 text-teal-800" />,
-                title: 'EBP Goal',
-                desc: 'Sequence the genomes of all ~1.5 million known eukaryotic species on Earth within 10 years.',
+                title: t('bio.goal_title'),
+                desc: t('bio.goal_text'),
               },
               {
                 icon: <Dna className="w-5 h-5 text-teal-800" />,
-                title: 'UAE Fish Genomes',
-                desc: `${entries.filter((e) => e.assembly_level !== 'Not sequenced').length} of ${entries.length} tracked UAE species have genome assemblies available.`,
+                title: t('bio.genomes_title'),
+                desc: t('bio.genomes_text', { n: entries.filter((e) => e.assembly_level !== 'Not sequenced').length, total: entries.length }),
               },
               {
                 icon: <BookOpen className="w-5 h-5 text-sky-700" />,
-                title: 'Key Partners',
-                desc: 'KAUST, Wellcome Sanger Institute, BGI Shenzhen, UAE University, and MBGD UAE.',
+                title: t('bio.partners_title'),
+                desc: t('bio.partners_text'),
               },
             ].map(({ icon, title, desc }) => (
               <div key={title} className="p-4 rounded-xl bg-white border border-slate-200">
@@ -114,16 +109,16 @@ export default async function BiogenomePage() {
         {entries.length === 0 ? (
           <div className="text-center py-20">
             <Dna className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-            <p className="text-slate-600 text-lg">Database not yet populated.</p>
+            <p className="text-slate-600 text-lg">{t('bio.empty')}</p>
             <p className="text-slate-600 text-sm mt-2">
-              Run the SQL migration in Supabase to seed the biogenome entries.
+{t('bio.empty_text')}
             </p>
             <Link
               href="/research"
               className="inline-flex items-center gap-2 mt-6 text-teal-800 hover:text-teal-800 text-sm"
             >
-              <ChevronRight className="w-4 h-4" />
-              Back to Research
+              <ChevronRight className="w-4 h-4 rotate-180 rtl:rotate-0" />
+              {t('bio.back_research')}
             </Link>
           </div>
         ) : (

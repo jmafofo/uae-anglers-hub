@@ -1,4 +1,6 @@
 'use client';
+import { shortAgo } from '@/lib/i18n/time';
+import { useT } from '@/components/I18nProvider';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -34,16 +36,11 @@ function initialOf(name: string): string {
   return name.trim().charAt(0).toUpperCase() || '?';
 }
 
-function timeLabel(iso: string): string {
-  const mins = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
-  if (mins < 1) return 'now';
-  if (mins < 60) return `${mins}m`;
-  const hours = Math.floor(mins / 60);
-  if (hours < 24) return `${hours}h`;
-  return `${Math.floor(hours / 24)}d`;
-}
 
 export default function LoungeChatClient({ slug }: { slug: string }) {
+  const { t, dir, locale } = useT();
+  const timeLabel = (iso: string) => shortAgo(iso, locale);
+  const loungeName = (l: { name: string } | null | undefined) => !l ? undefined : slug === 'todays-conditions' ? t('lounge.todays_conditions') : slug === 'catch-and-brag' ? t('lounge.catch_brag') : l.name;
   const [user, setUser] = useState<User | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
   const [lounge, setLounge] = useState<Lounge | null>(null);
@@ -224,7 +221,7 @@ export default function LoungeChatClient({ slug }: { slug: string }) {
       profileCache.current.get(user.id)?.name ??
       (user.user_metadata?.display_name as string | undefined) ??
       (user.user_metadata?.username as string | undefined) ??
-      'You';
+      t('lounge.you');
     const tempId = `temp-${Date.now()}`;
     setMessages((prev) => [...prev, {
       id: tempId,
@@ -253,19 +250,19 @@ export default function LoungeChatClient({ slug }: { slug: string }) {
 
   if (authChecked && !user) {
     return (
-      <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#f7f9fa] px-6 text-center">
+      <div dir={dir} className="flex min-h-[70vh] flex-col items-center justify-center bg-[#f7f9fa] px-6 text-center">
         <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#e7f2ee] text-[#23675e]">
           <Lock size={24} />
         </div>
-        <h1 className="font-serif text-3xl tracking-[-0.02em] text-[#18333f]">Sign in to join the lounge</h1>
+        <h1 className="font-serif text-3xl tracking-[-0.02em] text-[#18333f]">{t('lounge.signin_title')}</h1>
         <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#5b6b77]">
-          Lounges are live conversations between UAE anglers — free accounts are welcome.
+          {t('lounge.signin_text')}
         </p>
         <Link
           href={`/login?next=/lounges/${slug}`}
           className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-[#23675e] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#174e47]"
         >
-          Sign in
+          {t('nav.sign_in')}
         </Link>
       </div>
     );
@@ -273,30 +270,30 @@ export default function LoungeChatClient({ slug }: { slug: string }) {
 
   if (state === 'not-found') {
     return (
-      <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#f7f9fa] px-6 text-center">
-        <h1 className="font-serif text-3xl tracking-[-0.02em] text-[#18333f]">Lounge not found</h1>
+      <div dir={dir} className="flex min-h-[70vh] flex-col items-center justify-center bg-[#f7f9fa] px-6 text-center">
+        <h1 className="font-serif text-3xl tracking-[-0.02em] text-[#18333f]">{t('lounge.not_found')}</h1>
         <Link href="/lounges" className="mt-4 text-sm font-semibold text-[#23675e] underline underline-offset-4">
-          Browse all lounges
+          {t('lounge.browse_all')}
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="flex h-[100dvh] flex-col bg-[#f7f9fa]">
+    <div dir={dir} className="flex h-[100dvh] flex-col bg-[#f7f9fa]">
       {/* Header */}
       <div className="border-b border-[#e1e7eb] bg-white/95 px-4 py-3 backdrop-blur-md">
         <div className="mx-auto flex max-w-3xl items-center gap-3">
           <Link
             href="/lounges"
-            aria-label="Back to lounges"
+            aria-label={t('lounge.back')}
             className="rounded-full p-2 text-[#5b6b77] transition-colors hover:bg-[#f0f4f5]"
           >
-            <ArrowLeft size={18} />
+            <ArrowLeft size={18} className="rtl:rotate-180" />
           </Link>
           <div>
             <h1 className="font-serif text-xl leading-tight tracking-[-0.02em] text-[#18333f]">
-              {lounge?.name ?? '…'}
+              {loungeName(lounge) ?? '…'}
             </h1>
             {lounge?.description && (
               <p className="line-clamp-1 text-xs text-[#5b6b77]">{lounge.description}</p>
@@ -308,13 +305,13 @@ export default function LoungeChatClient({ slug }: { slug: string }) {
             className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-[#23675e] bg-[#23675e] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#174e47]"
           >
             <CalendarPlus size={13} />
-            <span className="hidden sm:inline">Plan a trip</span>
+            <span className="hidden sm:inline">{t('lounge.plan_trip')}</span>
           </button>
           <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
             connState === 'live' ? 'bg-[#e7f2ee] text-[#205b52]' : 'bg-[#faf3e3] text-[#8a651c]'
           }`}>
             <span className={`h-1.5 w-1.5 animate-pulse rounded-full ${connState === 'live' ? 'bg-[#23675e]' : 'bg-[#b8892d]'}`} />
-            {connState === 'live' ? 'Live' : 'Reconnecting…'}
+            {connState === 'live' ? t('lounge.live') : t('lounge.reconnecting')}
           </span>
         </div>
       </div>
@@ -332,8 +329,8 @@ export default function LoungeChatClient({ slug }: { slug: string }) {
           )}
           {state === 'ready' && messages.length === 0 && (
             <div className="rounded-2xl border border-dashed border-[#cbd5dc] bg-white/60 px-6 py-12 text-center">
-              <p className="font-serif text-xl text-[#18333f]">Quiet water — for now</p>
-              <p className="mt-1 text-sm text-[#5b6b77]">Be the first to say what&apos;s biting.</p>
+              <p className="font-serif text-xl text-[#18333f]">{t('lounge.quiet')}</p>
+              <p className="mt-1 text-sm text-[#5b6b77]">{t('lounge.be_first')}</p>
             </div>
           )}
           <div className="flex flex-col gap-3">
@@ -352,7 +349,7 @@ export default function LoungeChatClient({ slug }: { slug: string }) {
                   </div>
                   <div className={`max-w-[75%] ${mine ? 'text-right' : ''}`}>
                     <p className="mb-0.5 text-[11px] font-medium text-[#7a8891]">
-                      {mine ? 'You' : m.senderName} · {pending ? 'Sending…' : timeLabel(m.created_at)}
+                      {mine ? t('lounge.you') : m.senderName} · {pending ? t('lounge.sending') : timeLabel(m.created_at)}
                     </p>
                     <div
                       className={`inline-block whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-left text-sm leading-relaxed ${
@@ -386,7 +383,7 @@ export default function LoungeChatClient({ slug }: { slug: string }) {
                   void send();
                 }
               }}
-              placeholder={user ? `Message ${lounge?.name ?? 'the lounge'}…` : 'Sign in to chat'}
+              placeholder={user ? t('lounge.message_ph', { name: loungeName(lounge) ?? t('lounge.the_lounge') }) : t('lounge.signin_chat')}
               disabled={!user || sending}
               rows={1}
               maxLength={4000}
@@ -396,10 +393,10 @@ export default function LoungeChatClient({ slug }: { slug: string }) {
               type="button"
               onClick={() => void send()}
               disabled={!user || sending || !draft.trim()}
-              aria-label="Send message"
+              aria-label={t('msg.send')}
               className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#23675e] text-white transition-colors hover:bg-[#174e47] disabled:opacity-50"
             >
-              {sending ? <Loader2 size={17} className="animate-spin" /> : <Send size={17} />}
+              {sending ? <Loader2 size={17} className="animate-spin" /> : <Send size={17} className="rtl:-scale-x-100" />}
             </button>
           </div>
         </div>

@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import SpotCard from '@/components/SpotCard';
 import { emirates, fishingSpots } from '@/lib/spots';
 import { publicMetadata, breadcrumbs, jsonLd } from '@/lib/seo';
+import { getT } from '@/lib/i18n/server';
+import { localizeSpot } from '@/lib/i18n/content';
 
 const slug = (name: string) => name.toLowerCase().replaceAll(' ', '-');
 type Props = { params: Promise<{ emirate: string }> };
@@ -18,23 +20,25 @@ export default async function EmirateFishingPage({ params }: Props) {
   if (!name) notFound();
   const spots = fishingSpots.filter(spot => spot.emirate === name);
   const species = [...new Set(spots.flatMap(spot => spot.species))];
-  return <div className="coastal-page min-h-screen pb-16 pt-24">
+  const { t, dir, locale } = await getT();
+  const shown = await Promise.all(spots.map(x => localizeSpot(x, locale)));
+  return <div dir={dir} className="coastal-page min-h-screen pb-16 pt-24">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs([{ name: 'UAEAngler', path: '/' }, { name: 'Fishing spots', path: '/spots' }, { name: `Fishing in ${name}`, path: `/fishing/${emirate}` }])) }} />
     <div className="coastal-wrap">
-      <Link href="/spots" className="text-teal-800 underline">All UAE fishing spots</Link>
-      <h1 className="mt-6 font-serif text-4xl text-slate-900 sm:text-5xl">Fishing in {name}</h1>
-      <p className="mt-5 max-w-3xl text-lg text-slate-600">Explore {spots.length} locations in our {name} fishing guide. Each spot includes access details, coordinates and species reported in the area. Check current permissions and conditions before travelling.</p>
-      <nav aria-label="Plan your fishing trip" className="my-8 flex flex-wrap gap-5 text-teal-800 underline">
-        <Link href="/regulations">Fishing rules and permits</Link><Link href="/weather">Weather and tides</Link><Link href="/charters">Fishing charter directory</Link><Link href="/shop">Tackle and pre-owned gear</Link>
+      <Link href="/spots" className="text-teal-800 underline">{t('emirate.all_spots')}</Link>
+      <h1 className="mt-6 font-serif text-4xl text-slate-900 sm:text-5xl">{t('emirate.title', { name })}</h1>
+      <p className="mt-5 max-w-3xl text-lg text-slate-600">{t('emirate.intro', { n: spots.length, name })}</p>
+      <nav aria-label={t('emirate.plan_label')} className="my-8 flex flex-wrap gap-5 text-teal-800 underline">
+        <Link href="/regulations">{t('emirate.link_rules')}</Link><Link href="/weather">{t('emirate.link_weather')}</Link><Link href="/charters">{t('emirate.link_charters')}</Link><Link href="/shop">{t('emirate.link_shop')}</Link>
       </nav>
-      <h2 className="mb-6 text-2xl font-semibold text-slate-900">Where to fish in {name}</h2>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{spots.map(spot => <SpotCard key={spot.id} spot={spot} />)}</div>
+      <h2 className="mb-6 text-2xl font-semibold text-slate-900">{t('emirate.where', { name })}</h2>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{shown.map(spot => <SpotCard key={spot.id} spot={spot} />)}</div>
       <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-7">
-        <h2 className="text-2xl font-semibold text-slate-900">Species in the local spot guide</h2>
-        <p className="mt-4 text-slate-600">{species.join(', ')}. Sightings and catches vary with season and conditions.</p>
-        <Link href="/species" className="mt-4 inline-block text-teal-800 underline">Identify fish with photographs and local names</Link>
+        <h2 className="text-2xl font-semibold text-slate-900">{t('emirate.species_title')}</h2>
+        <p className="mt-4 text-slate-600">{t('emirate.species_text', { list: species.join(', ') })}</p>
+        <Link href="/species" className="mt-4 inline-block text-teal-800 underline">{t('emirate.identify')}</Link>
       </section>
-      <nav aria-label="Other emirates" className="mt-8 flex flex-wrap gap-4">{emirates.filter(other => other !== name).map(other => <Link key={other} href={`/fishing/${slug(other)}`} className="text-teal-800 underline">Fishing in {other}</Link>)}</nav>
+      <nav aria-label={t('emirate.others_label')} className="mt-8 flex flex-wrap gap-4">{emirates.filter(other => other !== name).map(other => <Link key={other} href={`/fishing/${slug(other)}`} className="text-teal-800 underline">{t('emirate.title', { name: other })}</Link>)}</nav>
     </div>
   </div>;
 }

@@ -1,4 +1,8 @@
 'use client';
+import { rich } from '@/lib/i18n/rich';
+import { intlLocale } from '@/lib/i18n/config';
+import { categoryName, forumErrorText } from '@/lib/i18n/forum';
+import { useT } from '@/components/I18nProvider';
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
@@ -8,7 +12,7 @@ import {
   Pencil, Trash2, Check, X, ChevronDown,
 } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
-import { renderBodyWithMentions, friendlyForumError } from '@/lib/forum';
+import { renderBodyWithMentions } from '@/lib/forum';
 import ReportButton from '@/components/ReportButton';
 
 const REPLIES_PAGE_SIZE = 30;
@@ -57,12 +61,14 @@ async function mergeReplyProfiles(
 type VoteValue = 1 | -1;
 
 const VISIBILITY_LABEL: Record<string, { label: string; icon: React.ReactNode; color: string }> = {
-  public: { label: 'Public', icon: <Eye className="w-3.5 h-3.5" />, color: 'text-slate-600' },
-  followers: { label: 'Followers only', icon: <UserCheck className="w-3.5 h-3.5" />, color: 'text-amber-800' },
-  private: { label: 'Private', icon: <Lock className="w-3.5 h-3.5" />, color: 'text-rose-700' },
+  public: { label: 'forum.vis_public_label', icon: <Eye className="w-3.5 h-3.5" />, color: 'text-slate-600' },
+  followers: { label: 'forum.vis_followers_label', icon: <UserCheck className="w-3.5 h-3.5" />, color: 'text-amber-800' },
+  private: { label: 'forum.vis_private_label', icon: <Lock className="w-3.5 h-3.5" />, color: 'text-rose-700' },
 };
 
 export default function ThreadPage() {
+  const { t, dir, locale } = useT();
+  const dateTag = locale === 'en' ? 'en-AE' : intlLocale(locale);
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const [thread, setThread] = useState<Thread | null>(null);
@@ -112,28 +118,28 @@ export default function ThreadPage() {
         setBlockedIds(new Set((blocks ?? []).map((b: { blocked_id: string }) => b.blocked_id)));
       }
 
-      const { data: t, error: threadError } = await sb
+      const { data: row, error: threadError } = await sb
         .from('forum_threads')
         .select('*')
         .eq('id', id)
         .single();
 
-      if (threadError || !t) {
+      if (threadError || !row) {
         console.error('[thread load] thread fetch error:', threadError);
-        setError('Thread not found or you do not have permission to view it.');
+        setError(t('forum.thread_not_found_long'));
         setLoading(false);
         return;
       }
 
       // Fetch author + category separately so a join failure doesn't hide the thread.
       const [{ data: author }, { data: category }] = await Promise.all([
-        sb.from('profiles').select('display_name,username').eq('id', t.user_id).maybeSingle(),
-        sb.from('forum_categories').select('name,slug').eq('id', t.category_id).maybeSingle(),
+        sb.from('profiles').select('display_name,username').eq('id', row.user_id).maybeSingle(),
+        sb.from('forum_categories').select('name,slug').eq('id', row.category_id).maybeSingle(),
       ]);
 
       setThread({
-        ...t,
-        profiles: author ?? { display_name: 'Angler', username: '' },
+        ...row,
+        profiles: author ?? { display_name: t('community.angler'), username: '' },
         forum_categories: category ?? { name: 'Forum', slug: '' },
       } as Thread);
 
@@ -329,7 +335,7 @@ export default function ThreadPage() {
       .select('*')
       .single();
     if (insertErr) {
-      setReplyError(friendlyForumError(insertErr) ?? insertErr.message ?? 'Could not post reply.');
+      setReplyError(forumErrorText(t, insertErr) ?? insertErr.message ?? t('forum.reply_failed'));
     } else if (inserted) {
       // Attach the current user's profile so the reply renders immediately.
       const { data: me } = await sb.from('profiles')
@@ -338,7 +344,7 @@ export default function ThreadPage() {
         .maybeSingle();
       const reply: Reply = {
         ...inserted,
-        profiles: me ?? { display_name: 'Angler', username: '' },
+        profiles: me ?? { display_name: t('community.angler'), username: '' },
       } as Reply;
       setReplies((r) => [...r, reply]);
       // The new row now exists on the server with the highest
@@ -377,7 +383,7 @@ export default function ThreadPage() {
 
   async function deleteThread() {
     if (!thread) return;
-    if (!confirm('Delete this thread? This cannot be undone.')) return;
+    if (!confirm(t('forum.confirm_delete_thread'))) return;
     const sb = getSupabase();
     const { error: delErr } = await sb.from('forum_threads').delete().eq('id', thread.id);
     if (delErr) { setError(delErr.message); return; }
@@ -408,30 +414,30 @@ export default function ThreadPage() {
   }
 
   async function deleteReply(replyId: string) {
-    if (!confirm('Delete this reply?')) return;
+    if (!confirm(t('forum.confirm_delete_reply'))) return;
     const sb = getSupabase();
     const { error: delErr } = await sb.from('forum_replies').delete().eq('id', replyId);
     if (delErr) { setReplyError(delErr.message); return; }
     setReplies((rs) => rs.filter((r) => r.id !== replyId));
   }
 
-  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">Loading thread...</div>;
+  if (loading) return <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">{t('forum.loading_thread')}</div>;
 
   if (error || !thread) {
     return (
-      <div className="min-h-screen pt-20 px-4 pb-16">
+      <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
         <div className="max-w-3xl mx-auto">
           <Link href="/forum" className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Back to Forum
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t('forum.back')}
           </Link>
           <div className="p-10 text-center rounded-2xl bg-white border border-slate-200">
             <Lock className="w-10 h-10 mx-auto mb-3 text-slate-600" />
-            <h1 className="text-lg font-serif tracking-tight text-[#15313f] mb-1">{error ?? 'Thread not found'}</h1>
+            <h1 className="text-lg font-serif tracking-tight text-[#15313f] mb-1">{error ?? t('forum.thread_not_found')}</h1>
             <p className="text-sm text-slate-600 mb-4">
-              This thread may be private, restricted to followers, or may not exist.
+              {t('forum.thread_maybe_private')}
             </p>
             <Link href="/forum" className="text-teal-800 hover:underline text-sm">
-              Browse all threads
+              {t('forum.browse_all')}
             </Link>
           </div>
         </div>
@@ -449,41 +455,41 @@ export default function ThreadPage() {
       return (
         <>
           <span className="block text-xs italic text-red-700 mb-2">
-            [Removed by moderator — visible to you only]
+            {t('forum.removed_you_only')}
           </span>
           {renderBodyWithMentions(row.body)}
         </>
       );
     }
-    return <span className="italic text-slate-600">[This content was removed by a moderator]</span>;
+    return <span className="italic text-slate-600">{t('forum.removed')}</span>;
   }
 
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
+    <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-3xl mx-auto">
         <Link href={`/forum/${thread.forum_categories?.slug}`} className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#15313f] text-sm mb-6 transition-colors">
-          <ArrowLeft className="w-4 h-4" /> {thread.forum_categories?.name}
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {thread.forum_categories?.slug ? categoryName(t, thread.forum_categories) : t('forum.forum')}
         </Link>
 
         {/* Thread */}
-        <article className="p-6 rounded-2xl bg-white border border-slate-200 mb-6" aria-label="Thread">
+        <article className="p-6 rounded-2xl bg-white border border-slate-200 mb-6" aria-label={t('forum.thread')}>
           <div className="flex items-center justify-between gap-2 mb-3">
             <span className={`flex items-center gap-1 text-xs ${vis.color} bg-white border border-slate-200 px-2 py-0.5 rounded-full`}>
-              {vis.icon} {vis.label}
+              {vis.icon} {t(vis.label)}
             </span>
             <div className="flex items-center gap-2">
               {isThreadAuthor && !editingThread && !thread.is_locked && (
                 <>
                   <button
                     onClick={startEditThread}
-                    aria-label="Edit thread"
+                    aria-label={t('forum.edit_thread')}
                     className="p-1.5 rounded-md text-slate-600 hover:text-teal-800 hover:bg-slate-100 transition-colors"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={deleteThread}
-                    aria-label="Delete thread"
+                    aria-label={t('forum.delete_thread')}
                     className="p-1.5 rounded-md text-slate-600 hover:text-red-700 hover:bg-slate-100 transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -501,10 +507,10 @@ export default function ThreadPage() {
           </div>
           <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-3">{thread.title}</h1>
           <div className="flex items-center gap-3 text-xs text-slate-600 mb-5">
-            <span>by <Link href={`/profile/${thread.profiles?.username}`} className="text-teal-800 hover:underline">{thread.profiles?.display_name}</Link></span>
-            <span>{new Date(thread.created_at).toLocaleDateString('en-AE', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+            <span>{rich(t('forum.by_link'), { link: () => <Link href={`/profile/${thread.profiles?.username}`} className="text-teal-800 hover:underline">{thread.profiles?.display_name}</Link> })}</span>
+            <span>{new Date(thread.created_at).toLocaleDateString(dateTag, { day: 'numeric', month: 'long', year: 'numeric' })}</span>
             {thread.edited_at && (
-              <span className="italic" title={new Date(thread.edited_at).toLocaleString()}>edited</span>
+              <span className="italic" title={new Date(thread.edited_at).toLocaleString(dateTag)}>{t('msg.edited')}</span>
             )}
           </div>
 
@@ -514,7 +520,7 @@ export default function ThreadPage() {
                 value={threadDraft}
                 onChange={(e) => setThreadDraft(e.target.value)}
                 rows={8}
-                aria-label="Edit thread body"
+                aria-label={t('forum.edit_thread_body')}
                 className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] outline-none text-sm resize-none"
               />
               <div className="flex justify-end gap-2">
@@ -523,14 +529,14 @@ export default function ThreadPage() {
                   disabled={saveBusy}
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-[#15313f] text-sm"
                 >
-                  <X className="w-3.5 h-3.5" /> Cancel
+                  <X className="w-3.5 h-3.5" /> {t('community.cancel')}
                 </button>
                 <button
                   onClick={saveThreadEdit}
                   disabled={saveBusy || !threadDraft.trim()}
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 text-white text-sm font-semibold"
                 >
-                  <Check className="w-3.5 h-3.5" /> Save
+                  <Check className="w-3.5 h-3.5" /> {t('community.save')}
                 </button>
               </div>
             </div>
@@ -555,7 +561,7 @@ export default function ThreadPage() {
                   <button
                     onClick={() => setVote('thread', thread.id, 1)}
                     aria-pressed={v === 1}
-                    aria-label={v === 1 ? 'Remove upvote' : 'Upvote thread'}
+                    aria-label={v === 1 ? t('forum.remove_upvote') : t('forum.upvote_thread')}
                     className={`flex items-center gap-1.5 transition-colors text-sm ${
                       v === 1 ? 'text-teal-800' : 'text-slate-600 hover:text-teal-800'
                     }`}
@@ -565,7 +571,7 @@ export default function ThreadPage() {
                   <button
                     onClick={() => setVote('thread', thread.id, -1)}
                     aria-pressed={v === -1}
-                    aria-label={v === -1 ? 'Remove downvote' : 'Downvote thread'}
+                    aria-label={v === -1 ? t('forum.remove_downvote') : t('forum.downvote_thread')}
                     className={`flex items-center gap-1.5 transition-colors text-sm ${
                       v === -1 ? 'text-rose-700' : 'text-slate-600 hover:text-rose-700'
                     }`}
@@ -575,32 +581,32 @@ export default function ThreadPage() {
                 </>
               );
             })()}
-            <span className="flex items-center gap-1.5 text-slate-600 text-sm ml-auto">
-              <MessageSquare className="w-4 h-4" /> {replies.length} replies
+            <span className="flex items-center gap-1.5 text-slate-600 text-sm ms-auto">
+              <MessageSquare className="w-4 h-4" /> {t('forum.replies_n', { n: replies.length })}
             </span>
           </div>
         </article>
 
         {/* Replies */}
         {replies.length > 0 && (
-          <section aria-label="Replies" className="space-y-4 mb-8">
+          <section aria-label={t('forum.replies')} className="space-y-4 mb-8">
             {replies.map((r, i) => {
               const isReplyAuthor = userId && r.user_id === userId;
               const isEditing = editingReplyId === r.id;
               return (
                 <article
                   key={r.id}
-                  aria-label={`Reply ${i + 1} by ${r.profiles?.display_name ?? 'anonymous'}`}
+                  aria-label={t('forum.reply_by', { n: i + 1, name: r.profiles?.display_name ?? t('forum.anonymous') })}
                   className={`p-5 rounded-xl border transition-colors ${r.is_helpful ? 'bg-teal-500/5 border-teal-500/30' : 'bg-white border-slate-200'}`}
                 >
-                  {r.is_helpful && <div className="text-xs text-teal-800 font-semibold mb-2">Marked as helpful</div>}
+                  {r.is_helpful && <div className="text-xs text-teal-800 font-semibold mb-2">{t('forum.helpful')}</div>}
                   {isEditing ? (
                     <div className="space-y-3">
                       <textarea
                         value={replyDraft}
                         onChange={(e) => setReplyDraft(e.target.value)}
                         rows={4}
-                        aria-label="Edit reply body"
+                        aria-label={t('forum.edit_reply_body')}
                         className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-2.5 text-[#15313f] outline-none text-sm resize-none"
                       />
                       <div className="flex justify-end gap-2">
@@ -609,25 +615,25 @@ export default function ThreadPage() {
                           disabled={saveBusy}
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-[#15313f] text-xs"
                         >
-                          <X className="w-3 h-3" /> Cancel
+                          <X className="w-3 h-3" /> {t('community.cancel')}
                         </button>
                         <button
                           onClick={() => saveReplyEdit(r.id)}
                           disabled={saveBusy || !replyDraft.trim()}
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 text-white text-xs font-semibold"
                         >
-                          <Check className="w-3 h-3" /> Save
+                          <Check className="w-3 h-3" /> {t('community.save')}
                         </button>
                       </div>
                     </div>
                   ) : blockedIds.has(r.user_id) && !revealedReplies.has(r.id) ? (
                     <div className="flex items-center justify-between gap-3 text-xs italic text-slate-600 py-1">
-                      <span>Reply from a blocked user is hidden.</span>
+                      <span>{t('forum.blocked_reply')}</span>
                       <button
                         onClick={() => setRevealedReplies((s) => new Set(s).add(r.id))}
                         className="text-teal-800 hover:underline not-italic"
                       >
-                        Show anyway
+                        {t('forum.show_anyway')}
                       </button>
                     </div>
                   ) : (
@@ -641,9 +647,9 @@ export default function ThreadPage() {
                       <Link href={`/profile/${r.profiles?.username}`} className="text-teal-800 hover:underline">
                         {r.profiles?.display_name}
                       </Link>{' '}
-                      · {new Date(r.created_at).toLocaleDateString('en-AE', { day: 'numeric', month: 'short' })}
+                      · {new Date(r.created_at).toLocaleDateString(dateTag, { day: 'numeric', month: 'short' })}
                       {r.edited_at && (
-                        <span className="italic ml-2" title={new Date(r.edited_at).toLocaleString()}>(edited)</span>
+                        <span className="italic ms-2" title={new Date(r.edited_at).toLocaleString(dateTag)}>({t('msg.edited')})</span>
                       )}
                     </span>
                     <div className="flex items-center gap-3">
@@ -651,14 +657,14 @@ export default function ThreadPage() {
                         <>
                           <button
                             onClick={() => startEditReply(r)}
-                            aria-label="Edit reply"
+                            aria-label={t('forum.edit_reply')}
                             className="text-slate-600 hover:text-teal-800 transition-colors"
                           >
                             <Pencil className="w-3 h-3" />
                           </button>
                           <button
                             onClick={() => deleteReply(r.id)}
-                            aria-label="Delete reply"
+                            aria-label={t('forum.delete_reply')}
                             className="text-slate-600 hover:text-red-700 transition-colors"
                           >
                             <Trash2 className="w-3 h-3" />
@@ -679,7 +685,7 @@ export default function ThreadPage() {
                             <button
                               onClick={() => setVote('reply', r.id, 1)}
                               aria-pressed={v === 1}
-                              aria-label={v === 1 ? 'Remove upvote' : 'Upvote reply'}
+                              aria-label={v === 1 ? t('forum.remove_upvote') : t('forum.upvote_reply')}
                               className={`flex items-center gap-1 transition-colors ${
                                 v === 1 ? 'text-teal-800' : 'hover:text-teal-800'
                               }`}
@@ -689,7 +695,7 @@ export default function ThreadPage() {
                             <button
                               onClick={() => setVote('reply', r.id, -1)}
                               aria-pressed={v === -1}
-                              aria-label={v === -1 ? 'Remove downvote' : 'Downvote reply'}
+                              aria-label={v === -1 ? t('forum.remove_downvote') : t('forum.downvote_reply')}
                               className={`flex items-center gap-1 transition-colors ${
                                 v === -1 ? 'text-rose-700' : 'hover:text-rose-700'
                               }`}
@@ -713,7 +719,7 @@ export default function ThreadPage() {
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-slate-200 hover:border-teal-500/40 text-sm text-slate-700 hover:text-[#15313f] transition-colors disabled:opacity-50"
                 >
                   <ChevronDown className={`w-3.5 h-3.5 ${loadingMore ? 'animate-bounce' : ''}`} />
-                  {loadingMore ? 'Loading…' : `Load ${REPLIES_PAGE_SIZE} more replies`}
+                  {loadingMore ? t('community.loading') : t('forum.load_more', { n: REPLIES_PAGE_SIZE })}
                 </button>
               </div>
             )}
@@ -723,11 +729,11 @@ export default function ThreadPage() {
         {/* Reply form */}
         {thread.is_locked ? (
           <div className="flex items-center gap-2 p-4 rounded-xl bg-white border border-slate-200 text-slate-600 text-sm">
-            <Lock className="w-4 h-4" /> This thread is locked.
+            <Lock className="w-4 h-4" /> {t('forum.locked')}
           </div>
         ) : (
           <form onSubmit={submitReply} className="p-5 rounded-xl bg-white border border-slate-200">
-            <h3 className="font-semibold text-[#15313f] mb-3">Leave a Reply</h3>
+            <h3 className="font-semibold text-[#15313f] mb-3">{t('forum.leave_reply')}</h3>
             {replyError && (
               <div className="mb-3 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-xs">
                 {replyError}
@@ -737,19 +743,19 @@ export default function ThreadPage() {
               value={newReply}
               onChange={(e) => setNewReply(e.target.value)}
               rows={4}
-              placeholder={userId ? 'Share your thoughts… use @username to tag someone' : 'Sign in to reply'}
+              placeholder={userId ? t('forum.reply_ph') : t('forum.signin_reply')}
               disabled={!userId}
-              aria-label="Reply body"
+              aria-label={t('forum.reply_body')}
               className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm resize-none disabled:opacity-50"
             />
             <div className="flex justify-end mt-3">
               {userId ? (
                 <button type="submit" disabled={posting || !newReply.trim()} className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors">
-                  <Send className="w-4 h-4" /> {posting ? 'Posting...' : 'Post Reply'}
+                  <Send className="w-4 h-4 rtl:-scale-x-100" /> {posting ? t('forum.posting') : t('forum.post_reply')}
                 </button>
               ) : (
                 <Link href="/login" className="flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-5 py-2.5 rounded-lg text-sm font-semibold">
-                  Sign in to reply
+                  {t('forum.signin_reply')}
                 </Link>
               )}
             </div>

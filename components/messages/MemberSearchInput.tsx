@@ -1,4 +1,5 @@
 'use client';
+import { useT } from '@/components/I18nProvider';
 
 import { useEffect, useRef, useState } from 'react';
 import { X, Loader2 } from 'lucide-react';
@@ -22,9 +23,12 @@ export default function MemberSearchInput({
   selected,
   onChange,
   excludeIds = [],
-  placeholder = 'Search anglers by name…',
-  label = 'Members',
+  placeholder,
+  label,
 }: MemberSearchInputProps) {
+  const { t } = useT();
+  placeholder ??= t('msg.search_name');
+  label ??= t('msg.members');
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState<SearchedUser[]>([]);
   const [searching, setSearching] = useState(false);
@@ -76,7 +80,7 @@ export default function MemberSearchInput({
                 type="button"
                 onClick={() => removeUser(m.id)}
                 className="hover:text-[#15313f]"
-                aria-label={`Remove ${m.display_name ?? m.username}`}
+                aria-label={t('msg.remove_member', { name: m.display_name ?? m.username })}
               >
                 <X className="w-3 h-3" />
               </button>
@@ -121,8 +125,8 @@ export default function MemberSearchInput({
         )}
 
         {open && query.trim().length >= 2 && !searching && suggestions.length === 0 && (
-          <div className="absolute z-10 left-0 right-0 mt-1 rounded-lg border border-slate-200 bg-white shadow-xl px-3 py-2 text-xs text-slate-600">
-            No anglers found
+          <div className="absolute z-10 start-0 end-0 mt-1 rounded-lg border border-slate-200 bg-white shadow-xl px-3 py-2 text-xs text-slate-600">
+            {t('msg.no_anglers')}
           </div>
         )}
       </div>

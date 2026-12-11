@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import PhotoCreditLink from './PhotoCreditLink';
 import LiveWater, { STRIP_CLIPS } from './LiveWater';
 
 type Props = {
@@ -19,7 +19,7 @@ export default function PageHero({ eyebrow, title, intro, children, photo, film,
       <div className="relative h-[clamp(170px,11.5vw,300px)] w-full overflow-hidden bg-slate-200">
         {film && <LiveWater clips={STRIP_CLIPS} />}
         {photo && <Image src={photo.src} alt={photo.alt} fill priority quality={75} sizes="(max-width:700px) 700px, 100vw" className="object-cover" />}
-        {photo && <Link href="/species/photo-credits" className="absolute bottom-3 right-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-slate-800 hover:text-[#174e47]" title="Photo credits">{photo.caption}</Link>}
+        {photo && <PhotoCreditLink caption={photo.caption} />}
       </div>
       <div className={`${wide ? 'coastal-wrap' : 'mx-auto max-w-6xl px-4 sm:px-6'} py-10 lg:py-12`}>
         <p className="coastal-eyebrow">{eyebrow}</p>

@@ -1,4 +1,5 @@
 'use client';
+import { useT } from '@/components/I18nProvider';
 
 import { Trash2, LogOut, Loader2 } from 'lucide-react';
 import type { ConversationView } from './types';
@@ -18,6 +19,7 @@ export default function DeleteConfirmModal({
   onCancel,
   onConfirm,
 }: DeleteConfirmModalProps) {
+  const { t } = useT();
   const isAdmin = conversation.type === 'group' && (conversation.created_by === userId || conversation.my_role === 'admin');
 
   return (
@@ -32,19 +34,19 @@ export default function DeleteConfirmModal({
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="text-[#15313f] font-bold text-base mb-2">
-          {isAdmin ? 'Delete group?' : 'Leave conversation?'}
+          {isAdmin ? t('msg.delete_group_q') : t('msg.leave_q')}
         </h2>
         <p className="text-slate-600 text-sm mb-5">
           {isAdmin
-            ? `This will permanently delete "${conversation.display_name}" and all its messages for everyone.`
-            : `You will be removed from "${conversation.display_name}". This cannot be undone.`}
+            ? t('msg.delete_group_text', { name: conversation.display_name })
+            : t('msg.leave_text', { name: conversation.display_name })}
         </p>
         <div className="flex justify-end gap-2">
           <button
             onClick={onCancel}
             className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-[#15313f] text-sm"
           >
-            Cancel
+            {t('community.cancel')}
           </button>
           <button
             onClick={() => onConfirm(conversation)}
@@ -52,7 +54,7 @@ export default function DeleteConfirmModal({
             className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 disabled:bg-red-800 text-white text-sm font-semibold transition-colors"
           >
             {deletingId === conversation.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : isAdmin ? <Trash2 className="w-3.5 h-3.5" /> : <LogOut className="w-3.5 h-3.5" />}
-            {isAdmin ? 'Delete' : 'Leave'}
+            {isAdmin ? t('community.delete') : t('msg.leave')}
           </button>
         </div>
       </div>

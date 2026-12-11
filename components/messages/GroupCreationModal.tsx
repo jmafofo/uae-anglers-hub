@@ -1,4 +1,5 @@
 'use client';
+import { useT } from '@/components/I18nProvider';
 
 import { useState } from 'react';
 import { X, Users, Loader2, AlertCircle } from 'lucide-react';
@@ -12,6 +13,7 @@ interface GroupCreationModalProps {
 }
 
 export default function GroupCreationModal({ onClose, onCreated, userId }: GroupCreationModalProps) {
+  const { t } = useT();
   const [groupName, setGroupName] = useState('');
   const [selectedMembers, setSelectedMembers] = useState<SearchedUser[]>([]);
   const [creating, setCreating] = useState(false);
@@ -21,8 +23,8 @@ export default function GroupCreationModal({ onClose, onCreated, userId }: Group
     e.preventDefault();
     setError(null);
     const name = groupName.trim();
-    if (!name) { setError('Enter a group name.'); return; }
-    if (selectedMembers.length === 0) { setError('Add at least one member.'); return; }
+    if (!name) { setError(t('msg.enter_group_name')); return; }
+    if (selectedMembers.length === 0) { setError(t('msg.add_one_member')); return; }
 
     setCreating(true);
     const res = await fetch('/api/conversations/group', {
@@ -37,7 +39,7 @@ export default function GroupCreationModal({ onClose, onCreated, userId }: Group
     setCreating(false);
 
     if (!res.ok) {
-      setError(body.error || 'Could not create group.');
+      setError(body.error || t('msg.create_group_failed'));
       return;
     }
 
@@ -59,8 +61,8 @@ export default function GroupCreationModal({ onClose, onCreated, userId }: Group
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 id="group-modal-title" className="text-[#15313f] font-bold text-base">Start a group</h2>
-          <button onClick={onClose} aria-label="Close" className="text-slate-600 hover:text-[#15313f] transition-colors">
+          <h2 id="group-modal-title" className="text-[#15313f] font-bold text-base">{t('msg.start_group')}</h2>
+          <button onClick={onClose} aria-label={t('community.close')} className="text-slate-600 hover:text-[#15313f] transition-colors">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -73,13 +75,13 @@ export default function GroupCreationModal({ onClose, onCreated, userId }: Group
           )}
 
           <div>
-            <label htmlFor="group-name" className="block text-xs font-medium text-slate-600 mb-1">Group name</label>
+            <label htmlFor="group-name" className="block text-xs font-medium text-slate-600 mb-1">{t('msg.group_name')}</label>
             <input
               id="group-name"
               type="text"
               value={groupName}
               onChange={(e) => setGroupName(e.target.value.slice(0, 80))}
-              placeholder="e.g. Friday Al Aryam Trip"
+              placeholder={t('msg.group_name_ph')}
               maxLength={80}
               className="w-full bg-white border border-slate-200 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] placeholder-slate-500 outline-none text-sm"
             />
@@ -89,7 +91,7 @@ export default function GroupCreationModal({ onClose, onCreated, userId }: Group
             selected={selectedMembers}
             onChange={setSelectedMembers}
             excludeIds={[userId]}
-            placeholder="Search anglers by name…"
+            placeholder={t('msg.search_name')}
           />
 
           <div className="flex justify-end gap-2 pt-1">
@@ -98,7 +100,7 @@ export default function GroupCreationModal({ onClose, onCreated, userId }: Group
               onClick={onClose}
               className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-[#15313f] text-sm"
             >
-              Cancel
+              {t('community.cancel')}
             </button>
             <button
               type="submit"
@@ -106,7 +108,7 @@ export default function GroupCreationModal({ onClose, onCreated, userId }: Group
               className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-teal-800 hover:bg-teal-800 disabled:opacity-60 text-white text-sm font-semibold transition-colors"
             >
               {creating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Users className="w-3.5 h-3.5" />}
-              Create group
+              {t('msg.create_group')}
             </button>
           </div>
         </form>

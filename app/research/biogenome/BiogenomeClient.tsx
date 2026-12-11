@@ -8,6 +8,8 @@ import {
   AlertCircle, Loader2,
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
+import { useT } from '@/components/I18nProvider';
+import { rich } from '@/lib/i18n/rich';
 
 const PhylogeneticTree   = dynamic(() => import('./PhylogeneticTree'),   { ssr: false });
 const DistributionHeatmap = dynamic(() => import('./DistributionHeatmap'), { ssr: false });
@@ -72,13 +74,13 @@ const ASSEMBLY_ORDER = ['Chromosome', 'Scaffold', 'Contig', 'Not sequenced'];
 type ViewMode = 'table' | 'tree' | 'heatmap' | 'busco' | 'compare' | 'submit' | 'tools';
 
 const TABS: { id: ViewMode; icon: React.ReactNode; label: string }[] = [
-  { id: 'table',   icon: <Search       className="w-3.5 h-3.5" />, label: 'Database' },
-  { id: 'tree',    icon: <GitBranch    className="w-3.5 h-3.5" />, label: 'Phylogeny' },
-  { id: 'heatmap', icon: <BarChart3    className="w-3.5 h-3.5" />, label: 'Distribution' },
-  { id: 'busco',   icon: <Microscope   className="w-3.5 h-3.5" />, label: 'BUSCO Quality' },
-  { id: 'compare', icon: <FlaskConical className="w-3.5 h-3.5" />, label: 'Compare Genomes' },
-  { id: 'submit',  icon: <Upload       className="w-3.5 h-3.5" />, label: 'Submit Sample' },
-  { id: 'tools',   icon: <Wrench       className="w-3.5 h-3.5" />, label: 'Analysis Tools' },
+  { id: 'table',   icon: <Search       className="w-3.5 h-3.5" />, label: 'bio.tab_table' },
+  { id: 'tree',    icon: <GitBranch    className="w-3.5 h-3.5" />, label: 'bio.tab_tree' },
+  { id: 'heatmap', icon: <BarChart3    className="w-3.5 h-3.5" />, label: 'bio.tab_heatmap' },
+  { id: 'busco',   icon: <Microscope   className="w-3.5 h-3.5" />, label: 'bio.tab_busco' },
+  { id: 'compare', icon: <FlaskConical className="w-3.5 h-3.5" />, label: 'bio.tab_compare' },
+  { id: 'submit',  icon: <Upload       className="w-3.5 h-3.5" />, label: 'bio.tab_submit' },
+  { id: 'tools',   icon: <Wrench       className="w-3.5 h-3.5" />, label: 'bio.tab_tools' },
 ];
 
 /* ──────────────────────────────────────────────────────────────
@@ -139,6 +141,9 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
 
   // ── Global view ──────────────────────────────────────────────
   const [view, setView] = useState<ViewMode>('table');
+  const { t } = useT();
+  /** Assembly levels are stored in English; shown in the reader's language. */
+  const level = (a: string) => t(`bio.level_${a.toLowerCase().replace(/ /g, '_')}`);
 
   // ── Genome assemblies (fetched client-side) ──────────────────
   const [assemblies, setAssemblies]     = useState<GenomeAssembly[]>([]);
@@ -217,7 +222,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
       });
       const json = await res.json();
       if (res.ok) {
-        setSubmitResult({ ok: true, msg: `Submission received — ID: ${json.submission_id}` });
+        setSubmitResult({ ok: true, msg: t('bio.submit_ok', { id: json.submission_id }) });
         setForm({
           submitter_name: '', submitter_email: '', institution: '',
           species_name: '', scientific_name: '', sample_type: 'tissue',
@@ -228,10 +233,10 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
           marker_type: '', notes: '',
         });
       } else {
-        setSubmitResult({ ok: false, msg: json.error ?? 'Submission failed' });
+        setSubmitResult({ ok: false, msg: json.error ?? t('bio.err_submit') });
       }
     } catch {
-      setSubmitResult({ ok: false, msg: 'Network error — please try again.' });
+      setSubmitResult({ ok: false, msg: t('bio.err_network') });
     } finally {
       setSubmitting(false);
     }
@@ -252,10 +257,10 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
       {/* Stats row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
         {[
-          { label: 'Total Species',      value: entries.length, color: 'text-[#15313f]' },
-          { label: 'Genome Sequenced',   value: sequenced,      color: 'text-teal-800' },
-          { label: 'Chromosome-Level',   value: chromosome,     color: 'text-teal-800' },
-          { label: 'Families Covered',   value: families.length, color: 'text-teal-800' },
+          { label: t('bio.stat_total'),      value: entries.length, color: 'text-[#15313f]' },
+          { label: t('bio.stat_sequenced'),  value: sequenced,      color: 'text-teal-800' },
+          { label: t('bio.stat_chromosome'), value: chromosome,     color: 'text-teal-800' },
+          { label: t('bio.stat_families'),   value: families.length, color: 'text-teal-800' },
         ].map(({ label, value, color }) => (
           <div key={label} className="p-4 rounded-xl bg-white border border-slate-200 text-center">
             <p className={`text-2xl font-extrabold ${color}`}>{value}</p>
@@ -277,7 +282,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
             }`}
           >
             {icon}
-            {label}
+            {t(label)}
           </button>
         ))}
       </div>
@@ -285,8 +290,8 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
       {/* ── PHYLOGENETIC TREE ── */}
       {view === 'tree' && (
         <div className="p-5 rounded-2xl bg-white border border-slate-200">
-          <h3 className="text-[#15313f] font-semibold mb-1">Phylogenetic Tree — UAE Marine Species</h3>
-          <p className="text-slate-600 text-xs mb-4">Hover a leaf node to see sequencing status. Dot colour indicates assembly level.</p>
+          <h3 className="text-[#15313f] font-semibold mb-1">{t('bio.tree_title')}</h3>
+          <p className="text-slate-600 text-xs mb-4">{t('bio.tree_text')}</p>
           <PhylogeneticTree entries={entries} />
         </div>
       )}
@@ -294,8 +299,8 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
       {/* ── DISTRIBUTION HEATMAP ── */}
       {view === 'heatmap' && (
         <div className="p-5 rounded-2xl bg-white border border-slate-200">
-          <h3 className="text-[#15313f] font-semibold mb-1">Species Distribution Heatmap — UAE Waters</h3>
-          <p className="text-slate-600 text-xs mb-4">Estimated species richness and family diversity across UAE marine regions.</p>
+          <h3 className="text-[#15313f] font-semibold mb-1">{t('bio.heat_title')}</h3>
+          <p className="text-slate-600 text-xs mb-4">{t('bio.heat_text')}</p>
           <DistributionHeatmap />
         </div>
       )}
@@ -306,13 +311,13 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
           {/* Search + filters */}
           <div className="space-y-3 mb-6">
             <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
+              <Search className="absolute start-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search by scientific name, common name, family, or accession..."
-                className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-xl pl-11 pr-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
+                placeholder={t('bio.search_placeholder')}
+                className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-xl ps-11 pe-4 py-3 text-[#15313f] placeholder-slate-500 outline-none text-sm"
               />
             </div>
 
@@ -322,7 +327,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                 onChange={(e) => setClassFilter(e.target.value)}
                 className="bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-sm text-slate-700 outline-none"
               >
-                <option value="">All Classes</option>
+                <option value="">{t('bio.all_classes')}</option>
                 {classes.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
 
@@ -331,7 +336,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                 onChange={(e) => setFamilyFilter(e.target.value)}
                 className="bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-sm text-slate-700 outline-none"
               >
-                <option value="">All Families</option>
+                <option value="">{t('bio.all_families')}</option>
                 {families.map((f) => <option key={f} value={f}>{f}</option>)}
               </select>
 
@@ -346,20 +351,20 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                         : 'border-slate-300 text-slate-600 hover:border-teal-500/40'
                     }`}
                   >
-                    {a}
+                    {level(a)}
                   </button>
                 ))}
               </div>
 
               {hasFilters && (
-                <button onClick={clearFilters} className="text-xs text-teal-800 hover:text-teal-800 ml-auto">
-                  Clear all
+                <button onClick={clearFilters} className="text-xs text-teal-800 hover:text-teal-800 ms-auto">
+                  {t('bio.clear_all')}
                 </button>
               )}
             </div>
           </div>
 
-          <p className="text-slate-600 text-sm mb-4">{filtered.length} entries</p>
+          <p className="text-slate-600 text-sm mb-4">{t('bio.n_entries', { n: filtered.length })}</p>
 
           <div className="space-y-2">
             {filtered.map((entry) => {
@@ -373,7 +378,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                 >
                   <button
                     onClick={() => setExpanded(isOpen ? null : entry.id)}
-                    className="w-full text-left p-4"
+                    className="w-full text-start p-4"
                   >
                     <div className="flex items-start gap-3 flex-wrap sm:flex-nowrap">
                       <div className="w-8 h-8 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center shrink-0 mt-0.5">
@@ -394,18 +399,18 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
 
                       <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <span className={`text-xs border px-2.5 py-0.5 rounded-full font-medium ${badgeClass}`}>
-                          {entry.assembly_level}
+                          {level(entry.assembly_level)}
                         </span>
                         {entry.genome_size_gb && (
                           <span className="text-xs text-slate-600">{entry.genome_size_gb} Gb</span>
                         )}
                         {entry.ebp_phase && (
                           <span className="text-xs text-teal-800 bg-teal-500/10 border border-teal-500/20 px-2 py-0.5 rounded-full">
-                            Phase {entry.ebp_phase}
+                            {t('bio.phase', { n: entry.ebp_phase })}
                           </span>
                         )}
                         <span className="text-slate-600">
-                          {isOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                          {isOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4 rtl:rotate-180" />}
                         </span>
                       </div>
                     </div>
@@ -416,25 +421,25 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-xs mb-3">
                         {entry.accession && (
                           <div>
-                            <span className="text-slate-600">Accession</span>
+                            <span className="text-slate-600">{t('bio.f_accession')}</span>
                             <p className="text-slate-700 font-mono">{entry.accession}</p>
                           </div>
                         )}
                         {entry.sequencing_date && (
                           <div>
-                            <span className="text-slate-600">Sequencing Date</span>
+                            <span className="text-slate-600">{t('bio.f_seq_date')}</span>
                             <p className="text-slate-700">{entry.sequencing_date}</p>
                           </div>
                         )}
                         {entry.sequencing_centre && (
                           <div>
-                            <span className="text-slate-600">Sequencing Centre</span>
+                            <span className="text-slate-600">{t('bio.f_seq_centre')}</span>
                             <p className="text-slate-700">{entry.sequencing_centre}</p>
                           </div>
                         )}
                         {entry.conservation_status && (
                           <div>
-                            <span className="text-slate-600">Conservation Status</span>
+                            <span className="text-slate-600">{t('bio.f_conservation')}</span>
                             <p className="text-slate-700">{entry.conservation_status}</p>
                           </div>
                         )}
@@ -452,7 +457,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                             className="inline-flex items-center gap-1.5 text-xs text-teal-800 hover:text-teal-800 transition-colors"
                           >
                             <ExternalLink className="w-3 h-3" />
-                            View on NCBI
+                            {t('bio.view_ncbi')}
                           </a>
                         )}
                         {entry.species_slug && (
@@ -460,8 +465,8 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                             href={`/species/${entry.species_slug}`}
                             className="inline-flex items-center gap-1.5 text-xs text-teal-800 hover:text-teal-800 transition-colors"
                           >
-                            <ChevronRight className="w-3 h-3" />
-                            Species Profile
+                            <ChevronRight className="w-3 h-3 rtl:rotate-180" />
+                            {t('bio.species_profile')}
                           </Link>
                         )}
                       </div>
@@ -473,9 +478,9 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
 
             {filtered.length === 0 && (
               <div className="text-center py-12">
-                <p className="text-slate-600">No entries match your search.</p>
+                <p className="text-slate-600">{t('bio.no_match')}</p>
                 <button onClick={clearFilters} className="text-teal-800 hover:text-teal-800 text-sm mt-2">
-                  Clear filters
+                  {t('bio.clear_filters')}
                 </button>
               </div>
             )}
@@ -487,19 +492,17 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
       {view === 'busco' && (
         <div className="space-y-6">
           <div className="p-5 rounded-2xl bg-white border border-slate-200">
-            <h3 className="text-[#15313f] font-semibold mb-1">BUSCO Genome Completeness</h3>
+            <h3 className="text-[#15313f] font-semibold mb-1">{t('bio.busco_title')}</h3>
             <p className="text-slate-600 text-xs mb-4">
-              BUSCO (Benchmarking Universal Single-Copy Orthologs) measures genome assembly completeness
-              against the <span className="text-teal-800 font-mono">actinopterygii_odb10</span> lineage dataset.
-              High complete % indicates a high-quality, well-assembled genome.
+              {rich(t('bio.busco_text'), { code: c => <span className="text-teal-800 font-mono" dir="ltr">{c}</span> })}
             </p>
 
             {/* Legend */}
             <div className="flex gap-4 mb-6 text-xs flex-wrap">
               {[
-                { color: 'bg-[#23675e]', label: 'Complete' },
-                { color: 'bg-amber-400', label: 'Fragmented' },
-                { color: 'bg-red-500',  label: 'Missing' },
+                { color: 'bg-[#23675e]', label: t('bio.complete') },
+                { color: 'bg-amber-400', label: t('bio.fragmented') },
+                { color: 'bg-red-500',  label: t('bio.missing') },
               ].map(({ color, label }) => (
                 <span key={label} className="flex items-center gap-1.5 text-slate-600">
                   <span className={`w-3 h-3 rounded-sm ${color}`} />
@@ -511,11 +514,11 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
             {loadingAssemblies ? (
               <div className="flex items-center gap-3 text-slate-600 py-8">
                 <Loader2 className="w-5 h-5 animate-spin" />
-                Loading genome assemblies…
+                {t('bio.loading_assemblies')}
               </div>
             ) : assemblies.length === 0 ? (
               <div className="text-center py-8 text-slate-600 text-sm">
-                No published genome assemblies found. Run the SQL migration to seed the database.
+                {t('bio.no_assemblies')}
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -543,7 +546,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                                 </span>
                               )}
                               <span className="text-xs bg-white text-slate-600 border border-slate-200 px-2 py-0.5 rounded-full">
-                                {a.assembly_level}
+                                {level(a.assembly_level)}
                               </span>
                             </div>
                           </div>
@@ -560,15 +563,15 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                         <div className="grid grid-cols-3 text-xs text-center mt-2">
                           <div>
                             <p className={`font-bold ${qualColor}`}>{comp.toFixed(1)}%</p>
-                            <p className="text-slate-600">Complete</p>
+                            <p className="text-slate-600">{t('bio.complete')}</p>
                           </div>
                           <div>
                             <p className="font-bold text-amber-800">{frag.toFixed(1)}%</p>
-                            <p className="text-slate-600">Frag.</p>
+                            <p className="text-slate-600">{t('bio.frag_short')}</p>
                           </div>
                           <div>
                             <p className="font-bold text-red-700">{miss.toFixed(1)}%</p>
-                            <p className="text-slate-600">Missing</p>
+                            <p className="text-slate-600">{t('bio.missing')}</p>
                           </div>
                         </div>
 
@@ -590,20 +593,19 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
       {view === 'compare' && (
         <div className="space-y-6">
           <div className="p-5 rounded-2xl bg-white border border-slate-200">
-            <h3 className="text-[#15313f] font-semibold mb-1">Genome Size &amp; Quality Comparison</h3>
+            <h3 className="text-[#15313f] font-semibold mb-1">{t('bio.compare_title')}</h3>
             <p className="text-slate-600 text-xs mb-6">
-              Bar length = genome size (Mb). Bar colour reflects BUSCO completeness grade.
-              N50 shown for scaffold continuity. Longer N50 = fewer, larger scaffolds = better assembly.
+{t('bio.compare_text')}
             </p>
 
             {loadingAssemblies ? (
               <div className="flex items-center gap-3 text-slate-600 py-8">
                 <Loader2 className="w-5 h-5 animate-spin" />
-                Loading genome assemblies…
+                {t('bio.loading_assemblies')}
               </div>
             ) : assemblies.length === 0 ? (
               <div className="text-center py-8 text-slate-600 text-sm">
-                No published genome assemblies found.
+                {t('bio.no_assemblies')}
               </div>
             ) : (() => {
               const maxSize = Math.max(...assemblies.filter((a) => a.total_length_mb != null).map((a) => a.total_length_mb!));
@@ -633,13 +635,13 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                               className="h-full rounded-full transition-all duration-700"
                               style={{ width: `${pct}%`, backgroundColor: barColor }}
                             />
-                            <span className="absolute inset-y-0 left-2 flex items-center text-xs font-mono text-slate-600">
+                            <span dir="ltr" className="absolute inset-y-0 start-2 flex items-center text-xs font-mono text-slate-600">
                               {a.total_length_mb} Mb
                             </span>
                           </div>
                         </div>
 
-                        <div className="text-right text-xs space-y-0.5 min-w-[80px]">
+                        <div className="text-end text-xs space-y-0.5 min-w-[80px]">
                           {a.n50_kb != null && (
                             <p className="text-teal-800 font-mono">N50: {a.n50_kb} kb</p>
                           )}
@@ -656,7 +658,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
 
                   {/* Habitat group breakdown */}
                   <div className="mt-8 pt-6 border-t border-slate-200">
-                    <h4 className="text-[#15313f] text-sm font-semibold mb-4">Assemblies by Habitat</h4>
+                    <h4 className="text-[#15313f] text-sm font-semibold mb-4">{t('bio.by_habitat')}</h4>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                       {Array.from(new Set(assemblies.map((a) => a.habitat_category).filter(Boolean))).map((habitat) => {
                         const count = assemblies.filter((a) => a.habitat_category === habitat).length;
@@ -668,9 +670,9 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                           <div key={habitat!} className="p-3 rounded-lg bg-white border border-slate-200">
                             <p className="text-[#15313f] text-sm font-medium">{habitat}</p>
                             <p className="text-teal-800 text-lg font-bold">{count}</p>
-                            <p className="text-slate-600 text-xs">assemblies</p>
+                            <p className="text-slate-600 text-xs">{t('bio.assemblies')}</p>
                             {avgBusco > 0 && (
-                              <p className="text-xs text-amber-800 mt-1">Avg BUSCO: {avgBusco.toFixed(0)}%</p>
+                              <p className="text-xs text-amber-800 mt-1">{t('bio.avg_busco', { pct: avgBusco.toFixed(0) })}</p>
                             )}
                           </div>
                         );
@@ -693,19 +695,18 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                 <Upload className="w-5 h-5 text-teal-800" />
               </div>
               <div>
-                <h3 className="text-[#15313f] font-semibold">Submit a Genomic Sample</h3>
+                <h3 className="text-[#15313f] font-semibold">{t('bio.submit_title')}</h3>
                 <p className="text-slate-600 text-sm mt-0.5">
-                  Contribute your UAE marine fish genomic data for curator review. Accepted samples are
-                  integrated into the community database and credited to your institution.
+{t('bio.submit_text')}
                 </p>
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
               {[
-                'All sample types accepted (tissue, eDNA, barcodes)',
-                'Raw sequences or metadata — both welcome',
-                'Curator review within 5–10 business days',
-              ].map((t) => <p key={t}>{t}</p>)}
+                t('bio.submit_point_1'),
+                t('bio.submit_point_2'),
+                t('bio.submit_point_3'),
+              ].map((point) => <p key={point}>{point}</p>)}
             </div>
           </div>
 
@@ -727,11 +728,11 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Submitter info */}
             <fieldset className="p-5 rounded-xl bg-white border border-slate-200 space-y-4">
-              <legend className="text-[#15313f] font-semibold text-sm px-1">Submitter Information</legend>
+              <legend className="text-[#15313f] font-semibold text-sm px-1">{t('bio.legend_submitter')}</legend>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-slate-600 text-xs mb-1">Full Name *</label>
+                  <label className="block text-slate-600 text-xs mb-1">{t('bio.l_full_name')}</label>
                   <input
                     required
                     value={form.submitter_name}
@@ -740,7 +741,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-600 text-xs mb-1">Email *</label>
+                  <label className="block text-slate-600 text-xs mb-1">{t('bio.l_email')}</label>
                   <input
                     required type="email"
                     value={form.submitter_email}
@@ -751,11 +752,11 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
               </div>
 
               <div>
-                <label className="block text-slate-600 text-xs mb-1">Institution / Organisation</label>
+                <label className="block text-slate-600 text-xs mb-1">{t('bio.l_institution')}</label>
                 <input
                   value={form.institution}
                   onChange={(e) => setForm({ ...form, institution: e.target.value })}
-                  placeholder="e.g. KAUST, UAE University, MBGD…"
+                  placeholder={t('bio.ph_institution')}
                   className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] text-sm outline-none"
                 />
               </div>
@@ -763,25 +764,25 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
 
             {/* Sample info */}
             <fieldset className="p-5 rounded-xl bg-white border border-slate-200 space-y-4">
-              <legend className="text-[#15313f] font-semibold text-sm px-1">Sample Information</legend>
+              <legend className="text-[#15313f] font-semibold text-sm px-1">{t('bio.legend_sample')}</legend>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-slate-600 text-xs mb-1">Species Common Name *</label>
+                  <label className="block text-slate-600 text-xs mb-1">{t('bio.l_common_name')}</label>
                   <input
                     required
                     value={form.species_name}
                     onChange={(e) => setForm({ ...form, species_name: e.target.value })}
-                    placeholder="e.g. Yellowfin Tuna"
+                    placeholder={t('bio.ph_common_name')}
                     className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] text-sm outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-600 text-xs mb-1">Scientific Name</label>
+                  <label className="block text-slate-600 text-xs mb-1">{t('bio.l_scientific_name')}</label>
                   <input
                     value={form.scientific_name}
                     onChange={(e) => setForm({ ...form, scientific_name: e.target.value })}
-                    placeholder="e.g. Thunnus albacares"
+                    placeholder={t('bio.ph_scientific')}
                     className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] text-sm outline-none italic"
                   />
                 </div>
@@ -789,43 +790,43 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-slate-600 text-xs mb-1">Sample Type *</label>
+                  <label className="block text-slate-600 text-xs mb-1">{t('bio.l_sample_type')}</label>
                   <select
                     required
                     value={form.sample_type}
                     onChange={(e) => setForm({ ...form, sample_type: e.target.value })}
                     className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] text-sm outline-none"
                   >
-                    {['tissue', 'eDNA', 'blood', 'scale', 'fin_clip', 'water'].map((t) => (
-                      <option key={t} value={t}>{t.replace('_', ' ')}</option>
+                    {['tissue', 'eDNA', 'blood', 'scale', 'fin_clip', 'water'].map((v) => (
+                      <option key={v} value={v}>{t(`bio.sample_${v.toLowerCase()}`)}</option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="block text-slate-600 text-xs mb-1">Tissue Type</label>
+                  <label className="block text-slate-600 text-xs mb-1">{t('bio.l_tissue_type')}</label>
                   <select
                     value={form.tissue_type}
                     onChange={(e) => setForm({ ...form, tissue_type: e.target.value })}
                     className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] text-sm outline-none"
                   >
-                    <option value="">Select…</option>
-                    {['liver', 'muscle', 'fin', 'blood', 'other'].map((t) => (
-                      <option key={t} value={t}>{t}</option>
+                    <option value="">{t('bio.select')}</option>
+                    {['liver', 'muscle', 'fin', 'blood', 'other'].map((v) => (
+                      <option key={v} value={v}>{t(`bio.tissue_${v}`)}</option>
                     ))}
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="block text-slate-600 text-xs mb-1">Preservation Method</label>
+                <label className="block text-slate-600 text-xs mb-1">{t('bio.l_preservation')}</label>
                 <select
                   value={form.preservation}
                   onChange={(e) => setForm({ ...form, preservation: e.target.value })}
                   className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] text-sm outline-none"
                 >
-                  <option value="">Select…</option>
+                  <option value="">{t('bio.select')}</option>
                   {['ethanol_95', 'RNAlater', 'frozen', 'DMSO', 'dried'].map((p) => (
-                    <option key={p} value={p}>{p.replace('_', ' ')}</option>
+                    <option key={p} value={p}>{t(`bio.preserve_${p.toLowerCase()}`)}</option>
                   ))}
                 </select>
               </div>
@@ -833,21 +834,21 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
 
             {/* Collection metadata */}
             <fieldset className="p-5 rounded-xl bg-white border border-slate-200 space-y-4">
-              <legend className="text-[#15313f] font-semibold text-sm px-1">Collection Metadata</legend>
+              <legend className="text-[#15313f] font-semibold text-sm px-1">{t('bio.legend_collection')}</legend>
 
               <div>
-                <label className="block text-slate-600 text-xs mb-1">Collection Location</label>
+                <label className="block text-slate-600 text-xs mb-1">{t('bio.l_location')}</label>
                 <input
                   value={form.collection_location}
                   onChange={(e) => setForm({ ...form, collection_location: e.target.value })}
-                  placeholder="e.g. Abu Dhabi coast, Arabian Gulf"
+                  placeholder={t('bio.ph_location')}
                   className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] text-sm outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-slate-600 text-xs mb-1">Latitude</label>
+                  <label className="block text-slate-600 text-xs mb-1">{t('bio.l_latitude')}</label>
                   <input
                     type="number" step="any"
                     value={form.latitude}
@@ -857,7 +858,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-600 text-xs mb-1">Longitude</label>
+                  <label className="block text-slate-600 text-xs mb-1">{t('bio.l_longitude')}</label>
                   <input
                     type="number" step="any"
                     value={form.longitude}
@@ -867,7 +868,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-600 text-xs mb-1">Collection Date</label>
+                  <label className="block text-slate-600 text-xs mb-1">{t('bio.l_date')}</label>
                   <input
                     type="date"
                     value={form.collection_date}
@@ -876,7 +877,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-600 text-xs mb-1">Depth (m)</label>
+                  <label className="block text-slate-600 text-xs mb-1">{t('bio.l_depth')}</label>
                   <input
                     type="number" step="0.1"
                     value={form.depth_m}
@@ -888,12 +889,12 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
               </div>
 
               <div>
-                <label className="block text-slate-600 text-xs mb-1">Habitat Description</label>
+                <label className="block text-slate-600 text-xs mb-1">{t('bio.l_habitat')}</label>
                 <textarea
                   rows={2}
                   value={form.habitat_description}
                   onChange={(e) => setForm({ ...form, habitat_description: e.target.value })}
-                  placeholder="e.g. Coral reef at 12 m depth, high turbidity…"
+                  placeholder={t('bio.ph_habitat')}
                   className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] text-sm outline-none resize-none"
                 />
               </div>
@@ -901,10 +902,10 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
 
             {/* Genomics data */}
             <fieldset className="p-5 rounded-xl bg-white border border-slate-200 space-y-4">
-              <legend className="text-[#15313f] font-semibold text-sm px-1">Genomic Data</legend>
+              <legend className="text-[#15313f] font-semibold text-sm px-1">{t('bio.legend_genomic')}</legend>
 
               <div>
-                <label className="block text-slate-600 text-xs mb-2">Data Type * (select all that apply)</label>
+                <label className="block text-slate-600 text-xs mb-2">{t('bio.l_data_type')}</label>
                 <div className="flex flex-wrap gap-2">
                   {['whole_genome', 'barcode', 'SNP_panel', 'transcriptome'].map((dt) => (
                     <button
@@ -916,7 +917,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                           : 'border-slate-300 text-slate-600 hover:border-teal-500/40'
                       }`}
                     >
-                      {dt.replace('_', ' ')}
+                      {t(`bio.data_${dt.toLowerCase()}`)}
                     </button>
                   ))}
                 </div>
@@ -924,20 +925,20 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-slate-600 text-xs mb-1">Sequencing Platform</label>
+                  <label className="block text-slate-600 text-xs mb-1">{t('bio.l_platform')}</label>
                   <input
                     value={form.sequencing_platform}
                     onChange={(e) => setForm({ ...form, sequencing_platform: e.target.value })}
-                    placeholder="e.g. Illumina NovaSeq, PacBio HiFi"
+                    placeholder={t('bio.ph_platform')}
                     className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] text-sm outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-600 text-xs mb-1">Coverage Depth</label>
+                  <label className="block text-slate-600 text-xs mb-1">{t('bio.l_coverage')}</label>
                   <input
                     value={form.coverage_depth}
                     onChange={(e) => setForm({ ...form, coverage_depth: e.target.value })}
-                    placeholder="e.g. 30×, 60×"
+                    placeholder={t('bio.ph_coverage')}
                     className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] text-sm outline-none"
                   />
                 </div>
@@ -946,21 +947,20 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
               {/* Direct barcode paste */}
               <div className="pt-2 border-t border-slate-200">
                 <label className="block text-slate-700 text-xs font-medium mb-1">
-                  Paste Barcode Sequence (optional)
+                  {t('bio.paste_barcode')}
                 </label>
                 <p className="text-slate-600 text-xs mb-2">
-                  If you have a COI / 16S / 12S barcode sequence, paste it here. It will be added to
-                  the DNA barcode database pending curator approval.
+{t('bio.paste_barcode_text')}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                   <div>
-                    <label className="block text-slate-600 text-xs mb-1">Marker Type</label>
+                    <label className="block text-slate-600 text-xs mb-1">{t('bio.l_marker')}</label>
                     <select
                       value={form.marker_type}
                       onChange={(e) => setForm({ ...form, marker_type: e.target.value })}
                       className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] text-sm outline-none"
                     >
-                      <option value="">Select…</option>
+                      <option value="">{t('bio.select')}</option>
                       {['COI', '16S', '12S', 'cytb', 'ITS2', 'NADH'].map((m) => (
                         <option key={m} value={m}>{m}</option>
                       ))}
@@ -971,18 +971,19 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                   rows={4}
                   value={form.sequence}
                   onChange={(e) => setForm({ ...form, sequence: e.target.value })}
-                  placeholder="ATGCGATCGATCG…  (A T C G N R Y W S K M B D H V only)"
+                  placeholder={t('bio.ph_sequence')}
+                  dir="ltr"
                   className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] text-sm outline-none resize-none font-mono text-xs"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-600 text-xs mb-1">Additional Notes</label>
+                <label className="block text-slate-600 text-xs mb-1">{t('bio.l_notes')}</label>
                 <textarea
                   rows={3}
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  placeholder="Any additional context, data availability, previous publications…"
+                  placeholder={t('bio.ph_notes')}
                   className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] text-sm outline-none resize-none"
                 />
               </div>
@@ -994,9 +995,9 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#23675e] hover:bg-[#174e47] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors"
             >
               {submitting ? (
-                <><Loader2 className="w-4 h-4 animate-spin" />Submitting…</>
+                <><Loader2 className="w-4 h-4 animate-spin" />{t('bio.submitting')}</>
               ) : (
-                <><Upload className="w-4 h-4" />Submit Sample</>
+                <><Upload className="w-4 h-4" />{t('bio.tab_submit')}</>
               )}
             </button>
           </form>
@@ -1007,90 +1008,89 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
       {view === 'tools' && (
         <div className="space-y-6">
           <div className="p-5 rounded-2xl bg-white border border-slate-200">
-            <h3 className="text-[#15313f] font-semibold mb-1">Bioinformatics Analysis Tools</h3>
+            <h3 className="text-[#15313f] font-semibold mb-1">{t('bio.tools_title')}</h3>
             <p className="text-slate-600 text-xs mb-6">
-              External resources for sequence analysis, species identification, phylogenetics, and
-              comparative genomics. All tools are free to use for research purposes.
+{t('bio.tools_text')}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 {
                   name: 'NCBI BLAST',
-                  category: 'Sequence Search',
-                  desc: 'Basic Local Alignment Search Tool — find similar sequences in GenBank. Use BLASTn for nucleotides, BLASTp for proteins.',
+                  category: t('bio.tool_blast_cat'),
+                  desc: t('bio.tool_blast_text'),
                   url: 'https://blast.ncbi.nlm.nih.gov/Blast.cgi',
                   color: 'text-teal-800',
                   bg: 'bg-teal-500/10 border-teal-500/20',
                 },
                 {
                   name: 'BOLD Systems',
-                  category: 'DNA Barcoding',
-                  desc: 'Barcode of Life Data System — species identification via COI barcodes. Includes UAE fish reference library.',
+                  category: t('bio.tool_bold_cat'),
+                  desc: t('bio.tool_bold_text'),
                   url: 'https://www.boldsystems.org/index.php/IDS_OpenIdEngine',
                   color: 'text-teal-800',
                   bg: 'bg-teal-500/10 border-teal-500/20',
                 },
                 {
                   name: 'MAFFT',
-                  category: 'Multiple Alignment',
-                  desc: 'Fast and accurate multiple sequence alignment. Use for comparing barcode sequences across species or populations.',
+                  category: t('bio.tool_mafft_cat'),
+                  desc: t('bio.tool_mafft_text'),
                   url: 'https://mafft.cbrc.jp/alignment/server/',
                   color: 'text-teal-800',
                   bg: 'bg-teal-500/10 border-teal-500/20',
                 },
                 {
                   name: 'Galaxy Project',
-                  category: 'Genome Analysis',
-                  desc: 'Open bioinformatics platform — assemble, annotate and compare genomes without command-line. Free compute for research.',
+                  category: t('bio.tool_galaxy_cat'),
+                  desc: t('bio.tool_galaxy_text'),
                   url: 'https://usegalaxy.org/',
                   color: 'text-amber-800',
                   bg: 'bg-amber-500/10 border-amber-500/20',
                 },
                 {
                   name: 'Ensembl',
-                  category: 'Genome Browser',
-                  desc: 'Browse annotated fish genomes, compare synteny across species. Supports Danio rerio and several teleost reference genomes.',
+                  category: t('bio.tool_ensembl_cat'),
+                  desc: t('bio.tool_ensembl_text'),
                   url: 'https://www.ensembl.org/index.html',
                   color: 'text-rose-700',
                   bg: 'bg-rose-500/10 border-rose-500/20',
                 },
                 {
                   name: 'NCBI Datasets',
-                  category: 'Data Download',
-                  desc: 'Download genome assemblies, annotation data and sequence records for any accession in the EBP / NCBI database.',
+                  category: t('bio.tool_datasets_cat'),
+                  desc: t('bio.tool_datasets_text'),
                   url: 'https://www.ncbi.nlm.nih.gov/datasets/',
                   color: 'text-teal-800',
                   bg: 'bg-teal-500/10 border-teal-500/20',
                 },
                 {
                   name: 'BUSCO',
-                  category: 'Assembly QC',
-                  desc: 'Assess genome/proteome completeness using single-copy ortholog sets. Use actinopterygii_odb10 for UAE fish species.',
+                  category: t('bio.tool_busco_cat'),
+                  desc: t('bio.tool_busco_text'),
                   url: 'https://busco.ezlab.org/',
                   color: 'text-emerald-700',
                   bg: 'bg-emerald-500/10 border-emerald-500/20',
                 },
                 {
                   name: 'IQ-TREE 2',
-                  category: 'Phylogenetics',
-                  desc: 'Maximum likelihood phylogenetic inference. Build molecular phylogenies from barcode or whole-genome alignment data.',
+                  category: t('bio.tool_iqtree_cat'),
+                  desc: t('bio.tool_iqtree_text'),
                   url: 'http://www.iqtree.org/',
                   color: 'text-orange-700',
                   bg: 'bg-orange-500/10 border-orange-500/20',
                 },
                 {
                   name: 'TreeBASE',
-                  category: 'Phylogeny Archive',
-                  desc: 'Repository of published phylogenetic matrices and trees. Search for existing UAE/Indian Ocean fish phylogenies.',
+                  category: t('bio.tool_treebase_cat'),
+                  desc: t('bio.tool_treebase_text'),
                   url: 'https://treebase.org/',
                   color: 'text-teal-800',
                   bg: 'bg-teal-500/10 border-teal-500/20',
                 },
                 {
                   name: 'FishBase',
-                  category: 'Species Reference',
-                  desc: 'Comprehensive species reference for fish — ecology, distribution, genetics and literature for all UAE marine species.',
+                  category: t('bio.tool_fishbase_cat'),
+                  desc: t('bio.tool_fishbase_text'),
                   url: 'https://www.fishbase.org/',
                   color: 'text-teal-800',
                   bg: 'bg-teal-500/10 border-teal-500/20',
@@ -1117,7 +1117,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
 
             {/* EBP quick links */}
             <div className="mt-8 pt-6 border-t border-slate-200">
-              <h4 className="text-[#15313f] text-sm font-semibold mb-3">EBP Project Links</h4>
+              <h4 className="text-[#15313f] text-sm font-semibold mb-3">{t('bio.ebp_links')}</h4>
               <div className="flex flex-wrap gap-3">
                 {[
                   { label: 'Earth Biogenome Project',   url: 'https://www.earthbiogenome.org/' },

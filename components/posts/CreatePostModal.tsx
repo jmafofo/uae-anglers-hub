@@ -1,4 +1,5 @@
 'use client';
+import { useT } from '@/components/I18nProvider';
 
 import { useState, useRef, useCallback } from 'react';
 import { X, ImagePlus, Loader2, Send } from 'lucide-react';
@@ -18,6 +19,7 @@ interface UploadingFile {
 }
 
 export default function CreatePostModal({ onClose, onCreated }: CreatePostModalProps) {
+  const { t } = useT();
   const [caption, setCaption] = useState('');
   const [files, setFiles] = useState<UploadingFile[]>([]);
   const [submitting, setSubmitting] = useState(false);
@@ -33,7 +35,7 @@ export default function CreatePostModal({ onClose, onCreated }: CreatePostModalP
         continue;
       }
       if (!file.type.startsWith('image/')) {
-        newFiles.push({ file, preview: URL.createObjectURL(file), uploading: false, error: 'Only images allowed' });
+        newFiles.push({ file, preview: URL.createObjectURL(file), uploading: false, error: t('post.only_images') });
         continue;
       }
       newFiles.push({ file, preview: URL.createObjectURL(file), uploading: true });
@@ -55,7 +57,7 @@ export default function CreatePostModal({ onClose, onCreated }: CreatePostModalP
 
       const { error: uploadErr } = await sb.storage.from('catches').upload(path, uf.file, { upsert: true });
       if (uploadErr) {
-        setFiles((prev) => prev.map((f) => f === uf ? { ...f, uploading: false, error: 'Upload failed' } : f));
+        setFiles((prev) => prev.map((f) => f === uf ? { ...f, uploading: false, error: t('post.upload_failed') } : f));
         continue;
       }
 
@@ -82,10 +84,10 @@ export default function CreatePostModal({ onClose, onCreated }: CreatePostModalP
         onClose();
       } else {
         const data = await res.json().catch(() => ({}));
-        alert(data.error || 'Failed to create post');
+        alert(data.error || t('post.create_failed'));
       }
     } catch {
-      alert('Failed to create post');
+      alert(t('post.create_failed'));
     } finally {
       setSubmitting(false);
     }
@@ -110,8 +112,8 @@ export default function CreatePostModal({ onClose, onCreated }: CreatePostModalP
       >
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-slate-200">
-          <h2 className="text-[#15313f] font-bold">New Post</h2>
-          <button onClick={onClose} className="text-slate-600 hover:text-[#15313f] transition-colors" aria-label="Close">
+          <h2 className="text-[#15313f] font-bold">{t('post.new')}</h2>
+          <button onClick={onClose} className="text-slate-600 hover:text-[#15313f] transition-colors" aria-label={t('community.close')}>
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -121,7 +123,7 @@ export default function CreatePostModal({ onClose, onCreated }: CreatePostModalP
           <textarea
             value={caption}
             onChange={(e) => setCaption(e.target.value.slice(0, 2200))}
-            placeholder="Write a caption..."
+            placeholder={t('post.caption_ph')}
             rows={3}
             className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-[#15313f] placeholder:text-slate-600 focus:outline-none focus:border-teal-500/40 resize-none"
           />
@@ -163,8 +165,8 @@ export default function CreatePostModal({ onClose, onCreated }: CreatePostModalP
               className="w-full py-6 rounded-xl border border-dashed border-slate-300 hover:border-teal-500/40 flex flex-col items-center gap-2 text-slate-600 hover:text-teal-800 transition-colors"
             >
               <ImagePlus className="w-6 h-6" />
-              <span className="text-sm font-medium">Add photos</span>
-              <span className="text-xs text-slate-600">Up to 10 images, 5MB each</span>
+              <span className="text-sm font-medium">{t('post.add_photos')}</span>
+              <span className="text-xs text-slate-600">{t('post.photo_limits')}</span>
             </button>
           )}
           <input
@@ -183,7 +185,7 @@ export default function CreatePostModal({ onClose, onCreated }: CreatePostModalP
             className="w-full flex items-center justify-center gap-2 bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl transition-colors"
           >
             {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-            Share
+            {t('share.label')}
           </button>
         </form>
       </div>

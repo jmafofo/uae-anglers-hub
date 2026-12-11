@@ -1,3 +1,4 @@
+import { getT } from '@/lib/i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -78,6 +79,7 @@ export default async function ProfilePage({ params }: PageProps) {
 
   // Hall of Fame crowns (weekly wins, best-effort over the past year)
   const crownCount = await getCrownCount(profile.id);
+  const { t, dir } = await getT();
 
   // Social links
   const socials = [
@@ -103,7 +105,7 @@ export default async function ProfilePage({ params }: PageProps) {
   }));
 
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
+    <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-3xl mx-auto">
         {/* ── Instagram-style header ───────────────────────── */}
         <div className="flex items-start gap-5 mb-8">
@@ -130,27 +132,27 @@ export default async function ProfilePage({ params }: PageProps) {
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-4">
               <div className="text-center">
                 <span className="block text-base sm:text-lg font-bold text-[#15313f]">{postItems.length}</span>
-                <span className="text-xs text-slate-600">posts</span>
+                <span className="text-xs text-slate-600">{t('profile.stat_posts')}</span>
               </div>
               <div className="text-center">
                 <span className="block text-base sm:text-lg font-bold text-[#15313f]">{followerCount ?? 0}</span>
-                <span className="text-xs text-slate-600">followers</span>
+                <span className="text-xs text-slate-600">{t('profile.stat_followers')}</span>
               </div>
               <div className="text-center">
                 <span className="block text-base sm:text-lg font-bold text-[#15313f]">{followingCount ?? 0}</span>
-                <span className="text-xs text-slate-600">following</span>
+                <span className="text-xs text-slate-600">{t('profile.stat_following')}</span>
               </div>
               <div className="text-center">
                 <span className="block text-base sm:text-lg font-bold text-teal-800">{profile.total_catches ?? 0}</span>
-                <span className="text-xs text-slate-600">catches</span>
+                <span className="text-xs text-slate-600">{t('profile.stat_catches')}</span>
               </div>
               {crownCount > 0 && (
-                <Link href="/hall-of-fame" className="text-center group" title="Weekly Hall of Fame crowns">
+                <Link href="/hall-of-fame" className="text-center group" title={t('profile.crowns_title')}>
                   <span className="flex items-center justify-center gap-1 text-base sm:text-lg font-bold text-amber-800 group-hover:text-amber-800">
                     <Award className="w-4 h-4" fill="currentColor" fillOpacity={0.3} />
                     {crownCount}
                   </span>
-                  <span className="text-xs text-amber-800">crown{crownCount === 1 ? '' : 's'}</span>
+                  <span className="text-xs text-amber-800">{t(crownCount === 1 ? 'profile.crown' : 'profile.crowns')}</span>
                 </Link>
               )}
             </div>
@@ -166,7 +168,7 @@ export default async function ProfilePage({ params }: PageProps) {
                 </span>
               )}
               <span className="flex items-center gap-1">
-                <Calendar className="w-3 h-3" /> Member since {joinedYear}
+                <Calendar className="w-3 h-3" /> {t('profile.member_since', { year: joinedYear })}
               </span>
             </div>
 
@@ -197,7 +199,7 @@ export default async function ProfilePage({ params }: PageProps) {
                   href={`/community/messages?to=${profile.username}`}
                   className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-white border border-slate-200 text-[#15313f] text-sm font-semibold hover:bg-slate-100 transition-colors"
                 >
-                  Message
+                  {t('profile.message')}
                 </Link>
               )}
             </div>
@@ -216,7 +218,7 @@ export default async function ProfilePage({ params }: PageProps) {
             href="/signup"
             className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white px-6 py-3 rounded-lg font-semibold text-sm transition-colors"
           >
-            Join UAEAngler — Log Your Catches
+            {t('profile.join_cta')}
           </Link>
         </div>
       </div>

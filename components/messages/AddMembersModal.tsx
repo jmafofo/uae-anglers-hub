@@ -1,4 +1,5 @@
 'use client';
+import { useT } from '@/components/I18nProvider';
 
 import { useState } from 'react';
 import { X, Users, Loader2, AlertCircle } from 'lucide-react';
@@ -18,6 +19,7 @@ export default function AddMembersModal({
   onClose,
   onAdded,
 }: AddMembersModalProps) {
+  const { t } = useT();
   const [selected, setSelected] = useState<SearchedUser[]>([]);
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -39,7 +41,7 @@ export default function AddMembersModal({
     setAdding(false);
 
     if (!res.ok) {
-      setError(body.error || 'Could not add members');
+      setError(body.error || t('msg.add_failed'));
       return;
     }
 
@@ -59,8 +61,8 @@ export default function AddMembersModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-[#15313f] font-bold text-base">Add members</h2>
-          <button onClick={onClose} aria-label="Close" className="text-slate-600 hover:text-[#15313f] transition-colors">
+          <h2 className="text-[#15313f] font-bold text-base">{t('msg.add_members')}</h2>
+          <button onClick={onClose} aria-label={t('community.close')} className="text-slate-600 hover:text-[#15313f] transition-colors">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -76,8 +78,8 @@ export default function AddMembersModal({
             selected={selected}
             onChange={setSelected}
             excludeIds={existingMemberIds}
-            placeholder="Search anglers to add…"
-            label="Add members"
+            placeholder={t('msg.search_add')}
+            label={t('msg.add_members')}
           />
 
           <div className="flex justify-end gap-2 pt-1">
@@ -86,7 +88,7 @@ export default function AddMembersModal({
               onClick={onClose}
               className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-[#15313f] text-sm"
             >
-              Cancel
+              {t('community.cancel')}
             </button>
             <button
               type="submit"
@@ -94,7 +96,7 @@ export default function AddMembersModal({
               className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-teal-800 hover:bg-teal-800 disabled:opacity-60 text-white text-sm font-semibold transition-colors"
             >
               {adding ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Users className="w-3.5 h-3.5" />}
-              Add {selected.length > 0 ? `(${selected.length})` : ''}
+              {t('msg.add')} {selected.length > 0 ? `(${selected.length})` : ''}
             </button>
           </div>
         </form>

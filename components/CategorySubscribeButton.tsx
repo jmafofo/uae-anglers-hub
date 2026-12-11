@@ -1,10 +1,12 @@
 'use client';
+import { useT } from '@/components/I18nProvider';
 
 import { useEffect, useState } from 'react';
 import { Bell, BellOff, Loader2 } from 'lucide-react';
 import { getAuthHeaders } from '@/lib/supabase';
 
 export default function CategorySubscribeButton({ categoryId }: { categoryId: string }) {
+  const { t } = useT();
   const [subscribed, setSubscribed] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
@@ -37,7 +39,7 @@ export default function CategorySubscribeButton({ categoryId }: { categoryId: st
       if (res.ok) {
         setSubscribed(false);
       } else if (res.status === 401) {
-        alert('Please sign in to manage subscriptions.');
+        alert(t('forum.signin_manage'));
       }
     } else {
       const res = await fetch('/api/notifications/subscribe', {
@@ -48,7 +50,7 @@ export default function CategorySubscribeButton({ categoryId }: { categoryId: st
       if (res.ok) {
         setSubscribed(true);
       } else if (res.status === 401) {
-        alert('Please sign in to subscribe.');
+        alert(t('forum.signin_subscribe'));
       }
     }
     setActionLoading(false);
@@ -58,7 +60,7 @@ export default function CategorySubscribeButton({ categoryId }: { categoryId: st
     return (
       <button disabled className="flex items-center gap-2 bg-white text-slate-600 px-4 py-2.5 rounded-lg text-sm transition-colors">
         <Loader2 className="w-4 h-4 animate-spin" />
-        Loading…
+        {t('community.loading')}
       </button>
     );
   }
@@ -80,7 +82,7 @@ export default function CategorySubscribeButton({ categoryId }: { categoryId: st
       ) : (
         <BellOff className="w-4 h-4" />
       )}
-      {subscribed ? 'Subscribed' : 'Subscribe'}
+      {subscribed ? t('forum.subscribed') : t('forum.subscribe')}
     </button>
   );
 }

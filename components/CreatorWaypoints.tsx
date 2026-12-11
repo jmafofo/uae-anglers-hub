@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { MapPin, CirclePlay, Camera, CheckCircle2, ExternalLink, AlertTriangle, Anchor, TrendingUp } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js';
+import { getT } from '@/lib/i18n/server';
+
+type T = (key: string, vars?: Record<string, string | number>) => string;
 
 type Waypoint = {
   id: string;
@@ -62,29 +65,28 @@ export async function CreatorWaypoints({ slug }: { slug: string }) {
   if (waypoints.length === 0) return null;
 
   const creatorCount = waypoints.filter(w => w.author?.is_creator).length;
+  const { t } = await getT();
 
   return (
     <section className="mt-10 pt-8 border-t border-slate-200">
       <div className="flex items-start justify-between mb-4 flex-wrap gap-2">
         <div>
-          <h2 className="text-2xl font-extrabold text-[#15313f]">Community pins</h2>
+          <h2 className="text-2xl font-extrabold text-[#15313f]">{t('waypoints.title')}</h2>
           <p className="text-slate-600 text-sm">
-            Spots dropped by anglers along this stretch.
-            {creatorCount > 0 && (
-              <> <span className="text-teal-800">{creatorCount}</span> from verified creators.</>
-            )}
+            {t('waypoints.intro')}
+            {creatorCount > 0 && <> {t('waypoints.from_creators', { n: creatorCount })}</>}
           </p>
         </div>
       </div>
 
       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {waypoints.map(w => <WaypointCard key={w.id} w={w} />)}
+        {waypoints.map(w => <WaypointCard key={w.id} w={w} t={t} />)}
       </ul>
     </section>
   );
 }
 
-function WaypointCard({ w }: { w: Waypoint }) {
+function WaypointCard({ w, t }: { w: Waypoint; t: T }) {
   const kind = KIND_STYLES[w.kind];
   const KindIcon = kind.icon;
   const isCreator = Boolean(w.author?.is_creator && w.author?.username);
@@ -98,7 +100,7 @@ function WaypointCard({ w }: { w: Waypoint }) {
     }>
       {w.photo_url ? (
         /* eslint-disable-next-line @next/next/no-img-element */
-        <img src={w.photo_url} alt={w.label ?? 'Waypoint'} className="w-20 h-20 rounded-lg object-cover shrink-0" />
+        <img src={w.photo_url} alt={w.label ?? t('waypoints.waypoint')} className="w-20 h-20 rounded-lg object-cover shrink-0" />
       ) : (
         <div className="w-20 h-20 rounded-lg bg-white flex items-center justify-center shrink-0">
           <MapPin className="w-6 h-6 text-slate-600" />
@@ -109,7 +111,7 @@ function WaypointCard({ w }: { w: Waypoint }) {
         <div className="flex items-center gap-2 flex-wrap">
           <span className={`inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full border ${kind.color}`}>
             <KindIcon className="w-3 h-3" />
-            {kind.label}
+            {t(`waypoints.kind_${w.kind}`)}
           </span>
           {isCreator && <CreatorChip author={w.author!} />}
         </div>
@@ -124,11 +126,11 @@ function WaypointCard({ w }: { w: Waypoint }) {
         )}
 
         <div className="flex items-center gap-3 mt-1.5 text-xs">
-          <span className="text-slate-600">
+          <span dir="ltr" className="text-slate-600">
             {w.latitude.toFixed(4)}, {w.longitude.toFixed(4)}
           </span>
           <span className="text-slate-600">·</span>
-          <span className="text-slate-600">{w.confirm_count} confirm{w.confirm_count === 1 ? '' : 's'}</span>
+          <span className="text-slate-600">{t(w.confirm_count === 1 ? 'waypoints.confirms_one' : 'waypoints.confirms', { n: w.confirm_count })}</span>
           {w.video_url && (
             <>
               <span className="text-slate-600">·</span>
@@ -139,7 +141,7 @@ function WaypointCard({ w }: { w: Waypoint }) {
                 className="inline-flex items-center gap-1 text-red-700 hover:text-red-700"
               >
                 <CirclePlay className="w-3.5 h-3.5" />
-                Watch
+                {t('waypoints.watch')}
                 <ExternalLink className="w-2.5 h-2.5" />
               </a>
             </>

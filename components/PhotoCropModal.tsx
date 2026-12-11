@@ -1,4 +1,5 @@
 'use client';
+import { useT } from '@/components/I18nProvider';
 
 import { useRef, useState, useCallback } from 'react';
 import { Cropper, ReactCropperElement } from 'react-cropper';
@@ -13,6 +14,7 @@ interface PhotoCropModalProps {
 }
 
 export default function PhotoCropModal({ src, fileName, onClose, onSave }: PhotoCropModalProps) {
+  const { t } = useT();
   const cropperRef = useRef<ReactCropperElement>(null);
   const [saving, setSaving] = useState(false);
 
@@ -57,7 +59,7 @@ export default function PhotoCropModal({ src, fileName, onClose, onSave }: Photo
       <div className="w-full max-w-2xl bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200">
-          <h3 className="text-sm font-semibold text-[#15313f]">Crop Photo</h3>
+          <h3 className="text-sm font-semibold text-[#15313f]">{t('post.crop_photo')}</h3>
           <button
             type="button"
             onClick={onClose}
@@ -121,7 +123,7 @@ export default function PhotoCropModal({ src, fileName, onClose, onSave }: Photo
             onClick={onClose}
             className="px-4 py-2 rounded-lg text-sm text-slate-700 hover:text-[#15313f]"
           >
-            Cancel
+            {t('community.cancel')}
           </button>
           <button
             type="button"
@@ -130,7 +132,7 @@ export default function PhotoCropModal({ src, fileName, onClose, onSave }: Photo
             className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 text-white text-sm font-semibold"
           >
             <Check className="w-4 h-4" />
-            {saving ? 'Saving...' : 'Save Crop'}
+            {saving ? t('community.saving') : t('post.save_crop')}
           </button>
         </div>
       </div>

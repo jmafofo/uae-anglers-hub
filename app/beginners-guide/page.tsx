@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
+import { getT } from '@/lib/i18n/server';
+import { rich } from '@/lib/i18n/rich';
 
 export const metadata: Metadata = {
   title: "Beginner's Guide to Fishing in the UAE",
@@ -12,119 +14,56 @@ export const metadata: Metadata = {
 };
 
 const beginnerSpots = [
-  { name: 'Al Mamzah Beach', slug: 'al-mamzah-beach' },
-  { name: 'Jumeirah Beach', slug: 'jumeirah-beach' },
-  { name: 'Mina Al Arab Lagoon', slug: 'mina-al-arab-lagoon' },
-  { name: 'Al Zorah Nature Reserve', slug: 'al-zorah-nature-reserve' },
-  { name: 'Sharjah Corniche', slug: 'sharjah-corniche' },
-  { name: 'Al Khan Lagoon', slug: 'al-khan-lagoon' },
+  { name: 'Al Mamzah Beach', slug: 'al-mamzah-beach', key: 'mamzah' },
+  { name: 'Jumeirah Beach', slug: 'jumeirah-beach', key: 'jumeirah' },
+  { name: 'Mina Al Arab Lagoon', slug: 'mina-al-arab-lagoon', key: 'mina_al_arab' },
+  { name: 'Al Zorah Nature Reserve', slug: 'al-zorah-nature-reserve', key: 'al_zorah' },
+  { name: 'Sharjah Corniche', slug: 'sharjah-corniche', key: 'sharjah_corniche' },
+  { name: 'Al Khan Lagoon', slug: 'al-khan-lagoon', key: 'al_khan' },
 ];
+const TACKLE = ['shore', 'boat', 'hooks', 'lures'];
 
-export default function BeginnersGuidePage() {
+const linkClass = 'text-teal-800 hover:text-teal-800 transition-colors';
+
+export default async function BeginnersGuidePage() {
+  const { t, dir } = await getT();
+  const tags = {
+    b: (c: string) => <strong className="text-[#15313f]">{c}</strong>,
+    rules: (c: string) => <Link href="/regulations" className="text-teal-800 underline">{c}</Link>,
+    regulations: (c: string) => <Link href="/regulations" className={linkClass}>{c}</Link>,
+    species: (c: string) => <Link href="/species" className={linkClass}>{c}</Link>,
+    spots: (c: string) => <Link href="/spots" className={linkClass}>{c}</Link>,
+    log: (c: string) => <Link href="/log-catch" className={linkClass}>{c}</Link>,
+  };
+  const P = ({ k, top }: { k: string; top?: boolean }) => <p className={`text-slate-700 leading-relaxed${top ? ' mt-4' : ''}`}>{rich(t(k), tags)}</p>;
+  const H = ({ k }: { k: string }) => <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">{t(k)}</h2>;
   return (
-    <div className="min-h-screen bg-[#f5f8f7] text-[#15313f]">
-      <PageHero eyebrow="Start here" title="Beginner’s guide to fishing in the UAE" intro="Everything you need to start fishing responsibly across the Emirates." photo={{ src: '/strips/al-marjan-island.jpg', alt: 'The sea off Al Marjan Island', caption: 'Al Marjan Island, Ras Al Khaimah' }} />
+    <div dir={dir} className="min-h-screen bg-[#f5f8f7] text-[#15313f]">
+      <PageHero eyebrow={t('guide.eyebrow')} title={t('guide.title')} intro={t('guide.intro')} photo={{ src: '/strips/al-marjan-island.jpg', alt: t('guide.photo_alt'), caption: t('guide.photo_caption') }} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
 
         <div className="prose prose-gray max-w-none">
-          <p className="text-slate-700 leading-relaxed">
-            Fishing in the UAE offers an incredible range of experiences, from calm Arabian Gulf
-            beaches and family-friendly lagoons to the deep-blue waters of the Gulf of Oman. Whether
-            you are a resident looking for a weekend hobby or a visitor curious about local angling,
-            this guide covers the essentials: licences, seasons, tackle, beginner-friendly spots,
-            safety, and ethics. From the city beaches of Dubai to the remote shores of Abu Dhabi and
-            the fjord-like coastline of Fujairah, there is a style of fishing to match every
-            schedule and budget.{' '}
-            <strong className="text-[#15313f]">UAEAngler</strong> is here to help you start
-            responsibly and make every trip more productive.
-          </p>
+          <P k="guide.lead" />
 
-          <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">Licences & regulations</h2>
-          <p className="text-slate-700 leading-relaxed">
-            You need a fishing licence before you start. The emirate where you fish issues it: Abu
-            Dhabi through TAMM, Dubai through Dubai Municipality and Ras Al Khaimah through EPDA.
-            Dubai suspends its recreational licence service from June to October.
-          </p>
-          <p className="text-slate-700 leading-relaxed mt-4">
-            Minimum sizes, daily limits and protected species apply, and they change. Read our short{' '}
-            <Link href="/regulations" className="text-teal-800 underline">
-              fishing rules page
-            </Link>
-            , which links each rule to its source, before every season.
-          </p>
+          <H k="guide.licence_title" />
+          <P k="guide.licence_1" />
+          <P k="guide.licence_2" top />
 
-          <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">Seasons</h2>
-          <p className="text-slate-700 leading-relaxed">
-            The UAE fishing year roughly splits into a cooler high season from October to April and
-            a hot summer from May to September. During winter, water temperatures drop and pelagic
-            species such as kingfish, queenfish, tuna and sailfish move closer to shore, especially
-            along the east coast and northern emirates. Spring and autumn are transition windows
-            when many species feed aggressively before spawning or before the summer heat arrives.
-          </p>
-          <p className="text-slate-700 leading-relaxed mt-4">
-            Summer fishing is tougher but not impossible. Fish retreat to deeper, cooler water
-            during the middle of the day, so the most productive sessions are early mornings before
-            sunrise and late evenings after sunset. Night fishing from beaches and breakwaters can
-            also be rewarding, particularly for species that hunt around lights and shadows.
-          </p>
-          <p className="text-slate-700 leading-relaxed mt-4">
-            The Arabian Gulf coast, covering Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain and Ras
-            Al Khaimah, tends to have calmer, shallower water and excellent shore access. The Gulf
-            of Oman coast around Fujairah and Dibba offers deeper water close to shore, stronger
-            currents, and a different mix of species including amberjack, dorado and striped marlin.
-            Many anglers plan winter trips to Fujairah and spring or autumn sessions on the west
-            coast. Tides often matter more than the exact season: a moving tide concentrates bait and
-            predator fish, while slack water can shut the bite down. Check local tide charts and aim
-            to fish the first two hours of the incoming or outgoing tide whenever possible. Browse
-            our{' '}
-            <Link href="/species" className="text-teal-800 hover:text-teal-800 transition-colors">
-              species guide
-            </Link>{' '}
-            to learn when each fish is most active.
-          </p>
+          <H k="guide.seasons_title" />
+          <P k="guide.seasons_1" />
+          <P k="guide.seasons_2" top />
+          <P k="guide.seasons_3" top />
 
-          <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">Basic tackle</h2>
-          <p className="text-slate-700 leading-relaxed">
-            You do not need a boat or expensive equipment to start catching fish in the UAE. A
-            simple, versatile setup will handle most situations.
-          </p>
-          <ul className="space-y-2 text-slate-700 list-disc pl-5 mt-4">
-            <li>
-              <strong className="text-[#15313f]">Shore fishing:</strong> A 7–9 ft medium-heavy spinning
-              rod paired with a 4000–5000 size reel is ideal for beaches, breakwaters and jetties.
-              Spool 20–30 lb braided main line for casting distance and sensitivity, and add a
-              30–50 lb fluorocarbon or monofilament leader to resist rocks and reef abrasion.
-            </li>
-            <li>
-              <strong className="text-[#15313f]">Boat or kayak fishing:</strong> A shorter 6–7 ft rod
-              is easier to manage in tight spaces. Match it with a 5000–6000 size reel and a heavier
-              leader if you are fishing reefs or wrecks.
-            </li>
-            <li>
-              <strong className="text-[#15313f]">Hooks:</strong> Carry circle hooks in sizes 2/0 to 4/0
-              for general bait fishing. They usually hook fish in the corner of the mouth, which
-              makes release much easier. Add a few jig heads and small soft plastics for flats and
-              lagoons.
-            </li>
-            <li>
-              <strong className="text-[#15313f]">Lures vs bait:</strong> Fresh or live bait such as
-              sardines, squid and shrimp is reliable for beginners because scent attracts fish even
-              when your presentation is imperfect. Once you can read the water and current, add
-              metal jigs, poppers and soft plastics to cover more ground and target pelagic
-              predators.
-            </li>
+          <H k="guide.tackle_title" />
+          <P k="guide.tackle_intro" />
+          <ul className="space-y-2 text-slate-700 list-disc ps-5 mt-4">
+            {TACKLE.map(k => <li key={k}>{rich(t(`guide.tackle_${k}`), tags)}</li>)}
           </ul>
-          <p className="text-slate-700 leading-relaxed mt-4">
-            Start simple and upgrade as you learn which species you target most. The best tackle is
-            the one you know how to use.
-          </p>
+          <P k="guide.tackle_outro" top />
 
-          <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">Top beginner spots</h2>
-          <p className="text-slate-700 leading-relaxed">
-            The UAE has dozens of accessible fishing locations. These six are easy to reach, offer
-            reasonable facilities, and give new anglers a good chance of action:
-          </p>
-          <ul className="space-y-3 text-slate-700 list-disc pl-5 mt-4">
+          <H k="guide.spots_title" />
+          <P k="guide.spots_intro" />
+          <ul className="space-y-3 text-slate-700 list-disc ps-5 mt-4">
             {beginnerSpots.map((spot) => (
               <li key={spot.slug}>
                 <Link
@@ -134,75 +73,19 @@ export default function BeginnersGuidePage() {
                   {spot.name}
                 </Link>
                 {' — '}
-                {spot.slug === 'al-mamzah-beach' &&
-                  'calm, sheltered water on the Dubai–Sharjah border; good for kingfish, queenfish, trevally and bream, with beach-park facilities that make it family friendly.'}
-                {spot.slug === 'jumeirah-beach' &&
-                  'a public beach with good facilities, wading and kayak access; target kingfish, queenfish, barracuda and Hammour outside the closed season.'}
-                {spot.slug === 'mina-al-arab-lagoon' &&
-                  'a shallow, safe lagoon in Ras Al Khaimah with mangroves; beginner friendly and home to rabbitfish, small barracuda and emperor fish.'}
-                {spot.slug === 'al-zorah-nature-reserve' &&
-                  'scenic mangrove flats in Ajman with kayak rentals; holds mullet, trevally, barracuda, grouper and sea bass. Stick to the permitted public areas.'}
-                {spot.slug === 'sharjah-corniche' &&
-                  'easy evening access along the corniche walkway; mixed coastal species and a relaxed atmosphere for short sessions.'}
-                {spot.slug === 'al-khan-lagoon' &&
-                  'a very accessible public lagoon in Sharjah; target kingfish, queenfish, trevally and cobia, especially on a moving tide.'}
+                {t(`guide.spot_${spot.key}`)}
               </li>
             ))}
           </ul>
-          <p className="text-slate-700 leading-relaxed mt-4">
-            You can explore photos, GPS coordinates, species lists and access tips for every location
-            on our{' '}
-            <Link href="/spots" className="text-teal-800 hover:text-teal-800 transition-colors">
-              fishing spots page
-            </Link>
-            .
-          </p>
+          <P k="guide.spots_outro" top />
 
-          <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">Safety & ethics</h2>
-          <p className="text-slate-700 leading-relaxed">
-            The UAE sun is intense, even in winter. Wear UV-protective clothing, a wide-brimmed hat,
-            polarised sunglasses and reef-safe sunscreen. Bring more water than you think you need, a
-            basic first-aid kit, and a fully charged phone. Let someone know where you are fishing
-            and when you expect to return, especially if you are heading to a remote beach at night.
-          </p>
-          <p className="text-slate-700 leading-relaxed mt-4">
-            Ethics matter as much as catching fish. Respect daily catch limits, keep only what you
-            will eat, and release undersized or protected fish quickly with minimal handling. Never
-            fish in marine protected areas unless signage clearly allows it, avoid anchoring on
-            seagrass or coral, and always take your litter home.
-          </p>
-          <p className="text-slate-700 leading-relaxed mt-4">
-            Learn to read the environment before you cast. Watch for birds diving, baitfish flickering
-            on the surface, or colour changes in the water; these are signs that predators are nearby.
-            A quiet approach and minimal noise on the rocks or deck will keep fish from spooking in
-            shallow water. A clean spot is a productive spot, and responsible anglers help keep UAE
-            fisheries healthy for future generations.
-          </p>
+          <H k="guide.safety_title" />
+          <P k="guide.safety_1" />
+          <P k="guide.safety_2" top />
+          <P k="guide.safety_3" top />
 
-          <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">Next steps</h2>
-          <p className="text-slate-700 leading-relaxed">
-            Now that you know the basics, the best way to improve is to get out on the water. Browse
-            our{' '}
-            <Link href="/species" className="text-teal-800 hover:text-teal-800 transition-colors">
-              species guide
-            </Link>{' '}
-            to identify your catch, check the latest{' '}
-            <Link
-              href="/regulations"
-              className="text-teal-800 hover:text-teal-800 transition-colors"
-            >
-              fishing regulations
-            </Link>{' '}
-            before every trip, discover more verified{' '}
-            <Link href="/spots" className="text-teal-800 hover:text-teal-800 transition-colors">
-              fishing spots
-            </Link>
-            , and{' '}
-            <Link href="/log-catch" className="text-teal-800 hover:text-teal-800 transition-colors">
-              log your first catch
-            </Link>{' '}
-            to contribute to UAE marine citizen science. Tight lines and safe fishing.
-          </p>
+          <H k="guide.next_title" />
+          <P k="guide.next_text" />
         </div>
       </div>
     </div>

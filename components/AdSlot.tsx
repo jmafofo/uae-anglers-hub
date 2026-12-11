@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { pickAndRecordAd, type Placement, type AdContext } from '@/lib/ads';
+import { getT } from '@/lib/i18n/server';
 
 /**
  * Server-rendered ad placement.
@@ -25,6 +26,7 @@ export async function AdSlot({
 }) {
   const ad = await pickAndRecordAd(placement, context, null);
   if (!ad) return null;
+  const { t } = await getT();
 
   const clickHref = `/api/ads/click?cid=${ad.id}&iid=${ad.impression_id}`;
 
@@ -34,12 +36,12 @@ export async function AdSlot({
         'relative overflow-hidden rounded-2xl border border-amber-500/25 bg-gradient-to-br from-amber-500/[0.05] via-transparent to-transparent ' +
         className
       }
-      aria-label="Sponsored content"
+      aria-label={t('ads.sponsored_content')}
     >
       {/* Disclosure — required by UAE National Media Council */}
-      <div className="absolute top-3 right-3 z-10">
+      <div className="absolute top-3 end-3 z-10">
         <span className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-black/40 text-amber-300 border border-amber-500/40 backdrop-blur-sm">
-          Sponsored
+          {t('ads.sponsored')}
         </span>
       </div>
 

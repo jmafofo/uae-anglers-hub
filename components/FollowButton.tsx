@@ -1,4 +1,5 @@
 'use client';
+import { useT } from '@/components/I18nProvider';
 
 import { useEffect, useState, useCallback } from 'react';
 import { UserPlus, UserCheck, Loader2 } from 'lucide-react';
@@ -17,6 +18,7 @@ export default function FollowButton({
   initialIsFollowing = false,
   className = '',
 }: FollowButtonProps) {
+  const { t } = useT();
   const [isFollowing, setIsFollowing] = useState(initialIsFollowing);
   const [loading, setLoading] = useState(false);
   const [checked, setChecked] = useState(false);
@@ -91,19 +93,19 @@ export default function FollowButton({
           ? 'bg-teal-500/10 border border-teal-500/30 text-teal-800 hover:bg-red-500/10 hover:border-red-500/30 hover:text-red-700'
           : 'bg-teal-500/10 border border-teal-500/30 text-teal-800 hover:bg-teal-500/20'
       } ${className}`}
-      title={isFollowing ? 'Unfollow' : 'Follow'}
+      title={isFollowing ? t('follow.unfollow') : t('follow.follow')}
     >
       {loading ? (
         <Loader2 className="w-3.5 h-3.5 animate-spin" />
       ) : isFollowing ? (
         <>
           <UserCheck className="w-3.5 h-3.5" />
-          <span className="group-hover:hidden">Following</span>
+          <span className="group-hover:hidden">{t('follow.following')}</span>
         </>
       ) : (
         <>
           <UserPlus className="w-3.5 h-3.5" />
-          Follow
+          {t('follow.follow')}
         </>
       )}
     </button>

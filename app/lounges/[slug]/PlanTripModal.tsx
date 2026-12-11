@@ -1,4 +1,6 @@
 'use client';
+import { intlLocale } from '@/lib/i18n/config';
+import { useT } from '@/components/I18nProvider';
 
 import { useState } from 'react';
 import { CalendarPlus, Loader2, MapPin, X } from 'lucide-react';
@@ -21,6 +23,7 @@ export default function PlanTripModal({
   userId: string;
   onClose: (created: boolean) => void;
 }) {
+  const { t, dir, locale } = useT();
   const [title, setTitle] = useState('');
   const [spotSlug, setSpotSlug] = useState('');
   const [date, setDate] = useState('');
@@ -59,7 +62,7 @@ export default function PlanTripModal({
     await sb.from('messages').insert({
       conversation_id: conversationId,
       sender_id: userId,
-      body: `Trip planned: “${title.trim()}” — ${spot.name}, ${new Date(startsAt).toLocaleString('en-AE', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Dubai' })}. RSVP in the trips panel above!`,
+      body: t('lounge.trip_planned_msg', { title: title.trim(), spot: spot.name, when: new Date(startsAt).toLocaleString(locale === 'en' ? 'en-AE' : intlLocale(locale), { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Dubai' }) }),
     });
     onClose(true);
   }
@@ -68,35 +71,35 @@ export default function PlanTripModal({
     'w-full rounded-lg border border-[#d4dfe4] bg-white px-3 py-2.5 text-sm text-[#18333f] placeholder:text-[#5f6f7a] focus:border-[#45a99b] focus:outline-none';
 
   return (
-    <div className="fixed inset-0 z-[1000] flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-modal="true" aria-label="Plan a fishing trip">
+    <div className="fixed inset-0 z-[1000] flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-modal="true" dir={dir} aria-label={t('lounge.plan_fishing_trip')}>
       <div className="w-full max-w-md rounded-2xl border border-[#e1e7eb] bg-white p-5 shadow-2xl">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="flex items-center gap-2 font-serif text-xl tracking-[-0.02em] text-[#18333f]">
             <CalendarPlus size={19} className="text-[#23675e]" />
-            Plan a trip
+            {t('lounge.plan_trip')}
           </h2>
-          <button type="button" onClick={() => onClose(false)} aria-label="Close" className="rounded-full p-1.5 text-[#5b6b77] hover:bg-[#f0f4f5]">
+          <button type="button" onClick={() => onClose(false)} aria-label={t('community.close')} className="rounded-full p-1.5 text-[#5b6b77] hover:bg-[#f0f4f5]">
             <X size={17} />
           </button>
         </div>
 
         <div className="flex flex-col gap-3">
-          <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} placeholder="Trip title — e.g. Saturday kingfish run" className={inputCls} />
-          <select value={spotSlug} onChange={(e) => setSpotSlug(e.target.value)} className={inputCls} aria-label="Meeting spot">
-            <option value="">Choose a meeting spot…</option>
+          <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} placeholder={t('lounge.trip_title_ph')} className={inputCls} />
+          <select value={spotSlug} onChange={(e) => setSpotSlug(e.target.value)} className={inputCls} aria-label={t('lounge.meeting_spot')}>
+            <option value="">{t('lounge.choose_spot')}</option>
             {fishingSpots.map((s) => (
               <option key={s.slug} value={s.slug}>{s.name} — {s.emirate}</option>
             ))}
           </select>
           <div className="flex gap-2">
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={inputCls} aria-label="Date" />
-            <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={inputCls} aria-label="Time" />
+            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={inputCls} aria-label={t('lounge.date')} />
+            <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={inputCls} aria-label={t('lounge.time')} />
           </div>
-          <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} maxLength={2000} placeholder="Plan, bait, what to bring… (optional)" className={`${inputCls} resize-none`} />
+          <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} maxLength={2000} placeholder={t('lounge.plan_ph')} className={`${inputCls} resize-none`} />
           {spot && (
             <p className="flex items-center gap-1.5 text-xs text-[#5b6b77]">
               <MapPin size={12} className="text-[#23675e]" />
-              Meeting at {spot.name} — guide link will be on the event page
+              {t('lounge.meeting_at', { spot: spot.name })}
             </p>
           )}
           {error && <p className="text-xs font-medium text-red-600">{error}</p>}
@@ -107,7 +110,7 @@ export default function PlanTripModal({
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#23675e] text-sm font-semibold text-white transition-colors hover:bg-[#174e47] disabled:opacity-50"
           >
             {busy && <Loader2 size={15} className="animate-spin" />}
-            Create expedition
+            {t('lounge.create_expedition')}
           </button>
         </div>
       </div>

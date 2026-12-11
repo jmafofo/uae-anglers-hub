@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useT } from '@/components/I18nProvider';
 
 interface BiogenomeEntry {
   id: string;
@@ -131,6 +132,8 @@ function rankFontSize(rank: TreeNode['rank']): number {
 
 export default function PhylogeneticTree({ entries }: { entries: BiogenomeEntry[] }) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const { t } = useT();
+  const level = (a: string) => t(`bio.level_${a.toLowerCase().replace(/ /g, '_')}`);
   const [tooltip, setTooltip] = useState<{ x: number; y: number; entry: BiogenomeEntry } | null>(null);
 
   const { nodes, svgWidth, svgHeight } = useMemo(() => {
@@ -158,10 +161,10 @@ export default function PhylogeneticTree({ entries }: { entries: BiogenomeEntry[
     <div className="relative overflow-x-auto">
       {/* Legend */}
       <div className="flex flex-wrap gap-4 mb-4 text-xs">
-        {Object.entries(ASSEMBLY_COLORS).map(([level, color]) => (
-          <div key={level} className="flex items-center gap-1.5">
+        {Object.entries(ASSEMBLY_COLORS).map(([lvl, color]) => (
+          <div key={lvl} className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-full" style={{ backgroundColor: color }} />
-            <span className="text-slate-600">{level}</span>
+            <span className="text-slate-600">{level(lvl)}</span>
           </div>
         ))}
       </div>
@@ -258,10 +261,10 @@ export default function PhylogeneticTree({ entries }: { entries: BiogenomeEntry[
                   className="w-2.5 h-2.5 rounded-full shrink-0"
                   style={{ backgroundColor: ASSEMBLY_COLORS[tooltip.entry.assembly_level] ?? '#374151' }}
                 />
-                <span className="text-slate-700">{tooltip.entry.assembly_level}</span>
+                <span className="text-slate-700">{level(tooltip.entry.assembly_level)}</span>
               </div>
               {tooltip.entry.taxon_family && (
-                <p className="text-slate-600 mt-1">Family: {tooltip.entry.taxon_family}</p>
+                <p className="text-slate-600 mt-1">{t('bio.family', { name: tooltip.entry.taxon_family })}</p>
               )}
             </div>
           </div>

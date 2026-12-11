@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { LayoutTemplate, ArrowRight, CheckCircle2, XCircle, Loader2, Mail, ExternalLink, Monitor, MessageSquare, MapPin, Lightbulb } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
+import { useT } from '@/components/I18nProvider';
 
 interface AdSlot {
   id: string;
@@ -39,6 +40,7 @@ export default function AdSlotsShowcase() {
   const [slots, setSlots] = useState<AdSlot[]>([]);
   const [loading, setLoading] = useState(true);
   const [isAuth, setIsAuth] = useState(false);
+  const { t } = useT();
 
   useEffect(() => {
     loadSlots();
@@ -69,7 +71,7 @@ export default function AdSlotsShowcase() {
     return (
       <div className="text-center py-12">
         <Loader2 className="w-6 h-6 text-teal-800 animate-spin mx-auto" />
-        <p className="text-slate-600 text-sm mt-2">Loading ad placements…</p>
+        <p className="text-slate-600 text-sm mt-2">{t('ads.loading_slots')}</p>
       </div>
     );
   }
@@ -77,12 +79,12 @@ export default function AdSlotsShowcase() {
   if (slots.length === 0) {
     return (
       <div className="text-center py-12 text-slate-600">
-        <p>No ad placements available at the moment.</p>
+        <p>{t('ads.no_slots')}</p>
         <a
           href="mailto:info@uaeangler.com?subject=Ad Placement Enquiry"
           className="inline-flex items-center gap-2 text-teal-800 hover:text-teal-800 text-sm mt-3"
         >
-          <Mail className="w-4 h-4" /> Contact us for custom placements
+          <Mail className="w-4 h-4" /> {t('ads.custom')}
         </a>
       </div>
     );
@@ -95,14 +97,14 @@ export default function AdSlotsShowcase() {
       {/* Header */}
       <div className="text-center mb-10">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 bg-teal-500/10 border border-teal-500/20 rounded-full px-3 py-1 mb-4">
-          <LayoutTemplate className="w-3 h-3" /> Media Kit
+          <LayoutTemplate className="w-3 h-3" /> {t('ads.media_kit')}
         </span>
-        <h2 className="text-3xl font-extrabold text-[#15313f] mb-3">Ad Placements</h2>
+        <h2 className="text-3xl font-extrabold text-[#15313f] mb-3">{t('ads.placements_title')}</h2>
         <p className="text-slate-600 max-w-xl mx-auto text-sm">
-          Premium fixed positions across high-traffic pages. Bid on the exact slot that matches your brand.
+{t('ads.placements_intro')}
         </p>
         <p className="text-xs text-slate-600 mt-2">
-          {availableCount} of {slots.length} slots currently available
+          {t('ads.available_count', { n: availableCount, total: slots.length })}
         </p>
       </div>
 
@@ -115,13 +117,13 @@ export default function AdSlotsShowcase() {
 
       {/* How it works */}
       <div className="max-w-2xl mx-auto rounded-2xl bg-white border border-slate-200 p-6">
-        <h3 className="text-sm font-semibold text-[#15313f] mb-4">How bidding works</h3>
+        <h3 className="text-sm font-semibold text-[#15313f] mb-4">{t('ads.how_title')}</h3>
         <ol className="space-y-3">
           {[
-            'Choose an available slot and select your duration (1–90 days).',
-            'Submit your ad creative (image or text) and target URL.',
-            'Pay securely via Stripe — your card is authorized but only charged after admin approval.',
-            'Your ad goes live within 24 hours of approval.',
+            t('ads.how_1'),
+            t('ads.how_2'),
+            t('ads.how_3'),
+            t('ads.how_4'),
           ].map((step, i) => (
             <li key={i} className="flex items-start gap-3 text-sm text-slate-600">
               <span className="w-5 h-5 rounded-full bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-[10px] font-bold text-teal-800 shrink-0 mt-0.5">
@@ -138,6 +140,7 @@ export default function AdSlotsShowcase() {
 
 function SlotCard({ slot, isAuth }: { slot: AdSlot; isAuth: boolean }) {
   const [showInquire, setShowInquire] = useState(false);
+  const { t } = useT();
   const mailtoSubject = encodeURIComponent(`Ad Placement Enquiry: ${slot.label}`);
   const mailtoBody = encodeURIComponent(
     `Hi UAEAngler team,\n\nI'm interested in bidding for the following ad placement:\n\n` +
@@ -161,14 +164,14 @@ function SlotCard({ slot, isAuth }: { slot: AdSlot; isAuth: boolean }) {
         }`}
       >
         {/* Availability badge */}
-        <div className="absolute top-3 right-3">
+        <div className="absolute top-3 end-3">
           {slot.has_active_bid ? (
             <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-800 bg-amber-500/10 border border-amber-500/20 rounded-full px-2 py-0.5">
-              <XCircle className="w-3 h-3" /> Booked
+              <XCircle className="w-3 h-3" /> {t('ads.booked')}
             </span>
           ) : (
             <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-teal-800 bg-teal-500/10 border border-teal-500/20 rounded-full px-2 py-0.5">
-              <CheckCircle2 className="w-3 h-3" /> Available
+              <CheckCircle2 className="w-3 h-3" /> {t('ads.available')}
             </span>
           )}
         </div>
@@ -193,7 +196,7 @@ function SlotCard({ slot, isAuth }: { slot: AdSlot; isAuth: boolean }) {
             {slot.width_px}×{slot.height_px}px
           </span>
           <span className="px-2 py-1 rounded-md bg-white text-slate-600 border border-slate-200">
-            {slot.slot_type === 'marquee' ? 'Text / HTML' : 'Image'}
+            {slot.slot_type === 'marquee' ? t('ads.kind_text') : t('ads.kind_image')}
           </span>
         </div>
 
@@ -202,7 +205,7 @@ function SlotCard({ slot, isAuth }: { slot: AdSlot; isAuth: boolean }) {
           <span className="text-xl font-extrabold text-teal-800">
             {formatPrice(slot.base_price_per_day)}
           </span>
-          <span className="text-xs text-slate-600">/ day</span>
+          <span className="text-xs text-slate-600">{t('ads.per_day')}</span>
         </div>
 
         {/* CTA */}
@@ -211,21 +214,21 @@ function SlotCard({ slot, isAuth }: { slot: AdSlot; isAuth: boolean }) {
             disabled
             className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white text-slate-600 text-sm font-semibold cursor-not-allowed"
           >
-            Currently Booked
+            {t('ads.currently_booked')}
           </button>
         ) : isAuth ? (
           <Link
             href={`/advertise/bid?slot=${slot.id}`}
             className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold transition-colors"
           >
-            Bid on this slot <ArrowRight className="w-4 h-4" />
+            {t('ads.bid')} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
           </Link>
         ) : (
           <button
             onClick={() => setShowInquire(true)}
             className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 hover:border-teal-500/30 text-[#15313f] text-sm font-semibold transition-colors"
           >
-            Inquire <ExternalLink className="w-4 h-4" />
+            {t('ads.inquire')} <ExternalLink className="w-4 h-4" />
           </button>
         )}
       </div>
@@ -244,27 +247,27 @@ function SlotCard({ slot, isAuth }: { slot: AdSlot; isAuth: boolean }) {
           >
             <h3 className="text-lg font-bold text-[#15313f] mb-2">{slot.label}</h3>
             <p className="text-sm text-slate-600 mb-5">
-              Interested in this placement? Get in touch and we&apos;ll send you a booking link.
+{t('ads.inquire_text')}
             </p>
             <div className="space-y-2">
               <a
                 href={`mailto:info@uaeangler.com?subject=${mailtoSubject}&body=${mailtoBody}`}
                 className="flex items-center justify-center gap-2 w-full bg-[#23675e] hover:bg-[#174e47] text-white font-semibold py-2.5 rounded-xl transition-colors"
               >
-                <Mail className="w-4 h-4" /> Email us
+                <Mail className="w-4 h-4" /> {t('ads.email_us')}
               </a>
               <Link
                 href="/login?next=/advertise"
                 className="flex items-center justify-center gap-2 w-full bg-white hover:bg-slate-100 border border-slate-200 text-[#15313f] text-sm font-medium py-2.5 rounded-xl transition-colors"
               >
-                Sign in to bid instantly
+                {t('ads.sign_in_bid')}
               </Link>
             </div>
             <button
               onClick={() => setShowInquire(false)}
               className="mt-4 w-full text-xs text-slate-600 hover:text-slate-600 transition-colors"
             >
-              Cancel
+              {t('ads.cancel')}
             </button>
           </div>
         </div>

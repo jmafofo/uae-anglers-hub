@@ -32,8 +32,8 @@ export function meetingPointLabel(e: ExpeditionEvent, spotName?: string): string
   return 'Location TBD';
 }
 
-export function eventDateLabel(iso: string): string {
-  return new Date(iso).toLocaleString('en-AE', {
+export function eventDateLabel(iso: string, locale = 'en-AE'): string {
+  return new Date(iso).toLocaleString(locale, {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
