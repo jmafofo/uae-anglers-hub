@@ -309,8 +309,8 @@ Return top 5 candidates in descending confidence order:
       "scientific_name": "<scientific name, or null>",
       "confidence": "high" | "medium" | "low",
       "confidence_pct": <0.00–1.00>,
-      "key_features": ["BD estimate e.g. ~0.35", "snout/mouth description", "caudal fin shape", "any unique silhouette marker"],
-      "reasoning": "<Walk through: (1) BD estimate and which family that points to, (2) snout/mouth/lip features that narrow it down, (3) caudal fin shape, (4) how the STRUCTURE hint for this species matches or contradicts what you see, (5) why this beats the next-ranked candidate.>"
+      "key_features": ["<4–6 short notes in plain angler's language, e.g. \"Slim, flat-sided body\", \"Pointed head with a big mouth\", \"Deeply forked tail\", \"Row of 5–6 dark spots along the side\">"],
+      "reasoning": "<2–4 plain sentences an ordinary angler understands: what you see on this fish, why it points to this species, and what rules out the next one. No jargon or abbreviations such as BD, caudal, preopercle, lateral line; say body depth, tail, gill cover, the line along the side.>"
     }
   ],
   "overall_confidence": "high" | "medium" | "low",
@@ -324,6 +324,7 @@ Rules:
 - If unidentifiable, return one candidate with matched=false
 - Never invent species names not in the list
 - key_features MUST be an array of strings, not a single string
+- Write key_features, reasoning and notes in plain everyday language for anglers, not scientific terms. Do your measuring privately; report what it means ("slim body", "deep, round body"), never numbers like BD ~0.18
 - confidence_pct > 0.85 only when snout, mouth, body proportions, AND caudal fin are all clearly visible
 - If fish is heavily sand-caked and only silhouette is visible, cap confidence_pct at 0.60
 - Never let subtle colour shades alone drive the ranking; bold markings in a clean photo are valid evidence
