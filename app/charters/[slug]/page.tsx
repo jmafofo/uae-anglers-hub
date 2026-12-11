@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { localizeMarina } from '@/lib/i18n/content';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
@@ -35,8 +36,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export const revalidate = 300;
 
-async function MarinaPage({ m }: { m: Marina }) {
-  const { t, dir } = await getT();
+async function MarinaPage({ m: raw }: { m: Marina }) {
+  const { t, dir, locale } = await getT();
+  const m = await localizeMarina(raw, locale);
   return (
     <div dir={dir} className="min-h-screen px-4 pb-16 pt-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs([{ name: 'UAEAngler', path: '/' }, { name: 'Fishing charters', path: '/charters' }, { name: m.name, path: `/charters/${m.slug}` }])) }} />

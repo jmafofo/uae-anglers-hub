@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { localizeMarina } from '@/lib/i18n/content';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -25,7 +26,7 @@ const TIPS = ['early', 'bait', 'licence', 'weather'];
 
 export default async function ChartersPage({ searchParams }: { searchParams: Promise<{ coast?: string; fish?: string }> }) {
   const params = await searchParams;
-  const { t, dir } = await getT();
+  const { t, dir, locale } = await getT();
   const coast = COASTS.includes(params.coast ?? '') ? params.coast! : '';
   const fish = typeof params.fish === 'string' ? params.fish : '';
   const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
@@ -33,7 +34,7 @@ export default async function ChartersPage({ searchParams }: { searchParams: Pro
     .select('id, slug, name, location, coast, price_aed, duration, capacity, target_species, photo_urls').eq('status', 'published').not('slug', 'in', PLACEHOLDER_FILTER).order('name');
   const all = (data ?? []) as Charter[];
   const species = [...new Set([...MARINAS.flatMap(m => m.fish), ...all.flatMap(c => c.target_species ?? [])])].sort();
-  const marinas = MARINAS.filter(m => (!coast || m.coast === coast) && (!fish || m.fish.includes(fish)));
+  const marinas = await Promise.all(MARINAS.filter(m => (!coast || m.coast === coast) && (!fish || m.fish.includes(fish))).map(m => localizeMarina(m, locale)));
   const charters = all.filter(c => (!coast || c.coast === coast || c.coast === 'Both') && (!fish || c.target_species?.includes(fish)));
   const link = (next: { coast?: string; fish?: string }) => {
     const q = new URLSearchParams();

@@ -1,4 +1,4 @@
-import { localizeSpot } from '@/lib/i18n/content';
+import { localizeSpot, localizeSpotTips } from '@/lib/i18n/content';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -283,7 +283,7 @@ export default async function SpotPage({ params }: PageProps) {
           <h2 className="text-sm font-semibold text-slate-600 uppercase tracking-wider mb-3">{t('spot.tips')}</h2>
           <div className="p-5 rounded-xl bg-white border border-slate-200">
             <p className="text-slate-700 text-sm leading-relaxed">
-              {getSpotFishingTips(spot)}
+              {await localizeSpotTips(spot.slug, getSpotFishingTips(spot), locale)}
             </p>
           </div>
         </div>
