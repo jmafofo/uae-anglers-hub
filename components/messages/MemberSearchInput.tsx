@@ -1,5 +1,6 @@
 'use client';
 import { useT } from '@/components/I18nProvider';
+import { getAuthHeaders } from '@/lib/supabase';
 
 import { useEffect, useRef, useState } from 'react';
 import { X, Loader2 } from 'lucide-react';
@@ -9,6 +10,7 @@ export interface SearchedUser {
   username: string;
   display_name: string | null;
   avatar_url: string | null;
+  connection?: 'connected' | 'requested' | 'asked' | 'none';
 }
 
 interface MemberSearchInputProps {
@@ -40,13 +42,14 @@ export default function MemberSearchInput({
     if (q.length < 2) { setSuggestions([]); return; }
     const t = setTimeout(async () => {
       setSearching(true);
-      const res = await fetch(`/api/users/search?q=${encodeURIComponent(q)}&limit=8`);
+      const res = await fetch(`/api/users/search?q=${encodeURIComponent(q)}&limit=8`, { headers: await getAuthHeaders() });
       setSearching(false);
       if (res.ok) {
         const json = await res.json();
         const users: SearchedUser[] = json.users ?? [];
         const exclude = new Set([...excludeIds, ...selected.map((m) => m.id)]);
-        setSuggestions(users.filter((u) => !exclude.has(u.id)));
+        // Only anglers who have accepted a connection can be added to a group.
+        setSuggestions(users.filter((u) => !exclude.has(u.id) && u.connection === 'connected'));
         setOpen(true);
       }
     }, 250);

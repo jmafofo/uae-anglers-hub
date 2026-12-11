@@ -2866,5 +2866,20 @@
   "weekly.where_fish": "你常钓的海域",
   "weekly.will_get": "你将收到每周快讯",
   "weekly.yes_send": "是，每周发送",
-  "weekly.yes_text": "每周四下午发送，最多每周一次。你可以在<link>设置</link>中选择海岸。"
+  "weekly.yes_text": "每周四下午发送，最多每周一次。你可以在<link>设置</link>中选择海岸。",
+  "conn.connect": "加好友",
+  "conn.requests": "好友申请",
+  "conn.wants": "想加你为好友，方便聊天。",
+  "conn.accept": "接受",
+  "conn.decline": "拒绝",
+  "conn.decline_private": "拒绝后，对方不会收到通知。",
+  "conn.connect_with": "加 {name} 为好友",
+  "conn.why": "钓友之间互相通过好友申请后才能聊天。这样既保护每个人的隐私，也能杜绝骚扰信息。",
+  "conn.note_label": "附言（选填）",
+  "conn.note_ph": "例如：上周五我们在 Al Aryam 码头见过",
+  "conn.send": "发送好友申请",
+  "conn.sent": "申请已发送。{name} 通过后你们就能聊天了。",
+  "conn.not_accepting": "该钓友暂不接受好友申请。",
+  "conn.limit": "你今天发送的申请太多了，请明天再试。",
+  "conn.failed": "出了点问题，请重试。"
 }

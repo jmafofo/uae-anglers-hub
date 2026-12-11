@@ -1,70 +1,46 @@
 /**
- * GET /api/users/search?q=<query>&limit=<n>
+ * GET /api/users/search?q=<query>&limit=<n>   (signed-in members only)
  *
- * Search profiles by username, display_name, or email (case-insensitive).
- * Returns public profile info only.
+ * Finds members by username or display name only, never by email. Members
+ * who blocked the searcher, or whom the searcher blocked, are left out. Each
+ * result says where the two stand: connected, requested (by me), asked (by
+ * them) or none, so the app can offer Message or Connect.
  */
-
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
+import { requireAuthUniversal } from '@/lib/api-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 
 export async function GET(req: NextRequest) {
-  const { searchParams } = new URL(req.url);
-  const q = (searchParams.get('q') ?? '').trim();
-  const limit = Math.min(20, Math.max(1, Number(searchParams.get('limit') ?? 10)));
+  const auth = await requireAuthUniversal(req);
+  if (!auth.ok) return auth.response;
+  const me = auth.user.id;
+  const raw = (req.nextUrl.searchParams.get('q') ?? '').trim().replace(/^@/, '');
+  const limit = Math.min(20, Math.max(1, Number(req.nextUrl.searchParams.get('limit') ?? 10) || 10));
+  // Letters, digits, spaces and a few name characters only: nothing that changes the query.
+  const q = raw.replace(/[^\p{L}\p{N} ._'-]/gu, '').slice(0, 40);
+  if (q.length < 2) return NextResponse.json({ users: [] });
 
-  if (!q || q.length < 2) {
-    return NextResponse.json({ users: [] });
-  }
-
-  // Public client for profiles search
-  const sb = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-  );
-
-  const { data: profiles, error: profErr } = await sb
-    .from('profiles')
-    .select('id, username, display_name, avatar_url')
-    .or(`username.ilike.${q}%,display_name.ilike.${q}%`)
-    .limit(limit);
-
-  if (profErr) {
-    console.error('[users search] profiles', profErr);
+  const db = getSupabaseAdmin();
+  const { data: profiles, error } = await db.from('profiles').select('id, username, display_name, avatar_url')
+    .or(`username.ilike.${q}%,display_name.ilike.${q}%,display_name.ilike.% ${q}%`).neq('id', me).limit(limit * 2);
+  if (error) {
+    console.error('[users search]', error.message);
     return NextResponse.json({ error: 'Search failed' }, { status: 500 });
   }
+  const ids = (profiles ?? []).map(p => p.id);
+  if (!ids.length) return NextResponse.json({ users: [] });
 
-  const results = new Map<string, { id: string; username: string; display_name: string | null; avatar_url: string | null }>();
-  for (const p of profiles ?? []) {
-    results.set(p.id, p);
-  }
-
-  // Also search auth.users by email using service-role client
-  try {
-    const admin = getSupabaseAdmin();
-    const { data: authData, error: authErr } = await admin.auth.admin.listUsers();
-    if (!authErr && authData?.users) {
-      const matched = authData.users
-        .filter((u) => u.email?.toLowerCase().startsWith(q.toLowerCase()))
-        .slice(0, limit);
-      if (matched.length > 0) {
-        const userIds = matched.map((u) => u.id);
-        const { data: emailProfiles } = await sb
-          .from('profiles')
-          .select('id, username, display_name, avatar_url')
-          .in('id', userIds);
-        for (const p of emailProfiles ?? []) {
-          if (!results.has(p.id)) {
-            results.set(p.id, p);
-          }
-        }
-      }
-    }
-  } catch (e) {
-    // Email search is best-effort; don't fail the whole request
-    console.warn('[users search] email lookup skipped', e);
-  }
-
-  return NextResponse.json({ users: Array.from(results.values()).slice(0, limit) });
+  const [{ data: blocks }, { data: links }] = await Promise.all([
+    db.from('blocked_users').select('blocker_id,blocked_id').or(`and(blocker_id.eq.${me},blocked_id.in.(${ids.join(',')})),and(blocked_id.eq.${me},blocker_id.in.(${ids.join(',')}))`),
+    db.from('chat_connections').select('id,requester_id,addressee_id,status').or(`and(requester_id.eq.${me},addressee_id.in.(${ids.join(',')})),and(addressee_id.eq.${me},requester_id.in.(${ids.join(',')}))`),
+  ]);
+  const blocked = new Set((blocks ?? []).map(b => (b.blocker_id === me ? b.blocked_id : b.blocker_id)));
+  const link = new Map((links ?? []).map(l => [l.requester_id === me ? l.addressee_id : l.requester_id, l]));
+  const users = (profiles ?? []).filter(p => p.username && !blocked.has(p.id)).slice(0, limit).map(p => {
+    const l = link.get(p.id);
+    // A declined request still looks "requested" to the person who sent it.
+    const connection = !l ? 'none' : l.status === 'accepted' ? 'connected' : l.requester_id === me ? 'requested' : l.status === 'pending' ? 'asked' : 'none';
+    return { ...p, connection, connection_id: l && connection !== 'none' ? l.id : null };
+  });
+  return NextResponse.json({ users });
 }

@@ -2866,5 +2866,20 @@
   "weekly.where_fish": "Kung saan ka nangingisda",
   "weekly.will_get": "Matatanggap mo ang weekly update",
   "weekly.yes_send": "Oo, ipadala linggu-linggo",
-  "weekly.yes_text": "Tuwing Huwebes ng hapon, isang beses lang kada linggo sa pinakamarami. Piliin ang baybayin mo sa <link>Settings</link>."
+  "weekly.yes_text": "Tuwing Huwebes ng hapon, isang beses lang kada linggo sa pinakamarami. Piliin ang baybayin mo sa <link>Settings</link>.",
+  "conn.connect": "Mag-connect",
+  "conn.requests": "Mga connection request",
+  "conn.wants": "Gustong mag-connect sa iyo para makapag-chat kayo.",
+  "conn.accept": "Tanggapin",
+  "conn.decline": "Tanggihan",
+  "conn.decline_private": "Kapag tinanggihan mo, hindi ito malalaman ng kabilang angler.",
+  "conn.connect_with": "Mag-connect kay {name}",
+  "conn.why": "Makakapag-chat lang ang mga angler kapag tinanggap na nila ang connection request ng isa't isa. Para protektado ang privacy ng lahat at walang spam.",
+  "conn.note_label": "Note (opsyonal)",
+  "conn.note_ph": "hal. Nagkita tayo sa Al Aryam jetty noong Biyernes",
+  "conn.send": "Ipadala ang connection request",
+  "conn.sent": "Naipadala na ang request. Makakapag-chat kayo kapag tinanggap na ni {name}.",
+  "conn.not_accepting": "Hindi tumatanggap ng connection request ang angler na ito.",
+  "conn.limit": "Marami ka nang naipadalang request ngayong araw. Pakisubukan ulit bukas.",
+  "conn.failed": "May nagkaproblema. Pakisubukan ulit."
 }

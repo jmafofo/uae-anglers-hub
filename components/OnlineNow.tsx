@@ -4,7 +4,7 @@ import { useT } from '@/components/I18nProvider';
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, UserPlus } from 'lucide-react';
 import { refreshOnline, useOnline } from '@/lib/useOnline';
 import type { OnlineMember } from '@/lib/online';
 
@@ -27,9 +27,13 @@ function Row({ member, online, note }: { member: OnlineMember; online: boolean; 
           <span className="block truncate text-xs text-slate-600">{[member.emirate, note].filter(Boolean).join(' · ') || `@${member.username}`}</span>
         </span>
       </Link>
-      {member.canMessage && (
+      {member.canMessage ? (
         <Link href={`/community/messages?to=${encodeURIComponent(member.username)}`} aria-label={t('online.chat_with', { name: member.name })} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#23675e] px-3.5 text-sm font-semibold text-white hover:bg-[#174e47]">
           <MessageCircle size={15} aria-hidden="true" />{t('online.chat')}
+        </Link>
+      ) : (
+        <Link href={`/community/messages?to=${encodeURIComponent(member.username)}`} aria-label={t('conn.connect_with', { name: member.name })} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#23675e] px-3.5 text-sm font-semibold text-[#23675e] hover:bg-teal-50">
+          <UserPlus size={15} aria-hidden="true" />{t('conn.connect')}
         </Link>
       )}
     </li>

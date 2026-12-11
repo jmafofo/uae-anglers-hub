@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Could not check who can be added' }, { status: 503 });
   }
   if (refused.length > 0) {
-    return NextResponse.json({ error: 'Someone you chose isn’t accepting messages from you. Remove them and try again.' }, { status: 403 });
+    return NextResponse.json({ error: 'You can only add anglers you are connected with. Send them a connection request first.' }, { status: 403 });
   }
 
   // Use admin client to bypass RLS — the conversation_members INSERT

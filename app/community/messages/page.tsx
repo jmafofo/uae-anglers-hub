@@ -14,6 +14,7 @@ import ConversationList from '@/components/messages/ConversationList';
 import ChatPanel from '@/components/messages/ChatPanel';
 import GroupCreationModal from '@/components/messages/GroupCreationModal';
 import DeleteConfirmModal from '@/components/messages/DeleteConfirmModal';
+import { IncomingRequests, ConnectCard } from '@/components/messages/ConnectionPanel';
 
 export default function MessagesPageWrapper() {
   return (
@@ -49,6 +50,9 @@ function MessagesPage() {
   /* ── Group creation ─────────────────────────────────────── */
   const [startError, setStartError] = useState<string | null>(null);
   const [showGroupModal, setShowGroupModal] = useState(false);
+  // Someone you opened a chat with but are not connected to yet.
+  const [connectTo, setConnectTo] = useState<{ username: string; name: string } | null>(null);
+  const [retryDm, setRetryDm] = useState(0);
 
   const selectConversation = useCallback((id: string | null) => {
     setStartError(null);
@@ -93,18 +97,20 @@ function MessagesPage() {
     (async () => {
       const sb = getSupabase();
       const { data: target } = await sb
-        .from('profiles').select('id').eq('username', to.replace(/^@/, '').toLowerCase()).maybeSingle();
+        .from('profiles').select('id, username, display_name').eq('username', to.replace(/^@/, '').toLowerCase()).maybeSingle();
       if (!target) { setStartError(t('msg.member_not_found')); return; }
       const { data: convId, error } = await sb.rpc('get_or_create_dm', { p_other_user_id: target.id });
       if (error) {
-        setStartError(/does not accept/.test(error.message) ? t('msg.not_accepting') : t('msg.open_failed'));
+        if (/does not accept/.test(error.message)) setConnectTo({ username: target.username, name: target.display_name || `@${target.username}` });
+        else setStartError(t('msg.open_failed'));
         return;
       }
+      setConnectTo(null);
       setStartError(null);
       selectConversation(convId as string);
       await loadConversations();
     })();
-  }, [searchParams, userId, loadConversations, selectConversation]);
+  }, [searchParams, userId, loadConversations, selectConversation, retryDm]);
 
   /* ── Active conversation: messages + realtime ───────────── */
   useEffect(() => {
@@ -291,6 +297,8 @@ function MessagesPage() {
         </div>
       </div>
 
+      <IncomingRequests onAccepted={() => void loadConversations()} />
+      {connectTo && <ConnectCard username={connectTo.username} name={connectTo.name} onConnected={() => { setConnectTo(null); setRetryDm(n => n + 1); }} />}
       {startError && <p role="alert" className="mx-auto mt-4 w-full max-w-5xl px-4"><span className="block rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{startError}</span></p>}
       <div className="flex flex-1 max-w-5xl mx-auto w-full px-4 py-6 gap-5">
         {/* Conversation list */}
