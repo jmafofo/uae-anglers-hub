@@ -29,6 +29,7 @@ import { premiumRequired } from '@/lib/premium';
 import { NextRequest, NextResponse } from 'next/server';
 import type { ImageBlockParam } from '@anthropic-ai/sdk/resources/messages';
 import Anthropic from '@anthropic-ai/sdk';
+import { MODEL_VISION, replyText } from '@/lib/ai-models';
 import exifr from 'exifr';
 import { getUserSupabase } from '@/lib/api-auth';
 import { createClient } from '@supabase/supabase-js';
@@ -376,8 +377,9 @@ Rules:
   let raw: string;
   try {
     const response = await client.messages.create({
-      model: 'claude-sonnet-4-6',
-      max_tokens: 2048,
+      model: MODEL_VISION,
+      max_tokens: 16000,
+      output_config: { effort: 'medium' },
       system: systemPrompt + exemplarPrompt + languageInstruction(answerLanguage(req.headers), 'every key_features entry, every reasoning and the notes'),
       messages: [
         {
@@ -393,7 +395,7 @@ Rules:
         },
       ],
     });
-    raw = response.content[0].type === 'text' ? response.content[0].text : '';
+    raw = replyText(response);
   } catch (err) {
     console.error('[identify] Claude error:', err);
     return NextResponse.json({ error: 'AI service unavailable' }, { status: 502 });

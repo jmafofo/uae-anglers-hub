@@ -26,6 +26,7 @@ import { answerLanguage, languageInstruction } from '@/lib/language';
 
 import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
+import { MODEL_VISION, replyText } from '@/lib/ai-models';
 import { requireAuth, getUserSupabase } from '@/lib/api-auth';
 import { premiumRequired } from '@/lib/premium';
 
@@ -84,8 +85,9 @@ export async function POST(req: NextRequest) {
   let message;
   try {
     message = await client.messages.create({
-      model: 'claude-sonnet-4-6',
-      max_tokens: 1024,
+      model: MODEL_VISION,
+      max_tokens: 8000,
+      output_config: { effort: 'low' },
       system: SYSTEM_PROMPT + languageInstruction(answerLanguage(req.headers), 'every free-text value (descriptions, observations, advice, summaries)'),
       messages: [{
         role: 'user',
@@ -104,7 +106,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: msg }, { status: 502 });
   }
 
-  const rawText = (message.content[0] as { type: string; text?: string })?.text ?? '';
+  const rawText = replyText(message);
 
   let parsed: {
     pollutants: Array<{ type: string; detected: boolean; confidence: number; evidence: string }>;

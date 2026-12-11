@@ -15,6 +15,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as dotenv from 'dotenv';
 import Anthropic from '@anthropic-ai/sdk';
+import { MODEL_FAST, replyText } from '../lib/ai-models';
 import { fishSpecies } from '../lib/species';
 import photos from '../lib/species-images';
 
@@ -68,8 +69,9 @@ const stripHtml = (v: string) => v.replace(/<[^>]*>/g, '').trim();
 
 async function gradeWithAI(c: Candidate, thumbB64: string): Promise<void> {
   const res = await anthropic.messages.create({
-    model: 'claude-haiku-4-5-20251001',
-    max_tokens: 150,
+    model: MODEL_FAST,
+    max_tokens: 2000,
+    output_config: { effort: 'low' },
     messages: [{
       role: 'user',
       content: [
@@ -81,7 +83,7 @@ async function gradeWithAI(c: Candidate, thumbB64: string): Promise<void> {
       ],
     }],
   });
-  const text = res.content[0].type === 'text' ? res.content[0].text : '';
+  const text = replyText(res);
   const match = text.match(/\{[\s\S]*\}/);
   if (!match) return;
   try {

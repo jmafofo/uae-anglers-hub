@@ -7,6 +7,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
+import { MODEL_FAST, replyText } from '@/lib/ai-models';
 import { z } from 'zod';
 import { requireAuth } from '@/lib/api-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
@@ -84,9 +85,9 @@ async function draftDescription(r: Record<string, unknown>, status: string): Pro
   if (!process.env.ANTHROPIC_API_KEY) return null;
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   const res = await client.messages.create({
-    model: 'claude-haiku-4-5-20251001', max_tokens: 300,
+    model: MODEL_FAST, max_tokens: 2000, output_config: { effort: 'low' },
     messages: [{ role: 'user', content: `Write 2–3 plain, factual sentences for a UAE anglers' species guide about ${r.species} (${r.scientific_name}${r.family ? `, ${r.family}` : ''}). It was recently identified from an angler's catch in the UAE and confirmed by our team as ${status === 'native' ? 'native to UAE waters but new to our guide' : status === 'introduced' ? 'introduced to the UAE by people' : 'an invasive species in the UAE'}. Say what it looks like and where it lives. No advice on keeping, releasing or killing fish. Notes from the identification: ${JSON.stringify(r.ai_assessment ?? {}).slice(0, 1200)}. Reply with the sentences only.` }],
   });
-  const text = res.content[0]?.type === 'text' ? res.content[0].text.trim() : '';
+  const text = replyText(res).trim();
   return text ? text.slice(0, 2000) : null;
 }

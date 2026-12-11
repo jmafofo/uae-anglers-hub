@@ -23,6 +23,7 @@ import { answerLanguage } from '@/lib/language';
 import { premiumRequired } from '@/lib/premium';
 import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
+import { MODEL_FAST } from '@/lib/ai-models';
 import { requireAuth, getUserSupabase } from '@/lib/api-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { z } from 'zod';
@@ -133,8 +134,9 @@ export async function POST(req: NextRequest) {
         let succeeded = false;
         try {
           const anthropicStream = client.messages.stream({
-            model: 'claude-haiku-4-5-20251001',
-            max_tokens: 1024,
+            model: MODEL_FAST,
+            max_tokens: 4000,
+            output_config: { effort: 'low' },
             system: [
               { type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } },
               ...(weatherSuffix ? [{ type: 'text' as const, text: weatherSuffix }] : []),

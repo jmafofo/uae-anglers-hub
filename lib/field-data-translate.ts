@@ -1,9 +1,9 @@
 import Anthropic from '@anthropic-ai/sdk';
+import { MODEL_FAST, replyText } from './ai-models';
 import { parseSpeciesTranslations, TRANSLATED_LOCALES, type SpeciesTranslations } from './field-data';
 import { localeEnglish } from './i18n/config';
 import { parseSpotTranslations, type SpotTranslations } from './spot-guide';
 
-const MODEL = 'claude-haiku-4-5-20251001';
 
 /**
  * Name and description of a discovered species in the 10 other website
@@ -16,7 +16,7 @@ export async function translateDiscovered(s: { name: string; scientific_name: st
     const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
     const langs = TRANSLATED_LOCALES.map(c => `${c} (${localeEnglish[c]})`).join(', ');
     const res = await client.messages.create({
-      model: MODEL, max_tokens: 4000,
+      model: MODEL_FAST, max_tokens: 16000, output_config: { effort: 'low' },
       messages: [{ role: 'user', content: `Translate a species-guide entry of UAEAngler, a website for anglers in the UAE, into these languages: ${langs}.
 
 Fish: ${s.name} (${s.scientific_name}${s.family ? `, ${s.family}` : ''})
@@ -29,7 +29,7 @@ The owner's rule: the aesthetics, meaning and intent must not be lost in transla
 
 Reply with JSON only, no other text: {"ar":{"name":"…","description":"…"},"hi":{…},…} with exactly these keys: ${TRANSLATED_LOCALES.join(', ')}.` }],
     });
-    const text = res.content[0]?.type === 'text' ? res.content[0].text : '';
+    const text = replyText(res);
     return parseSpeciesTranslations(text);
   } catch (e) {
     console.error('[field-data] translate species', e instanceof Error ? e.message : e);
@@ -49,7 +49,7 @@ export async function translateSpotText(s: { name: string; emirate: string | nul
     const langs = TRANSLATED_LOCALES.map(c => `${c} (${localeEnglish[c]})`).join(', ');
     const fields = { description: s.description || undefined, access: s.access || undefined, bestTime: s.bestTime || undefined };
     const res = await client.messages.create({
-      model: MODEL, max_tokens: 4000,
+      model: MODEL_FAST, max_tokens: 16000, output_config: { effort: 'low' },
       messages: [{ role: 'user', content: `Translate an angler's notes about a fishing spot on UAEAngler, a website for anglers in the UAE, into these languages: ${langs}.
 
 Spot: ${s.name}${s.emirate ? `, ${s.emirate}` : ''}
@@ -60,7 +60,7 @@ The sea between the UAE and Iran is the "Arabian Gulf" in each language; never "
 
 Reply with JSON only, no other text: {"ar":{${Object.keys(fields).filter(k => fields[k as keyof typeof fields]).map(k => `"${k}":"…"`).join(',')}},"hi":{…},…} with exactly these language keys: ${TRANSLATED_LOCALES.join(', ')}.` }],
     });
-    const text = res.content[0]?.type === 'text' ? res.content[0].text : '';
+    const text = replyText(res);
     return parseSpotTranslations(text);
   } catch (e) {
     console.error('[field-data] translate spot', e instanceof Error ? e.message : e);

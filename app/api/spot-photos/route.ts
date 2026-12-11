@@ -13,6 +13,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
+import { MODEL_FAST, replyText } from '@/lib/ai-models';
 import { z } from 'zod';
 import { requireAuthUniversal } from '@/lib/api-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
@@ -82,13 +83,13 @@ async function aiCheck(jpeg: Buffer): Promise<{ is_fishing_place: boolean; peopl
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   const small = await (await import('sharp')).default(jpeg).resize({ width: 800, height: 800, fit: 'inside' }).jpeg({ quality: 70 }).toBuffer();
   const res = await client.messages.create({
-    model: 'claude-haiku-4-5-20251001', max_tokens: 200,
+    model: MODEL_FAST, max_tokens: 2000, output_config: { effort: 'low' },
     messages: [{ role: 'user', content: [
       { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: small.toString('base64') } },
       { type: 'text', text: 'This photo was sent as a picture of a fishing spot in the UAE. Reply with JSON only: {"is_fishing_place": true|false (shows water, shore, pier, marina, rocks or similar), "people_identifiable": true|false (a face or car number plate is clearly readable), "verdict": "<one short sentence for the reviewer>"}' },
     ] }],
   });
-  const text = res.content[0]?.type === 'text' ? res.content[0].text : '';
+  const text = replyText(res);
   const j = JSON.parse(text.replace(/```(?:json)?/g, '').trim());
   return { is_fishing_place: Boolean(j.is_fishing_place), people_identifiable: Boolean(j.people_identifiable), verdict: String(j.verdict ?? '').slice(0, 300) };
 }

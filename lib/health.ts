@@ -1,3 +1,4 @@
+import { MODEL_FAST, MODEL_VISION } from './ai-models';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 
 export type Check = { name: string; uses: string; status: 'ok' | 'fail' | 'missing'; detail: string };
@@ -27,8 +28,8 @@ function errorText(body: string) {
 
 /** The AI models the site calls, by feature. */
 const MODELS: [string, string][] = [
-  ['claude-sonnet-4-6', 'Fish identification and water pollution check'],
-  ['claude-haiku-4-5-20251001', 'Fishing assistant'],
+  [MODEL_VISION, 'Fish identification and water pollution check'],
+  [MODEL_FAST, 'Fishing assistant, translations and photo checks'],
 ];
 
 /** Tests every outside service with a tiny real request. Never returns a key. */
@@ -41,7 +42,7 @@ export async function runHealthChecks(): Promise<Check[]> {
     const r = await call('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': ak, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model, max_tokens: 1, messages: [{ role: 'user', content: 'ping' }] }),
+      body: JSON.stringify({ model, max_tokens: 64, output_config: { effort: 'low' }, messages: [{ role: 'user', content: 'ping' }] }),
     });
     out.push({ name: `Anthropic AI (${model})`, uses, status: r.ok ? 'ok' : 'fail', detail: r.ok ? 'Key accepted, model answered' : `HTTP ${r.status}: ${errorText(r.body)}.${shape(ak, 'sk-ant-')}` });
   }
