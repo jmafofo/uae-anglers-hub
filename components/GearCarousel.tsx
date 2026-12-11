@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, BadgeCheck, ShoppingBag } from 'lucide-react';
 import type { SponsoredProduct } from '@/lib/home-advertising';
 import { onShowcase } from '@/lib/showcase-sync';
+import { useT } from '@/components/I18nProvider';
 
 function normalize(value: string): string {
   return value.trim().toLowerCase();
@@ -28,6 +29,7 @@ export default function GearCarousel({
   /** 'sponsored' = paid advertisers (gold verified tick); 'marketplace' = organic listings fallback */
   mode?: 'sponsored' | 'marketplace';
 }) {
+  const { t, dir } = useT();
   const [leadBrands, setLeadBrands] = useState<string[]>([]);
   const [reduced, setReduced] = useState(true);
 
@@ -70,8 +72,8 @@ export default function GearCarousel({
         }`}
       >
         {lead && (
-          <span className="absolute left-3 top-3 z-10 rounded-full border border-[#d4af5a]/60 bg-[#faf3e3] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8a651c]">
-            From the film
+          <span className="absolute start-3 top-3 z-10 rounded-full border border-[#d4af5a]/60 bg-[#faf3e3] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8a651c]">
+            {t('gear.from_the_film')}
           </span>
         )}
         <div className="h-44 bg-white p-4">
@@ -81,16 +83,16 @@ export default function GearCarousel({
         <div className="p-4">
           <p className="flex items-center gap-1.5 truncate text-xs text-slate-500">
             {mode === 'sponsored' && (
-              <BadgeCheck size={13} className="shrink-0 text-[#b8892d]" aria-label="Verified paid partner" />
+              <BadgeCheck size={13} className="shrink-0 text-[#b8892d]" aria-label={t('gear.verified_partner')} />
             )}
             {product.dealer}{product.emirate ? ` · ${product.emirate}` : ''}
           </p>
           <h3 className="mt-1 truncate font-medium group-hover:text-teal-800">{product.title}</h3>
           <div className="mt-3 flex items-center justify-between">
             <span className="font-serif text-xl tracking-tight text-[#18333f]">
-              AED {product.price.toLocaleString('en-AE', { maximumFractionDigits: 2 })}
+              <span dir="ltr">AED {product.price.toLocaleString('en-AE', { maximumFractionDigits: 2 })}</span>
             </span>
-            <ArrowUpRight size={17} className="text-teal-800" />
+            <ArrowUpRight size={17} className="text-teal-800 rtl:-scale-x-100" />
           </div>
         </div>
       </Link>
@@ -98,19 +100,19 @@ export default function GearCarousel({
   };
 
   return (
-    <section aria-label="Sponsored fishing gear" className="border-y border-slate-200 bg-white py-8 text-slate-900 sm:py-10">
+    <section dir={dir} aria-label={mode === 'sponsored' ? t('gear.aria_sponsored') : t('gear.aria_marketplace')} className="border-y border-slate-200 bg-white py-8 text-slate-900 sm:py-10">
       <div className="coastal-wrap coastal-hero-wide">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="coastal-eyebrow !text-[10px]">
-              {mode === 'sponsored' ? 'The tackle edit · Sponsored' : 'Fresh from the marketplace'}
+              {mode === 'sponsored' ? t('gear.eyebrow_sponsored') : t('gear.eyebrow_marketplace')}
             </p>
             <h2 className="mt-2 font-serif text-2xl tracking-tight sm:text-3xl">
-              {mode === 'sponsored' ? 'Ready for your next cast.' : 'New gear from UAE anglers.'}
+              {mode === 'sponsored' ? t('gear.title_sponsored') : t('gear.title_marketplace')}
             </h2>
           </div>
           <Link href="/shop" className="text-sm font-medium text-teal-800 hover:underline">
-            Explore the marketplace ↗
+            {t('gear.explore')}
           </Link>
         </div>
 
@@ -120,10 +122,10 @@ export default function GearCarousel({
                 while the first listings are on their way */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                { name: 'Rods', hint: 'Surf, spinning & boat' },
-                { name: 'Reels', hint: 'Spinning & overhead' },
-                { name: 'Lures', hint: 'Jigs, poppers & spoons' },
-                { name: 'Braid & Leader', hint: 'Lines for UAE water' },
+                { name: t('gear.cat_rods'), hint: t('gear.cat_rods_hint') },
+                { name: t('gear.cat_reels'), hint: t('gear.cat_reels_hint') },
+                { name: t('gear.cat_lures'), hint: t('gear.cat_lures_hint') },
+                { name: t('gear.cat_lines'), hint: t('gear.cat_lines_hint') },
               ].map((cat) => (
                 <Link
                   key={cat.name}
@@ -139,16 +141,16 @@ export default function GearCarousel({
               <div className="flex items-center gap-4">
                 <ShoppingBag className="shrink-0 text-teal-800" size={28} />
                 <div>
-                  <h3 className="font-medium">Sell your tackle here — free to list.</h3>
-                  <p className="mt-1 text-sm text-slate-600">Rods, reels, lures, boats and outdoor gear, straight to UAE anglers.</p>
+                  <h3 className="font-medium">{t('gear.sell_title')}</h3>
+                  <p className="mt-1 text-sm text-slate-600">{t('gear.sell_body')}</p>
                 </div>
               </div>
               <div className="flex gap-3">
                 <Link href="/shop/create" className="coastal-button !py-3 !text-sm">
-                  List your gear <ArrowUpRight size={16} />
+                  {t('gear.list_gear')} <ArrowUpRight size={16} className="rtl:-scale-x-100" />
                 </Link>
                 <Link href="/advertise#banner-bids" className="coastal-button secondary !py-3 !text-sm">
-                  Become a partner
+                  {t('sponsor.become_partner')}
                 </Link>
               </div>
             </div>
@@ -156,8 +158,10 @@ export default function GearCarousel({
         ) : drifting ? (
           <div
             className="group overflow-hidden"
+            // The drift animation moves leftwards; keep the rail left-to-right so it loops cleanly.
+            dir="ltr"
             role="region"
-            aria-label="Products from paid advertisers — continuous showcase, hover to pause"
+            aria-label={t('gear.aria_rail_moving')}
           >
             <div className="flex w-max gap-4 pb-3 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] [animation:marquee_45s_linear_infinite]">
               {ordered.map((p) => card(p, p.id))}
@@ -167,7 +171,7 @@ export default function GearCarousel({
         ) : (
           <div
             role="region"
-            aria-label="Products from paid advertisers"
+            aria-label={t('gear.aria_rail')}
             tabIndex={0}
             className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 focus-visible:outline-teal-700"
           >

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight, BadgeCheck } from 'lucide-react';
 import { onShowcase, type ShowcaseState } from '@/lib/showcase-sync';
 import styles from './HeroBrandSpotlight.module.css';
+import { useT } from '@/components/I18nProvider';
 
 /**
  * "Presented by" spotlight — lives in the hero's left column and stays in
@@ -15,6 +16,7 @@ import styles from './HeroBrandSpotlight.module.css';
  */
 export default function HeroBrandSpotlight() {
   const [state, setState] = useState<ShowcaseState | null>(null);
+  const { t, dir } = useT();
 
   useEffect(() => onShowcase(setState), []);
 
@@ -24,13 +26,14 @@ export default function HeroBrandSpotlight() {
   return (
     <div
       key={state.clipId}
+      dir={dir}
       className={`rounded-2xl border border-[#e1e7eb] bg-white/85 p-5 backdrop-blur-sm ${styles.enter}`}
     >
       {sponsored ? (
         <>
           <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8a651c]">
             <BadgeCheck size={13} aria-hidden />
-            Presented by · Sponsored
+            {t('sponsor.presented_by')}
           </p>
           <div className="mt-3 flex flex-col gap-3">
             {state.brands.map((brand) => (
@@ -50,29 +53,29 @@ export default function HeroBrandSpotlight() {
                     {brand.name}
                   </span>
                   <span className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-[#23675e]">
-                    Visit partner <ArrowUpRight size={12} />
+                    {t('sponsor.visit_partner')} <ArrowUpRight size={12} className="rtl:-scale-x-100" />
                   </span>
                 </span>
               </a>
             ))}
           </div>
           <p className="mt-3 border-t border-[#eef2f3] pt-2.5 text-xs text-[#7a8891]">
-            while “{state.clipTitle}” plays
+            {t('sponsor.while_plays', { title: state.clipTitle })}
           </p>
         </>
       ) : (
         <>
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#27685f]">
-            Sponsor this showcase
+            {t('sponsor.eyebrow')}
           </p>
           <p className="mt-2 font-serif text-xl leading-snug tracking-[-0.02em] text-[#18333f]">
-            Put your brand beside UAE fishing stories.
+            {t('sponsor.pitch')}
           </p>
           <Link
             href="/advertise#banner-bids"
             className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#23675e] underline underline-offset-[6px] hover:text-[#174e47]"
           >
-            Become a partner <ArrowUpRight size={14} />
+            {t('sponsor.become_partner')} <ArrowUpRight size={14} className="rtl:-scale-x-100" />
           </Link>
         </>
       )}

@@ -17,6 +17,9 @@ export const isRtl = (l: Locale) => RTL.includes(l);
 export const dirOf = (l: Locale): 'rtl' | 'ltr' => (isRtl(l) ? 'rtl' : 'ltr');
 export const toLocale = (v: string | null | undefined): Locale => (locales as readonly string[]).includes(v ?? '') ? (v as Locale) : defaultLocale;
 
+/** Locale tag for Intl date and number formatting. */
+export const intlLocale = (l: Locale) => (l === 'en' ? 'en-GB' : l === 'tl' ? 'fil' : l === 'zh' ? 'zh-CN' : l);
+
 export type Messages = Record<string, string>;
 /** The phrase in the chosen language, English if not translated yet; {name} placeholders filled. */
 export function translate(messages: Messages, fallback: Messages, key: string, vars?: Record<string, string | number>): string {

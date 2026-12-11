@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { Newspaper, AlertTriangle, ExternalLink, Ban, CalendarDays, ArrowRight } from 'lucide-react';
+import { getT } from '@/lib/i18n/server';
+import { intlLocale } from '@/lib/i18n/config';
 import { createClient } from '@supabase/supabase-js';
 import speciesPhotos from '@/lib/species-images';
 
@@ -32,18 +34,18 @@ type SeasonalBan = {
   applies_to_coast: string | null;
 };
 
-const CATEGORY_LABELS: Record<NewsItem['category'], string> = {
-  fishing: 'Fishing',
-  marine_life: 'Marine life',
-  regulation: 'Regulation',
-  tournament: 'Tournament',
-  conservation: 'Conservation',
+const CATEGORY_KEYS: Record<NewsItem['category'], string> = {
+  fishing: 'news.cat_fishing',
+  marine_life: 'news.cat_marine_life',
+  regulation: 'news.cat_regulation',
+  tournament: 'news.cat_tournament',
+  conservation: 'news.cat_conservation',
 };
 
-const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function fmtBan(m: number | null, d: number | null) {
+/** Day and short month in the reader's language (2026 is only a placeholder year). */
+function fmtBan(m: number | null, d: number | null, locale: string) {
   if (!m || !d) return '';
-  return `${d} ${MONTHS[m - 1]}`;
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, m - 1, d)));
 }
 
 function speciesPhoto(slug: string): string | null {
@@ -52,6 +54,8 @@ function speciesPhoto(slug: string): string | null {
 }
 
 export async function TrendingNews() {
+  const { t, dir, locale } = await getT();
+  const loc = intlLocale(locale);
   const sb = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -72,7 +76,7 @@ export async function TrendingNews() {
   if (items.length === 0 && bans.length === 0) return null;
 
   return (
-    <section className="py-16 px-4 bg-white border-y border-slate-200">
+    <section dir={dir} className="py-16 px-4 bg-white border-y border-slate-200">
       <div className="max-w-6xl mx-auto">
 
         {/* ── Seasonal bans ─────────────────────────────────────── */}
@@ -82,15 +86,15 @@ export async function TrendingNews() {
               <div>
                 <div className="inline-flex items-center gap-1.5 text-red-700 text-xs font-bold tracking-wider uppercase mb-1">
                   <AlertTriangle className="w-3.5 h-3.5" />
-                  Active right now
+                  {t('news.active_now')}
                 </div>
-                <h2 className="text-3xl font-extrabold text-slate-900">Seasonal fishing bans</h2>
+                <h2 className="text-3xl font-extrabold text-slate-900">{t('news.bans_title')}</h2>
                 <p className="text-slate-600 text-sm mt-1">
-                  Closures in force now, from official notices. Release any accidental catches immediately.
+                  {t('news.bans_body')}
                 </p>
               </div>
               <Link href="/regulations" className="inline-flex items-center gap-1 text-sm text-teal-800 hover:text-teal-800 shrink-0">
-                All regulations <ArrowRight className="w-3.5 h-3.5" />
+                {t('news.all_regulations')} <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
               </Link>
             </div>
 
@@ -102,12 +106,12 @@ export async function TrendingNews() {
                   <div key={ban.id} className="relative rounded-2xl border border-red-500/25 bg-gradient-to-br from-red-500/[0.06] via-transparent to-transparent p-5 overflow-hidden">
                     <div className="flex items-start gap-2 mb-3 flex-wrap">
                       <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-red-500/15 text-red-700 border border-red-500/30 font-bold uppercase tracking-wider">
-                        <Ban className="w-3 h-3" /> Banned
+                        <Ban className="w-3 h-3" /> {t('news.banned')}
                       </span>
                       {ban.ban_start_month && ban.ban_end_month && (
                         <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-white/5 text-slate-600 border border-slate-200">
                           <CalendarDays className="w-3 h-3" />
-                          {fmtBan(ban.ban_start_month, ban.ban_start_day)} → {fmtBan(ban.ban_end_month, ban.ban_end_day)}
+                          {t('news.ban_range', { from: fmtBan(ban.ban_start_month, ban.ban_start_day, loc), to: fmtBan(ban.ban_end_month, ban.ban_end_day, loc) })}
                         </span>
                       )}
                       {ban.authority && (
@@ -125,7 +129,7 @@ export async function TrendingNews() {
                           const photo = speciesPhoto(slug);
                           const name = names[i] ?? slug;
                           return (
-                            <li key={slug} className="flex items-center gap-2 bg-white border border-slate-200 rounded-lg pl-1 pr-3 py-1">
+                            <li key={slug} className="flex items-center gap-2 bg-white border border-slate-200 rounded-lg ps-1 pe-3 py-1">
                               {photo ? (
                                 /* eslint-disable-next-line @next/next/no-img-element */
                                 <img src={photo} alt={name} className="w-10 h-10 rounded object-cover" />
@@ -148,7 +152,7 @@ export async function TrendingNews() {
                     {ban.source_url && (
                       <a href={ban.source_url} target="_blank" rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs text-teal-800 hover:text-teal-800 mt-3">
-                        Official source <ExternalLink className="w-3 h-3" />
+                        {t('news.official_source')} <ExternalLink className="w-3 h-3" />
                       </a>
                     )}
                   </div>
@@ -165,11 +169,11 @@ export async function TrendingNews() {
               <div>
                 <div className="inline-flex items-center gap-1.5 text-teal-800 text-xs font-bold tracking-wider uppercase mb-1">
                   <Newspaper className="w-3.5 h-3.5" />
-                  From the water
+                  {t('news.eyebrow')}
                 </div>
-                <h2 className="text-3xl font-extrabold text-slate-900">Trending</h2>
+                <h2 className="text-3xl font-extrabold text-slate-900">{t('news.trending')}</h2>
                 <p className="text-slate-600 text-sm mt-1">
-                  Fishing, marine life, and conservation updates curated for UAE anglers.
+                  {t('news.trending_body')}
                 </p>
               </div>
             </div>
@@ -195,14 +199,14 @@ export async function TrendingNews() {
                       <div className="flex flex-col flex-1 p-4">
                         <div className="flex items-center gap-2 mb-2">
                           <span className="text-xs px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-800 border border-teal-500/20">
-                            {CATEGORY_LABELS[n.category]}
+                            {t(CATEGORY_KEYS[n.category])}
                           </span>
                           <span className="text-xs text-gray-500">
-                            {new Date(n.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
+                            {new Date(n.published_at).toLocaleDateString(loc, { day: 'numeric', month: 'short' })}
                           </span>
                           {n.is_featured && (
-                            <span className="ml-auto text-xs px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-800 border border-amber-500/30 font-bold uppercase tracking-wider">
-                              Featured
+                            <span className="ms-auto text-xs px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-800 border border-amber-500/30 font-bold uppercase tracking-wider">
+                              {t('news.featured')}
                             </span>
                           )}
                         </div>

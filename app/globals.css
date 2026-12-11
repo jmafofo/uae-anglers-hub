@@ -78,7 +78,7 @@ body {
 .skip-link:focus { top: .5rem; }
 .coastal-nav { color: #263f4c; background: #fffffffa; border-bottom: 1px solid #e3e9ec; box-shadow: 0 2px 12px #173b4a04; }
 .coastal-nav a, .coastal-nav button { -webkit-tap-highlight-color: transparent; }
-.coastal-nav .nav-link { display: flex; align-items: center; gap: .4rem; padding: .55rem .7rem; border-radius: .4rem; font-size: .875rem; color: #526572; transition: color .2s, background .2s; }
+.coastal-nav .nav-link { display: flex; align-items: center; gap: .4rem; white-space: nowrap; padding: .55rem .7rem; border-radius: .4rem; font-size: .875rem; color: #526572; transition: color .2s, background .2s; }
 .coastal-nav .nav-link:hover, .coastal-nav .nav-link[aria-current=page] { color: #205b52; background: #edf5f2; }
 @media (max-width: 1023px) { .coastal-search-panel { flex-direction: column; align-items: stretch; gap: 1.25rem; } .coastal-section { padding-block: 3.5rem; } }
 @media (max-width: 639px) { .coastal-wrap { width: calc(100% - 2rem); } .coastal-section-heading { align-items: start; flex-direction: column; } .coastal-search-panel { padding: 1.25rem; } }
