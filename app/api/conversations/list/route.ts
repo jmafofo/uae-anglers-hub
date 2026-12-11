@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
   // 1. Get the user's memberships + conversation data
   const { data: memberships, error: mErr } = await admin
     .from('conversation_members')
-    .select('conversation_id, last_read_at, role, conversations(id, type, name, last_message_at, created_by)')
+    .select('conversation_id, last_read_at, role, muted_until, conversations(id, type, name, last_message_at, created_by)')
     .eq('user_id', auth.user.id);
 
   if (mErr) {
@@ -34,9 +34,9 @@ export async function GET(req: NextRequest) {
     .map((r: unknown) => {
       const row = r as { conversation_id: string; last_read_at: string; conversations: Array<{ id: string; type: 'dm' | 'group'; name: string | null; last_message_at: string }> | null };
       const conv = Array.isArray(row.conversations) ? row.conversations[0] : row.conversations;
-      return conv ? { ...conv, last_read_at: row.last_read_at, my_role: (row as { role?: string }).role ?? 'member' } : null;
+      return conv ? { ...conv, last_read_at: row.last_read_at, my_role: (row as { role?: string }).role ?? 'member', muted_until: (row as { muted_until?: string | null }).muted_until ?? null } : null;
     })
-    .filter((c): c is { id: string; type: 'dm' | 'group'; name: string | null; last_message_at: string; last_read_at: string; created_by: string | null; my_role: string } => Boolean(c));
+    .filter((c): c is { id: string; type: 'dm' | 'group'; name: string | null; last_message_at: string; last_read_at: string; created_by: string | null; my_role: string; muted_until: string | null } => Boolean(c));
 
   if (convs.length === 0) {
     return NextResponse.json({ conversations: [] });
@@ -64,6 +64,19 @@ export async function GET(req: NextRequest) {
     }
   }
 
+  // Last message of each chat, for the preview line.
+  const { data: recent } = await admin.from('messages').select('conversation_id, sender_id, body, kind, deleted_at, moderation_status, created_at')
+    .in('conversation_id', convIds).order('created_at', { ascending: false }).limit(Math.min(1000, convIds.length * 20));
+  const lastBy = new Map<string, { sender_id: string; body: string; kind: string; hidden: boolean }>();
+  for (const m of recent ?? []) if (!lastBy.has(m.conversation_id)) lastBy.set(m.conversation_id, { sender_id: m.sender_id, body: m.body, kind: m.kind ?? 'text', hidden: Boolean(m.deleted_at || m.moderation_status === 'flagged' || m.moderation_status === 'removed') });
+  const preview = (id: string) => {
+    const m = lastBy.get(id);
+    if (!m) return null;
+    const who = m.sender_id === auth.user.id ? null : (profMap.get(m.sender_id)?.display_name ?? profMap.get(m.sender_id)?.username ?? null);
+    return { mine: m.sender_id === auth.user.id, sender: who, kind: m.hidden ? 'deleted' : m.kind, text: m.hidden ? '' : m.body.slice(0, 120) };
+  };
+  const muted = (c: { muted_until: string | null }) => Boolean(c.muted_until && c.muted_until > new Date().toISOString());
+
   // Build response views
   const views = convs.map((c) => {
     const convMembers = (members ?? []).filter(
@@ -81,6 +94,8 @@ export async function GET(req: NextRequest) {
         other_user_id: other?.user_id ?? null,
         created_by: c.created_by,
         my_role: c.my_role,
+        last_message: preview(c.id),
+        muted: muted(c),
       };
     }
 
@@ -93,6 +108,8 @@ export async function GET(req: NextRequest) {
       other_user_id: null,
       created_by: c.created_by,
       my_role: c.my_role,
+      last_message: preview(c.id),
+      muted: muted(c),
     };
   }).sort((a, b) => b.last_message_at.localeCompare(a.last_message_at));
 

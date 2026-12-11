@@ -2881,5 +2881,7 @@
   "conn.sent": "Naipadala na ang request. Makakapag-chat kayo kapag tinanggap na ni {name}.",
   "conn.not_accepting": "Hindi tumatanggap ng connection request ang angler na ito.",
   "conn.limit": "Marami ka nang naipadalang request ngayong araw. Pakisubukan ulit bukas.",
-  "conn.failed": "May nagkaproblema. Pakisubukan ulit."
+  "conn.failed": "May nagkaproblema. Pakisubukan ulit.",
+  "msg.invite_invalid": "Expired na o hindi valid ang invite link na ito. Humingi ng bago sa admin ng group.",
+  "msg.group_full": "Puno na ang group na ito."
 }

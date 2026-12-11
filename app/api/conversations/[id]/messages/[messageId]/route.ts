@@ -34,7 +34,7 @@ export async function PATCH(
   // Verify sender
   const { data: msg } = await admin
     .from('messages')
-    .select('id, sender_id')
+    .select('id, sender_id, kind')
     .eq('id', messageId)
     .eq('conversation_id', id)
     .maybeSingle();
@@ -46,6 +46,10 @@ export async function PATCH(
     return NextResponse.json({ error: 'Not authorized' }, { status: 403 });
   }
 
+  // Photos, spots, plans and polls cannot be edited, only deleted.
+  if ((msg.kind ?? 'text') !== 'text') {
+    return NextResponse.json({ error: 'Only text messages can be edited' }, { status: 400 });
+  }
   const { data, error } = await admin
     .from('messages')
     .update({ body: text })

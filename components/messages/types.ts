@@ -18,6 +18,9 @@ export interface MessageRow {
   edited_at: string | null;
   deleted_at: string | null;
   moderation_status: 'approved' | 'flagged' | 'removed';
+  /** Set by the API for app cards: text | photo | spot | location | plan | poll. */
+  kind?: string;
+  photo_url?: string | null;
 }
 
 export interface MemberProfile {

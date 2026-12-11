@@ -2881,5 +2881,7 @@
   "conn.sent": "申请已发送。{name} 通过后你们就能聊天了。",
   "conn.not_accepting": "该钓友暂不接受好友申请。",
   "conn.limit": "你今天发送的申请太多了，请明天再试。",
-  "conn.failed": "出了点问题，请重试。"
+  "conn.failed": "出了点问题，请重试。",
+  "msg.invite_invalid": "此邀请链接已过期或无效。请向群管理员索取新链接。",
+  "msg.group_full": "该群已满。"
 }

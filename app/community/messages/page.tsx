@@ -90,6 +90,19 @@ function MessagesPage() {
     })();
   }, [loadConversations]);
 
+  /* ── Join a group from an invite link: ?join=<code> ─────── */
+  useEffect(() => {
+    const code = searchParams.get('join');
+    if (!code || !userId) return;
+    (async () => {
+      const res = await fetch('/api/conversations/join', { method: 'POST', headers: { ...(await getAuthHeaders()), 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) { setStartError(res.status === 404 ? t('msg.invite_invalid') : res.status === 409 ? t('msg.group_full') : t('msg.open_failed')); return; }
+      await loadConversations();
+      selectConversation(json.id);
+    })();
+  }, [searchParams, userId, loadConversations, selectConversation]);
+
   /* ── Auto-create DM from ?to=<username> ─────────────────── */
   useEffect(() => {
     const to = searchParams.get('to');
@@ -273,7 +286,7 @@ function MessagesPage() {
           <MessageCircle className="w-10 h-10 text-teal-800 mx-auto mb-3" />
           <h1 className="text-[#15313f] font-serif tracking-tight text-lg mb-2">{t('msg.signin_title')}</h1>
           <p className="text-slate-600 text-sm mb-5">{t('msg.signin_text')}</p>
-          <Link href={`/login?next=${encodeURIComponent(`/community/messages${searchParams.get('to') ? `?to=${searchParams.get('to')}` : ''}`)}`} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold">
+          <Link href={`/login?next=${encodeURIComponent(`/community/messages${searchParams.get('to') ? `?to=${searchParams.get('to')}` : searchParams.get('join') ? `?join=${searchParams.get('join')}` : ''}`)}`} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold">
             {t('nav.sign_in')}
           </Link>
         </div>

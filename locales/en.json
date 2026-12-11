@@ -2881,5 +2881,7 @@
   "conn.sent": "Request sent. You can chat as soon as {name} accepts.",
   "conn.not_accepting": "This angler isn't accepting connection requests.",
   "conn.limit": "You've sent a lot of requests today. Please try again tomorrow.",
-  "conn.failed": "Something went wrong. Please try again."
+  "conn.failed": "Something went wrong. Please try again.",
+  "msg.invite_invalid": "This invite link has expired or is not valid. Ask the group admin for a new one.",
+  "msg.group_full": "This group is full."
 }

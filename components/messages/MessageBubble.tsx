@@ -30,7 +30,7 @@ export default function MessageBubble({
   const [menuOpen, setMenuOpen] = useState(false);
 
   const isFlagged = message.moderation_status === 'flagged' || message.moderation_status === 'removed';
-  const showActions = isMine && !message.deleted_at && !isFlagged && !isEditing;
+  const showActions = isMine && !message.deleted_at && !isFlagged && !isEditing && (message.kind ?? 'text') === 'text';
 
   async function startEdit() {
     setIsEditing(true);
@@ -99,6 +99,12 @@ export default function MessageBubble({
             <span className="italic opacity-60">{t('msg.deleted')}</span>
           ) : isFlagged ? (
             <span className="italic opacity-60">{t('msg.removed')}</span>
+          ) : message.photo_url ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element -- short-lived private link */}
+              <a href={message.photo_url} target="_blank" rel="noopener noreferrer"><img src={message.photo_url} alt="" className="mb-1 max-h-72 rounded-lg" /></a>
+              {message.body !== '📷 Photo' && message.body}
+            </>
           ) : (
             message.body
           )}
