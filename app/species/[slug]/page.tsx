@@ -196,7 +196,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
 
               {/* Habitat */}
               <section>
-                <h2 className="text-lg font-semibold text-[#15313f] mb-2">{t('text.habitat')}</h2>
+                <h2 className="text-lg font-semibold text-[#15313f] mb-2">{t('species.habitat')}</h2>
                 <p className="text-slate-600">{text.habitat}</p>
               </section>
 
@@ -254,7 +254,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
                     <span className="text-slate-700">{species.family}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-600">{t('text.habitat')}</span>
+                    <span className="text-slate-600">{t('species.habitat')}</span>
                     <span className="text-slate-700">{vocab(t, 'habitat', species.habitatCategory)}</span>
                   </div>
                   <div className="flex justify-between">

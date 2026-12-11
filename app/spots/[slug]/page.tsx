@@ -240,7 +240,7 @@ export default async function SpotPage({ params }: PageProps) {
           <div className="p-5 rounded-xl bg-white border border-slate-200">
             <div className="flex items-center gap-2 mb-4">
               <MapPin className="w-4 h-4 text-teal-800" />
-              <h2 className="font-semibold text-[#15313f]">{t('text.access')}</h2>
+              <h2 className="font-semibold text-[#15313f]">{t('spot.access')}</h2>
             </div>
             <p className="text-slate-700 text-sm">{text.access}</p>
           </div>
@@ -249,7 +249,7 @@ export default async function SpotPage({ params }: PageProps) {
           <div className="p-5 rounded-xl bg-white border border-slate-200">
             <div className="flex items-center gap-2 mb-4">
               <Building2 className="w-4 h-4 text-teal-800" />
-              <h2 className="font-semibold text-[#15313f]">{t('text.facilities')}</h2>
+              <h2 className="font-semibold text-[#15313f]">{t('spot.facilities')}</h2>
             </div>
             <div className="flex flex-wrap gap-2">
               {text.facilities.map((f) => (
