@@ -53,6 +53,10 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     log.push(...data); if (data.length < 1000) break;
   }
   const ids = [...new Set([...charterMoney.map(r => s(((r.charter_bookings ?? {}) as Row).guest_id)), ...reports.map(r => s(r.reporter_id)), ...charterReports.map(r => s(r.guest_id)), ...[...refunds, ...overdue].map(r => s(r.buyer_id)), ...[...suspended, ...videos, ...bids, ...spots, ...spotPhotos, ...speciesReports, ...ideas, ...unsent].map(r => s(r.user_id)), ...operators.map(r => s(r.user_id)), ...[...dealers, ...documents, ...ending, ...dealerEnding].map(r => s(r.user_id)), ...boats.map(r => s(r.operator_id)), ...[...users].filter(([, u]) => !u.confirmed).map(([id]) => id)])].filter(Boolean);
+  // What a reported chat message said, so it can be judged without opening the conversation.
+  const messageText = new Map<string, string>();
+  const msgIds = reports.filter(r => r.target_type === 'message').map(r => s(r.target_id));
+  if (msgIds.length) { const { data } = await db.from('messages').select('id,body').in('id', msgIds); for (const m of data ?? []) messageText.set(m.id, s(m.body)); }
   const names = new Map<string, string>();
   for (let i = 0; i < ids.length; i += 100) { const { data } = await db.from('profiles').select('id,display_name,username').in('id', ids.slice(i, i + 100)); for (const p of data ?? []) names.set(p.id, p.display_name || p.username || ''); }
   const history = new Map<string, LogEntry[]>();
@@ -65,7 +69,7 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
   const docName = (r: Row) => DOCUMENTS[s(r.kind) as DocKind] ?? s(r.kind), boatName = (r: Row) => s(((r.charters ?? {}) as Row).name);
   const issues: Issue[] = [
     ...charterMoney.map(r => make('charterMoney', s(r.booking_id), s(booking(r).guest_id), { title: `${s(booking(r).ref)}: ${s(booking(r).boat_name)}`, detail: `Tried again every 30 minutes. ${s(r.last_error)}`, at: booking(r).updated_at })),
-    ...reports.map(r => make('reports', s(r.id), s(r.reporter_id), { title: `${({ thread: 'Forum post', reply: 'Forum reply', catch_comment: 'Catch comment', post: 'Feed post', post_comment: 'Feed comment' } as Record<string, string>)[s(r.target_type)] ?? 'Post'} reported as ${s(r.category).replaceAll('_', ' ')}`, detail: s(r.reason), at: r.created_at, href: '/admin/moderation' })),
+    ...reports.map(r => make('reports', s(r.id), s(r.reporter_id), { title: `${({ thread: 'Forum post', reply: 'Forum reply', catch_comment: 'Catch comment', post: 'Feed post', post_comment: 'Feed comment', message: 'Chat message' } as Record<string, string>)[s(r.target_type)] ?? 'Post'} reported as ${s(r.category).replaceAll('_', ' ')}`, detail: r.target_type === 'message' ? [`“${messageText.get(s(r.target_id)) ?? '(message no longer there)'}”`, s(r.reason)].filter(Boolean).join(' — ') : s(r.reason), at: r.created_at, href: '/admin/moderation' })),
     ...charterReports.map(r => make('charterReports', s(r.id), s(r.guest_id), { title: `${s(booking(r).ref)}: ${s(booking(r).boat_name)}`, detail: s(r.body), at: r.created_at, href: '/admin/charters' })),
     ...refunds.map(r => make('refunds', s(r.id), s(r.buyer_id), { title: `${s(r.order_number)}: ${s(r.title)}`, detail: `AED ${(Number(r.total_fils) / 100).toLocaleString('en-AE')} being refunded`, at: r.updated_at })),
     ...overdue.map(r => make('overdue', s(r.id), s(r.buyer_id), { title: `${s(r.order_number)}: ${s(r.title)}`, detail: `Order is ${s(r.status)}; it should have arrived`, at: r.deliver_by })),

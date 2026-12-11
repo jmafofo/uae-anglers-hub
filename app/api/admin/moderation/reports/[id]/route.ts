@@ -69,12 +69,15 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   const now = new Date().toISOString();
   const TABLES: Record<string, string> = { thread: 'forum_threads', reply: 'forum_replies', catch_comment: 'catch_comments', post: 'posts', post_comment: 'post_comments' };
-  const table = TABLES[report.target_type as string];
+  const isMessage = report.target_type === 'message';
+  const table = isMessage ? 'messages' : TABLES[report.target_type as string];
   if (!table) return NextResponse.json({ error: 'Unknown report type' }, { status: 400 });
 
   if (body.action === 'uphold') {
-    // Soft-delete the target
-    const { error: delErr } = await admin
+    // Soft-delete the target; a chat message is hidden from everyone in the conversation.
+    const { error: delErr } = isMessage
+      ? await admin.from('messages').update({ moderation_status: 'removed' }).eq('id', report.target_id)
+      : await admin
       .from(table)
       .update({
         deleted_at:     now,

@@ -16,9 +16,10 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
+import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { requireAuth, getUserSupabase } from '@/lib/api-auth';
 
-const TARGETS    = ['thread', 'reply', 'catch_comment', 'post', 'post_comment'] as const;
+const TARGETS    = ['thread', 'reply', 'catch_comment', 'post', 'post_comment', 'message'] as const;
 const CATEGORIES = ['spam', 'abuse', 'wrong_category', 'misinformation', 'other'] as const;
 const REASON_MAX = 500;
 
@@ -51,6 +52,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: `reason exceeds ${REASON_MAX} chars` }, { status: 400 });
     }
     reason = body.reason.trim() || null;
+  }
+
+  // A chat message can only be reported by someone in that conversation.
+  if (body.target_type === 'message') {
+    const admin = getSupabaseAdmin();
+    const { data: msg } = await admin.from('messages').select('conversation_id').eq('id', body.target_id).maybeSingle();
+    const { data: member } = msg ? await admin.from('conversation_members').select('user_id').eq('conversation_id', msg.conversation_id).eq('user_id', auth.user.id).maybeSingle() : { data: null };
+    if (!member) return NextResponse.json({ error: 'Message not found' }, { status: 404 });
   }
 
   const sb = getUserSupabase(auth.token);
