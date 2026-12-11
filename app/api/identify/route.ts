@@ -33,6 +33,7 @@ import exifr from 'exifr';
 import { getUserSupabase } from '@/lib/api-auth';
 import { createClient } from '@supabase/supabase-js';
 import { fishSpecies, speciesMorphologyMap, type FishSpecies } from '@/lib/species';
+import { answerLanguage, languageInstruction } from '@/lib/language';
 import speciesPhotos from '@/lib/species-images';
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
@@ -364,7 +365,7 @@ Rules:
     const response = await client.messages.create({
       model: 'claude-sonnet-4-6',
       max_tokens: 2048,
-      system: systemPrompt + exemplarPrompt,
+      system: systemPrompt + exemplarPrompt + languageInstruction(answerLanguage(req.headers), 'every key_features entry, every reasoning and the notes'),
       messages: [
         {
           role: 'user',

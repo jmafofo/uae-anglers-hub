@@ -1,3 +1,4 @@
+import { answerLanguage, languageInstruction } from '@/lib/language';
 /**
  * POST /api/pollution
  *
@@ -85,7 +86,7 @@ export async function POST(req: NextRequest) {
     message = await client.messages.create({
       model: 'claude-sonnet-4-6',
       max_tokens: 1024,
-      system: SYSTEM_PROMPT,
+      system: SYSTEM_PROMPT + languageInstruction(answerLanguage(req.headers), 'every free-text value (descriptions, observations, advice, summaries)'),
       messages: [{
         role: 'user',
         content: [

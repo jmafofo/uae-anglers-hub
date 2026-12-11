@@ -1,3 +1,4 @@
+import { answerLanguage } from '@/lib/language';
 /**
  * POST /api/assistant
  *
@@ -81,6 +82,7 @@ const bodySchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  const replyLanguage = answerLanguage(req.headers);
   try {
     const auth = await requireAuth(req);
     if (!auth.ok) return auth.response;
@@ -136,6 +138,7 @@ export async function POST(req: NextRequest) {
             system: [
               { type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } },
               ...(weatherSuffix ? [{ type: 'text' as const, text: weatherSuffix }] : []),
+              ...(replyLanguage ? [{ type: 'text' as const, text: `Reply in ${replyLanguage}, in simple everyday words, unless the angler writes to you in another language; then reply in theirs.` }] : []),
             ],
             messages: messages.slice(-MAX_MESSAGES),
           });
