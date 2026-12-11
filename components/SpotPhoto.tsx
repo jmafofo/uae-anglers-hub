@@ -8,6 +8,9 @@ export default function SpotPhoto({ spot, sizes, priority, className = '' }: { s
   const { t } = useT();
   const photo = getSpotPhoto(spot.slug), nearby = photo ? null : getNearbyPhoto(spot.slug);
   const src = photo ?? nearby?.src;
+  // A spot an angler added shows the angler's own photo (re-encoded on upload, so no location data in it).
+  // eslint-disable-next-line @next/next/no-img-element
+  if (!src && spot.photoUrl) return <img src={spot.photoUrl} alt={spot.name} loading={priority ? 'eager' : 'lazy'} className={`absolute inset-0 h-full w-full object-cover ${className}`} />;
   if (!src) return <div className="absolute inset-0 flex items-center justify-center bg-[#e4eceb] px-6 text-center font-serif text-xl text-[#15313f]">{spot.emirate}</div>;
   return <>
     <Image src={src} alt={nearby ? nearby.place : spot.name} fill priority={priority} sizes={sizes} className={`object-cover ${className}`} />

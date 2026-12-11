@@ -26,8 +26,7 @@ const LeafletSpotsMap = dynamic(() => import('@/components/map/LeafletSpotsMap')
 });
 
 
-const fishingSpots = allSpots.filter(s => isConfirmed(s.slug));
-const accessTypes = Array.from(new Set(fishingSpots.map((s) => s.accessType))).sort();
+const guideSpots = allSpots.filter(s => isConfirmed(s.slug));
 
 function chipClass(active: boolean) {
   return [
@@ -38,7 +37,10 @@ function chipClass(active: boolean) {
   ].join(' ');
 }
 
-export default function SpotsMapClient() {
+export default function SpotsMapClient({ extra = [] }: { extra?: FishingSpot[] }) {
+  // The guide's spots plus the ones anglers added and we approved.
+  const fishingSpots = useMemo(() => [...guideSpots, ...extra], [extra]);
+  const accessTypes = useMemo(() => Array.from(new Set(fishingSpots.map((s) => s.accessType))).sort(), [fishingSpots]);
   const [emirate, setEmirate] = useState<string>('all');
   const [accessType, setAccessType] = useState<string>('all');
   const [speciesQuery, setSpeciesQuery] = useState('');
@@ -56,7 +58,7 @@ export default function SpotsMapClient() {
       if (q && !s.species.some((sp) => sp.toLowerCase().includes(q))) return false;
       return true;
     });
-  }, [emirate, accessType, speciesQuery]);
+  }, [fishingSpots, emirate, accessType, speciesQuery]);
 
   function locateMe() {
     if (!navigator.geolocation) return;

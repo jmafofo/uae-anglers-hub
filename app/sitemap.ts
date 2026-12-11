@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { createClient } from '@supabase/supabase-js';
-import { fishingSpots, emirates } from '@/lib/spots';
+import { emirates } from '@/lib/spots';
+import { allGuideSpots } from '@/lib/community-spots';
 import { fishSpecies } from '@/lib/species';
 import { SITE_URL } from '@/lib/seo';
 
@@ -13,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [
     ...paths.map(path => ({ url: SITE_URL + path })),
     ...emirates.map(name => ({ url: SITE_URL + '/fishing/' + name.toLowerCase().replaceAll(' ', '-') })),
-    ...fishingSpots.map(spot => ({ url: SITE_URL + '/spots/' + spot.slug })),
+    ...(await allGuideSpots()).map(spot => ({ url: SITE_URL + '/spots/' + spot.slug })),
     ...fishSpecies.map(species => ({ url: SITE_URL + '/species/' + species.slug })),
   ];
   // Omit lastModified unless a genuine content-update date is available.

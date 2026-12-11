@@ -17,6 +17,11 @@ type Contribution = {
   description: string | null;
   photo_url: string | null;
   target_species: string[] | null;
+  access_notes?: string | null;
+  best_time?: string | null;
+  parking_lat?: number | null;
+  parking_lon?: number | null;
+  source?: string | null;
   status: 'pending' | 'approved' | 'rejected';
   admin_notes: string | null;
   created_at: string;
@@ -74,11 +79,14 @@ export default function AdminContributionsPage() {
     if (gate === 'admin' && token) load(token, tab);
   }, [tab, gate, token, load]);
 
-  async function review(id: string, action: 'approve' | 'reject') {
+  async function review(id: string, action: 'approve' | 'reject', currentName = '') {
     if (!token) return;
     const notes = action === 'reject'
       ? (window.prompt('Reason for rejection (optional, shown to submitter):') ?? null)
       : null;
+    // The spot's name as it will appear on the site and in the app.
+    const name = action === 'approve' ? window.prompt('Name of the spot as anglers will see it:', currentName) : null;
+    if (action === 'approve' && !name?.trim()) return;
 
     setPendingId(id);
     setError(null);
@@ -88,7 +96,7 @@ export default function AdminContributionsPage() {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ action, admin_notes: notes }),
+      body: JSON.stringify({ action, admin_notes: notes, ...(name ? { name: name.trim() } : {}) }),
     });
     const body = await res.json();
     setPendingId(null);
@@ -175,7 +183,7 @@ export default function AdminContributionsPage() {
                 key={c.id}
                 c={c}
                 disabled={pendingId === c.id}
-                onApprove={() => review(c.id, 'approve')}
+                onApprove={() => review(c.id, 'approve', c.name)}
                 onReject={() => review(c.id, 'reject')}
                 readOnly={tab !== 'pending'}
               />
@@ -197,7 +205,8 @@ function ContributionCard({
   readOnly: boolean;
 }) {
   const submitter = c.submitter?.display_name ?? c.submitter?.username ?? 'Unknown angler';
-  const mapsUrl = `https://www.google.com/maps?q=${c.latitude},${c.longitude}`;
+  const mapsUrl = `https://www.google.com/maps/@${c.latitude},${c.longitude},500m/data=!3m1!1e3`;
+  const parkingUrl = c.parking_lat != null && c.parking_lon != null ? `https://www.google.com/maps/dir/?api=1&origin=${c.parking_lat},${c.parking_lon}&destination=${c.latitude},${c.longitude}&travelmode=walking` : null;
 
   return (
     <li className="p-4 rounded-2xl border border-slate-200 bg-white">
@@ -240,6 +249,12 @@ function ContributionCard({
           {c.description && (
             <p className="text-slate-700 text-sm mt-2 line-clamp-3">{c.description}</p>
           )}
+
+          {c.access_notes && <p className="text-slate-700 text-sm mt-2"><span className="font-semibold">How to get there:</span> {c.access_notes}</p>}
+          {c.best_time && <p className="text-slate-700 text-sm mt-1"><span className="font-semibold">Best time:</span> {c.best_time}</p>}
+          {parkingUrl && <a href={parkingUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 text-sm text-teal-800 underline">Parking or launch point marked: check the walk to the spot <ExternalLink className="w-3 h-3" /></a>}
+          {c.source === 'catch_cluster' && <p className="text-xs text-slate-600 mt-1">Found from several anglers&apos; catches close together; give it a proper name before approving.</p>}
+          <p className="text-xs text-slate-500 mt-1">The coordinates link opens satellite view: check the pin is on the water&apos;s edge or the right reef before approving.</p>
 
           {c.target_species && c.target_species.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1">

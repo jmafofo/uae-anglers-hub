@@ -31,7 +31,10 @@ export async function localizeSpecies<T extends { slug: string; habitat?: string
 }
 
 /** The spot with its descriptive text in the reader's language. */
-export async function localizeSpot<T extends { slug: string; access?: string; bestTime?: string; description?: string; facilities?: string[] }>(p: T, locale: Locale): Promise<T> {
+export async function localizeSpot<T extends { slug: string; access?: string; bestTime?: string; description?: string; facilities?: string[]; translations?: Partial<Record<string, { description?: string; access?: string; bestTime?: string }>> }>(p: T, locale: Locale): Promise<T> {
+  // Spots anglers added carry their own translations.
+  const own = p.translations?.[locale];
+  if (own) return { ...p, access: own.access || p.access, bestTime: own.bestTime || p.bestTime, description: own.description || p.description };
   const tr = (await load(locale)).spots[p.slug];
   if (!tr) return p;
   return { ...p, access: tr.access || p.access, bestTime: tr.bestTime || p.bestTime, description: tr.description || p.description, facilities: tr.facilities?.length === p.facilities?.length ? tr.facilities : p.facilities };

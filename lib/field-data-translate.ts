@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { parseSpeciesTranslations, TRANSLATED_LOCALES, type SpeciesTranslations } from './field-data';
 import { localeEnglish } from './i18n/config';
+import { parseSpotTranslations, type SpotTranslations } from './spot-guide';
 
 const MODEL = 'claude-haiku-4-5-20251001';
 
@@ -32,6 +33,37 @@ Reply with JSON only, no other text: {"ar":{"name":"…","description":"…"},"h
     return parseSpeciesTranslations(text);
   } catch (e) {
     console.error('[field-data] translate species', e instanceof Error ? e.message : e);
+    return {};
+  }
+}
+
+/**
+ * An angler's spot text (description, how to get there, best time) in the 10
+ * other website languages, in one model call. Returns {} on any failure, so
+ * approving a spot never depends on it.
+ */
+export async function translateSpotText(s: { name: string; emirate: string | null; description: string | null; access: string | null; bestTime: string | null }): Promise<SpotTranslations> {
+  if (!process.env.ANTHROPIC_API_KEY || !(s.description || s.access || s.bestTime)) return {};
+  try {
+    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+    const langs = TRANSLATED_LOCALES.map(c => `${c} (${localeEnglish[c]})`).join(', ');
+    const fields = { description: s.description || undefined, access: s.access || undefined, bestTime: s.bestTime || undefined };
+    const res = await client.messages.create({
+      model: MODEL, max_tokens: 4000,
+      messages: [{ role: 'user', content: `Translate an angler's notes about a fishing spot on UAEAngler, a website for anglers in the UAE, into these languages: ${langs}.
+
+Spot: ${s.name}${s.emirate ? `, ${s.emirate}` : ''}
+English (JSON): ${JSON.stringify(fields)}
+
+The owner's rule: the aesthetics, meaning and intent must not be lost in translation. Write as a knowledgeable local angler would, in the natural register of UAE residents who speak each language; not word for word. Same facts and tone, nothing added or dropped. Keep place names, road numbers, numbers and units as they are.
+The sea between the UAE and Iran is the "Arabian Gulf" in each language; never "Persian Gulf". In Persian write the neutral «خلیج».
+
+Reply with JSON only, no other text: {"ar":{${Object.keys(fields).filter(k => fields[k as keyof typeof fields]).map(k => `"${k}":"…"`).join(',')}},"hi":{…},…} with exactly these language keys: ${TRANSLATED_LOCALES.join(', ')}.` }],
+    });
+    const text = res.content[0]?.type === 'text' ? res.content[0].text : '';
+    return parseSpotTranslations(text);
+  } catch (e) {
+    console.error('[field-data] translate spot', e instanceof Error ? e.message : e);
     return {};
   }
 }

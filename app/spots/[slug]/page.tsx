@@ -3,10 +3,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { MapPin, Fish, Clock, Building2, ArrowLeft, Navigation, BookOpen, Images } from 'lucide-react';
+import { MapPin, Fish, Clock, Building2, ArrowLeft, Navigation, BookOpen, Images, Car, Smartphone, Users } from 'lucide-react';
 import commonsCredits from '@/lib/commons-credits.json';
 import SpotPhoto from '@/components/SpotPhoto';
-import { fishingSpots, getSpotBySlug, getSpotPhoto, isConfirmed, getNearbyPhoto, getSpotGallery, getSpotFishingTips } from '@/lib/spots';
+import { fishingSpots, getSpotPhoto, isConfirmed, getNearbyPhoto, getSpotGallery, getSpotFishingTips } from '@/lib/spots';
 import { CreatorWaypoints } from '@/components/CreatorWaypoints';
 import Byline from '@/components/Byline';
 import { AdSlot } from '@/components/AdSlot';
@@ -14,6 +14,8 @@ import { BiteForecast } from '@/components/BiteForecast';
 import { approvedSpotPhotos, recentCatchesAt } from '@/lib/field-data-db';
 import { getT } from '@/lib/i18n/server';
 import { accessLabel } from '@/lib/i18n/access';
+import { findGuideSpot } from '@/lib/community-spots';
+import { directionsLinks, walkMetres, isBoatSpot } from '@/lib/spot-guide';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -38,7 +40,7 @@ const CUSTOM_DESCRIPTIONS: Record<string, string> = {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const spot = getSpotBySlug(slug);
+  const spot = await findGuideSpot(slug);
   if (!spot) return {};
 
   const description = CUSTOM_DESCRIPTIONS[slug] ?? spot.description?.slice(0, 160) ?? '';
@@ -71,11 +73,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function SpotPage({ params }: PageProps) {
   const { slug } = await params;
-  const spot = getSpotBySlug(slug);
+  const spot = await findGuideSpot(slug);
   if (!spot) notFound();
 
-  const googleMapsUrl = `https://www.google.com/maps?q=${spot.latitude},${spot.longitude}`;
-  const wazeUrl = `https://waze.com/ul?ll=${spot.latitude},${spot.longitude}&navigate=yes`;
+  // Drive to where the car is left (or the boat launched) when someone marked it; otherwise to the spot itself.
+  const driveTo = spot.parking ?? spot;
+  const links = directionsLinks(driveTo);
+  const confirmed = spot.community || isConfirmed(spot.slug);
+  const byBoat = isBoatSpot(spot.accessType);
   const shown = getSpotPhoto(spot.slug) ?? getNearbyPhoto(spot.slug)?.src;
   const credit = Object.values(commonsCredits).find(c => c.src === shown);
   const gallery = getSpotGallery(spot.slug); // extra photos beyond the hero
@@ -93,7 +98,7 @@ export default async function SpotPage({ params }: PageProps) {
         name: spot.name,
         description: text.description ?? `Fishing spot in ${spot.emirate}, UAE. Species: ${spot.species.join(', ')}.`,
         image: getSpotPhoto(spot.slug) ? `https://uaeangler.com${getSpotPhoto(spot.slug)}` : undefined,
-        ...(isConfirmed(spot.slug) && { geo: {
+        ...(confirmed && { geo: {
           '@type': 'GeoCoordinates',
           latitude: spot.latitude,
           longitude: spot.longitude,
@@ -153,41 +158,45 @@ export default async function SpotPage({ params }: PageProps) {
             <span className="text-xs bg-teal-500/10 text-teal-800 border border-teal-500/20 px-3 py-1 rounded-full">
               {accessLabel(t, spot.accessType)}
             </span>
+            {spot.community && <span className="inline-flex items-center gap-1 text-xs bg-amber-50 text-amber-900 border border-amber-300 px-3 py-1 rounded-full"><Users className="w-3 h-3" />{t('guide.added_by_anglers')}</span>}
           </div>
-          {isConfirmed(spot.slug) ? <p className="text-slate-600 text-sm">GPS: <span dir="ltr">{spot.latitude}, {spot.longitude}</span></p> : <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">{t('spot.unconfirmed')} <Link href="/contact" className="underline">{t('spot.tell_us')}</Link></p>}
+          {confirmed ? <p className="text-slate-600 text-sm">GPS: <span dir="ltr">{spot.latitude}, {spot.longitude}</span></p> : <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">{t('spot.unconfirmed')} <Link href="/contact" className="underline">{t('spot.tell_us')}</Link></p>}
         </div>
 
         {credit && <p className="mb-6 text-xs text-slate-600">{t('spot.photo_by', { author: credit.author })} · <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">Wikimedia Commons, {credit.license}</a>. {t('spot.resized')}</p>}
 
-        {/* Navigate buttons */}
-        {isConfirmed(spot.slug) && <div className="flex flex-wrap gap-3 mb-10">
-          <a
-            href={googleMapsUrl}
-            target="_blank" rel="noopener noreferrer"
-            
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold transition-colors"
-          >
-            <Navigation className="w-4 h-4" />
-            {t('spot.open_google_maps')}
-          </a>
-          <a
-            href={wazeUrl}
-            target="_blank" rel="noopener noreferrer"
-            
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 hover:border-teal-700 text-slate-700 hover:text-[#15313f] text-sm font-semibold transition-colors"
-          >
-            <Navigation className="w-4 h-4" />
-            {t('spot.open_waze')}
-          </a>
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${spot.name}, ${spot.emirate}, UAE`)}`}
-            target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 hover:border-teal-700 text-slate-700 hover:text-[#15313f] text-sm font-semibold transition-colors"
-          >
-            <Images className="w-4 h-4" />
-            {t('spot.google_reviews')}
-          </a>
-        </div>}
+        {/* How to get there */}
+        {confirmed && <section className="mb-10 p-5 rounded-xl bg-white border border-slate-200">
+          <h2 className="flex items-center gap-2 font-semibold text-[#15313f]"><Navigation className="w-4 h-4 text-teal-800" />{t('guide.how_to_get_there')}</h2>
+          <ol className="mt-3 space-y-2 text-sm text-slate-700 list-decimal ps-5">
+            {spot.parking
+              ? <li>{t(spot.parking.kind === 'launch' ? 'guide.step_drive_launch' : 'guide.step_drive_parking')}</li>
+              : <li>{t(byBoat ? 'guide.step_drive_marina' : 'guide.step_drive_spot')}</li>}
+            {spot.parking && <li>{t(spot.parking.kind === 'launch' ? 'guide.step_boat_from_launch' : 'guide.step_walk', { m: walkMetres(spot, spot.parking) })}</li>}
+            {text.access && <li>{text.access}</li>}
+            <li>{t('guide.step_app')}</li>
+          </ol>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a href={links.google} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold transition-colors">
+              <Car className="w-4 h-4" />{t('guide.directions_google')}
+            </a>
+            <a href={links.waze} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 hover:border-teal-700 text-slate-700 hover:text-[#15313f] text-sm font-semibold transition-colors">
+              <Navigation className="w-4 h-4" />{t('spot.open_waze')}
+            </a>
+            <a href={links.apple} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 hover:border-teal-700 text-slate-700 hover:text-[#15313f] text-sm font-semibold transition-colors">
+              <Navigation className="w-4 h-4" />{t('guide.directions_apple')}
+            </a>
+            {!spot.community && <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${spot.name}, ${spot.emirate}, UAE`)}`}
+              target="_blank" rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 hover:border-teal-700 text-slate-700 hover:text-[#15313f] text-sm font-semibold transition-colors"
+            >
+              <Images className="w-4 h-4" />
+              {t('spot.google_reviews')}
+            </a>}
+          </div>
+          <p className="mt-4 flex items-start gap-2 text-xs text-slate-600"><Smartphone className="w-4 h-4 shrink-0" /><span>{t('guide.app_note')} <Link href="/ocean-sentinel" className="underline">{t('guide.get_app')}</Link></span></p>
+        </section>}
 
         {/* Photo gallery — only shown when 2+ local photos exist */}
         {gallery.length > 1 && (
@@ -250,6 +259,7 @@ export default async function SpotPage({ params }: PageProps) {
               <h2 className="font-semibold text-[#15313f]">{t('spot.species_here')}</h2>
             </div>
             <div className="flex flex-wrap gap-2">
+              {spot.species.length === 0 && <p className="text-slate-700 text-sm">{t('guide.not_known_yet')}</p>}
               {spot.species.map((s) => (
                 <span
                   key={s}
@@ -267,7 +277,7 @@ export default async function SpotPage({ params }: PageProps) {
               <Clock className="w-4 h-4 text-teal-800" />
               <h2 className="font-semibold text-[#15313f]">{t('spot.best_time')}</h2>
             </div>
-            <p className="text-slate-700 text-sm leading-relaxed">{text.bestTime}</p>
+            <p className="text-slate-700 text-sm leading-relaxed">{text.bestTime || t('guide.not_known_yet')}</p>
           </div>
 
           {/* Access */}
@@ -276,7 +286,7 @@ export default async function SpotPage({ params }: PageProps) {
               <MapPin className="w-4 h-4 text-teal-800" />
               <h2 className="font-semibold text-[#15313f]">{t('spot.access')}</h2>
             </div>
-            <p className="text-slate-700 text-sm">{text.access}</p>
+            <p className="text-slate-700 text-sm">{text.access || t('guide.not_known_yet')}</p>
           </div>
 
           {/* Facilities */}
@@ -286,6 +296,7 @@ export default async function SpotPage({ params }: PageProps) {
               <h2 className="font-semibold text-[#15313f]">{t('spot.facilities')}</h2>
             </div>
             <div className="flex flex-wrap gap-2">
+              {text.facilities.length === 0 && <p className="text-slate-700 text-sm">{t('guide.not_known_yet')}</p>}
               {text.facilities.map((f) => (
                 <span
                   key={f}

@@ -11,7 +11,17 @@ export interface FishingSpot {
   bestTime: string;
   facilities: string[];
   description?: string;
+  /** Added by anglers and approved; not part of the guide's original list. */
+  community?: boolean;
+  /** The angler's own photo of a spot they added. */
+  photoUrl?: string | null;
+  /** Where to leave the car, or launch a boat or kayak, when someone has marked it. */
+  parking?: SpotAccessPoint | null;
+  /** An angler's spot text in the other website languages. */
+  translations?: Partial<Record<string, { description?: string; access?: string; bestTime?: string }>>;
 }
+
+export interface SpotAccessPoint { latitude: number; longitude: number; kind: 'parking' | 'launch' }
 
 import localPhotos from './local-photos.json';
 

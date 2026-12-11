@@ -2,7 +2,8 @@ import { localizeSpot } from '@/lib/i18n/content';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Search, SlidersHorizontal, MapPin, ChevronDown, Plus } from 'lucide-react';
-import { fishingSpots, emirates } from '@/lib/spots';
+import { emirates } from '@/lib/spots';
+import { allGuideSpots } from '@/lib/community-spots';
 import { filterSpots } from '@/lib/discovery';
 import PageHero from '@/components/PageHero';
 import SpotGrid from './SpotGrid';
@@ -21,6 +22,7 @@ export default async function SpotsPage({ searchParams }: { searchParams: Promis
   const emirate = typeof params.emirate === 'string' ? params.emirate : '';
   const access = typeof params.access === 'string' ? params.access : '';
   const sort = params.sort === 'name' ? 'name' : '';
+  const fishingSpots = await allGuideSpots();
   const filtered = filterSpots(fishingSpots, { q, emirate, access });
   if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
   const hasFilters = Boolean(q || emirate || access || sort);
