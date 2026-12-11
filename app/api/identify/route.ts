@@ -99,6 +99,9 @@ async function extractExif(imageBase64: string): Promise<{ latitude: number | nu
 /** Cap on reference exemplar images attached to the vision call. */
 const MAX_EXEMPLARS = 6;
 
+/** Alternatives below this are lookalikes padding the list, not real possibilities. */
+const MIN_ALTERNATIVE_PCT = 0.2;
+
 /**
  * Pick reference exemplars — species that (a) pass the coast filter, (b) have
  * a reviewed local photo. Most-caught species first (self-improving: the DB
@@ -317,7 +320,7 @@ Return top 5 candidates in descending confidence order:
 
 Rules:
 - Only set matched=true when confident the species name appears in the list above
-- Always provide up to 5 candidates — alternatives help expert curation
+- List up to 5 candidates, but only species that are genuinely possible for THIS fish (confidence_pct 0.20 or more). Fewer is fine; never pad the list with fish of a different shape or markings
 - If unidentifiable, return one candidate with matched=false
 - Never invent species names not in the list
 - key_features MUST be an array of strings, not a single string
@@ -438,7 +441,10 @@ Rules:
         rank: idx + 1,
       };
     })
-    .filter((c): c is NonNullable<typeof c> => c !== null);
+    .filter((c): c is NonNullable<typeof c> => c !== null)
+    // Show the top match plus only alternatives that are genuinely plausible.
+    .filter((c, i) => i === 0 || c.confidence_pct >= MIN_ALTERNATIVE_PCT)
+    .map((c, i) => ({ ...c, rank: i + 1 }));
 
   // ── Write audit row (authed users only) ──────────────────────────────────
   // Uses service role because identify_audits has no INSERT policy — clients
