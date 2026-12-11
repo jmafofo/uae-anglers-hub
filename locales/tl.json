@@ -1388,6 +1388,7 @@
   "logcatch.notes_ph": "Kondisyon, tips, anumang sulit tandaan...",
   "logcatch.one_required": "Kailangan ng kahit 1 photo",
   "logcatch.photo_required": "Kailangan ng kahit 1 photo",
+  "logcatch.photo_upload_failed": "Hindi na-upload ang mga litrato mo. Pakisubukan ulit.",
   "logcatch.photos": "Mga photo",
   "logcatch.photos_count": "({n}/5, kahit 1 ang kailangan)",
   "logcatch.preview": "Silip {n}",

@@ -27,7 +27,7 @@ const CACHE_HEADERS = {
 };
 
 // Increment this when species data changes to bust mobile caches
-const SPECIES_VERSION = '2026-12-field-data-v2';
+const SPECIES_VERSION = '2026-12-field-data-v3';
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -56,7 +56,9 @@ export async function GET(req: NextRequest) {
         s.name.toLowerCase().includes(search) ||
         s.scientificName.toLowerCase().includes(search) ||
         s.localName.toLowerCase().includes(search) ||
-        s.family.toLowerCase().includes(search),
+        s.family.toLowerCase().includes(search) ||
+        // Discovered species also match their translated names.
+        Object.values((s as { translations?: Record<string, { name: string }> }).translations ?? {}).some(x => x.name.toLowerCase().includes(search)),
     );
   }
 

@@ -1388,6 +1388,7 @@
   "logcatch.notes_ph": "পরিস্থিতি, টিপস, মনে রাখার মতো যেকোনো কিছু...",
   "logcatch.one_required": "কমপক্ষে 1টি ছবি লাগবে",
   "logcatch.photo_required": "কমপক্ষে 1টি ছবি দিতে হবে",
+  "logcatch.photo_upload_failed": "আপনার ছবিগুলো আপলোড করা যায়নি। আবার চেষ্টা করুন।",
   "logcatch.photos": "ছবি",
   "logcatch.photos_count": "({n}/5, কমপক্ষে 1টি লাগবে)",
   "logcatch.preview": "প্রিভিউ {n}",

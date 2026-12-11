@@ -1388,6 +1388,7 @@
   "logcatch.notes_ph": "شرایط، نکته‌ها، هر چیزی که ارزش یادآوری دارد...",
   "logcatch.one_required": "دست‌کم ۱ عکس لازم است",
   "logcatch.photo_required": "دست‌کم ۱ عکس لازم است",
+  "logcatch.photo_upload_failed": "عکس‌های شما بارگذاری نشد. لطفاً دوباره تلاش کنید.",
   "logcatch.photos": "عکس‌ها",
   "logcatch.photos_count": "({n}/۵، دست‌کم ۱ عکس لازم است)",
   "logcatch.preview": "پیش‌نمایش {n}",

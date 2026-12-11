@@ -7,7 +7,7 @@ import {
   type DiscoveredRow, type DiscoveredSpecies, type DiscoveryKind, type GeoCatch, type NamedPlace, type Point,
 } from './field-data';
 
-const DISCOVERED_COLS = 'slug,name,scientific_name,family,status,description,photo_url,first_seen_at,emirate';
+const DISCOVERED_COLS = 'slug,name,scientific_name,family,status,description,photo_url,first_seen_at,emirate,translations';
 
 /** Species confirmed from anglers' reports. Never throws: an empty list just means none yet or the table is not there. */
 export async function loadDiscoveredSpecies(): Promise<DiscoveredSpecies[]> {

@@ -1388,6 +1388,7 @@
   "logcatch.notes_ph": "Conditions, tips, anything worth remembering...",
   "logcatch.one_required": "At least 1 photo required",
   "logcatch.photo_required": "At least 1 photo is required",
+  "logcatch.photo_upload_failed": "Your photos could not be uploaded. Please try again.",
   "logcatch.photos": "Photos",
   "logcatch.photos_count": "({n}/5, at least 1 required)",
   "logcatch.preview": "Preview {n}",

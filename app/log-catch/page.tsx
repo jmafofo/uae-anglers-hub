@@ -118,18 +118,25 @@ export default function LogCatchPage() {
     const sb = getSupabase();
     const { data: { user } } = await sb.auth.getUser();
     if (!user) { router.push('/login'); return; }
+    const { data: { session } } = await sb.auth.getSession();
 
+    // Photos go through the server, which removes location and camera details
+    // (the catch keeps its own coordinates, which are never shown publicly).
     const photoUrls: string[] = [];
     for (const file of photoFiles) {
-      const ext = file.name.split('.').pop();
-      const path = `${user.id}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
-      const { error: uploadErr } = await sb.storage
-        .from('catches')
-        .upload(path, file, { upsert: true });
-      if (!uploadErr) {
-        const { data } = sb.storage.from('catches').getPublicUrl(path);
-        photoUrls.push(data.publicUrl);
-      }
+      const body = new FormData();
+      body.append('file', file);
+      const res = await fetch('/api/uploads/catch-photo', {
+        method: 'POST', body,
+        headers: session ? { Authorization: `Bearer ${session.access_token}` } : undefined,
+      }).catch(() => null);
+      const data = res?.ok ? await res.json().catch(() => null) : null;
+      if (data?.url) photoUrls.push(data.url);
+    }
+    if (photoUrls.length === 0) {
+      setPhotoError(t('logcatch.photo_upload_failed'));
+      setLoading(false);
+      return;
     }
 
     const photo_url = photoUrls[0] ?? null;
@@ -152,7 +159,8 @@ export default function LogCatchPage() {
     });
 
     setLoading(false);
-    if (!error) setSuccess(true);
+    if (error) { setPhotoError(t('ads.err_generic')); return; }
+    setSuccess(true);
   }
 
   if (!authed) return null;

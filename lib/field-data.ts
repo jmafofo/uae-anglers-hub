@@ -99,9 +99,15 @@ export function speciesSlug(name: string): string {
   return name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'species';
 }
 
-export type DiscoveredRow = { slug: string; name: string; scientific_name: string; family: string | null; status: 'native' | 'introduced' | 'invasive'; description: string | null; photo_url: string | null; first_seen_at: string; emirate: string | null };
+/** Name and description of a discovered species in one of the 10 other website languages. */
+export type SpeciesText = { name: string; description: string };
+export type SpeciesTranslations = Partial<Record<TranslatedLocale, SpeciesText>>;
+export const TRANSLATED_LOCALES = ['ar', 'hi', 'ur', 'ml', 'bn', 'ta', 'tl', 'ru', 'zh', 'fa'] as const;
+export type TranslatedLocale = (typeof TRANSLATED_LOCALES)[number];
 
-export type DiscoveredSpecies = FishSpecies & { discovered: true; status: DiscoveredRow['status']; photoUrl: string | null; firstSeenAt: string };
+export type DiscoveredRow = { slug: string; name: string; scientific_name: string; family: string | null; status: 'native' | 'introduced' | 'invasive'; description: string | null; photo_url: string | null; first_seen_at: string; emirate: string | null; translations?: unknown };
+
+export type DiscoveredSpecies = FishSpecies & { discovered: true; status: DiscoveredRow['status']; photoUrl: string | null; firstSeenAt: string; translations: SpeciesTranslations };
 
 /** A species confirmed from anglers' reports, in the shape the species guide and the app already use. */
 export function discoveredToFishSpecies(r: DiscoveredRow): DiscoveredSpecies {
@@ -111,7 +117,41 @@ export function discoveredToFishSpecies(r: DiscoveredRow): DiscoveredSpecies {
     conservationStatus: 'Not verified', edibility: 'Not verified', dangerLevel: 'none', regions: r.emirate ? [r.emirate] : [], coast: 'Both',
     description: r.description ?? '', funFacts: [], aliases: [],
     discovered: true, status: r.status, photoUrl: r.photo_url, firstSeenAt: r.first_seen_at,
+    translations: parseSpeciesTranslations(r.translations),
   };
+}
+
+/**
+ * Keeps only well-formed translations: a known language, a name and a
+ * description that are non-empty strings of sensible length, and no
+ * "Persian Gulf" wording. Anything else is dropped, so a bad model reply
+ * never reaches a page. Accepts the stored object or the model's JSON text.
+ */
+export function parseSpeciesTranslations(raw: unknown): SpeciesTranslations {
+  let v: unknown = raw;
+  if (typeof v === 'string') {
+    const text = v.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+    try { v = JSON.parse(text); } catch { return {}; }
+  }
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return {};
+  const out: SpeciesTranslations = {};
+  for (const code of TRANSLATED_LOCALES) {
+    const e = (v as Record<string, unknown>)[code];
+    if (!e || typeof e !== 'object') continue;
+    const name = (e as Record<string, unknown>).name, description = (e as Record<string, unknown>).description;
+    if (typeof name !== 'string' || typeof description !== 'string') continue;
+    const n = name.trim(), d = description.trim();
+    if (n.length < 2 || n.length > 120 || d.length < 10 || d.length > 2000) continue;
+    if (/persian gulf|персидск|波斯湾|خلیج فارس|خليج فارس|الخليج الفارسي|خلیج عربی/i.test(n + ' ' + d)) continue;
+    out[code] = { name: n, description: d };
+  }
+  return out;
+}
+
+/** The name and description to show in a language, English when there is no translation. */
+export function discoveredText(s: Pick<DiscoveredSpecies, 'name' | 'description' | 'translations'>, locale: string): { name: string; description: string; translated: boolean } {
+  const tr = (s.translations as Record<string, SpeciesText | undefined>)[locale];
+  return tr ? { name: tr.name, description: tr.description, translated: true } : { name: s.name, description: s.description, translated: false };
 }
 
 /** A fish the AI identified that is in no list yet: enough for the app to show and log it. */

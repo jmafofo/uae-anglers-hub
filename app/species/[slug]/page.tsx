@@ -71,7 +71,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
     if (!found) notFound();
     const { t, dir, locale } = await getT();
     const firstSeen = new Date(found.firstSeenAt).toLocaleDateString(intlLocale(locale), { month: 'long', year: 'numeric' });
-    return <DiscoveredDetail s={found} t={t} dir={dir} firstSeen={firstSeen} />;
+    return <DiscoveredDetail s={found} t={t} dir={dir} firstSeen={firstSeen} locale={locale} />;
   }
   const { t, dir, locale } = await getT();
   const text = await localizeSpecies(species, locale);

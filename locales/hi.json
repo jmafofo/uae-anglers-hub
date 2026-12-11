@@ -1388,6 +1388,7 @@
   "logcatch.notes_ph": "हालात, टिप्स, या कुछ भी जो याद रखने लायक हो…",
   "logcatch.one_required": "कम से कम 1 फ़ोटो ज़रूरी है",
   "logcatch.photo_required": "कम से कम 1 फ़ोटो ज़रूरी है",
+  "logcatch.photo_upload_failed": "आपकी फ़ोटो अपलोड नहीं हो सकीं। कृपया फिर से कोशिश करें।",
   "logcatch.photos": "फ़ोटो",
   "logcatch.photos_count": "({n}/5, कम से कम 1 ज़रूरी)",
   "logcatch.preview": "प्रीव्यू {n}",

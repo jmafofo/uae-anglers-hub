@@ -1388,6 +1388,7 @@
   "logcatch.notes_ph": "സാഹചര്യം, ടിപ്പുകൾ, ഓർത്തുവെക്കേണ്ടതെന്തും...",
   "logcatch.one_required": "ഒരു ഫോട്ടോയെങ്കിലും വേണം",
   "logcatch.photo_required": "ഒരു ഫോട്ടോയെങ്കിലും വേണം",
+  "logcatch.photo_upload_failed": "നിങ്ങളുടെ ഫോട്ടോകൾ അപ്‌ലോഡ് ചെയ്യാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കൂ.",
   "logcatch.photos": "ഫോട്ടോകൾ",
   "logcatch.photos_count": "({n}/5, ഒരെണ്ണമെങ്കിലും വേണം)",
   "logcatch.preview": "പ്രിവ്യൂ {n}",

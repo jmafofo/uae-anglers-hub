@@ -1388,6 +1388,7 @@
   "logcatch.notes_ph": "حالات، مشورے، یاد رکھنے کی کوئی بھی بات…",
   "logcatch.one_required": "کم از کم 1 تصویر ضروری ہے",
   "logcatch.photo_required": "کم از کم 1 تصویر ضروری ہے",
+  "logcatch.photo_upload_failed": "آپ کی تصاویر اپ لوڈ نہیں ہو سکیں۔ براہِ کرم دوبارہ کوشش کریں۔",
   "logcatch.photos": "تصاویر",
   "logcatch.photos_count": "({n}/5، کم از کم 1 ضروری)",
   "logcatch.preview": "پیش نظارہ {n}",

@@ -1388,6 +1388,7 @@
   "logcatch.notes_ph": "海况、小窍门，任何值得记下的事……",
   "logcatch.one_required": "至少需要 1 张照片",
   "logcatch.photo_required": "至少需要 1 张照片",
+  "logcatch.photo_upload_failed": "照片上传失败，请重试。",
   "logcatch.photos": "照片",
   "logcatch.photos_count": "（{n}/5，至少 1 张）",
   "logcatch.preview": "预览 {n}",

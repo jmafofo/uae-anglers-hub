@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { alreadyReported, clusterCentre, discoveryKind, findKnownSpecies, looksLikeNewSpot, nearestPlace, discoveredToFishSpecies, provisionalSpecies, speciesSlug } from '../lib/field-data';
+import { alreadyReported, clusterCentre, discoveryKind, findKnownSpecies, looksLikeNewSpot, nearestPlace, discoveredToFishSpecies, provisionalSpecies, speciesSlug, parseSpeciesTranslations, discoveredText } from '../lib/field-data';
 import { fishSpecies } from '../lib/species';
 
 const now = Date.parse('2026-12-11T12:00:00Z');
@@ -59,4 +59,36 @@ test('discovered and provisional species have the shape the guide and app expect
   const p = provisionalSpecies('Nile Tilapia', 'Oreochromis niloticus', null);
   assert.equal(p.slug, 'nile-tilapia'); assert.equal(p.provisional, true);
   assert.equal(speciesSlug("Al's Fish (juvenile)"), 'al-s-fish-juvenile');
+});
+
+test('species translations: only well-formed entries are kept', () => {
+  const good = { name: 'سمكة الأسد', description: 'سمكة سامة الأشواك تعيش في شعاب خليج عُمان.' };
+  const out = parseSpeciesTranslations({
+    ar: good,
+    hi: { name: 'L', description: 'too short name is dropped' },          // name too short
+    ur: { name: 'نام', description: 42 },                                  // not a string
+    ml: 'not an object',
+    xx: good,                                                              // unknown language
+    fa: { name: 'ماهی', description: 'در آب‌های خلیج فارس زندگی می‌کند و ...' }, // banned Gulf name
+    ru: { name: 'Рыба-лев', description: 'Обитает в Персидском заливе и Оманском заливе.' }, // banned Gulf name (Russian)
+    zh: { name: '狮子鱼', description: '一种鳍刺有毒的珊瑚礁鱼类，生活在阿曼湾。' },
+  });
+  assert.deepEqual(Object.keys(out).sort(), ['ar', 'zh']);
+  assert.deepEqual(out.ar, good);
+});
+
+test('species translations: model text with code fences parses; junk gives {}', () => {
+  const text = '```json\n{"zh":{"name":"狮子鱼","description":"一种鳍刺有毒的珊瑚礁鱼类。来自阿曼湾。"}}\n```';
+  assert.equal(parseSpeciesTranslations(text).zh?.name, '狮子鱼');
+  assert.deepEqual(parseSpeciesTranslations('Sorry, I cannot help'), {});
+  assert.deepEqual(parseSpeciesTranslations(null), {});
+  assert.deepEqual(parseSpeciesTranslations(['ar']), {});
+  assert.deepEqual(parseSpeciesTranslations({ en: { name: 'Lionfish', description: 'English is not a translation.' } }), {});
+});
+
+test('discovered species text: translation when present, English otherwise', () => {
+  const s = { name: 'Lionfish', description: 'A venomous reef fish.', translations: { ar: { name: 'سمكة الأسد', description: 'سمكة شعاب سامة.' } } };
+  assert.deepEqual(discoveredText(s, 'ar'), { name: 'سمكة الأسد', description: 'سمكة شعاب سامة.', translated: true });
+  assert.deepEqual(discoveredText(s, 'ru'), { name: 'Lionfish', description: 'A venomous reef fish.', translated: false });
+  assert.deepEqual(discoveredText(s, 'en'), { name: 'Lionfish', description: 'A venomous reef fish.', translated: false });
 });

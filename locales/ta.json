@@ -1388,6 +1388,7 @@
   "logcatch.notes_ph": "சூழல், tips, நினைவில் வைக்கத் தக்கவை எதுவாயினும்...",
   "logcatch.one_required": "குறைந்தது 1 photo தேவை",
   "logcatch.photo_required": "குறைந்தது 1 photo தேவை",
+  "logcatch.photo_upload_failed": "உங்கள் புகைப்படங்களை பதிவேற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
   "logcatch.photos": "புகைப்படங்கள்",
   "logcatch.photos_count": "({n}/5, குறைந்தது 1 தேவை)",
   "logcatch.preview": "முன்னோட்டம் {n}",

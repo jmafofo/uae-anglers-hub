@@ -12,6 +12,7 @@ import { requireAuth } from '@/lib/api-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { fishSpecies } from '@/lib/species';
 import { findKnownSpecies, speciesSlug } from '@/lib/field-data';
+import { translateDiscovered } from '@/lib/field-data-translate';
 
 async function requireAdmin(req: NextRequest) {
   const auth = await requireAuth(req);
@@ -59,11 +60,16 @@ export async function POST(req: NextRequest) {
       const { data: taken } = await db.from('discovered_species').select('slug').like('slug', `${base}%`);
       slug = taken?.some(t => t.slug === base) ? `${base}-${(taken.length + 1)}` : base;
       const description = await draftDescription(report, status).catch(() => null);
-      const { error } = await db.from('discovered_species').insert({
+      // The other 10 languages; {} on failure, and the admin page can translate again.
+      const translations = await translateDiscovered({ name: report.species, scientific_name: report.scientific_name, family: report.family, description });
+      const row = {
         slug, name: report.species, scientific_name: report.scientific_name, family: report.family, status,
         description, photo_url: report.photo_url, first_report_id: report.id, first_seen_at: report.created_at,
         emirate: null,
-      });
+      };
+      let { error } = await db.from('discovered_species').insert({ ...row, translations });
+      // Before the translations column exists, save the species without them.
+      if (error && /translations/i.test(error.message)) ({ error } = await db.from('discovered_species').insert(row));
       if (error) return NextResponse.json({ error: 'Could not add the species.' }, { status: 503 });
     } else if (status !== 'native') {
       await db.from('discovered_species').update({ status }).eq('slug', existing.slug);
