@@ -10,6 +10,7 @@ import { fishSpecies } from '@/lib/species';
 import speciesPhotos from '@/lib/species-images';
 import { HeroSection } from './(home)/sections/HeroSection';
 import SpotCard from '@/components/SpotCard';
+import { localizeSpot } from '@/lib/i18n/content';
 import GoogleAd from '@/components/GoogleAd';
 import { TodayPanel } from '@/components/home/TodayPanel';
 import { OceanSentinelBand } from '@/components/home/OceanSentinelBand';
@@ -26,7 +27,7 @@ export const metadata = { ...homeMetadata,
 export const revalidate = 0;
 
 export default async function HomePage() {
-  const { t, dir } = await getT();
+  const { t, dir, locale } = await getT();
   const featured = ['hameem-beach', 'al-zorah-nature-reserve', 'mina-breakwater'].flatMap(slug => fishingSpots.filter(s => s.slug === slug));
   const species = fishSpecies.filter(s => (speciesPhotos as Record<string, string[]>)[s.slug]?.[0]).slice(0, 4);
   const structuredData = { '@context': 'https://schema.org', '@graph': [
@@ -51,7 +52,7 @@ export default async function HomePage() {
     <section className="coastal-wrap coastal-section">
       <div className="coastal-section-heading"><div><p className="coastal-eyebrow">{t('home.spots_eyebrow')}</p><h2>{t('home.spots_title')}</h2><p>{t('home.spots_text')}</p></div><Link className="coastal-text-link" href="/spots">{t('home.spots_view_all', { n: fishingSpots.length })}</Link></div>
       <div className="mb-8 flex flex-wrap gap-2">{emirates.map(em => <Link key={em} href={`/fishing/${em.toLowerCase().replaceAll(' ', '-')}`} className="coastal-chip">{em}</Link>)}</div>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{featured.map(spot => <SpotCard key={spot.id} spot={spot} />)}</div>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{(await Promise.all(featured.map(x => localizeSpot(x, locale)))).map(spot => <SpotCard key={spot.id} spot={spot} />)}</div>
     </section>
     <Suspense fallback={null}><TrendingNews /></Suspense>
     <section className="bg-[#eaf2f1]">

@@ -9,6 +9,8 @@ import {
   scoreLabel,
   type Emirate,
 } from '@/lib/emirates';
+import { useT } from '@/components/I18nProvider';
+import { intlLocale } from '@/lib/i18n/config';
 
 interface WeatherData {
   current: {
@@ -36,8 +38,8 @@ interface MarineData {
   };
 }
 
-function formatTime(iso: string) {
-  return new Date(iso).toLocaleTimeString('en-AE', {
+function formatTime(iso: string, locale: string) {
+  return new Date(iso).toLocaleTimeString(locale, {
     hour: '2-digit',
     minute: '2-digit',
     hour12: true,
@@ -51,6 +53,8 @@ export default function WeatherWidget({ emirate }: { emirate: Emirate }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const { t, locale } = useT();
+  const loc = intlLocale(locale);
 
   async function fetchWeather() {
     setLoading(true);
@@ -80,7 +84,7 @@ export default function WeatherWidget({ emirate }: { emirate: Emirate }) {
       <div className="rounded-2xl bg-white border border-slate-200 p-8 flex items-center justify-center min-h-[320px]">
         <div className="flex flex-col items-center gap-3 text-slate-600">
           <RefreshCw className="w-6 h-6 animate-spin" />
-          <span className="text-sm">Loading conditions for {emirate.name}...</span>
+          <span className="text-sm">{t('weather.loading', { name: emirate.name })}</span>
         </div>
       </div>
     );
@@ -89,9 +93,9 @@ export default function WeatherWidget({ emirate }: { emirate: Emirate }) {
   if (error || !weather) {
     return (
       <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center text-slate-600">
-        <p className="mb-3">Unable to load weather data.</p>
+        <p className="mb-3">{t('weather.load_failed')}</p>
         <button onClick={fetchWeather} className="text-teal-800 text-sm hover:underline">
-          Try again
+          {t('spots.try_again')}
         </button>
       </div>
     );
@@ -117,12 +121,12 @@ export default function WeatherWidget({ emirate }: { emirate: Emirate }) {
         <div>
           <SkyIcon className="mb-2 h-9 w-9 text-[#23675e]" strokeWidth={1.4} aria-hidden="true" />
           <div className="text-3xl font-bold text-[#15313f]">{Math.round(c.temperature_2m)}°C</div>
-          <div className="text-slate-600 text-sm mt-1">{wDesc.label}</div>
+          <div className="text-slate-600 text-sm mt-1">{t(`weather.sky_${wDesc.label.toLowerCase().replace(/[^a-z]+/g, '_')}`)}</div>
         </div>
-        <div className="text-right">
-          <div className="text-xs text-slate-600 mb-1">Fishing Score</div>
+        <div className="text-end">
+          <div className="text-xs text-slate-600 mb-1">{t('weather.score')}</div>
           <div className={`text-4xl font-extrabold ${sColor}`}>{score}</div>
-          <div className={`text-sm font-semibold ${sColor}`}>{sLabel}</div>
+          <div className={`text-sm font-semibold ${sColor}`}>{t(`bite.label_${sLabel.toLowerCase()}`)}</div>
         </div>
       </div>
 
@@ -131,32 +135,32 @@ export default function WeatherWidget({ emirate }: { emirate: Emirate }) {
         {[
           {
             icon: Wind,
-            label: 'Wind',
-            value: `${Math.round(c.wind_speed_10m)} km/h ${windDirection(c.wind_direction_10m)}`,
+            label: t('weather.wind'),
+            value: `${Math.round(c.wind_speed_10m)} km/h ${t(`weather.dir_${windDirection(c.wind_direction_10m).toLowerCase()}`)}`,
           },
           {
             icon: Droplets,
-            label: 'Humidity',
+            label: t('weather.humidity'),
             value: `${c.relative_humidity_2m}%`,
           },
           {
             icon: Eye,
-            label: 'Visibility',
+            label: t('weather.visibility'),
             value: `${(c.visibility / 1000).toFixed(1)} km`,
           },
           {
             icon: Gauge,
-            label: 'Pressure',
+            label: t('weather.pressure'),
             value: `${Math.round(c.pressure_msl)} hPa`,
           },
           {
             icon: Waves,
-            label: 'Wave Height',
+            label: t('weather.wave_height'),
             value: marine ? `${marine.current.wave_height?.toFixed(1) ?? '—'} m` : '—',
           },
           {
             icon: Thermometer,
-            label: 'Sea Temp',
+            label: t('weather.sea_temp'),
             value: marine
               ? `${Math.round(marine.current.sea_surface_temperature ?? 0)}°C`
               : '—',
@@ -176,25 +180,25 @@ export default function WeatherWidget({ emirate }: { emirate: Emirate }) {
       <div className="p-4 flex items-center justify-between border-t border-slate-200">
         <div className="flex items-center gap-2 text-sm text-slate-600">
           <Sunrise className="w-4 h-4 text-yellow-800" />
-          <span>Sunrise {formatTime(weather.daily.sunrise[0])}</span>
+          <span>{t('weather.sunrise', { time: formatTime(weather.daily.sunrise[0], loc) })}</span>
         </div>
         <div className="flex items-center gap-2 text-sm text-slate-600">
           <Sunset className="w-4 h-4 text-orange-700" />
-          <span>Sunset {formatTime(weather.daily.sunset[0])}</span>
+          <span>{t('weather.sunset', { time: formatTime(weather.daily.sunset[0], loc) })}</span>
         </div>
       </div>
 
       {lastUpdated && (
         <div className="px-4 pb-3 flex items-center justify-between">
           <span className="text-xs text-slate-600">
-            Updated {lastUpdated.toLocaleTimeString('en-AE', { hour: '2-digit', minute: '2-digit' })}
+            {t('weather.updated', { time: lastUpdated.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }) })}
           </span>
           <button
             onClick={fetchWeather}
             className="flex items-center gap-1 text-xs text-slate-600 hover:text-teal-800 transition-colors"
           >
             <RefreshCw className="w-3 h-3" />
-            Refresh
+            {t('weather.refresh')}
           </button>
         </div>
       )}

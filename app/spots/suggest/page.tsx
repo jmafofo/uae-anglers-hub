@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { MapPin, Loader2, CheckCircle2, ChevronLeft, Compass } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { emirates } from '@/lib/spots';
+import { useT } from '@/components/I18nProvider';
 
 type Gate = 'loading' | 'signed-out' | 'ready';
 
@@ -24,6 +25,7 @@ export default function SuggestSpotPage() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [locating, setLocating] = useState(false);
+  const { t, dir } = useT();
 
   const [name, setName] = useState('');
   const [emirate, setEmirate] = useState<string>(emirates[0]);
@@ -53,7 +55,7 @@ export default function SuggestSpotPage() {
 
   function useMyLocation() {
     if (!navigator.geolocation) {
-      setError('Geolocation not supported on this device');
+      setError(t('suggest.geo_unsupported'));
       return;
     }
     setLocating(true);
@@ -63,8 +65,8 @@ export default function SuggestSpotPage() {
         setLongitude(pos.coords.longitude.toFixed(6));
         setLocating(false);
       },
-      err => {
-        setError(err.message);
+      () => {
+        setError(t('spots.geo_off'));
         setLocating(false);
       },
       { enableHighAccuracy: true, timeout: 10_000 },
@@ -100,7 +102,7 @@ export default function SuggestSpotPage() {
     const payload = await r.json();
     setSubmitting(false);
 
-    if (!r.ok) { setError(payload.error ?? 'Submission failed'); return; }
+    if (!r.ok) { setError(payload.error ?? t('suggest.failed')); return; }
     setSubmitted(true);
     setPrev(p => [payload.contribution, ...p]);
     setName(''); setLatitude(''); setLongitude('');
@@ -109,7 +111,7 @@ export default function SuggestSpotPage() {
 
   if (gate === 'loading') {
     return (
-      <div className="min-h-screen pt-20 flex items-center justify-center text-slate-600">
+      <div dir={dir} className="min-h-screen pt-20 flex items-center justify-center text-slate-600">
         <Loader2 className="w-5 h-5 animate-spin" />
       </div>
     );
@@ -117,18 +119,18 @@ export default function SuggestSpotPage() {
 
   if (gate === 'signed-out') {
     return (
-      <div className="min-h-screen pt-20 px-4 flex items-center justify-center">
+      <div dir={dir} className="min-h-screen pt-20 px-4 flex items-center justify-center">
         <div className="text-center max-w-md">
           <MapPin className="w-12 h-12 mx-auto mb-4 text-slate-600" />
-          <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-2">Sign in to suggest a spot</h1>
+          <h1 className="text-2xl font-serif tracking-tight text-[#15313f] mb-2">{t('suggest.signin_title')}</h1>
           <p className="text-slate-600 mb-6">
-            Help us grow the UAE fishing community. Sign in to submit new spots for admin review.
+            {t('suggest.signin_text')}
           </p>
           <Link
             href="/login?next=/spots/suggest"
             className="inline-block bg-[#23675e] hover:bg-[#174e47] text-white px-5 py-2.5 rounded-lg font-semibold transition-colors"
           >
-            Sign in
+            {t('suggest.signin')}
           </Link>
         </div>
       </div>
@@ -136,38 +138,37 @@ export default function SuggestSpotPage() {
   }
 
   return (
-    <div className="min-h-screen pt-20 px-4 pb-16">
+    <div dir={dir} className="min-h-screen pt-20 px-4 pb-16">
       <div className="max-w-2xl mx-auto">
         <Link href="/spots" className="inline-flex items-center gap-1 text-slate-600 hover:text-[#15313f] text-sm mb-4">
-          <ChevronLeft className="w-4 h-4" /> Spots
+          <ChevronLeft className="w-4 h-4 rtl:rotate-180" /> {t('suggest.back')}
         </Link>
 
         <div className="mb-8">
           <div className="flex items-center gap-2 text-teal-800 text-sm font-medium mb-1">
             <MapPin className="w-4 h-4" />
-            Community
+            {t('suggest.eyebrow')}
           </div>
-          <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">Suggest a fishing spot</h1>
+          <h1 className="text-3xl font-serif tracking-tight text-[#15313f] mb-1">{t('suggest.title')}</h1>
           <p className="text-slate-600">
-            Know a spot we haven&apos;t catalogued? Submit it for admin review. Approved spots go
-            live for the whole community.
+            {t('suggest.intro')}
           </p>
         </div>
 
         <form onSubmit={submit} className="space-y-5 bg-white border border-slate-200 rounded-2xl p-6">
-          <Field label="Spot name" required>
+          <Field label={t('suggest.name')} required>
             <input
               value={name}
               onChange={e => setName(e.target.value)}
               required
               maxLength={80}
-              placeholder="e.g. Al Jeer Breakwater"
+              placeholder={t('suggest.name_placeholder')}
               className={inputClass}
             />
           </Field>
 
           <div className="grid grid-cols-2 gap-4">
-            <Field label="Emirate" required>
+            <Field label={t('spots.label_emirate')} required>
               <select
                 value={emirate}
                 onChange={e => setEmirate(e.target.value)}
@@ -176,18 +177,18 @@ export default function SuggestSpotPage() {
                 {emirates.map(em => <option key={em} value={em}>{em}</option>)}
               </select>
             </Field>
-            <Field label="Access type">
+            <Field label={t('suggest.access')}>
               <input
                 value={accessType}
                 onChange={e => setAccessType(e.target.value)}
-                placeholder="Shore · Marina · Kayak…"
+                placeholder={t('suggest.access_placeholder')}
                 className={inputClass}
               />
             </Field>
           </div>
 
-          <Field label="GPS coordinates" required>
-            <div className="flex gap-2">
+          <Field label={t('suggest.gps')} required>
+            <div dir="ltr" className="flex gap-2">
               <input
                 value={latitude}
                 onChange={e => setLatitude(e.target.value)}
@@ -195,7 +196,7 @@ export default function SuggestSpotPage() {
                 type="number"
                 step="0.000001"
                 min="22" max="27"
-                placeholder="Latitude (22–27)"
+                placeholder={t('suggest.latitude')}
                 className={inputClass}
               />
               <input
@@ -205,7 +206,7 @@ export default function SuggestSpotPage() {
                 type="number"
                 step="0.000001"
                 min="51" max="57"
-                placeholder="Longitude (51–57)"
+                placeholder={t('suggest.longitude')}
                 className={inputClass}
               />
             </div>
@@ -216,31 +217,31 @@ export default function SuggestSpotPage() {
               className="mt-2 inline-flex items-center gap-1.5 text-xs text-teal-800 hover:text-teal-800 disabled:opacity-40"
             >
               {locating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Compass className="w-3.5 h-3.5" />}
-              Use my current location
+              {t('suggest.use_location')}
             </button>
           </Field>
 
-          <Field label="Description">
+          <Field label={t('suggest.description')}>
             <textarea
               value={description}
               onChange={e => setDescription(e.target.value)}
               rows={3}
               maxLength={1000}
-              placeholder="Access notes, best time, facilities, anything anglers should know."
+              placeholder={t('suggest.description_placeholder')}
               className={inputClass}
             />
           </Field>
 
-          <Field label="Target species">
+          <Field label={t('suggest.species')}>
             <input
               value={targetSpecies}
               onChange={e => setTargetSpecies(e.target.value)}
-              placeholder="Kingfish, Hammour, Queenfish (comma separated)"
+              placeholder={t('suggest.species_placeholder')}
               className={inputClass}
             />
           </Field>
 
-          <Field label="Photo URL">
+          <Field label={t('suggest.photo_url')}>
             <input
               value={photoUrl}
               onChange={e => setPhotoUrl(e.target.value)}
@@ -259,7 +260,7 @@ export default function SuggestSpotPage() {
           {submitted && (
             <div className="p-3 rounded-lg bg-teal-500/10 border border-teal-500/30 text-teal-800 text-sm flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4" />
-              Submitted. An admin will review your suggestion shortly.
+              {t('suggest.submitted')}
             </div>
           )}
 
@@ -269,14 +270,14 @@ export default function SuggestSpotPage() {
             className="w-full bg-[#23675e] hover:bg-[#174e47] disabled:opacity-40 text-white py-3 rounded-lg font-semibold transition-colors inline-flex items-center justify-center gap-2"
           >
             {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
-            Submit for review
+            {t('suggest.submit')}
           </button>
         </form>
 
         {prev.length > 0 && (
           <div className="mt-10">
             <h2 className="text-sm font-bold text-slate-600 uppercase tracking-wider mb-3">
-              Your previous submissions
+              {t('suggest.previous')}
             </h2>
             <ul className="space-y-2">
               {prev.map(p => (
@@ -288,7 +289,7 @@ export default function SuggestSpotPage() {
                     <div className="text-[#15313f] font-medium truncate">{p.name}</div>
                     {p.admin_notes && (
                       <div className="text-xs text-slate-600 italic truncate">
-                        Admin note: {p.admin_notes}
+                        {t('suggest.admin_note', { note: p.admin_notes })}
                       </div>
                     )}
                   </div>
@@ -312,7 +313,7 @@ function Field({
   return (
     <label className="block">
       <span className="block text-sm text-slate-700 mb-1.5">
-        {label}{required && <span className="text-teal-800 ml-0.5">*</span>}
+        {label}{required && <span className="text-teal-800 ms-0.5">*</span>}
       </span>
       {children}
     </label>
@@ -320,6 +321,7 @@ function Field({
 }
 
 function StatusBadge({ status }: { status: Prev['status'] }) {
+  const { t } = useT();
   const cls =
     status === 'approved'
       ? 'bg-teal-500/10 text-teal-800 border-teal-500/30'
@@ -327,8 +329,8 @@ function StatusBadge({ status }: { status: Prev['status'] }) {
         ? 'bg-red-500/10 text-red-700 border-red-500/30'
         : 'bg-amber-500/10 text-amber-800 border-amber-500/30';
   return (
-    <span className={`shrink-0 text-[11px] px-2 py-0.5 rounded-full border capitalize ${cls}`}>
-      {status}
+    <span className={`shrink-0 text-[11px] px-2 py-0.5 rounded-full border ${cls}`}>
+      {t(`suggest.status_${status}`)}
     </span>
   );
 }

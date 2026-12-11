@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { AlertTriangle, ShieldAlert, Ruler, ExternalLink, Ban } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
+import { getT } from '@/lib/i18n/server';
+import { intlLocale, type Locale } from '@/lib/i18n/config';
 
 interface Regulation {
   id: string;
@@ -24,10 +26,16 @@ const MONTH_NAMES = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
-function formatBanPeriod(reg: Regulation): string {
+/** "Month day" in the reader's language; English keeps its original "January 1" style. */
+function monthDay(locale: Locale, month: number, day: number): string {
+  if (locale === 'en') return `${MONTH_NAMES[month]} ${day}`;
+  return new Date(Date.UTC(2001, month - 1, day)).toLocaleDateString(intlLocale(locale), { month: 'long', day: 'numeric', timeZone: 'UTC' });
+}
+
+function formatBanPeriod(reg: Regulation, locale: Locale): string {
   if (!reg.ban_start_month || !reg.ban_end_month) return '';
-  const start = `${MONTH_NAMES[reg.ban_start_month]} ${reg.ban_start_day ?? 1}`;
-  const end = `${MONTH_NAMES[reg.ban_end_month]} ${reg.ban_end_day ?? 28}`;
+  const start = monthDay(locale, reg.ban_start_month, reg.ban_start_day ?? 1);
+  const end = monthDay(locale, reg.ban_end_month, reg.ban_end_day ?? 28);
   return `${start} – ${end}`;
 }
 
@@ -50,36 +58,37 @@ function isBanActive(reg: Regulation): boolean {
   return month > startM && month < endM;
 }
 
+// label is a phrase key, translated at render.
 const TYPE_CONFIG: Record<string, { bg: string; border: string; icon: React.ReactNode; label: string }> = {
   seasonal_ban: {
     bg: 'bg-red-50',
     border: 'border-red-500/40',
     icon: <Ban className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />,
-    label: 'Seasonal Ban',
+    label: 'regulation.type_seasonal_ban',
   },
   size_limit: {
     bg: 'bg-amber-50',
     border: 'border-amber-500/30',
     icon: <Ruler className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />,
-    label: 'Size Limit',
+    label: 'regulation.type_size_limit',
   },
   protected_species: {
     bg: 'bg-orange-50',
     border: 'border-orange-500/30',
     icon: <ShieldAlert className="w-4 h-4 text-orange-700 shrink-0 mt-0.5" />,
-    label: 'Protected Species',
+    label: 'regulation.type_protected',
   },
   gear_restriction: {
     bg: 'bg-yellow-50',
     border: 'border-yellow-500/30',
     icon: <AlertTriangle className="w-4 h-4 text-yellow-800 shrink-0 mt-0.5" />,
-    label: 'Gear Restriction',
+    label: 'regulation.type_gear',
   },
   general: {
     bg: 'bg-teal-50',
     border: 'border-teal-500/30',
     icon: <AlertTriangle className="w-4 h-4 text-teal-800 shrink-0 mt-0.5" />,
-    label: 'Regulation',
+    label: 'regulation.type_general',
   },
 };
 
@@ -103,17 +112,18 @@ async function getRegulations(slug: string): Promise<Regulation[]> {
 export default async function RegulationAlert({ slug }: { slug: string }) {
   const regs = await getRegulations(slug);
   if (regs.length === 0) return null;
+  const { t, locale } = await getT();
 
   return (
     <section className="space-y-3">
       <h2 className="text-lg font-semibold text-[#15313f] flex items-center gap-2">
         <AlertTriangle className="w-4 h-4 text-amber-800" />
-        UAE Fishing Regulations
+        {t('regulation.heading')}
       </h2>
 
       {regs.map((reg) => {
         const cfg = TYPE_CONFIG[reg.regulation_type] ?? TYPE_CONFIG.general;
-        const banPeriod = formatBanPeriod(reg);
+        const banPeriod = formatBanPeriod(reg, locale);
         const activeBan = isBanActive(reg);
 
         return (
@@ -131,16 +141,16 @@ export default async function RegulationAlert({ slug }: { slug: string }) {
                     reg.regulation_type === 'protected_species' ? 'text-orange-700' :
                     'text-yellow-800'
                   }`}>
-                    {cfg.label}
+                    {t(cfg.label)}
                   </span>
                   {activeBan && (
                     <span className="text-xs bg-red-700 text-white px-2 py-0.5 rounded-full font-bold animate-pulse">
-                      ACTIVE NOW
+                      {t('regulation.active_now')}
                     </span>
                   )}
                   {banPeriod && !activeBan && (
                     <span className="text-xs text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded-full">
-                      {banPeriod} annually
+                      {t('regulation.annually', { period: banPeriod })}
                     </span>
                   )}
                 </div>
@@ -151,24 +161,24 @@ export default async function RegulationAlert({ slug }: { slug: string }) {
                 <div className="space-y-1">
                   {banPeriod && (
                     <p className="text-slate-700 text-xs">
-                      <span className="text-slate-600">Ban period:</span>{' '}
-                      <strong>{banPeriod}</strong> — no fishing or trade of this species
+                      <span className="text-slate-600">{t('regulation.ban_period')}</span>{' '}
+                      <strong>{banPeriod}</strong> — {t('regulation.ban_period_rule')}
                     </p>
                   )}
                   {reg.min_size_cm && (
                     <p className="text-slate-700 text-xs">
-                      <span className="text-slate-600">Minimum size:</span>{' '}
-                      <strong>{reg.min_size_cm} cm</strong>. Release anything shorter.
+                      <span className="text-slate-600">{t('regulation.min_size')}</span>{' '}
+                      <strong>{reg.min_size_cm} cm</strong>. {t('regulation.release_shorter')}
                     </p>
                   )}
                   {reg.ban_scope === 'all' && (
                     <p className="text-slate-700 text-xs">
-                      <span className="text-slate-600">Scope:</span>{' '}
-                      Fishing <strong>and</strong> trade/sales banned — including imported stock
+                      <span className="text-slate-600">{t('regulation.scope')}</span>{' '}
+                      {t('regulation.scope_all')}
                     </p>
                   )}
                   {reg.legal_ref && (
-                    <p className="text-slate-600 text-xs">Authority: {reg.authority} · {reg.legal_ref}</p>
+                    <p className="text-slate-600 text-xs">{t('regulation.authority', { authority: reg.authority ?? '', ref: reg.legal_ref })}</p>
                   )}
                 </div>
 
@@ -177,7 +187,7 @@ export default async function RegulationAlert({ slug }: { slug: string }) {
                     href="/regulations"
                     className="text-xs text-teal-800 hover:text-teal-800 transition-colors"
                   >
-                    All UAE Fishing Regulations →
+                    {t('regulation.all_link')} <span className="inline-block rtl:rotate-180">→</span>
                   </Link>
                   {reg.source_url && (
                     <a
@@ -187,7 +197,7 @@ export default async function RegulationAlert({ slug }: { slug: string }) {
                       className="inline-flex items-center gap-1 text-xs text-slate-600 hover:text-slate-700 transition-colors"
                     >
                       <ExternalLink className="w-3 h-3" />
-                      Read the source
+                      {t('regulation.read_source')}
                     </a>
                   )}
                 </div>

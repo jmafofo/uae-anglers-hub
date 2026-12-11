@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Bell, BellRing } from 'lucide-react';
 import { getSupabase } from '@/lib/supabase';
+import { useT } from '@/components/I18nProvider';
 
 type Props = { spotKey: string; name: string; latitude: number; longitude: number };
 
@@ -11,14 +12,15 @@ export function SpotAlertButton({ spotKey, name, latitude, longitude }: Props) {
   const [on, setOn] = useState(false);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
+  const { t } = useT();
 
   useEffect(() => {
     let live = true;
     getSupabase().auth.getSession().then(async ({ data }) => {
-      const t = data.session?.access_token ?? null;
-      if (!live || !t) return;
-      setToken(t);
-      const r = await fetch('/api/spot-alerts', { headers: { Authorization: `Bearer ${t}` } });
+      const tok = data.session?.access_token ?? null;
+      if (!live || !tok) return;
+      setToken(tok);
+      const r = await fetch('/api/spot-alerts', { headers: { Authorization: `Bearer ${tok}` } });
       const d = r.ok ? await r.json() : { spots: [] };
       if (live) setOn(d.spots.some((s: { spot_key: string }) => s.spot_key === spotKey));
     });
@@ -33,8 +35,8 @@ export function SpotAlertButton({ spotKey, name, latitude, longitude }: Props) {
       ? await fetch(`/api/spot-alerts?spot=${encodeURIComponent(spotKey)}`, { method: 'DELETE', headers })
       : await fetch('/api/spot-alerts', { method: 'POST', headers, body: JSON.stringify({ spot_key: spotKey, name, latitude, longitude }) });
     const d = await r.json().catch(() => ({}));
-    if (r.ok) { setOn(!on); setNote(on ? '' : 'Done. Alerts arrive on your phone in the Ocean Sentinel app, signed in with this account.'); }
-    else setNote(d.error ?? 'Something went wrong.');
+    if (r.ok) { setOn(!on); setNote(on ? '' : t('alert.done')); }
+    else setNote(d.error ?? t('alert.failed'));
     setBusy(false);
   }
 
@@ -43,7 +45,7 @@ export function SpotAlertButton({ spotKey, name, latitude, longitude }: Props) {
       <button onClick={toggle} disabled={busy} aria-pressed={on}
         className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${on ? 'bg-[#23675e] text-white hover:bg-[#174e47]' : 'border border-slate-300 text-slate-700 hover:border-teal-700 hover:text-[#15313f]'}`}>
         {on ? <BellRing className="w-4 h-4" /> : <Bell className="w-4 h-4" />}
-        {on ? 'Alerts on for this spot' : 'Alert me before a good fishing day'}
+        {on ? t('alert.on') : t('alert.off')}
       </button>
       {note && <p className="mt-2 text-xs text-slate-600" role="status">{note}</p>}
     </div>

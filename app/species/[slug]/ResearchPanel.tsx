@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { BookOpen, ExternalLink, Tag, FileText, BarChart3, BookMarked } from 'lucide-react';
+import { useT } from '@/components/I18nProvider';
 
 interface ResearchPaper {
   id: string;
@@ -34,6 +35,7 @@ const SOURCE_COLORS: Record<string, string> = {
 const TAG_COLORS = ['text-slate-700 bg-slate-100'];
 
 export default function ResearchPanel({ slug }: { slug: string }) {
+  const { t } = useT();
   const [papers, setPapers] = useState<ResearchPaper[]>([]);
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -49,7 +51,7 @@ export default function ResearchPanel({ slug }: { slug: string }) {
   if (loading) {
     return (
       <section>
-        <h2 className="text-lg font-semibold text-[#15313f] mb-4">Research Papers</h2>
+        <h2 className="text-lg font-semibold text-[#15313f] mb-4">{t('research.heading')}</h2>
         <div className="space-y-3">
           {[1, 2].map((i) => (
             <div key={i} className="h-24 rounded-xl bg-white border border-slate-200 animate-pulse" />
@@ -62,11 +64,11 @@ export default function ResearchPanel({ slug }: { slug: string }) {
   if (papers.length === 0) {
     return (
       <section>
-        <h2 className="text-lg font-semibold text-[#15313f] mb-4">Research Papers</h2>
+        <h2 className="text-lg font-semibold text-[#15313f] mb-4">{t('research.heading')}</h2>
         <div className="p-5 rounded-xl bg-white border border-slate-200 text-center">
           <BookOpen className="w-8 h-8 text-slate-600 mx-auto mb-2" />
-          <p className="text-slate-600 text-sm">No indexed research papers yet for this species.</p>
-          <p className="text-slate-600 text-xs mt-1">Research papers are added continuously.</p>
+          <p className="text-slate-600 text-sm">{t('research.none')}</p>
+          <p className="text-slate-600 text-xs mt-1">{t('research.added')}</p>
         </div>
       </section>
     );
@@ -75,9 +77,9 @@ export default function ResearchPanel({ slug }: { slug: string }) {
   return (
     <section>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-[#15313f]">Research Papers</h2>
+        <h2 className="text-lg font-semibold text-[#15313f]">{t('research.heading')}</h2>
         <span className="text-xs text-slate-600 bg-white border border-slate-200 px-2.5 py-1 rounded-full">
-          {papers.length} {papers.length === 1 ? 'study' : 'studies'}
+          {papers.length === 1 ? t('research.one_study') : t('research.n_studies', { n: papers.length })}
         </span>
       </div>
 
@@ -94,7 +96,7 @@ export default function ResearchPanel({ slug }: { slug: string }) {
             >
               <button
                 onClick={() => setExpanded(isOpen ? null : paper.id)}
-                className="w-full text-left p-4"
+                className="w-full text-start p-4"
               >
                 <div className="flex items-start gap-3">
                   <div className="flex-1 min-w-0">
@@ -102,7 +104,7 @@ export default function ResearchPanel({ slug }: { slug: string }) {
                     <div className="flex items-center gap-2 mb-2">
                       <span className={`inline-flex items-center gap-1 text-xs border px-2 py-0.5 rounded-full ${sourceColor}`}>
                         {sourceIcon}
-                        <span className="capitalize">{paper.source_type}</span>
+                        <span>{t(`research.type_${paper.source_type}`) === `research.type_${paper.source_type}` ? paper.source_type : t(`research.type_${paper.source_type}`)}</span>
                       </span>
                       {paper.year && (
                         <span className="text-xs text-slate-600">{paper.year}</span>
@@ -162,7 +164,7 @@ export default function ResearchPanel({ slug }: { slug: string }) {
                       className="inline-flex items-center gap-1.5 text-xs text-teal-800 hover:text-teal-800 transition-colors"
                     >
                       <ExternalLink className="w-3 h-3" />
-                      {paper.doi ? `DOI: ${paper.doi}` : 'View Source'}
+                      {paper.doi ? `DOI: ${paper.doi}` : t('research.view_source')}
                     </a>
                   )}
                 </div>

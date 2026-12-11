@@ -5,13 +5,14 @@ import { MapPin, Clock } from 'lucide-react';
 import type { FishingSpot } from '@/lib/spots';
 import SpotPhoto from './SpotPhoto';
 import { useT } from '@/components/I18nProvider';
+import { accessLabel } from '@/lib/i18n/access';
 
 export default function SpotCard({ spot, km }: { spot: FishingSpot; km?: number }) {
   const { t, dir } = useT();
   return <Link href={`/spots/${spot.slug}`} dir={dir} className="coastal-card group">
     <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
       <SpotPhoto spot={spot} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="transition-transform duration-700 group-hover:scale-[1.03]" />
-      <span className="absolute start-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-800">{spot.accessType}</span>
+      <span className="absolute start-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-800">{accessLabel(t, spot.accessType)}</span>
     </div>
     <div className="p-6">
       <p className="flex items-center gap-1.5 text-sm text-teal-800"><MapPin size={14} />{spot.emirate}{km != null && <span className="text-slate-600"> · {t('spotcard.km_away', { km: km < 10 ? km.toFixed(1) : Math.round(km) })}</span>}</p>

@@ -5,18 +5,26 @@ import { useMemo, useState } from 'react';
 import { LocateFixed, MapPin, X } from 'lucide-react';
 import SpotPhoto from '@/components/SpotPhoto';
 import { fishingSpots as allSpots, isConfirmed, emirates, type FishingSpot } from '@/lib/spots';
+import { useT } from '@/components/I18nProvider';
+import { accessLabel } from '@/lib/i18n/access';
 
-const LeafletSpotsMap = dynamic(() => import('@/components/map/LeafletSpotsMap'), {
-  ssr: false,
-  loading: () => (
+function MapLoading() {
+  const { t } = useT();
+  return (
     <div className="flex h-full w-full items-center justify-center bg-[#e7edef]">
       <div className="flex items-center gap-2 text-sm font-medium text-[#5b6b77]">
         <MapPin size={16} className="animate-bounce text-[#23675e]" />
-        Loading the map…
+        {t('map.loading')}
       </div>
     </div>
-  ),
+  );
+}
+
+const LeafletSpotsMap = dynamic(() => import('@/components/map/LeafletSpotsMap'), {
+  ssr: false,
+  loading: () => <MapLoading />,
 });
+
 
 const fishingSpots = allSpots.filter(s => isConfirmed(s.slug));
 const accessTypes = Array.from(new Set(fishingSpots.map((s) => s.accessType))).sort();
@@ -37,6 +45,8 @@ export default function SpotsMapClient() {
   const [userPos, setUserPos] = useState<{ lat: number; lng: number } | null>(null);
   const [selected, setSelected] = useState<FishingSpot | null>(null);
   const [locating, setLocating] = useState(false);
+  const { t, dir } = useT();
+  const accessName = (a: string) => accessLabel(t, a);
 
   const filtered = useMemo(() => {
     const q = speciesQuery.trim().toLowerCase();
@@ -64,20 +74,20 @@ export default function SpotsMapClient() {
   const hasFilters = emirate !== 'all' || accessType !== 'all' || speciesQuery.trim() !== '';
 
   return (
-    <div className="relative flex h-[100dvh] flex-col bg-[#f7f9fa]">
+    <div dir={dir} className="relative flex h-[100dvh] flex-col bg-[#f7f9fa]">
       {/* Filter bar */}
       <div className="z-[500] border-b border-[#e1e7eb] bg-white/95 px-4 py-3 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2">
-          <h1 className="mr-2 hidden font-serif text-xl tracking-[-0.02em] text-[#18333f] md:block">
-            Spots Map
+          <h1 className="me-2 hidden font-serif text-xl tracking-[-0.02em] text-[#18333f] md:block">
+            {t('map.title')}
           </h1>
           <select
             value={emirate}
             onChange={(e) => setEmirate(e.target.value)}
-            aria-label="Filter by emirate"
+            aria-label={t('map.filter_emirate')}
             className="min-h-10 rounded-lg border border-[#d4dfe4] bg-white px-3 text-sm text-[#18333f]"
           >
-            <option value="all">All Emirates</option>
+            <option value="all">{t('spots.all_emirates')}</option>
             {emirates.map((e) => (
               <option key={e} value={e}>{e}</option>
             ))}
@@ -85,20 +95,20 @@ export default function SpotsMapClient() {
           <select
             value={accessType}
             onChange={(e) => setAccessType(e.target.value)}
-            aria-label="Filter by access type"
+            aria-label={t('map.filter_access')}
             className="min-h-10 rounded-lg border border-[#d4dfe4] bg-white px-3 text-sm text-[#18333f]"
           >
-            <option value="all">All access types</option>
-            {accessTypes.map((t) => (
-              <option key={t} value={t}>{t}</option>
+            <option value="all">{t('map.all_access')}</option>
+            {accessTypes.map((a) => (
+              <option key={a} value={a}>{accessName(a)}</option>
             ))}
           </select>
           <input
             type="search"
             value={speciesQuery}
             onChange={(e) => setSpeciesQuery(e.target.value)}
-            placeholder="Species — e.g. Kingfish"
-            aria-label="Filter by species"
+            placeholder={t('map.species_placeholder')}
+            aria-label={t('map.filter_species')}
             className="min-h-10 min-w-40 flex-1 rounded-lg border border-[#d4dfe4] bg-white px-3 text-sm text-[#18333f] placeholder:text-[#5f6f7a] sm:flex-none sm:w-52"
           />
           {hasFilters && (
@@ -107,12 +117,12 @@ export default function SpotsMapClient() {
               onClick={() => { setEmirate('all'); setAccessType('all'); setSpeciesQuery(''); }}
               className={chipClass(false)}
             >
-              <X size={14} className="mr-1" /> Reset
+              <X size={14} className="me-1" /> {t('map.reset')}
             </button>
           )}
           <div className="ms-auto flex items-center gap-3">
             <span className="text-sm font-medium text-[#5b6b77]">
-              {filtered.length} spot{filtered.length === 1 ? '' : 's'}
+              {t(filtered.length === 1 ? 'map.count_one' : 'map.count_many', { n: filtered.length })}
             </span>
             <button
               type="button"
@@ -121,7 +131,7 @@ export default function SpotsMapClient() {
               className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#23675e] bg-[#23675e] px-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#174e47] disabled:opacity-60"
             >
               <LocateFixed size={15} className={locating ? 'animate-spin' : ''} />
-              Near me
+              {t('map.near_me')}
             </button>
           </div>
         </div>
@@ -133,18 +143,18 @@ export default function SpotsMapClient() {
 
         {/* Selected spot — bottom sheet on mobile, floating card on desktop */}
         {selected && (
-          <div className="absolute inset-x-3 bottom-3 z-[600] rounded-2xl border border-[#e1e7eb] bg-white p-4 shadow-[0_16px_40px_#173b4a1f] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-96">
+          <div className="absolute inset-x-3 bottom-3 z-[600] rounded-2xl border border-[#e1e7eb] bg-white p-4 shadow-[0_16px_40px_#173b4a1f] sm:inset-x-auto sm:bottom-6 sm:end-6 sm:w-96">
             <button
               type="button"
               onClick={() => setSelected(null)}
-              aria-label="Close spot preview"
-              className="absolute right-3 top-3 rounded-full p-1.5 text-[#5b6b77] hover:bg-[#f0f4f5]"
+              aria-label={t('map.close_preview')}
+              className="absolute end-3 top-3 rounded-full p-1.5 text-[#5b6b77] hover:bg-[#f0f4f5]"
             >
               <X size={16} />
             </button>
             <div className="relative mb-3 h-36 overflow-hidden rounded-xl bg-slate-100"><SpotPhoto spot={selected} sizes="384px" /></div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#27685f]">
-              {selected.emirate} · {selected.accessType}
+              {selected.emirate} · {accessName(selected.accessType)}
             </p>
             <h2 className="mt-1 font-serif text-2xl tracking-[-0.02em] text-[#18333f]">
               {selected.name}
@@ -157,7 +167,7 @@ export default function SpotsMapClient() {
                 href={`/spots/${selected.slug}`}
                 className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg bg-[#23675e] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#174e47]"
               >
-                View spot
+                {t('map.view_spot')}
               </a>
               <a
                 href={`https://www.google.com/maps/dir/?api=1&destination=${selected.latitude},${selected.longitude}`}
@@ -165,7 +175,7 @@ export default function SpotsMapClient() {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-[#cbd5dc] px-4 text-sm font-semibold text-[#18333f] transition-colors hover:bg-[#eaf1f2]"
               >
-                Directions
+                {t('map.directions')}
               </a>
             </div>
           </div>
