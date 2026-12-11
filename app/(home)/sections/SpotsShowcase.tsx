@@ -17,7 +17,7 @@ export function SpotsShowcase({ featuredSpots, spotCount }: SpotsShowcaseProps) 
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Featured Spots</h2>
             <p className="text-gray-400 mt-2">{spotCount}{' '}verified locations · updated regularly</p>
             <p className="text-gray-400 text-sm mt-3 leading-relaxed">
-              UAE fishing changes with the coastline. The Persian Gulf side
+              UAE fishing changes with the coastline. The Arabian Gulf side
               offers shallow flats, artificial reefs, and iconic urban jetties
               where barracuda, grouper, and mackerel hunt at dawn and dusk. The
               Gulf of Oman coast — Fujairah, Khor Fakkan, and Dibba — drops

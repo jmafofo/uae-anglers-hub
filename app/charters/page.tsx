@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next';
+import { coastLabel } from '@/lib/species';
 import Image from 'next/image';
 import Link from 'next/link';
 import { MapPin, Clock, Users, ArrowRight } from 'lucide-react';
@@ -61,14 +62,14 @@ export default async function ChartersPage({ searchParams }: { searchParams: Pro
           {[
             ['Persian Gulf', 'Calmer, shallower water. Best for hammour, zubaidi, shari and bottom fishing over reef structure.', 'Dubai · Abu Dhabi · Sharjah · Ajman · Umm Al Quwain · Ras Al Khaimah'],
             ['Gulf of Oman', 'Deeper, cooler, richer water. The pelagic ground: dorado, sailfish, yellowfin tuna, wahoo and giant trevally.', 'Fujairah · Dibba · Khor Fakkan · Kalba'],
-          ].map(([name, text, ports]) => <div key={name}><h2 className="font-serif text-2xl text-[#15313f]">{name}</h2><p className="mt-3 leading-relaxed text-slate-600">{text}</p><p className="mt-3 text-sm text-teal-800">{ports}</p></div>)}
+          ].map(([name, text, ports]) => <div key={name}><h2 className="font-serif text-2xl text-[#15313f]">{coastLabel(name)}</h2><p className="mt-3 leading-relaxed text-slate-600">{text}</p><p className="mt-3 text-sm text-teal-800">{ports}</p></div>)}
         </section>
 
         <section id="charters" className="scroll-mt-20 py-12">
           <h2 className="coastal-heading">Where boats leave from</h2>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <nav aria-label="Coast" className="flex flex-wrap gap-2">
-              {['', ...COASTS].map(c => <Link key={c} href={link({ coast: c }) + '#charters'} aria-current={coast === c ? 'true' : undefined} className="coastal-chip">{c || 'Both coasts'}</Link>)}
+              {['', ...COASTS].map(c => <Link key={c} href={link({ coast: c }) + '#charters'} aria-current={coast === c ? 'true' : undefined} className="coastal-chip">{coastLabel(c) || 'Both coasts'}</Link>)}
             </nav>
             <form action="/charters" className="flex items-center gap-2">
               {coast && <input type="hidden" name="coast" value={coast} />}
@@ -88,7 +89,7 @@ export default async function ChartersPage({ searchParams }: { searchParams: Pro
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="font-serif text-2xl text-[#15313f] group-hover:text-teal-800">{m.name}</h3>
-                  <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600"><MapPin size={14} />{m.emirate} · {m.coast}</p>
+                  <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600"><MapPin size={14} />{m.emirate} · {coastLabel(m.coast)}</p>
                   <p className="mt-4 text-sm leading-relaxed text-slate-700">{m.fish.join(' · ')}</p>
                   <p className="mt-5 border-t border-slate-100 pt-4 text-sm text-slate-600">{m.styles}</p>
                 </div>
@@ -113,7 +114,7 @@ export default async function ChartersPage({ searchParams }: { searchParams: Pro
                     {c.price_aed != null && <p className="shrink-0 text-right"><span className="block text-xs text-slate-600">From</span><span className="text-lg font-semibold text-[#15313f]">AED {c.price_aed.toLocaleString('en-AE')}</span></p>}
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-slate-700">{(c.target_species ?? []).join(' · ')}</p>
-                  <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-slate-100 pt-4 text-sm text-slate-600">{c.duration && <span className="flex items-center gap-1.5"><Clock size={14} />{c.duration}</span>}{c.capacity && <span className="flex items-center gap-1.5"><Users size={14} />Up to {c.capacity}</span>}<span>{c.coast}</span></p>
+                  <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-slate-100 pt-4 text-sm text-slate-600">{c.duration && <span className="flex items-center gap-1.5"><Clock size={14} />{c.duration}</span>}{c.capacity && <span className="flex items-center gap-1.5"><Users size={14} />Up to {c.capacity}</span>}<span>{coastLabel(c.coast)}</span></p>
                 </div>
               </Link>)}
             </div>}

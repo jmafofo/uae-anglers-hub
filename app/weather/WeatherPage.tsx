@@ -60,7 +60,7 @@ export default function WeatherPage() {
           <section>
             <h2 className="text-xl font-bold text-[#15313f] mb-3">Understanding UAE Fishing Weather</h2>
             <p className="text-slate-600 text-sm leading-relaxed">
-              The UAE sits between the Persian Gulf and the Gulf of Oman, giving anglers two very different marine environments.
+              The UAE sits between the Arabian Gulf and the Gulf of Oman, giving anglers two very different marine environments.
               The Gulf coast is shallow, warm and relatively sheltered, while the east coast along the Gulf of Oman is exposed to
               open-ocean swells and richer upwellings. Understanding these differences is the first step to planning a successful
               trip, whether you are casting from a Dubai beach or trolling offshore from Fujairah.

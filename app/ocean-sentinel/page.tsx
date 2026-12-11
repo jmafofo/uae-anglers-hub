@@ -122,7 +122,7 @@ function PhoneResultScreen() {
         <div className="rounded-full overflow-hidden" style={{ height: 4, background: '#142954' }}>
           <div className="h-full rounded-full" style={{ width: '85%', background: '#00d4aa' }} />
         </div>
-        <div style={{ color: '#8ab4d4', fontSize: 6, marginTop: 3 }}>Pointed snout · yellow fin tips · Persian Gulf</div>
+        <div style={{ color: '#8ab4d4', fontSize: 6, marginTop: 3 }}>Pointed snout · yellow fin tips · Arabian Gulf</div>
       </div>
       {/* Alternatives */}
       <div className="px-3 mt-2">
@@ -157,7 +157,7 @@ function PhoneDetailScreen() {
         <div className="flex flex-wrap gap-1 mb-3">
           {[
             { label: 'Reef', color: '#00d4aa' },
-            { label: 'Persian Gulf', color: '#4fc3f7' },
+            { label: 'Arabian Gulf', color: '#4fc3f7' },
             { label: 'Edible', color: '#81c784' },
             { label: 'LC', color: '#aaa' },
           ].map((chip) => (
@@ -335,7 +335,7 @@ export default function OceanSentinelPage() {
               {
                 icon: WifiOff,
                 title: 'GPS-Filtered Results',
-                desc: 'Your GPS position determines which coast you\'re fishing — Persian Gulf or Gulf of Oman. The AI only considers species native to that zone, cutting false matches dramatically.',
+                desc: 'Your GPS position determines which coast you\'re fishing — Arabian Gulf or Gulf of Oman. The AI only considers species native to that zone, cutting false matches dramatically.',
                 color: 'text-teal-800 bg-teal-500/10',
                 badge: 'Key Feature',
               },

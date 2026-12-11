@@ -28,7 +28,7 @@ export default function BeginnersGuidePage() {
 
         <div className="prose prose-gray max-w-none">
           <p className="text-slate-700 leading-relaxed">
-            Fishing in the UAE offers an incredible range of experiences, from calm Persian Gulf
+            Fishing in the UAE offers an incredible range of experiences, from calm Arabian Gulf
             beaches and family-friendly lagoons to the deep-blue waters of the Gulf of Oman. Whether
             you are a resident looking for a weekend hobby or a visitor curious about local angling,
             this guide covers the essentials: licences, seasons, tackle, beginner-friendly spots,
@@ -68,7 +68,7 @@ export default function BeginnersGuidePage() {
             also be rewarding, particularly for species that hunt around lights and shadows.
           </p>
           <p className="text-slate-700 leading-relaxed mt-4">
-            The Persian Gulf coast, covering Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain and Ras
+            The Arabian Gulf coast, covering Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain and Ras
             Al Khaimah, tends to have calmer, shallower water and excellent shore access. The Gulf
             of Oman coast around Fujairah and Dibba offers deeper water close to shore, stronger
             currents, and a different mix of species including amberjack, dorado and striped marlin.

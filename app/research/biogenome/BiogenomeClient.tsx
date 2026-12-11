@@ -840,7 +840,7 @@ export default function BiogenomeClient({ entries }: { entries: BiogenomeEntry[]
                 <input
                   value={form.collection_location}
                   onChange={(e) => setForm({ ...form, collection_location: e.target.value })}
-                  placeholder="e.g. Abu Dhabi coast, Persian Gulf"
+                  placeholder="e.g. Abu Dhabi coast, Arabian Gulf"
                   className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-3 py-2 text-[#15313f] text-sm outline-none"
                 />
               </div>

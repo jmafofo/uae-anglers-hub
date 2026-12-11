@@ -1,5 +1,6 @@
 import ShareLinks from '@/components/ShareLinks';
 import { SITE_URL } from '@/lib/seo';
+import { coastLabel } from '@/lib/species';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -263,7 +264,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-600">Coast</span>
-                    <span className="text-slate-700">{species.coast}</span>
+                    <span className="text-slate-700">{coastLabel(species.coast)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-600">Danger</span>

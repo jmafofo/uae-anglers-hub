@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { coastLabel } from '@/lib/species';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import CharterRequest from '@/components/commerce/CharterRequest';
 import { bookingsOpen } from '@/lib/charter-bookings';
@@ -41,7 +42,7 @@ function MarinaPage({ m }: { m: Marina }) {
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
           <div className="relative aspect-[16/9] bg-slate-200"><Image src={m.photo} alt={m.alt} fill priority sizes="(max-width:800px) 100vw, 768px" className="object-cover" /><Link href="/species/photo-credits" className="absolute bottom-3 right-3 rounded-full bg-white/95 px-3 py-1 text-xs text-slate-800" title="Photo credits">{m.caption}</Link></div>
           <div className="p-6 sm:p-8">
-            <p className="coastal-eyebrow">{m.coast}</p>
+            <p className="coastal-eyebrow">{coastLabel(m.coast)}</p>
             <h1 className="mt-2 font-serif text-3xl text-[#15313f]">Charter fishing from {m.name}</h1>
             <p className="mt-2 flex items-center gap-1.5 text-slate-600"><MapPin size={15} />{m.emirate}</p>
             <dl className="mt-6 grid gap-6 border-t border-slate-100 pt-6 sm:grid-cols-2">
@@ -98,7 +99,7 @@ export default async function CharterDetailPage({ params }: { params: Promise<{ 
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className={`text-xs px-2 py-0.5 rounded-full border ${COAST_COLOUR[c.coast] || COAST_COLOUR['Both']}`}>
-                  {c.coast}
+                  {coastLabel(c.coast)}
                 </span>
               </div>
               <h1 className="text-2xl font-serif tracking-tight text-[#15313f]">{c.name}</h1>
