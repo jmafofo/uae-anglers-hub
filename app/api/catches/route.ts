@@ -43,6 +43,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth, getUserSupabase } from '@/lib/api-auth';
 import { z } from 'zod';
+import { inUae } from '@/lib/field-data';
+import { maybeSuggestSpotFromCatches, resolveSpotKey } from '@/lib/field-data-db';
+import { getSupabaseAdmin } from '@/lib/supabase-admin';
 
 const postSchema = z.object({
   species: z.string().optional(),
@@ -202,9 +205,14 @@ export async function POST(req: NextRequest) {
       ?? data.unnamed_key
       ?? 'Unknown';
 
+    // The known spot this catch was made at, so spot pages can show what is biting.
+    const point = { latitude: data.latitude, longitude: data.longitude };
+    const spot = inUae(point) ? await resolveSpotKey(null, point).catch(() => null) : null;
+
     const { data: inserted, error } = await sb
       .from('catches')
       .insert({
+        spot_key:              spot?.slug ?? null,
         user_id:               auth.user.id,
         species:               effectiveSpecies,
         scientific_name:       trustedScientificName ?? data.scientific_name ?? null,
@@ -240,6 +248,18 @@ export async function POST(req: NextRequest) {
     if (error) {
       console.error('[catches POST]', error);
       return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    }
+
+    // Field data: link a species report to this catch, and look for new spots.
+    try {
+      if (identifyId) {
+        const admin = getSupabaseAdmin();
+        const { data: report } = await admin.from('species_reports').select('id,photo_url').eq('identify_audit_id', identifyId).eq('user_id', auth.user.id).maybeSingle();
+        if (report) await admin.from('species_reports').update({ catch_id: inserted.id, ...(report.photo_url ? {} : { photo_url: inserted.photo_url ?? null }) }).eq('id', report.id);
+      }
+      if (!spot && inUae(point)) await maybeSuggestSpotFromCatches(auth.user.id, point);
+    } catch (e) {
+      console.error('[catches POST] field data', e instanceof Error ? e.message : e);
     }
 
     return NextResponse.json({ catch: inserted }, { status: 201 });

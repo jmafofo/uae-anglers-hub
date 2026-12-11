@@ -18,15 +18,16 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { fishSpecies } from '@/lib/species';
+import { fishSpecies, type FishSpecies } from '@/lib/species';
+import { loadDiscoveredBySlug, loadDiscoveredSpecies } from '@/lib/field-data-db';
 
 // Cache-control: species list changes rarely — cache for 24h on CDN
 const CACHE_HEADERS = {
-  'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=3600',
+  'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=3600',
 };
 
 // Increment this when species data changes to bust mobile caches
-const SPECIES_VERSION = '2024-moccae-v1';
+const SPECIES_VERSION = '2026-12-field-data-v2';
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -37,7 +38,7 @@ export async function GET(req: NextRequest) {
 
   // ── Single species by slug ────────────────────────────────────
   if (slug) {
-    const species = fishSpecies.find((s) => s.slug === slug);
+    const species = fishSpecies.find((s) => s.slug === slug) ?? await loadDiscoveredBySlug(slug);
     if (!species) {
       return NextResponse.json({ error: 'Species not found' }, { status: 404 });
     }
@@ -45,7 +46,9 @@ export async function GET(req: NextRequest) {
   }
 
   // ── Filtered list ─────────────────────────────────────────────
-  let results = fishSpecies;
+  // Species confirmed from anglers' reports come after the catalogue, marked discovered: true.
+  const discovered = await loadDiscoveredSpecies();
+  let results: FishSpecies[] = [...fishSpecies, ...discovered.filter(d => !fishSpecies.some(s => s.scientificName.toLowerCase() === d.scientificName.toLowerCase()))];
 
   if (search) {
     results = results.filter(

@@ -11,12 +11,16 @@ import { CreatorWaypoints } from '@/components/CreatorWaypoints';
 import Byline from '@/components/Byline';
 import { AdSlot } from '@/components/AdSlot';
 import { BiteForecast } from '@/components/BiteForecast';
+import { approvedSpotPhotos, recentCatchesAt } from '@/lib/field-data-db';
 import { getT } from '@/lib/i18n/server';
 import { accessLabel } from '@/lib/i18n/access';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
+
+// Anglers' photos and recent catches change, so the page is rebuilt every 10 minutes.
+export const revalidate = 600;
 
 export async function generateStaticParams() {
   return fishingSpots.map((spot) => ({ slug: spot.slug }));
@@ -75,6 +79,7 @@ export default async function SpotPage({ params }: PageProps) {
   const shown = getSpotPhoto(spot.slug) ?? getNearbyPhoto(spot.slug)?.src;
   const credit = Object.values(commonsCredits).find(c => c.src === shown);
   const gallery = getSpotGallery(spot.slug); // extra photos beyond the hero
+  const [anglerPhotos, recent] = await Promise.all([approvedSpotPhotos(spot.slug, 12).catch(() => []), recentCatchesAt(spot.slug).catch(() => [])]);
 
   const pageUrl = `https://uaeangler.com/spots/${spot.slug}`;
   const { t, dir, locale } = await getT();
@@ -204,6 +209,35 @@ export default async function SpotPage({ params }: PageProps) {
                 </div>
               ))}
             </div>
+          </div>
+        )}
+
+        {/* Anglers' photos — sent from Ocean Sentinel and checked before they appear */}
+        {anglerPhotos.length > 0 && (
+          <div className="mb-10">
+            <h2 className="text-sm font-semibold text-slate-600 uppercase tracking-wider mb-3">{t('field.angler_photos')}</h2>
+            <div className="flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 snap-x snap-mandatory">
+              {anglerPhotos.map((p) => (
+                <figure key={p.id} className="shrink-0 w-64 snap-start">
+                  <div className="relative h-44 rounded-xl overflow-hidden bg-slate-100">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.url} alt={p.caption || t('field.angler_photo_alt', { name: spot.name })} loading="lazy" className="h-full w-full object-cover" />
+                  </div>
+                  <figcaption className="mt-1.5 text-xs text-slate-600">{p.caption && <span className="block text-slate-700">{p.caption}</span>}{p.username ? t('field.photo_by', { name: p.username }) : t('field.photo_by_angler')}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* What anglers caught here lately — species and counts only, never places or times */}
+        {recent.length > 0 && (
+          <div className="mb-10 p-5 rounded-xl bg-white border border-slate-200">
+            <h2 className="font-semibold text-[#15313f]">{t('field.caught_recently')}</h2>
+            <p className="mt-1 text-sm text-slate-600">{t('field.caught_recently_note')}</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {recent.map(r => <li key={r.species} className="rounded-full bg-teal-50 px-3 py-1.5 text-sm text-teal-900">{r.species}{r.count > 1 && <span className="text-teal-700"> × {r.count}</span>}</li>)}
+            </ul>
           </div>
         )}
 

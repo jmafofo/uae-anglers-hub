@@ -6,6 +6,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import commonsCredits from '@/lib/commons-credits.json';
 import { notFound } from 'next/navigation';
+import { loadDiscoveredBySlug } from '@/lib/field-data-db';
+import { DiscoveredDetail } from '@/components/DiscoveredSpecies';
+import { intlLocale } from '@/lib/i18n/config';
 import { Fish, ChevronRight, MapPin, Ruler, Weight, Layers, AlertTriangle, BookOpen } from 'lucide-react';
 import { fishSpecies, getSpeciesBySlug, getRelatedSpecies } from '@/lib/species';
 import speciesPhotos, { habitatPhotoCredits } from '@/lib/species-images';
@@ -19,6 +22,9 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+// New species confirmed from anglers' reports appear without a rebuild.
+export const revalidate = 3600;
+
 export async function generateStaticParams() {
   return fishSpecies.map((s) => ({ slug: s.slug }));
 }
@@ -26,7 +32,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const species = getSpeciesBySlug(slug);
-  if (!species) return {};
+  if (!species) {
+    const found = await loadDiscoveredBySlug(slug);
+    return found ? { title: `${found.name} (${found.scientificName}) — recorded by UAE anglers`, description: found.description || undefined, alternates: { canonical: `https://uaeangler.com/species/${found.slug}` } } : {};
+  }
 
   const pageUrl = `https://uaeangler.com/species/${species.slug}`;
   const ogImageUrl = `https://uaeangler.com/api/og?title=${encodeURIComponent(species.name)}&subtitle=${encodeURIComponent(species.scientificName)}`;
@@ -56,7 +65,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function SpeciesDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const species = getSpeciesBySlug(slug);
-  if (!species) notFound();
+  if (!species) {
+    // Species confirmed from anglers' reports have their own simpler page.
+    const found = await loadDiscoveredBySlug(slug);
+    if (!found) notFound();
+    const { t, dir, locale } = await getT();
+    const firstSeen = new Date(found.firstSeenAt).toLocaleDateString(intlLocale(locale), { month: 'long', year: 'numeric' });
+    return <DiscoveredDetail s={found} t={t} dir={dir} firstSeen={firstSeen} />;
+  }
   const { t, dir, locale } = await getT();
   const text = await localizeSpecies(species, locale);
 

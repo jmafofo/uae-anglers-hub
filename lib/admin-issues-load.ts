@@ -22,7 +22,7 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     try { const r = await q; if (r.error) throw new Error(r.error.message); return (r.data ?? []) as Row[]; }
     catch (e) { console.error('[admin issues]', type, e instanceof Error ? e.message : 'failed'); failed.push(type); return []; }
   };
-  const [charterMoney, reports, charterReports, refunds, overdue, suspended, operators, boats, dealers, documents, ending, dealerEnding, videos, bids, spots, ideas, unsent, alerts, failures, deletions] = await Promise.all([
+  const [charterMoney, reports, charterReports, refunds, overdue, suspended, operators, boats, dealers, documents, ending, dealerEnding, videos, bids, spots, spotPhotos, speciesReports, ideas, unsent, alerts, failures, deletions] = await Promise.all([
     get('charterMoney', db.from('charter_payments').select('booking_id,last_error,amount_fils,next_attempt_at,paid_at,charter_bookings(ref,boat_name,guest_id,updated_at)').not('last_error', 'is', null).or('refunded_at.is.null,paid_out_at.is.null').limit(LIMIT)),
     get('reports', db.from('moderation_reports').select('id,target_type,target_id,category,reason,reporter_id,created_at').eq('status', 'pending').limit(LIMIT)),
     get('charterReports', db.from('charter_reports').select('id,body,guest_id,created_at,charter_bookings(ref,boat_name)').is('outcome', null).limit(LIMIT)),
@@ -38,6 +38,8 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     get('videos', db.from('featured_videos').select('id,title,source_url,user_id,created_at').eq('status', 'pending').limit(LIMIT)),
     get('bids', db.from('ad_banner_bids').select('id,business_name,business_email,total_amount_aed,user_id,created_at').eq('status', 'pending_approval').limit(LIMIT)),
     get('spots', db.from('spot_contributions').select('id,name,emirate,description,user_id,created_at').eq('status', 'pending').limit(LIMIT)),
+    get('spotPhotos', db.from('spot_photos').select('id,user_id,spot_name,caption,photo_url,ai_check,created_at').eq('status', 'pending').limit(LIMIT)),
+    get('species', db.from('species_reports').select('id,user_id,species,scientific_name,confidence_pct,kind,photo_url,latitude,longitude,ai_assessment,created_at').eq('status', 'pending').limit(LIMIT)),
     get('ideas', db.from('suggestions').select('id,title,body,category,status,user_id,created_at').in('status', ['pending', 'under_review']).limit(LIMIT)),
     get('unsent', db.from('suggestions').select('id,title,user_id,created_at,suggestion_deliveries(suggestion_id)').is('suggestion_deliveries', null).lt('created_at', iso(now - 3600000)).limit(LIMIT)),
     get('unalerted', db.rpc('pending_admin_alerts')),
@@ -50,7 +52,7 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     if (error) { console.error('[admin issues] history', error.message); historyFailed = true; break; }
     log.push(...data); if (data.length < 1000) break;
   }
-  const ids = [...new Set([...charterMoney.map(r => s(((r.charter_bookings ?? {}) as Row).guest_id)), ...reports.map(r => s(r.reporter_id)), ...charterReports.map(r => s(r.guest_id)), ...[...refunds, ...overdue].map(r => s(r.buyer_id)), ...[...suspended, ...videos, ...bids, ...spots, ...ideas, ...unsent].map(r => s(r.user_id)), ...operators.map(r => s(r.user_id)), ...[...dealers, ...documents, ...ending, ...dealerEnding].map(r => s(r.user_id)), ...boats.map(r => s(r.operator_id)), ...[...users].filter(([, u]) => !u.confirmed).map(([id]) => id)])].filter(Boolean);
+  const ids = [...new Set([...charterMoney.map(r => s(((r.charter_bookings ?? {}) as Row).guest_id)), ...reports.map(r => s(r.reporter_id)), ...charterReports.map(r => s(r.guest_id)), ...[...refunds, ...overdue].map(r => s(r.buyer_id)), ...[...suspended, ...videos, ...bids, ...spots, ...spotPhotos, ...speciesReports, ...ideas, ...unsent].map(r => s(r.user_id)), ...operators.map(r => s(r.user_id)), ...[...dealers, ...documents, ...ending, ...dealerEnding].map(r => s(r.user_id)), ...boats.map(r => s(r.operator_id)), ...[...users].filter(([, u]) => !u.confirmed).map(([id]) => id)])].filter(Boolean);
   const names = new Map<string, string>();
   for (let i = 0; i < ids.length; i += 100) { const { data } = await db.from('profiles').select('id,display_name,username').in('id', ids.slice(i, i + 100)); for (const p of data ?? []) names.set(p.id, p.display_name || p.username || ''); }
   const history = new Map<string, LogEntry[]>();
@@ -77,6 +79,8 @@ export async function loadIssues(): Promise<{ issues: Issue[]; failed: IssueType
     ...videos.map(r => make('videos', s(r.id), s(r.user_id), { title: s(r.title) || 'Channel', detail: s(r.source_url), at: r.created_at, href: '/admin/videos' })),
     ...bids.map(r => make('bids', s(r.id), s(r.user_id), { title: s(r.business_name), detail: `AED ${s(r.total_amount_aed)}`, email: s(r.business_email), at: r.created_at, href: '/admin/banner-bids' })),
     ...spots.map(r => make('spots', s(r.id), s(r.user_id), { title: [s(r.name), s(r.emirate)].filter(Boolean).join(', '), detail: s(r.description), at: r.created_at, href: '/admin/contributions' })),
+    ...spotPhotos.map(r => { const ai = (r.ai_check ?? {}) as Row; return make('spotPhotos', s(r.id), s(r.user_id), { title: `Photo of ${s(r.spot_name)}`, detail: [s(r.caption), ai.verdict ? `AI check: ${s(ai.verdict)}${ai.people_identifiable ? ' A face or number plate may be readable.' : ''}` : ''].filter(Boolean).join('\n'), at: r.created_at, href: s(r.photo_url) || null }); }),
+    ...speciesReports.map(r => { const a = (r.ai_assessment ?? {}) as Row; return make('species', s(r.id), s(r.user_id), { title: `${r.kind === 'possible_invasive' ? 'Possibly invasive' : 'Not in the guide'}: ${s(r.species)} (${s(r.scientific_name)})`, detail: [`${Math.round(Number(r.confidence_pct) * 100)}% sure. UAE status: ${s(a.uae_status) || 'unknown'}${a.reason ? ` — ${s(a.reason)}` : ''}`, s(a.reasoning), r.latitude != null ? `Caught near ${Number(r.latitude).toFixed(2)}, ${Number(r.longitude).toFixed(2)}${a.coast ? ` (${s(a.coast) === 'Persian Gulf' ? 'Arabian Gulf' : s(a.coast)})` : ''}` : ''].filter(Boolean).join('\n'), at: r.created_at, href: s(r.photo_url) || null }); }),
     ...ideas.map(r => make('ideas', s(r.id), s(r.user_id), { title: s(r.title), detail: `${s(r.status).replaceAll('_', ' ')}, ${s(r.category)}. ${s(r.body)}`, at: r.created_at, href: '/suggestions?sort=newest' })),
     ...unsent.map(r => make('unsent', s(r.id), s(r.user_id), { title: s(r.title), detail: 'support@ has not been emailed about this', at: r.created_at, href: '/suggestions?sort=newest' })),
     ...alerts.filter(r => Date.parse(s(r.created_at)) < now - 3600000).map(r => make('unalerted', `${s(r.kind)}-${s(r.ref_id)}`, '', { title: s(r.title), detail: `A ${s(r.kind)} support@ has not been emailed about`, at: r.created_at })),

@@ -35,6 +35,8 @@ import { createClient } from '@supabase/supabase-js';
 import { fishSpecies, speciesMorphologyMap, type FishSpecies } from '@/lib/species';
 import { answerLanguage, languageInstruction } from '@/lib/language';
 import speciesPhotos from '@/lib/species-images';
+import { discoveryKind, findKnownSpecies, provisionalSpecies, UAE_STATUSES, REPORT_MIN_CONFIDENCE, type UaeStatus, type DiscoveredSpecies } from '@/lib/field-data';
+import { loadDiscoveredSpecies, recordSpeciesReport, storeReportPhoto } from '@/lib/field-data-db';
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -223,6 +225,12 @@ export async function POST(req: NextRequest) {
     })
     .join('\n\n');
 
+  // Species confirmed from anglers' reports are part of the list too.
+  const discovered: DiscoveredSpecies[] = await loadDiscoveredSpecies();
+  const discoveredRef = discovered.length
+    ? `\n\n[Recorded by UAE anglers — confirmed from earlier reports]\n${discovered.map(s => `  • ${s.name} (${s.scientificName})${s.family ? ` | ${s.family}` : ''} | ${s.status}`).join('\n')}`
+    : '';
+
   // ── System prompt ─────────────────────────────────────────────────────────
   const systemPrompt = `You are a senior marine biologist specialising in the fish fauna of the UAE, Arabian Gulf, and Gulf of Oman. You have decades of field experience identifying fish from angler beach photos.
 Identify the fish in the photo. Respond ONLY with valid JSON — no markdown, no text outside the JSON object.
@@ -268,7 +276,7 @@ Known UAE species for this region (${relevantSpecies.length} species), grouped b
 Each entry includes STRUCTURE hints — these are the key dirt-resistant features for that species.
 ALWAYS check the STRUCTURE tag before choosing a match.
 
-${speciesRef}
+${speciesRef}${discoveredRef}
 
 ━━━ FAMILY DECISION TREE ━━━
 1. Body extremely depressed/flat like a shovel → Platycephalidae (Indian Flathead)
@@ -306,8 +314,10 @@ Return top 5 candidates in descending confidence order:
   "candidates": [
     {
       "matched": true | false,
-      "species_name": "<exact name from species list above, or null>",
+      "in_list": true | false,
+      "species_name": "<exact name from species list above; or, only when in_list is false, the fish's accepted English common name; or null>",
       "scientific_name": "<scientific name, or null>",
+      "family": "<family, e.g. Cichlidae, or null>",
       "confidence": "high" | "medium" | "low",
       "confidence_pct": <0.00–1.00>,
       "key_features": ["<4–6 short notes in plain angler's language, e.g. \"Slim, flat-sided body\", \"Pointed head with a big mouth\", \"Deeply forked tail\", \"Row of 5–6 dark spots along the side\">"],
@@ -315,6 +325,7 @@ Return top 5 candidates in descending confidence order:
     }
   ],
   "overall_confidence": "high" | "medium" | "low",
+  "uae_status": { "status": "native" | "introduced" | "not_expected" | "unknown", "reason": "<one plain sentence about the FIRST candidate: is it native to UAE waters (Arabian Gulf, Gulf of Oman, UAE fresh and brackish water), introduced here by people, or not expected here at all?>" },
   "image_quality": "good" | "acceptable" | "poor",
   "notes": "<any relevant observation, or null>"
 }
@@ -323,7 +334,9 @@ Rules:
 - Only set matched=true when confident the species name appears in the list above
 - List up to 5 candidates, but only species that are genuinely possible for THIS fish (confidence_pct 0.20 or more). Fewer is fine; never pad the list with fish of a different shape or markings
 - If unidentifiable, return one candidate with matched=false
-- Never invent species names not in the list
+- Never invent species. Prefer a listed species whenever this fish could be one; a dirty or blurry photo is never a reason to go outside the list
+- Only when you are confident (confidence_pct 0.60 or more) that the fish is a real, named species that is NOT in the list above, return it as the FIRST candidate with matched=false, in_list=false, its accepted common name, scientific name and family. For listed species set in_list=true
+- uae_status describes the first candidate. "introduced" means people brought it to the UAE (e.g. tilapia in fresh water); "not_expected" means its natural range is elsewhere; "native" means it naturally lives in UAE waters; "unknown" when unsure
 - key_features MUST be an array of strings, not a single string
 - Write key_features, reasoning and notes in plain everyday language for anglers, not scientific terms. Do your measuring privately; report what it means ("slim body", "deep, round body"), never numbers like BD ~0.18
 - confidence_pct > 0.85 only when snout, mouth, body proportions, AND caudal fin are all clearly visible
@@ -390,14 +403,17 @@ Rules:
   let parsed: {
     candidates: Array<{
       matched: boolean;
+      in_list?: boolean;
       species_name: string | null;
       scientific_name: string | null;
+      family?: string | null;
       confidence: string;
       confidence_pct: number;
       key_features?: string | string[];
       reasoning: string;
     }>;
     overall_confidence: string;
+    uae_status?: { status?: string; reason?: string } | null;
     image_quality?: string;
     notes?: string | null;
   };
@@ -415,15 +431,19 @@ Rules:
 
   const resolvedCandidates = (parsed.candidates ?? [])
     .map((c, idx) => {
-      if (!c.matched || !c.species_name) return null;
-
-      const normalizedName = c.species_name!.toLowerCase().replace(/[-_]/g, ' ');
-      const species = fishSpecies.find(
-        s =>
-          s.name.toLowerCase().replace(/[-_]/g, ' ') === normalizedName ||
-          s.scientificName.toLowerCase() === (c.scientific_name ?? '').toLowerCase() ||
-          s.aliases?.some(a => a.toLowerCase().replace(/[-_]/g, ' ') === normalizedName),
-      );
+      if (!c.species_name) return null;
+      const pct = c.confidence_pct ?? CONF_FALLBACK[c.confidence] ?? 0.30;
+      let species: FishSpecies | undefined;
+      let listed = true;
+      if (c.matched) {
+        species = findKnownSpecies(fishSpecies, c.species_name, c.scientific_name) ?? findKnownSpecies(discovered, c.species_name, c.scientific_name);
+      } else if (idx === 0 && c.in_list === false && c.scientific_name && pct >= REPORT_MIN_CONFIDENCE) {
+        // A fish the AI is sure about that is not in our list yet: known from
+        // a confirmed report if we have one, otherwise shown provisionally.
+        species = findKnownSpecies(discovered, c.species_name, c.scientific_name)
+          ?? provisionalSpecies(c.species_name, c.scientific_name, c.family ?? null);
+        listed = Boolean(findKnownSpecies(discovered, c.species_name, c.scientific_name));
+      }
       if (!species) return null;
 
       // Normalise key_features to string[] regardless of what Claude returns
@@ -436,8 +456,10 @@ Rules:
 
       return {
         species,
+        listed,
+        family: c.family ?? null,
         confidence: c.confidence ?? 'low',
-        confidence_pct: c.confidence_pct ?? CONF_FALLBACK[c.confidence] ?? 0.30,
+        confidence_pct: pct,
         key_features,
         reasoning: c.reasoning ?? '',
         rank: idx + 1,
@@ -447,6 +469,8 @@ Rules:
     // Show the top match plus only alternatives that are genuinely plausible.
     .filter((c, i) => i === 0 || c.confidence_pct >= MIN_ALTERNATIVE_PCT)
     .map((c, i) => ({ ...c, rank: i + 1 }));
+
+  const uaeStatus: UaeStatus = UAE_STATUSES.includes(parsed.uae_status?.status as UaeStatus) ? parsed.uae_status!.status as UaeStatus : 'unknown';
 
   // ── Write audit row (authed users only) ──────────────────────────────────
   // Uses service role because identify_audits has no INSERT policy — clients
@@ -498,7 +522,24 @@ Rules:
     );
 
     // Only Premium members reach this point, so they get the full ranked list.
-    const publicCandidates = resolvedCandidates;
+    const publicCandidates = resolvedCandidates.map(({ listed: _listed, family: _family, ...c }) => c);
+
+    // ── New or non-native species: flag for review ────────────────────────
+    // A fish missing from our list, or one that should not be here, becomes a
+    // private report an admin confirms before it is added to the database.
+    let discovery: { kind: string; report_id: string; species: string; scientific_name: string; uae_status: UaeStatus } | null = null;
+    const inDatabase = !('provisional' in top.species) && (top.listed || 'discovered' in top.species);
+    const kind = discoveryKind(inDatabase, uaeStatus, top.confidence_pct);
+    if (kind && top.species.scientificName) {
+      const photoUrl = imageUrl ?? (imageBase64 ? await storeReportPhoto(imageBase64, mimeType) : null);
+      const reportId = await recordSpeciesReport({
+        userId, auditId: identifyId, species: top.species.name, scientificName: top.species.scientificName,
+        family: top.family ?? (top.species.family || null), confidence: top.confidence_pct, kind,
+        assessment: { uae_status: uaeStatus, reason: parsed.uae_status?.reason ?? null, notes: parsed.notes ?? null, reasoning: top.reasoning, key_features: top.key_features, coast, in_database: inDatabase },
+        photoUrl, latitude: effLat ?? null, longitude: effLng ?? null,
+      });
+      if (reportId) discovery = { kind, report_id: reportId, species: top.species.name, scientific_name: top.species.scientificName, uae_status: uaeStatus };
+    }
 
     return NextResponse.json({
       status:           'identified',
@@ -517,6 +558,9 @@ Rules:
       // Ocean Sentinel metadata loop
       exif:             exif,
       reference_exemplars: exemplars.map((s) => s.name),
+      // Field data: a fish not in our list, or a non-native one, was flagged for review
+      discovery,
+      uae_status:       { status: uaeStatus, reason: parsed.uae_status?.reason ?? null },
     });
   }
 
@@ -539,5 +583,6 @@ Rules:
     image_quality:    parsed.image_quality ?? null,
     notes:            parsed.notes ?? null,
     premium:          true,
+    discovery:        null,
   });
 }
