@@ -1,47 +1,37 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Globe } from 'lucide-react';
-import { locales, type Locale, localeLabels, localeDirections } from '@/lib/i18n/config';
+import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Check, Globe } from 'lucide-react';
+import { locales, localeLabels, localeEnglish, LOCALE_COOKIE, type Locale } from '@/lib/i18n/config';
+import { useT } from '@/components/I18nProvider';
 
-function getCookie(name: string): string | null {
-  const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
-  return match ? decodeURIComponent(match[2]) : null;
-}
-
-function setCookie(name: string, value: string, days = 365) {
-  const expires = new Date(Date.now() + days * 864e5).toUTCString();
-  document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
-}
-
+/** Language menu: every language in its own script, the English name under it. */
 export default function LocaleSwitcher() {
-  const [current, setCurrent] = useState<Locale>('en');
+  const { locale: current, t } = useT();
   const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const html = document.documentElement;
-    const saved = getCookie('NEXT_LOCALE') as Locale | null;
-    const detected: Locale = saved && locales.includes(saved) ? saved : 'en';
-    setCurrent(detected);
-    html.lang = detected;
-    html.dir = localeDirections[detected];
-  }, []);
+    if (!open) return;
+    const close = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, [open]);
 
-  function switchLocale(locale: Locale) {
-    setCookie('NEXT_LOCALE', locale);
-    setCurrent(locale);
+  function choose(locale: Locale) {
+    document.cookie = `${LOCALE_COOKIE}=${locale}; max-age=${365 * 86400}; path=/; SameSite=Lax`;
     setOpen(false);
-    document.documentElement.lang = locale;
-    document.documentElement.dir = localeDirections[locale];
-    window.location.reload();
+    router.refresh();
   }
 
   return (
-    <div className="relative">
+    <div className="relative" ref={box}>
       <button
         onClick={() => setOpen(!open)}
         className="flex items-center gap-1.5 px-2 py-1.5 rounded-md text-sm text-slate-600 hover:text-teal-800 hover:bg-teal-50 transition-colors"
-        aria-label="Switch language"
+        aria-label={t('lang.choose')}
         aria-expanded={open}
         aria-haspopup="listbox"
       >
@@ -50,23 +40,21 @@ export default function LocaleSwitcher() {
       </button>
 
       {open && (
-        <div
-          role="listbox"
-          className="absolute right-0 mt-1 w-32 bg-white border border-slate-200 rounded-md shadow-lg overflow-hidden z-50"
-        >
+        <div role="listbox" aria-label={t('lang.choose')} className="absolute end-0 mt-1 w-52 max-h-[70vh] overflow-y-auto bg-white border border-slate-200 rounded-lg shadow-lg z-50 py-1">
           {locales.map((locale) => (
             <button
               key={locale}
               role="option"
               aria-selected={locale === current}
-              onClick={() => switchLocale(locale)}
-              className={`w-full text-left px-3 py-2 text-sm transition-colors ${
-                locale === current
-                  ? 'text-teal-800 bg-teal-500/10'
-                  : 'text-slate-700 hover:text-[#15313f] hover:bg-slate-100'
-              }`}
+              lang={locale}
+              onClick={() => choose(locale)}
+              className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-start transition-colors ${locale === current ? 'bg-teal-500/10' : 'hover:bg-slate-100'}`}
             >
-              {localeLabels[locale]}
+              <span>
+                <span className="block text-sm font-medium text-[#15313f]">{localeLabels[locale]}</span>
+                {locale !== 'en' && <span className="block text-xs text-slate-500" lang="en">{localeEnglish[locale]}</span>}
+              </span>
+              {locale === current && <Check className="h-4 w-4 text-teal-800" aria-hidden />}
             </button>
           ))}
         </div>

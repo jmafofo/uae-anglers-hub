@@ -2,51 +2,54 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Mail, ShieldCheck, FlaskConical, Smartphone, Info, ChevronDown } from 'lucide-react';
 import { fishingSpots } from '@/lib/spots';
+import { getT } from '@/lib/i18n/server';
 
+// Section names and labels are phrase keys, translated at render.
 const footerLinks = {
-  Platform: [
-    { href: '/', label: 'Home' },
-    { href: '/about', label: 'About Us' },
-    { href: '/community', label: 'Community Hub' },
-    { href: '/feed', label: 'Following Feed' },
-    { href: '/forum', label: 'Forum' },
-    { href: '/community/messages', label: 'Messages' },
-    { href: '/catches', label: 'Catch Feed' },
-    { href: '/tournaments', label: 'Tournaments' },
-    { href: '/shop', label: 'Tackle Shop' },
-    { href: '/dealers/join', label: 'Sell as a Dealer' },
-    { href: '/charters', label: 'Fishing Charters' },
-    { href: '/suggestions', label: 'Suggestions' },
-    { href: '/settings', label: 'Settings' },
+  'footer.section_platform': [
+    { href: '/', label: 'footer.home' },
+    { href: '/about', label: 'footer.about' },
+    { href: '/community', label: 'footer.community_hub' },
+    { href: '/feed', label: 'footer.following_feed' },
+    { href: '/forum', label: 'footer.forum' },
+    { href: '/community/messages', label: 'footer.messages' },
+    { href: '/catches', label: 'footer.catch_feed' },
+    { href: '/tournaments', label: 'footer.tournaments' },
+    { href: '/shop', label: 'footer.tackle_shop' },
+    { href: '/dealers/join', label: 'footer.sell_dealer' },
+    { href: '/charters', label: 'footer.charters' },
+    { href: '/suggestions', label: 'footer.suggestions' },
+    { href: '/settings', label: 'footer.settings' },
   ],
-  Explore: [
-    { href: '/spots', label: 'Fishing Spots' },
-    { href: '/species', label: 'Fish Species' },
-    { href: '/beginners-guide', label: "Beginner's Guide" },
-    { href: '/weather', label: 'Weather & Tides' },
-    { href: '/regulations', label: 'Regulations' },
+  'footer.section_explore': [
+    { href: '/spots', label: 'footer.spots' },
+    { href: '/species', label: 'footer.species' },
+    { href: '/beginners-guide', label: 'footer.beginners_guide' },
+    { href: '/weather', label: 'footer.weather' },
+    { href: '/regulations', label: 'footer.regulations' },
   ],
-  'Legal & Trust': [
-    { href: '/privacy-policy', label: 'Privacy Policy' },
-    { href: '/species/photo-credits', label: 'Photo Credits' },
-    { href: '/orders', label: 'Orders & trips' },
-    { href: '/terms-of-service', label: 'Terms of Service' },
-    { href: '/editorial-policy', label: 'Editorial Policy' },
-    { href: '/conservation', label: 'Conservation' },
-    { href: '/research', label: 'Research' },
-    { href: '/ocean-sentinel', label: 'Ocean Sentinel App' },
+  'footer.section_legal': [
+    { href: '/privacy-policy', label: 'footer.privacy' },
+    { href: '/species/photo-credits', label: 'footer.photo_credits' },
+    { href: '/orders', label: 'footer.orders' },
+    { href: '/terms-of-service', label: 'footer.terms' },
+    { href: '/editorial-policy', label: 'footer.editorial' },
+    { href: '/conservation', label: 'footer.conservation' },
+    { href: '/research', label: 'footer.research' },
+    { href: '/ocean-sentinel', label: 'footer.ocean_sentinel' },
   ],
-  Connect: [
-    { href: '/contact', label: 'Contact Us' },
-    { href: '/assistant', label: 'AI Assistant' },
+  'footer.section_connect': [
+    { href: '/contact', label: 'footer.contact' },
+    { href: '/assistant', label: 'footer.assistant' },
   ],
 };
 
-export default function Footer() {
+export default async function Footer() {
+  const { t, dir } = await getT();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#15313f] border-t border-white/10">
+    <footer dir={dir} className="bg-[#15313f] border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-10 lg:grid-cols-5">
 
@@ -57,12 +60,10 @@ export default function Footer() {
               <span className="text-lg font-semibold tracking-tight">UAE<span className="font-normal">Angler</span></span>
             </Link>
             <p className="text-slate-200 text-sm leading-relaxed mb-4">
-              {fishingSpots.length} fishing spots, a species field guide, tackle, charters and
-              an angling community across all seven emirates.
+              {t('footer.blurb', { n: fishingSpots.length })}
             </p>
             <p className="text-slate-300 text-sm leading-relaxed mb-4">
-              Built by anglers for anglers, to help everyone fish
-              responsibly and protect UAE waters.
+              {t('footer.mission')}
             </p>
 
             <Link
@@ -84,36 +85,36 @@ export default function Footer() {
           </div>
 
           {Object.entries(footerLinks).map(([section, links]) => {
-            const list = <ul className="space-y-2.5">{links.map(({ href, label }) => <li key={href}><Link href={href} className="text-sm text-slate-200 transition-colors hover:text-white">{label}</Link></li>)}</ul>;
+            const list = <ul className="space-y-2.5">{links.map(({ href, label }) => <li key={href}><Link href={href} className="text-sm text-slate-200 transition-colors hover:text-white">{t(label)}</Link></li>)}</ul>;
             return <div key={section}>
-              <div className="hidden md:block"><h3 className="mb-4 text-sm font-semibold text-white">{section}</h3>{list}</div>
-              <details className="group border-t border-white/15 pt-4 md:hidden"><summary className="flex cursor-pointer list-none items-center justify-between py-1 text-sm font-semibold text-white [&::-webkit-details-marker]:hidden">{section}<ChevronDown size={16} className="transition-transform group-open:rotate-180" aria-hidden="true" /></summary><div className="pt-4">{list}</div></details>
+              <div className="hidden md:block"><h3 className="mb-4 text-sm font-semibold text-white">{t(section)}</h3>{list}</div>
+              <details className="group border-t border-white/15 pt-4 md:hidden"><summary className="flex cursor-pointer list-none items-center justify-between py-1 text-sm font-semibold text-white [&::-webkit-details-marker]:hidden">{t(section)}<ChevronDown size={16} className="transition-transform group-open:rotate-180" aria-hidden="true" /></summary><div className="pt-4">{list}</div></details>
             </div>;
           })}
         </div>
 
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-slate-300 text-xs text-center sm:text-left">
-            © {year} UAEAngler · https://uaeangler.com · All rights reserved
+          <p className="text-slate-300 text-xs text-center sm:text-start">
+            © {year} UAEAngler · https://uaeangler.com · {t('footer.rights')}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-slate-300">
             <Link href="/privacy-policy" className="hover:text-teal-200 transition-colors">
-              Privacy Policy
+              {t('footer.privacy')}
             </Link>
             <Link href="/terms-of-service" className="hover:text-teal-200 transition-colors">
-              Terms of Service
+              {t('footer.terms')}
             </Link>
             <Link href="/editorial-policy" className="hover:text-teal-200 transition-colors">
-              Editorial Policy
+              {t('footer.editorial')}
             </Link>
             <Link href="/conservation" className="hover:text-teal-200 flex items-center gap-1 transition-colors">
               <ShieldCheck className="w-3.5 h-3.5" />
-              Conservation
+              {t('footer.conservation')}
             </Link>
             <Link href="/research" className="hover:text-teal-200 flex items-center gap-1 transition-colors">
               <FlaskConical className="w-3.5 h-3.5" />
-              Research
+              {t('footer.research')}
             </Link>
             <Link href="/ocean-sentinel" className="hover:text-teal-200 flex items-center gap-1 transition-colors">
               <Smartphone className="w-3.5 h-3.5" />

@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { Eye, EyeOff } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { rememberNext, safeNext } from '@/lib/safe-next';
+import { useT } from '@/components/I18nProvider';
 
 function GoogleIcon({ className }: { className?: string }) {
   return (
@@ -34,6 +35,7 @@ function logStorage(label: string) {
 }
 
 export default function LoginPage() {
+  const { t } = useT();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -99,18 +101,18 @@ export default function LoginPage() {
       if (data?.url) {
         window.location.href = data.url;
       } else {
-        setError('Unable to start Google sign-in. Please try again.');
+        setError(t('auth.google_start_failed'));
         setLoading(false);
       }
     } catch (err: any) {
       console.error('[login] signInWithOAuth exception:', err);
-      setError(err?.message ?? 'Google sign-in failed. Please try again.');
+      setError(err?.message ?? t('auth.google_failed'));
       setLoading(false);
     }
   }
 
   return (
-    <AuthShell title="Welcome back" intro="Sign in to your account.">
+    <AuthShell title={t('auth.login_title')} intro={t('auth.login_intro')}>
         <div>
           {error && (
             <div className="mb-6 p-4 rounded-lg text-sm bg-red-500/10 border border-red-500/30 text-red-700">
@@ -120,9 +122,10 @@ export default function LoginPage() {
 
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
-              <label className="block text-sm text-slate-700 mb-1.5">Email</label>
+              <label className="block text-sm text-slate-700 mb-1.5">{t('auth.email')}</label>
               <input
                 type="email"
+                dir="ltr"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -133,24 +136,26 @@ export default function LoginPage() {
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-sm text-slate-700">Password</label>
+                <label className="text-sm text-slate-700">{t('auth.password')}</label>
                 <Link href="/forgot-password" className="text-xs text-teal-800 hover:underline">
-                  Forgot password?
+                  {t('auth.forgot_link')}
                 </Link>
               </div>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
+                  dir="ltr"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Your password"
-                  className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 pr-11 text-[#15313f] placeholder-slate-500 outline-none transition-colors text-sm"
+                  placeholder={t('auth.password_placeholder')}
+                  className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 pe-11 text-[#15313f] placeholder-slate-500 outline-none transition-colors text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-700"
+                  aria-label={showPassword ? t('auth.hide_password') : t('auth.show_password')}
+                  className="absolute end-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-700"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -162,7 +167,7 @@ export default function LoginPage() {
               disabled={loading}
               className="w-full bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition-colors text-sm"
             >
-              {loading ? 'Signing in...' : 'Sign In'}
+              {loading ? t('auth.signing_in') : t('auth.sign_in')}
             </button>
           </form>
 
@@ -171,7 +176,7 @@ export default function LoginPage() {
               <div className="w-full border-t border-slate-200" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="bg-white px-3 text-slate-600">or</span>
+              <span className="bg-white px-3 text-slate-600">{t('auth.or')}</span>
             </div>
           </div>
 
@@ -182,13 +187,13 @@ export default function LoginPage() {
             className="w-full flex items-center justify-center gap-2 bg-white hover:bg-gray-100 disabled:bg-gray-300 disabled:cursor-not-allowed text-slate-600 font-semibold py-3 rounded-lg transition-colors text-sm"
           >
             <GoogleIcon className="w-4 h-4" />
-            {loading ? 'Redirecting...' : 'Sign in with Google'}
+            {loading ? t('auth.redirecting') : t('auth.google_sign_in')}
           </button>
 
           <p className="text-center text-slate-600 text-sm mt-6">
-            No account yet?{' '}
+            {t('auth.no_account')}{' '}
             <Link href="/signup" className="text-teal-800 hover:underline">
-              Create one free
+              {t('auth.create_free')}
             </Link>
           </p>
         </div>

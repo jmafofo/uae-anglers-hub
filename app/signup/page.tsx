@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { Eye, EyeOff } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { rememberNext, safeNext } from '@/lib/safe-next';
+import { useT } from '@/components/I18nProvider';
 
 function GoogleIcon({ className }: { className?: string }) {
   return (
@@ -20,6 +21,7 @@ function GoogleIcon({ className }: { className?: string }) {
 }
 
 export default function SignUpPage() {
+  const { t } = useT();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -44,11 +46,11 @@ export default function SignUpPage() {
   }, [router]);
 
   function validatePassword(pw: string): string | null {
-    if (pw.length < 8) return 'Password must be at least 8 characters.';
+    if (pw.length < 8) return t('auth.pw_too_short');
     const hasNumber = /\d/.test(pw);
     const hasSpecial = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(pw);
     if (!hasNumber && !hasSpecial) {
-      return 'Password must contain at least one number or special character.';
+      return t('auth.pw_needs_number');
     }
     return null;
   }
@@ -95,7 +97,7 @@ export default function SignUpPage() {
     } else {
       setMessage({
         type: 'success',
-        text: 'Check your email for a confirmation link to activate your account.',
+        text: t('auth.check_email_confirm'),
       });
     }
     setLoading(false);
@@ -122,18 +124,18 @@ export default function SignUpPage() {
       if (data?.url) {
         window.location.href = data.url;
       } else {
-        setMessage({ type: 'error', text: 'Unable to start Google sign-up. Please try again.' });
+        setMessage({ type: 'error', text: t('auth.google_signup_start_failed') });
         setLoading(false);
       }
     } catch (err: any) {
       console.error('[signup] signInWithOAuth exception:', err);
-      setMessage({ type: 'error', text: err?.message ?? 'Google sign-up failed. Please try again.' });
+      setMessage({ type: 'error', text: err?.message ?? t('auth.google_signup_failed') });
       setLoading(false);
     }
   }
 
   return (
-    <AuthShell title="Create your account" intro="Join free to log catches, follow anglers and chat.">
+    <AuthShell title={t('auth.signup_title')} intro={t('auth.signup_intro')}>
         <div>
           {message && (
             <div
@@ -149,21 +151,22 @@ export default function SignUpPage() {
 
           <form onSubmit={handleSignUp} className="space-y-5">
             <div>
-              <label className="block text-sm text-slate-700 mb-1.5">Display Name</label>
+              <label className="block text-sm text-slate-700 mb-1.5">{t('auth.display_name')}</label>
               <input
                 type="text"
                 required
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
-                placeholder="Your angler name"
+                placeholder={t('auth.display_name_placeholder')}
                 className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 text-[#15313f] placeholder-slate-500 outline-none transition-colors text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-sm text-slate-700 mb-1.5">Email</label>
+              <label className="block text-sm text-slate-700 mb-1.5">{t('auth.email')}</label>
               <input
                 type="email"
+                dir="ltr"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -173,21 +176,23 @@ export default function SignUpPage() {
             </div>
 
             <div>
-              <label className="block text-sm text-slate-700 mb-1.5">Password</label>
+              <label className="block text-sm text-slate-700 mb-1.5">{t('auth.password')}</label>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
+                  dir="ltr"
                   required
                   minLength={8}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Min. 8 characters"
-                  className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 pr-11 text-[#15313f] placeholder-slate-500 outline-none transition-colors text-sm"
+                  placeholder={t('auth.pw_min_placeholder')}
+                  className="w-full bg-white border border-slate-300 focus:border-teal-700 rounded-lg px-4 py-3 pe-11 text-[#15313f] placeholder-slate-500 outline-none transition-colors text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-700"
+                  aria-label={showPassword ? t('auth.hide_password') : t('auth.show_password')}
+                  className="absolute end-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-700"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -199,7 +204,7 @@ export default function SignUpPage() {
               disabled={loading}
               className="w-full bg-[#23675e] hover:bg-[#174e47] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition-colors text-sm"
             >
-              {loading ? 'Creating account...' : 'Create Account'}
+              {loading ? t('auth.creating_account') : t('auth.create_account')}
             </button>
           </form>
 
@@ -208,7 +213,7 @@ export default function SignUpPage() {
               <div className="w-full border-t border-slate-200" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="bg-white px-3 text-slate-600">or</span>
+              <span className="bg-white px-3 text-slate-600">{t('auth.or')}</span>
             </div>
           </div>
 
@@ -219,22 +224,22 @@ export default function SignUpPage() {
             className="w-full flex items-center justify-center gap-2 bg-white hover:bg-gray-100 disabled:bg-gray-300 disabled:cursor-not-allowed text-slate-600 font-semibold py-3 rounded-lg transition-colors text-sm"
           >
             <GoogleIcon className="w-4 h-4" />
-            {loading ? 'Redirecting...' : 'Sign up with Google'}
+            {loading ? t('auth.redirecting') : t('auth.google_sign_up')}
           </button>
 
           <p className="text-center text-slate-600 text-sm mt-6">
-            Already have an account?{' '}
+            {t('auth.have_account')}{' '}
             <Link href="/login" className="text-teal-800 hover:underline">
-              Sign in
+              {t('auth.sign_in_link')}
             </Link>
           </p>
         </div>
 
         <p className="text-center text-slate-600 text-xs mt-6">
-          By signing up you agree to our{' '}
-          <Link href="/terms-of-service" className="text-slate-600 hover:underline">Terms</Link>
-          {' '}and{' '}
-          <Link href="/privacy-policy" className="text-slate-600 hover:underline">Privacy Policy</Link>
+          {t('auth.agree_prefix')}{' '}
+          <Link href="/terms-of-service" className="text-slate-600 hover:underline">{t('auth.terms')}</Link>
+          {' '}{t('auth.agree_and')}{' '}
+          <Link href="/privacy-policy" className="text-slate-600 hover:underline">{t('auth.privacy')}</Link>
         </p>
     </AuthShell>
   );

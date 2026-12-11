@@ -6,6 +6,10 @@ import Footer from '@/components/Footer';
 import AIChatButton from '@/components/AIChatButton';
 import PwaRegister from '@/components/PwaRegister';
 import OnlineHeartbeat from '@/components/OnlineHeartbeat';
+import { I18nProvider } from '@/components/I18nProvider';
+import { getLocale } from '@/lib/i18n/server';
+import { loadMessages, english } from '@/lib/i18n/messages';
+import { translate } from '@/lib/i18n/config';
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, SOCIAL_IMAGE, SOCIAL_TITLE, SOCIAL_DESCRIPTION } from '@/lib/seo';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap' });
@@ -81,13 +85,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // The chosen language. Translated parts (menu, footer, translated pages) set their own
+  // direction, so pages not translated yet stay as normal left-to-right English.
+  const locale = await getLocale();
+  const messages = await loadMessages(locale);
   return (
-    <html lang="en" dir="ltr">
+    <html lang={locale} dir="ltr">
       <head>
         {GOOGLE_ADS_CLIENT && (
           <script
@@ -98,13 +106,15 @@ export default function RootLayout({
         )}
       </head>
       <body className={`${inter.className} ${display.variable} bg-[#f5f8f7] text-[#15313f] antialiased`}>
-        <a href="#main-content" className="skip-link">Skip to content</a>
+        <I18nProvider locale={locale} messages={messages}>
+        <a href="#main-content" className="skip-link">{translate(messages, english, 'nav.skip')}</a>
         <Navbar />
         <main id="main-content">{children}</main>
         <Footer />
         <AIChatButton />
         <PwaRegister />
         <OnlineHeartbeat />
+        </I18nProvider>
       </body>
     </html>
   );

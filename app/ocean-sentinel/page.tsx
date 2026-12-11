@@ -8,10 +8,12 @@ import { Fish, WifiOff, Database, Link as LinkIcon, ChevronRight, Smartphone, St
 import { APP_STORE_URL, GOOGLE_PLAY_URL, ANDROID_APK_URL } from '@/lib/ocean-sentinel';
 import { fishSpecies } from '@/lib/species';
 import { getSupabase } from '@/lib/supabase';
+import { useT } from '@/components/I18nProvider';
 
 // ── Realistic phone screen mockups ───────────────────────────────────────────
 
 function PhoneHomeScreen() {
+  const { t } = useT();
   return (
     <div className="w-full h-full flex flex-col" style={{ background: '#0a1628', fontFamily: 'system-ui, sans-serif' }}>
       {/* Status bar */}
@@ -26,19 +28,19 @@ function PhoneHomeScreen() {
       {/* Header */}
       <div className="px-3 pt-1 pb-2" style={{ borderBottom: '1px solid #142954' }}>
         <div style={{ color: '#e8f4fd', fontWeight: 800, fontSize: 11 }}>Ocean Sentinel</div>
-        <div style={{ color: '#8ab4d4', fontSize: 7, marginTop: 1 }}>UAE Fish Identification</div>
+        <div style={{ color: '#8ab4d4', fontSize: 7, marginTop: 1 }}>{t('os.mock_tagline')}</div>
       </div>
       {/* Quick action */}
       <div className="px-3 pt-2">
         <div className="rounded-lg flex items-center justify-center gap-1.5" style={{ background: '#00d4aa', padding: '6px 0', marginBottom: 8 }}>
           <Camera size={10} color="#0a1628" />
-          <span style={{ color: '#0a1628', fontWeight: 700, fontSize: 8 }}>Scan Fish</span>
+          <span style={{ color: '#0a1628', fontWeight: 700, fontSize: 8 }}>{t('os.mock_scan')}</span>
         </div>
-        <div style={{ color: '#8ab4d4', fontSize: 7, marginBottom: 6, fontWeight: 600 }}>RECENT IDENTIFICATIONS</div>
+        <div style={{ color: '#8ab4d4', fontSize: 7, marginBottom: 6, fontWeight: 600 }}>{t('os.mock_recent')}</div>
         {[
-          { name: 'Sobaity Seabream', conf: 85, time: '2h ago', color: '#00d4aa' },
-          { name: 'Yellowfin Tuna', conf: 91, time: '1d ago', color: '#00d4aa' },
-          { name: 'Unidentified', conf: 32, time: '2d ago', color: '#ffb74d' },
+          { name: 'Sobaity Seabream', conf: 85, time: t('os.mock_2h'), color: '#00d4aa' },
+          { name: 'Yellowfin Tuna', conf: 91, time: t('os.mock_1d'), color: '#00d4aa' },
+          { name: t('os.mock_unidentified'), conf: 32, time: t('os.mock_2d'), color: '#ffb74d' },
         ].map((item) => (
           <div key={item.name} className="flex items-center justify-between rounded-lg mb-1.5" style={{ background: '#0f2044', padding: '5px 7px' }}>
             <div>
@@ -54,12 +56,13 @@ function PhoneHomeScreen() {
 }
 
 function PhoneCameraScreen() {
+  const { t } = useT();
   return (
     <div className="w-full h-full flex flex-col relative" style={{ background: '#000' }}>
       {/* Top bar */}
       <div className="flex justify-between items-center px-3 py-2" style={{ background: 'rgba(0,0,0,0.6)' }}>
         <span style={{ width: 9 }} />
-        <span style={{ color: '#fff', fontWeight: 700, fontSize: 8 }}>Fish Scanner</span>
+        <span style={{ color: '#fff', fontWeight: 700, fontSize: 8 }}>{t('os.mock_scanner')}</span>
         <RefreshCw size={9} color="#fff" />
       </div>
       {/* Viewfinder area */}
@@ -77,7 +80,7 @@ function PhoneCameraScreen() {
             <div key={i} style={{ position: 'absolute', width: 14, height: 14, ...style }} />
           ))}
         </div>
-        <div style={{ color: 'rgba(255,255,255,0.6)', fontSize: 6.5, marginTop: 6, zIndex: 2 }}>Centre the fish in the frame</div>
+        <div style={{ color: 'rgba(255,255,255,0.6)', fontSize: 6.5, marginTop: 6, zIndex: 2 }}>{t('os.mock_centre')}</div>
         {/* GPS badge */}
         <div className="flex items-center gap-1 rounded-full px-2 py-0.5 mt-2" style={{ background: 'rgba(0,212,170,0.2)', border: '1px solid #00d4aa', zIndex: 2 }}>
           <MapPin size={6} color="#00d4aa" />
@@ -97,11 +100,12 @@ function PhoneCameraScreen() {
 }
 
 function PhoneResultScreen() {
+  const { t } = useT();
   return (
     <div className="w-full h-full flex flex-col" style={{ background: '#0a1628' }}>
       <div className="px-3 pt-3 pb-2 flex items-center gap-2" style={{ borderBottom: '1px solid #142954' }}>
-        <span style={{ fontSize: 10, color: '#e8f4fd' }}>←</span>
-        <span style={{ color: '#e8f4fd', fontWeight: 700, fontSize: 9 }}>Identification Result</span>
+        <span className="inline-block rtl:rotate-180" style={{ fontSize: 10, color: '#e8f4fd' }}>←</span>
+        <span style={{ color: '#e8f4fd', fontWeight: 700, fontSize: 9 }}>{t('os.mock_result')}</span>
       </div>
       {/* Fish image placeholder */}
       <div className="mx-3 mt-2 rounded-xl overflow-hidden" style={{ background: '#0f2044', height: 44, border: '1px solid #142954' }}>
@@ -122,11 +126,11 @@ function PhoneResultScreen() {
         <div className="rounded-full overflow-hidden" style={{ height: 4, background: '#142954' }}>
           <div className="h-full rounded-full" style={{ width: '85%', background: '#00d4aa' }} />
         </div>
-        <div style={{ color: '#8ab4d4', fontSize: 6, marginTop: 3 }}>Pointed snout · yellow fin tips · Arabian Gulf</div>
+        <div style={{ color: '#8ab4d4', fontSize: 6, marginTop: 3 }}>{t('os.mock_features')}</div>
       </div>
       {/* Alternatives */}
       <div className="px-3 mt-2">
-        <div style={{ color: '#8ab4d4', fontSize: 6.5, fontWeight: 600, marginBottom: 4 }}>ALTERNATIVES</div>
+        <div style={{ color: '#8ab4d4', fontSize: 6.5, fontWeight: 600, marginBottom: 4 }}>{t('os.mock_alternatives')}</div>
         {[{ name: 'Emperor Bream', pct: 52 }, { name: 'Silver Grunt', pct: 31 }].map((a) => (
           <div key={a.name} className="flex items-center justify-between rounded-lg mb-1" style={{ background: '#0f2044', padding: '4px 7px' }}>
             <span style={{ color: '#c5dff0', fontSize: 7 }}>{a.name}</span>
@@ -137,18 +141,19 @@ function PhoneResultScreen() {
       {/* Save button */}
       <div className="mx-3 mt-auto mb-2 rounded-xl flex items-center justify-center gap-1" style={{ background: '#00d4aa', padding: '7px 0' }}>
         <Check size={8} color="#0a1628" />
-        <span style={{ color: '#0a1628', fontWeight: 700, fontSize: 8 }}>Save to Diary</span>
+        <span style={{ color: '#0a1628', fontWeight: 700, fontSize: 8 }}>{t('os.mock_save')}</span>
       </div>
     </div>
   );
 }
 
 function PhoneDetailScreen() {
+  const { t } = useT();
   return (
     <div className="w-full h-full flex flex-col" style={{ background: '#0a1628' }}>
       <div className="px-3 pt-3 pb-2 flex items-center gap-2" style={{ borderBottom: '1px solid #142954' }}>
-        <span style={{ fontSize: 10, color: '#e8f4fd' }}>←</span>
-        <span style={{ color: '#e8f4fd', fontWeight: 700, fontSize: 9 }}>Species Detail</span>
+        <span className="inline-block rtl:rotate-180" style={{ fontSize: 10, color: '#e8f4fd' }}>←</span>
+        <span style={{ color: '#e8f4fd', fontWeight: 700, fontSize: 9 }}>{t('os.mock_detail')}</span>
       </div>
       <div className="px-3 pt-2">
         <div style={{ color: '#e8f4fd', fontWeight: 800, fontSize: 11 }}>Sobaity Seabream</div>
@@ -156,9 +161,9 @@ function PhoneDetailScreen() {
         {/* Chips */}
         <div className="flex flex-wrap gap-1 mb-3">
           {[
-            { label: 'Reef', color: '#00d4aa' },
-            { label: 'Arabian Gulf', color: '#4fc3f7' },
-            { label: 'Edible', color: '#81c784' },
+            { label: t('os.mock_reef'), color: '#00d4aa' },
+            { label: t('os.mock_arabian_gulf'), color: '#4fc3f7' },
+            { label: t('os.mock_edible'), color: '#81c784' },
             { label: 'LC', color: '#aaa' },
           ].map((chip) => (
             <span key={chip.label} style={{ background: '#0f2044', color: chip.color, fontSize: 6.5, fontWeight: 600, borderRadius: 5, padding: '2px 6px', border: `1px solid ${chip.color}30` }}>
@@ -168,10 +173,10 @@ function PhoneDetailScreen() {
         </div>
         {/* Info rows */}
         {[
-          { k: 'Max size', v: '75 cm' },
-          { k: 'Max weight', v: '12 kg' },
-          { k: 'Depth', v: '10–80 m' },
-          { k: 'Diet', v: 'Crustaceans, fish' },
+          { k: t('os.mock_max_size'), v: '75 cm' },
+          { k: t('os.mock_max_weight'), v: '12 kg' },
+          { k: t('os.mock_depth'), v: '10–80 m' },
+          { k: t('os.mock_diet'), v: t('os.mock_diet_value') },
         ].map(({ k, v }) => (
           <div key={k} className="flex justify-between mb-1" style={{ borderBottom: '1px solid #0f2044', paddingBottom: 3 }}>
             <span style={{ color: '#8ab4d4', fontSize: 6.5 }}>{k}</span>
@@ -179,7 +184,7 @@ function PhoneDetailScreen() {
           </div>
         ))}
         <div style={{ color: '#c5dff0', fontSize: 6.5, lineHeight: 1.5, marginTop: 5 }}>
-          A prized sport fish of the Arabian Gulf, often found around rocky reefs and coral patches...
+          {t('os.mock_desc')}
         </div>
       </div>
     </div>
@@ -187,17 +192,18 @@ function PhoneDetailScreen() {
 }
 
 function PhoneCatchesScreen() {
+  const { t } = useT();
   return (
     <div className="w-full h-full flex flex-col" style={{ background: '#0a1628' }}>
       <div className="px-3 pt-3 pb-2" style={{ borderBottom: '1px solid #142954' }}>
-        <div style={{ color: '#e8f4fd', fontWeight: 800, fontSize: 11 }}>My Catches</div>
-        <div style={{ color: '#8ab4d4', fontSize: 7 }}>3 recorded this week</div>
+        <div style={{ color: '#e8f4fd', fontWeight: 800, fontSize: 11 }}>{t('os.mock_my_catches')}</div>
+        <div style={{ color: '#8ab4d4', fontSize: 7 }}>{t('os.mock_this_week')}</div>
       </div>
       <div className="px-3 pt-2 flex-1">
         {[
-          { name: 'Sobaity Seabream', sci: 'Sparidentex hasta', time: 'Today, 09:14', loc: 'Dubai Marina', conf: 85 },
-          { name: 'Yellowfin Tuna', sci: 'Thunnus albacares', time: 'Yesterday', loc: 'Fujairah offshore', conf: 91 },
-          { name: 'Unidentified', sci: 'unnamed_0007', time: '2 days ago', loc: 'Abu Dhabi', conf: 32 },
+          { name: 'Sobaity Seabream', sci: 'Sparidentex hasta', time: t('os.mock_today'), loc: 'Dubai Marina', conf: 85 },
+          { name: 'Yellowfin Tuna', sci: 'Thunnus albacares', time: t('os.mock_yesterday'), loc: t('os.mock_fujairah_offshore'), conf: 91 },
+          { name: t('os.mock_unidentified'), sci: 'unnamed_0007', time: t('os.mock_2_days'), loc: 'Abu Dhabi', conf: 32 },
         ].map((c, i) => (
           <div key={i} className="rounded-xl mb-2 p-2" style={{ background: '#0f2044', border: '1px solid #142954' }}>
             <div className="flex justify-between items-start">
@@ -227,19 +233,20 @@ function PhoneCatchesScreen() {
   );
 }
 
+// Phrase keys; translated at render.
 const APP_SCREENS = [
-  { label: 'Home Screen',    desc: 'Quick access to camera and recent IDs', Screen: PhoneHomeScreen },
-  { label: 'Camera Capture', desc: 'Point & shoot with GPS lock',            Screen: PhoneCameraScreen },
-  { label: 'Species Result', desc: 'Top-3 candidates with visual evidence',  Screen: PhoneResultScreen },
-  { label: 'Species Detail', desc: 'Full info: diet, habitat, conservation', Screen: PhoneDetailScreen },
-  { label: 'My Catches',     desc: 'Your catches, saved to your UAEAngler account',    Screen: PhoneCatchesScreen },
+  { label: 'os.screen_home', desc: 'os.screen_home_desc', Screen: PhoneHomeScreen },
+  { label: 'os.screen_camera', desc: 'os.screen_camera_desc', Screen: PhoneCameraScreen },
+  { label: 'os.screen_result', desc: 'os.screen_result_desc', Screen: PhoneResultScreen },
+  { label: 'os.mock_detail', desc: 'os.screen_detail_desc', Screen: PhoneDetailScreen },
+  { label: 'os.mock_my_catches', desc: 'os.screen_catches_desc', Screen: PhoneCatchesScreen },
 ];
 
 function StoreButton({ href, small, big }: { href: string; small: string; big: string }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-white border border-slate-300 hover:border-teal-700 rounded-xl px-5 py-3 transition-all">
       <Smartphone className="h-6 w-6 text-teal-800" strokeWidth={1.5} />
-      <div className="text-left">
+      <div className="text-start">
         <p className="text-xs text-slate-600">{small}</p>
         <p className="text-[#15313f] font-bold text-sm">{big}</p>
       </div>
@@ -248,6 +255,7 @@ function StoreButton({ href, small, big }: { href: string; small: string; big: s
 }
 
 export default function OceanSentinelPage() {
+  const { t, dir } = useT();
   const speciesCount = fishSpecies.length;
   const [justSubscribed, setJustSubscribed] = useState(false);
 
@@ -272,11 +280,11 @@ export default function OceanSentinelPage() {
     });
     const { url, error } = await res.json();
     if (url) window.location.href = url;
-    else alert(error ?? 'Something went wrong');
+    else alert(error ?? t('os.checkout_error'));
   }
 
   return (
-    <div className="min-h-screen">
+    <div dir={dir} className="min-h-screen">
       {/* Hero */}
       <section
         className="relative pt-28 pb-20 px-4 overflow-hidden"
@@ -290,31 +298,29 @@ export default function OceanSentinelPage() {
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           {justSubscribed && (
             <div className="inline-flex items-center gap-2 bg-teal-500/20 border border-teal-500/50 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-4">
-              <Check className="w-4 h-4" /> Premium is on. Sign in to Ocean Sentinel with this account and the AI tools unlock straight away.
+              <Check className="w-4 h-4" /> {t('os.premium_on')}
             </div>
           )}
           <div className="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 rounded-full px-4 py-1.5 text-teal-800 text-sm mb-6">
             <Smartphone className="w-4 h-4" />
-            {APP_STORE_URL ? 'Available on iPhone and Android' : 'Available on Android · iPhone coming soon'}
+            {APP_STORE_URL ? t('os.available_both') : t('os.available_android')}
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif tracking-tight text-[#15313f] mb-4">
             Ocean Sentinel
           </h1>
-          <p className="text-2xl font-semibold text-teal-800 mb-5">AI Fish Identification App</p>
+          <p className="text-2xl font-semibold text-teal-800 mb-5">{t('os.subtitle')}</p>
           <p className="text-slate-600 text-lg max-w-2xl mx-auto mb-8">
-            Photograph a fish, get the species name in seconds — with GPS-matched results filtered
-            to your exact UAE coast. Find your way to fishing spots, follow fellow anglers, and get
-            real-time push notifications. Powered by Claude Vision AI, built for the angling community.
+            {t('os.hero_body')}
           </p>
 
           {/* Download buttons */}
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-4">
-            {APP_STORE_URL && <StoreButton href={APP_STORE_URL} small="Download on the" big="App Store" />}
-            <StoreButton href={GOOGLE_PLAY_URL || ANDROID_APK_URL} small={GOOGLE_PLAY_URL ? 'Get it on' : 'Download for'} big={GOOGLE_PLAY_URL ? 'Google Play' : 'Android'} />
+            {APP_STORE_URL && <StoreButton href={APP_STORE_URL} small={t('os.download_on')} big="App Store" />}
+            <StoreButton href={GOOGLE_PLAY_URL || ANDROID_APK_URL} small={GOOGLE_PLAY_URL ? t('os.get_it_on') : t('os.download_for')} big={GOOGLE_PLAY_URL ? 'Google Play' : 'Android'} />
           </div>
-          {!APP_STORE_URL && <p className="text-slate-600 text-sm mb-3">The Android download does not install on iPhone. The iPhone app is coming to the App Store soon.</p>}
+          {!APP_STORE_URL && <p className="text-slate-600 text-sm mb-3">{t('os.android_not_iphone')}</p>}
           <a href="#pricing" className="text-teal-800 hover:text-teal-800 transition-colors text-sm underline underline-offset-2">
-            View pricing: free download, AI tools from AED&nbsp;25 a month →
+            {t('os.view_pricing', { price: 'AED\u00a025' })} <span aria-hidden className="inline-block rtl:rotate-180">→</span>
           </a>
         </div>
       </section>
@@ -322,62 +328,62 @@ export default function OceanSentinelPage() {
       <div className="max-w-5xl mx-auto px-4 pb-16 space-y-20">
         {/* Feature Highlights */}
         <section>
-          <h2 className="text-2xl font-bold text-[#15313f] mb-8 text-center">Why Ocean Sentinel?</h2>
+          <h2 className="text-2xl font-bold text-[#15313f] mb-8 text-center">{t('os.why')}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {[
               {
                 icon: Star,
-                title: 'Claude Vision AI',
-                desc: `Anthropic Claude Vision identifies ${speciesCount}+ UAE species from a single photo. Returns top-3 candidates with confidence scores and the visual features that led to each ID.`,
+                title: t('os.f_ai_title'),
+                desc: t('os.f_ai_desc', { n: speciesCount }),
                 color: 'text-teal-800 bg-teal-500/10',
                 badge: null,
               },
               {
                 icon: WifiOff,
-                title: 'GPS-Filtered Results',
-                desc: 'Your GPS position determines which coast you\'re fishing — Arabian Gulf or Gulf of Oman. The AI only considers species native to that zone, cutting false matches dramatically.',
+                title: t('os.f_gps_title'),
+                desc: t('os.f_gps_desc'),
                 color: 'text-teal-800 bg-teal-500/10',
-                badge: 'Key Feature',
+                badge: t('os.badge_key'),
               },
               {
                 icon: Database,
-                title: 'Full Species Database',
-                desc: `Scientific names, habitat, diet, depth range, conservation status, and fun facts for every species. ${speciesCount} species and growing.`,
+                title: t('os.f_db_title'),
+                desc: t('os.f_db_desc', { n: speciesCount }),
                 color: 'text-teal-800 bg-teal-500/10',
                 badge: null,
               },
               {
                 icon: LinkIcon,
-                title: 'Sync to uaeangler.com',
-                desc: 'Log catches directly from your identification results. Your Ocean Sentinel history syncs seamlessly with your UAEAngler profile.',
+                title: t('os.f_sync_title'),
+                desc: t('os.f_sync_desc'),
                 color: 'text-teal-800 bg-teal-500/10',
                 badge: null,
               },
               {
                 icon: Bell,
-                title: 'Push Notifications',
-                desc: 'Get notified when someone likes your catch, comments on your post, or when new spots are added. Real-time alerts powered by Expo Push + Supabase.',
+                title: t('os.f_push_title'),
+                desc: t('os.f_push_desc'),
                 color: 'text-amber-800 bg-amber-500/10',
-                badge: 'New',
+                badge: t('os.badge_new'),
               },
               {
                 icon: Database,
-                title: 'Community Feed',
-                desc: 'Follow other anglers, like and comment on their catches, and discover what\'s biting across the UAE. Social fishing, built in.',
+                title: t('os.f_feed_title'),
+                desc: t('os.f_feed_desc'),
                 color: 'text-teal-800 bg-teal-500/10',
-                badge: 'New',
+                badge: t('os.badge_new'),
               },
               {
                 icon: WifiOff,
-                title: 'GPS Spot Navigation',
-                desc: 'Browse UAE fishing spots with live distance, bearing, and ETA. Turn-by-turn navigation with real-time polyline tracking on hybrid maps.',
+                title: t('os.f_nav_title'),
+                desc: t('os.f_nav_desc'),
                 color: 'text-teal-800 bg-teal-500/10',
-                badge: 'New',
+                badge: t('os.badge_new'),
               },
             ].map(({ icon: Icon, title, desc, color, badge }) => (
               <div key={title} className="p-6 rounded-2xl bg-white border border-slate-200 relative">
                 {badge && (
-                  <span className={`absolute top-4 right-4 text-xs px-2 py-0.5 rounded-full ${
+                  <span className={`absolute top-4 end-4 text-xs px-2 py-0.5 rounded-full ${
                     badge === 'Coming Soon' ? 'bg-yellow-500/20 text-yellow-800 border border-yellow-500/30' : 'bg-teal-500/20 text-teal-800 border border-teal-500/30'
                   }`}>
                     {badge}
@@ -395,8 +401,8 @@ export default function OceanSentinelPage() {
 
         {/* App Screenshots */}
         <section>
-          <h2 className="text-2xl font-bold text-[#15313f] mb-3 text-center">App Preview</h2>
-          <p className="text-slate-600 text-center mb-10 text-sm">5 screens designed for use in bright sunlight, one-handed, on a moving boat.</p>
+          <h2 className="text-2xl font-bold text-[#15313f] mb-3 text-center">{t('os.preview')}</h2>
+          <p className="text-slate-600 text-center mb-10 text-sm">{t('os.preview_sub')}</p>
           <div className="flex flex-wrap justify-center gap-5">
             {APP_SCREENS.map(({ label, desc, Screen }) => (
               <div key={label} className="flex flex-col items-center gap-3">
@@ -415,8 +421,8 @@ export default function OceanSentinelPage() {
                   <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', zIndex: 10, width: 32, height: 6, background: 'rgba(0,0,0,0.8)', borderRadius: '0 0 8px 8px' }} />
                   <Screen />
                 </div>
-                <p className="text-[#15313f] text-xs font-semibold">{label}</p>
-                <p className="text-slate-600 text-xs text-center" style={{ maxWidth: 144 }}>{desc}</p>
+                <p className="text-[#15313f] text-xs font-semibold text-center" style={{ maxWidth: 144 }}>{t(label)}</p>
+                <p className="text-slate-600 text-xs text-center" style={{ maxWidth: 144 }}>{t(desc)}</p>
               </div>
             ))}
           </div>
@@ -424,18 +430,18 @@ export default function OceanSentinelPage() {
 
         {/* Tech specs */}
         <section className="p-8 rounded-2xl bg-gradient-to-br from-teal-50 to-teal-50 border border-teal-500/20">
-          <h2 className="text-2xl font-bold text-[#15313f] mb-6">Technical Details</h2>
+          <h2 className="text-2xl font-bold text-[#15313f] mb-6">{t('os.tech')}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
             {[
-              { label: 'AI Model',          value: 'Claude Vision (Sonnet)' },
-              { label: 'Location Aware',    value: 'GPS coast filtering' },
-              { label: 'Species Coverage',  value: `${speciesCount}+ UAE species` },
-              { label: 'ID Candidates',     value: 'Top 3 with evidence' },
-              { label: 'Platforms',         value: 'iOS 15+ / Android 10+' },
-              { label: 'Data Sync',         value: 'uaeangler.com cloud' },
-              { label: 'Social Features',   value: 'Community feed, likes, comments' },
-              { label: 'Navigation',        value: 'GPS spots + live polyline routing' },
-              { label: 'Notifications',     value: 'Expo Push + Supabase realtime' },
+              { label: t('os.t_model'), value: 'Claude Vision (Sonnet)' },
+              { label: t('os.t_location'), value: t('os.t_location_v') },
+              { label: t('os.t_species'), value: t('os.t_species_v', { n: speciesCount }) },
+              { label: t('os.t_candidates'), value: t('os.t_candidates_v') },
+              { label: t('os.t_platforms'), value: 'iOS 15+ / Android 10+' },
+              { label: t('os.t_sync'), value: t('os.t_sync_v') },
+              { label: t('os.t_social'), value: t('os.t_social_v') },
+              { label: t('os.t_nav'), value: t('os.t_nav_v') },
+              { label: t('os.t_notif'), value: t('os.t_notif_v') },
             ].map(({ label, value }) => (
               <div key={label}>
                 <p className="text-slate-600 text-xs mb-1">{label}</p>
@@ -447,22 +453,22 @@ export default function OceanSentinelPage() {
 
         {/* Pricing */}
         <section id="pricing">
-          <h2 className="text-2xl font-bold text-[#15313f] mb-3 text-center">Simple Pricing</h2>
-          <p className="text-slate-600 text-center text-sm mb-10">The app is free to download. The AI tools are part of Premium, paid here on the website. Premium unlocks the app on the same account as soon as payment is received.</p>
+          <h2 className="text-2xl font-bold text-[#15313f] mb-3 text-center">{t('os.pricing')}</h2>
+          <p className="text-slate-600 text-center text-sm mb-10">{t('os.pricing_sub')}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
             {/* Free */}
             <div className="p-7 rounded-2xl bg-white border border-slate-200 flex flex-col">
-              <p className="text-slate-600 text-sm font-semibold mb-1">Free</p>
+              <p className="text-slate-600 text-sm font-semibold mb-1">{t('os.free')}</p>
               <p className="text-4xl font-extrabold text-[#15313f] mb-1">AED 0</p>
-              <p className="text-slate-600 text-xs mb-6">Free download</p>
+              <p className="text-slate-600 text-xs mb-6">{t('os.free_download')}</p>
               <ul className="space-y-2.5 text-sm text-slate-700 flex-1 mb-8">
                 {[
-                  `${speciesCount}+ UAE species guide to browse`,
-                  'Fishing spots with directions',
-                  'Weather outlook',
-                  'Log your catches to your UAEAngler account',
-                  'Community feed & social features',
-                  'Push notifications',
+                  t('os.free_1', { n: speciesCount }),
+                  t('os.free_2'),
+                  t('os.free_3'),
+                  t('os.free_4'),
+                  t('os.free_5'),
+                  t('os.free_6'),
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-teal-800 mt-0.5 shrink-0" />
@@ -474,25 +480,25 @@ export default function OceanSentinelPage() {
                 href="/downloads"
                 className="block text-center bg-slate-100 hover:bg-slate-100 border border-slate-200 text-[#15313f] font-semibold rounded-xl py-3 text-sm transition-all"
               >
-                Download Free
+                {t('os.download_free')}
               </Link>
             </div>
             {/* Premium */}
             <div className="p-7 rounded-2xl bg-gradient-to-br from-teal-50 to-teal-50 border border-teal-500/40 flex flex-col relative">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#23675e] text-white text-xs font-bold px-3 py-1 rounded-full">
-                BEST VALUE
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#23675e] text-white text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">
+                {t('os.best_value')}
               </div>
               <p className="text-teal-800 text-sm font-semibold mb-1">Premium</p>
               <p className="text-4xl font-extrabold text-[#15313f] mb-1">AED 25</p>
-              <p className="text-slate-600 text-xs mb-6">a month · cancel anytime · or AED 250 a year, 2 months free</p>
+              <p className="text-slate-600 text-xs mb-6">{t('os.premium_terms', { month: 'AED 25', year: 'AED 250' })}</p>
               <ul className="space-y-2.5 text-sm text-slate-700 flex-1 mb-8">
                 {[
-                  'Everything in Free',
-                  'AI fish identification from a photo',
-                  'The UAEAngler fishing assistant',
-                  'AI water pollution checks',
-                  'No sponsor ads on uaeangler.com',
-                  'Your live position on trip guides',
+                  t('os.prem_1'),
+                  t('os.prem_2'),
+                  t('os.prem_3'),
+                  t('os.prem_4'),
+                  t('os.prem_5'),
+                  t('os.prem_6'),
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-teal-800 mt-0.5 shrink-0" />
@@ -505,14 +511,14 @@ export default function OceanSentinelPage() {
                   onClick={() => handleSubscribe('year')}
                   className="flex flex-col items-center justify-center bg-[#23675e] hover:bg-[#174e47] text-white font-semibold rounded-xl py-3 text-sm transition-all"
                 >
-                  <span className="flex items-center gap-2"><BadgeCheck className="w-4 h-4" />Go Premium yearly · AED 250</span>
-                  <span className="text-xs font-normal text-teal-50">2 months free, about AED 21 a month</span>
+                  <span className="flex items-center gap-2"><BadgeCheck className="w-4 h-4" />{t('os.go_yearly', { price: 'AED 250' })}</span>
+                  <span className="text-xs font-normal text-teal-50">{t('os.yearly_note', { price: 'AED 21' })}</span>
                 </button>
                 <button
                   onClick={() => handleSubscribe('month')}
                   className="flex items-center justify-center gap-2 border border-[#23675e] bg-white hover:bg-teal-50 text-[#23675e] font-semibold rounded-xl py-3 text-sm transition-all"
                 >
-                  Monthly · AED 25 a month
+                  {t('os.monthly', { price: 'AED 25' })}
                 </button>
               </div>
             </div>
@@ -521,7 +527,7 @@ export default function OceanSentinelPage() {
 
         {/* Links to related pages */}
         <section>
-          <h2 className="text-2xl font-bold text-[#15313f] mb-6 text-center">Explore More</h2>
+          <h2 className="text-2xl font-bold text-[#15313f] mb-6 text-center">{t('os.explore')}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Link
               href="/species"
@@ -532,11 +538,11 @@ export default function OceanSentinelPage() {
                   <BookOpen className="w-5 h-5 text-teal-800" />
                 </div>
                 <div>
-                  <p className="text-[#15313f] font-semibold">Species Guide</p>
-                  <p className="text-slate-600 text-sm">Browse all {speciesCount} species with full details</p>
+                  <p className="text-[#15313f] font-semibold">{t('os.species_guide')}</p>
+                  <p className="text-slate-600 text-sm">{t('os.species_guide_desc', { n: speciesCount })}</p>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-teal-800 transition-colors" />
+              <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-teal-800 transition-colors rtl:rotate-180" />
             </Link>
             <Link
               href="/research"
@@ -547,11 +553,11 @@ export default function OceanSentinelPage() {
                   <Database className="w-5 h-5 text-teal-800" />
                 </div>
                 <div>
-                  <p className="text-[#15313f] font-semibold">Research Program</p>
-                  <p className="text-slate-600 text-sm">How your data supports UAE marine science</p>
+                  <p className="text-[#15313f] font-semibold">{t('os.research')}</p>
+                  <p className="text-slate-600 text-sm">{t('os.research_desc')}</p>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-teal-800 transition-colors" />
+              <ChevronRight className="w-4 h-4 text-slate-600 group-hover:text-teal-800 transition-colors rtl:rotate-180" />
             </Link>
           </div>
         </section>
