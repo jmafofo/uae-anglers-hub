@@ -7,7 +7,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { fishingSpots } from '../lib/spots';
 
-const UA = 'UAEAnglersHub-ContentFix/1.0 (contact@uaeangler.com)';
+const UA = 'UAEAnglersHub-ContentFix/1.0 (info@uaeangler.com)';
 const AUTO_APPLY_MAX_KM = 2;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 

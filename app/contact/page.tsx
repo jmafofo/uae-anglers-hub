@@ -17,8 +17,8 @@ export default async function ContactPage() {
   const mail = (addr: string) => <a href={`mailto:${addr}`} className="text-teal-800 hover:text-teal-800 transition-colors" dir="ltr">{addr}</a>;
   const channels = [
     { k: 'general', addr: 'info@uaeangler.com' },
-    { k: 'press', addr: 'press@uaeangler.com' },
-    { k: 'partners', addr: 'partnerships@uaeangler.com' },
+    { k: 'press', addr: 'info@uaeangler.com' },
+    { k: 'partners', addr: 'info@uaeangler.com' },
   ];
   return (
     <div dir={dir} className="min-h-screen bg-[#f5f8f7] text-[#15313f]">

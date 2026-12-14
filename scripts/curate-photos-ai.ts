@@ -21,7 +21,7 @@ import photos from '../lib/species-images';
 
 dotenv.config({ path: path.join(process.cwd(), '.env.local') });
 
-const UA = 'UAEAnglersHub-ContentFix/1.0 (contact@uaeangler.com)';
+const UA = 'UAEAnglersHub-ContentFix/1.0 (info@uaeangler.com)';
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const BAD_TITLE = /taxiderm|museum|skeleton|drawing|painting|map|diagram|logo|stamp|coin|egg|larva|aquarium|illustration|plate|print|engraving|sketch/i;
 

@@ -11,7 +11,7 @@ import { execFileSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 
-const UA = 'UAEAnglersHub-ContentFix/1.0 (contact@uaeangler.com)';
+const UA = 'UAEAnglersHub-ContentFix/1.0 (info@uaeangler.com)';
 
 interface Approved {
   kind: 'species' | 'spot';

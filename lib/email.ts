@@ -129,11 +129,8 @@ export async function sendContactMessage(params: {
   message: string;
 }): Promise<void> {
   const resend = getResend();
-  const recipient = params.subject === 'Press / media'
-    ? 'press@uaeangler.com'
-    : params.subject === 'Partnership / advertising'
-      ? 'partnerships@uaeangler.com'
-      : ADMIN_EMAIL;
+  // Our mailboxes are info@, support@ and admin@ only; every topic goes to info@.
+  const recipient = ADMIN_EMAIL;
   const subject = `Website contact: ${params.subject}`;
   const html = `
     <div style="font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 24px; color: #1a1a1a;">

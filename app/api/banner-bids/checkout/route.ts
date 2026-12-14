@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
   if (!auth.ok) return auth.response;
 
   if (!process.env.STRIPE_SECRET_KEY) {
-    return NextResponse.json({ error: 'Advertising payments are temporarily unavailable. Please contact partnerships@uaeangler.com.' }, { status: 503 });
+    return NextResponse.json({ error: 'Advertising payments are temporarily unavailable. Please contact info@uaeangler.com.' }, { status: 503 });
   }
 
   const body = await req.json().catch(() => ({}));
