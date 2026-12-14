@@ -81,7 +81,7 @@ export default function AdSlotsShowcase() {
       <div className="text-center py-12 text-slate-600">
         <p>{t('ads.no_slots')}</p>
         <a
-          href="mailto:info@uaeangler.com?subject=Ad Placement Enquiry"
+          href="/contact?topic=partners"
           className="inline-flex items-center gap-2 text-teal-800 hover:text-teal-800 text-sm mt-3"
         >
           <Mail className="w-4 h-4" /> {t('ads.custom')}

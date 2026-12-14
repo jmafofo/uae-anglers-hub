@@ -76,13 +76,13 @@ export default async function PartnerPage() {
 {t('advertise.intro')}
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <a
-            href="mailto:info@uaeangler.com?subject=Partnership Enquiry"
+          <Link
+            href="/contact?topic=partners"
             className="inline-flex items-center gap-2 bg-[#23675e] hover:bg-[#174e47] text-white font-bold px-6 py-3 rounded-xl transition-colors"
           >
             <Mail className="w-4 h-4" />
             {t('advertise.get_in_touch')}
-          </a>
+          </Link>
           <a
             href="#why-partner"
             className="inline-flex items-center gap-2 border border-slate-300 hover:border-teal-500/40 text-slate-700 hover:text-[#15313f] font-semibold px-6 py-3 rounded-xl transition-colors"

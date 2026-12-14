@@ -6,14 +6,15 @@ import { useT } from '@/components/I18nProvider';
 
 /** Values stay English (they go into the email); labels are translated. */
 const subjects = [
-  { value: 'General enquiry', key: 'contact.subject_general' },
-  { value: 'Support', key: 'contact.subject_support' },
-  { value: 'Partnership / advertising', key: 'contact.subject_partners' },
-  { value: 'Press / media', key: 'contact.subject_press' },
-  { value: 'Other', key: 'contact.subject_other' },
+  { value: 'General enquiry', key: 'contact.subject_general', topic: 'general' },
+  { value: 'Support', key: 'contact.subject_support', topic: 'support' },
+  { value: 'Partnership / advertising', key: 'contact.subject_partners', topic: 'partners' },
+  { value: 'Press / media', key: 'contact.subject_press', topic: 'press' },
+  { value: 'Other', key: 'contact.subject_other', topic: 'other' },
 ];
 
-export default function ContactForm() {
+/** `topic` (from /contact?topic=partners and similar) picks the subject in advance. */
+export default function ContactForm({ topic }: { topic?: string }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState<string | null>(null);
   const { t } = useT();
@@ -35,6 +36,7 @@ export default function ContactForm() {
         email: formData.get('email'),
         subject: formData.get('subject'),
         message: formData.get('message'),
+        website: formData.get('website'),
       }),
     });
 
@@ -42,7 +44,8 @@ export default function ContactForm() {
 
     if (!res.ok) {
       setStatus('error');
-      setError(typeof json.error === 'string' ? json.error : t('contact.err_send'));
+      setError(json.code === 'too_many' ? t('contact.err_too_many')
+        : json.code === 'send_failed' || typeof json.error !== 'string' ? t('contact.err_send') : json.error);
       return;
     }
 
@@ -56,7 +59,7 @@ export default function ContactForm() {
 
   return (
     <form
-      className="bg-white border border-slate-200 rounded-xl p-6 space-y-5"
+      className="relative bg-white border border-slate-200 rounded-xl p-6 space-y-5"
       onSubmit={handleSubmit}
     >
       <div>
@@ -95,6 +98,7 @@ export default function ContactForm() {
           id="subject"
           name="subject"
           required
+          defaultValue={subjects.find(x => x.topic === topic)?.value ?? ''}
           className="w-full rounded-lg bg-white border border-slate-200 px-4 py-2.5 text-[#15313f] focus:border-teal-700 focus:ring-1 focus:ring-teal-700 outline-none transition-colors"
         >
           <option value="" className="bg-white">
@@ -121,6 +125,8 @@ export default function ContactForm() {
           placeholder={t('contact.message_placeholder')}
         />
       </div>
+      {/* Hidden from people; bots that fill it in are ignored. */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
       <button
         type="submit"
         disabled={status === 'sending'}

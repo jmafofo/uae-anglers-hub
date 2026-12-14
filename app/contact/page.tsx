@@ -12,14 +12,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function ContactPage() {
+const TOPICS = ['general', 'support', 'partners', 'press', 'other'] as const;
+
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
+  const { topic } = await searchParams;
   const { t, dir } = await getT();
   const mail = (addr: string) => <a href={`mailto:${addr}`} className="text-teal-800 hover:text-teal-800 transition-colors" dir="ltr">{addr}</a>;
-  const channels = [
-    { k: 'general', addr: 'info@uaeangler.com' },
-    { k: 'press', addr: 'info@uaeangler.com' },
-    { k: 'partners', addr: 'info@uaeangler.com' },
-  ];
   return (
     <div dir={dir} className="min-h-screen bg-[#f5f8f7] text-[#15313f]">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
@@ -37,14 +35,12 @@ export default async function ContactPage() {
         <div className="prose prose-gray max-w-none">
           <p className="text-slate-700 leading-relaxed">{t('contact.intro')}</p>
 
+          <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">{t('contact.form_title')}</h2>
+          <ContactForm topic={TOPICS.find(x => x === topic)} />
+
           <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">{t('contact.reach_title')}</h2>
           <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-            {channels.map(c => (
-              <div key={c.k}>
-                <p className="text-[#15313f] font-semibold">{t(`contact.${c.k}_title`)}</p>
-                <p className="text-slate-700 text-sm">{t(`contact.${c.k}_text`)} {mail(c.addr)}</p>
-              </div>
-            ))}
+            <p className="text-slate-700 text-sm">{t('contact.or_email')} {mail('info@uaeangler.com')}</p>
             <div>
               <p className="text-[#15313f] font-semibold">{t('contact.postal_title')}</p>
               <p className="text-slate-700 text-sm" dir="ltr">
@@ -65,9 +61,6 @@ export default async function ContactPage() {
           </ul>
           <p className="text-slate-700 leading-relaxed mt-4">{t('contact.week')}</p>
           <p className="text-slate-700 leading-relaxed mt-4">{t('contact.forum')}</p>
-
-          <h2 className="text-xl font-bold text-[#15313f] mt-10 mb-4">{t('contact.form_title')}</h2>
-          <ContactForm />
         </div>
       </div>
     </div>
