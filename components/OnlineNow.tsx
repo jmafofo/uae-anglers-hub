@@ -12,13 +12,15 @@ const FIRST = 6;
 
 function Row({ member, online, note }: { member: OnlineMember; online: boolean; note?: string }) {
   const { t } = useT();
+  // A picture that will not load (removed, or blocked) shows the initial instead.
+  const [broken, setBroken] = useState(false);
   return (
     <li className="flex items-center gap-3 py-2.5">
       <Link href={`/profile/${member.username}`} className="group flex min-w-0 flex-1 items-center gap-3">
         <span className="relative shrink-0">
           <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-teal-100 text-sm font-semibold text-teal-900">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {member.avatar ? <img src={member.avatar} alt="" className="h-full w-full object-cover" /> : member.name[0]?.toUpperCase()}
+            {member.avatar && !broken ? <img src={member.avatar} alt="" referrerPolicy="no-referrer" onError={() => setBroken(true)} className="h-full w-full object-cover" /> : member.name[0]?.toUpperCase()}
           </span>
           {online && <span className="absolute bottom-0 end-0 h-3 w-3 rounded-full bg-[#23675e] ring-2 ring-white" aria-hidden="true" />}
         </span>
