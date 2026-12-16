@@ -13,6 +13,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
   const { slug } = await params;
 
   const admin = getSupabaseAdmin();
+  let invitedOnly = false;
 
   const { data: club, error } = await admin
     .from('clubs')
@@ -40,9 +41,11 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
       .eq('user_id', userId)
       .maybeSingle();
 
-    if (!membership || membership.status !== 'active') {
+    // Invited anglers may see the club so they can accept; members stay hidden until they join.
+    if (!membership || !['active', 'invited'].includes(membership.status)) {
       return NextResponse.json({ error: 'Not a member of this club' }, { status: 403 });
     }
+    invitedOnly = membership.status === 'invited';
   }
 
   // Get members
@@ -90,7 +93,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
         avatar_url: club.profiles?.avatar_url,
       },
     },
-    members: (members ?? []).map((m: any) => ({
+    members: (invitedOnly ? [] : members ?? []).map((m: any) => ({
       id: m.profiles?.id,
       display_name: m.profiles?.display_name,
       username: m.profiles?.username,
@@ -146,7 +149,13 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ sl
     }
     updates.name = name;
   }
-  if (body.description !== undefined) updates.description = String(body.description).trim() || null;
+  if (body.description !== undefined) {
+    const description = String(body.description ?? '').trim();
+    if (description.length > 1000) {
+      return NextResponse.json({ error: 'Description must be 1000 characters or fewer' }, { status: 400 });
+    }
+    updates.description = description || null;
+  }
   if (body.logo_url !== undefined) updates.logo_url = body.logo_url ? String(body.logo_url) : null;
   if (body.visibility !== undefined) {
     const v = String(body.visibility);

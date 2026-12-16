@@ -5,7 +5,7 @@ import { getSupabaseAdmin } from '@/lib/supabase-admin';
 /**
  * GET /api/clubs
  * List clubs. Returns:
- * - "my" clubs the user is a member of (if authenticated)
+ * - "my" clubs the user is a member of, or is invited to (if authenticated), each with my_status
  * - "public" clubs anyone can browse
  */
 export async function GET(req: NextRequest) {
@@ -22,13 +22,15 @@ export async function GET(req: NextRequest) {
     .select('*, profiles!inner(display_name, username, avatar_url)')
     .order('created_at', { ascending: false });
 
+  // Invitations are listed too, so an invited angler can find the club and accept.
+  const myStatus = new Map<string, string>();
   if (filter === 'my' && userId) {
-    // Clubs the user is a member of
     const { data: memberships } = await admin
       .from('club_members')
-      .select('club_id')
+      .select('club_id, status')
       .eq('user_id', userId)
-      .eq('status', 'active');
+      .in('status', ['active', 'invited']);
+    for (const m of memberships ?? []) myStatus.set(m.club_id, m.status);
 
     const clubIds = (memberships ?? []).map((m) => m.club_id);
     if (clubIds.length === 0) {
@@ -56,6 +58,7 @@ export async function GET(req: NextRequest) {
     visibility: c.visibility,
     member_count: c.member_count,
     created_at: c.created_at,
+    my_status: myStatus.get(c.id) ?? null,
     created_by: {
       id: c.created_by,
       display_name: c.profiles?.display_name,
