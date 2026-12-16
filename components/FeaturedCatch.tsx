@@ -14,7 +14,8 @@ type Entry = {
   profiles: { display_name: string | null; username: string | null } | null;
 };
 
-export default function FeaturedCatch() {
+// hideWhenEmpty: on the home page, show nothing rather than an empty board to first-time visitors.
+export default function FeaturedCatch({ hideWhenEmpty = false }: { hideWhenEmpty?: boolean }) {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const { t, dir, locale } = useT();
@@ -45,6 +46,7 @@ export default function FeaturedCatch() {
   }, [locale]);
   const [winner, ...runnersUp] = entries;
   const image = winner?.photo_urls?.[0] || winner?.photo_url;
+  if (hideWhenEmpty && !winner) return null;
   return <section dir={dir} className="w-full overflow-hidden rounded-2xl border border-slate-200 bg-white text-[#15313f] shadow-xl" aria-label={t('wall.title')}>
     <div className="border-b border-slate-200 p-5">
       <div className="flex items-center gap-2 text-teal-800"><Trophy size={18} /><h3 className="text-sm font-semibold uppercase tracking-widest">{t('wall.title')}</h3></div>

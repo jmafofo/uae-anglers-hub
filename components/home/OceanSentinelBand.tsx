@@ -1,15 +1,17 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Camera, MapPin, BookOpen, Smartphone } from 'lucide-react';
+import { Camera, Navigation, Gauge, BookOpen, Smartphone } from 'lucide-react';
 
 import { APP_STORE_URL, GOOGLE_PLAY_URL, PREMIUM_PRICE } from '@/lib/ocean-sentinel';
 import { getT } from '@/lib/i18n/server';
 
 // Texts are phrase keys, translated at render.
+// Free features first; AI fish ID (Premium) last.
 const points = [
-  { icon: Camera, text: 'band.point_photo' },
-  { icon: MapPin, text: 'band.point_coast' },
+  { icon: Navigation, text: 'band.point_nav' },
+  { icon: Gauge, text: 'band.point_bite' },
   { icon: BookOpen, text: 'band.point_account' },
+  { icon: Camera, text: 'band.point_photo' },
 ];
 
 export async function OceanSentinelBand() {

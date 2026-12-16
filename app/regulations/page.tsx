@@ -25,6 +25,7 @@ export default async function RegulationsPage() {
   return <main dir={dir} className="min-h-screen bg-white pb-16">
     <PageHero eyebrow={t('rules.eyebrow')} title={t('rules.title')} intro={t('rules.intro')} photo={{ src: '/strips/khor-kalba.jpg', alt: t('rules.photo_alt'), caption: t('rules.photo_caption') }}>
       <p className="max-w-2xl text-slate-700">{rich(t('rules.disclaimer'), { link: c => <a href={GOV} className="font-medium text-teal-800 underline">{c}</a> })}</p>
+      <p className="mt-3"><Link href="/fishing-licence" className="font-medium text-teal-800 underline">{t('lic.how_link')}</Link></p>
     </PageHero>
     <div className="mx-auto max-w-6xl px-4 sm:px-6">
       {groups.map(([place, rules]) => <section key={place} className="mt-12">

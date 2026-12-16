@@ -437,7 +437,7 @@ export default function OceanSentinelPage() {
               { label: t('os.t_location'), value: t('os.t_location_v') },
               { label: t('os.t_species'), value: t('os.t_species_v', { n: speciesCount }) },
               { label: t('os.t_candidates'), value: t('os.t_candidates_v') },
-              { label: t('os.t_platforms'), value: 'iOS 15+ / Android 10+' },
+              { label: t('os.t_platforms'), value: APP_STORE_URL ? 'iOS 15+ / Android 10+' : 'Android 10+' },
               { label: t('os.t_sync'), value: t('os.t_sync_v') },
               { label: t('os.t_social'), value: t('os.t_social_v') },
               { label: t('os.t_nav'), value: t('os.t_nav_v') },

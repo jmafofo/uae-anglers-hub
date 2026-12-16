@@ -16,6 +16,8 @@ import { getT } from '@/lib/i18n/server';
 import { accessLabel } from '@/lib/i18n/access';
 import { findGuideSpot } from '@/lib/community-spots';
 import { directionsLinks, walkMetres, isBoatSpot } from '@/lib/spot-guide';
+import { licenceKey } from '@/lib/licence-rules';
+import { ShieldCheck } from 'lucide-react';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -43,14 +45,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const spot = await findGuideSpot(slug);
   if (!spot) return {};
 
-  const description = CUSTOM_DESCRIPTIONS[slug] ?? spot.description?.slice(0, 160) ?? '';
+  const catches = spot.species.slice(0, 4).join(', ');
+  const description = CUSTOM_DESCRIPTIONS[slug] ?? `Fishing at ${spot.name}, ${spot.emirate}${catches ? `: ${catches}` : ''}. Directions, best times, a 7-day biting index with tides, and the ${spot.emirate} licence rules.`;
 
   const pageUrl = `https://uaeangler.com/spots/${spot.slug}`;
   const { t, dir } = await getT();
   const ogImageUrl = `https://uaeangler.com/api/og?title=${encodeURIComponent(`${spot.name} — ${spot.emirate}`)}&subtitle=${encodeURIComponent(`Fishing spot in ${spot.emirate}, UAE`)}`;
 
   return {
-    title: `${spot.name} Fishing Spot — ${spot.emirate}, UAE`,
+    title: `${spot.name} Fishing Guide: Species, Tides & Access (${spot.emirate})`,
     description,
     alternates: {
       canonical: pageUrl,
@@ -147,7 +150,7 @@ export default async function SpotPage({ params }: PageProps) {
             <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t('spot.all_spots')}
           </Link>
           <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-white drop-shadow-lg">{spot.name}</h1>
-          <p className="text-slate-100 text-sm mt-1 flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />{spot.emirate}</p>
+          <p className="text-slate-100 text-sm mt-1 flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />{t('spot.guide_subtitle', { emirate: spot.emirate })}</p>
         </div>
       </div>
 
@@ -307,6 +310,16 @@ export default async function SpotPage({ params }: PageProps) {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Licence: which rule applies where this spot is */}
+        <div className="mb-10 p-5 rounded-xl bg-white border border-slate-200">
+          <div className="flex items-center gap-2 mb-3">
+            <ShieldCheck className="w-4 h-4 text-teal-800" />
+            <h2 className="font-semibold text-[#15313f]">{t('spot.licence_title')}</h2>
+          </div>
+          <p className="text-slate-700 text-sm leading-relaxed">{t(licenceKey(spot.emirate))}</p>
+          <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium"><Link href="/fishing-licence" className="text-teal-800 underline">{t('lic.how_link')}</Link><Link href="/regulations" className="text-teal-800 underline">{t('licence.link')}</Link></p>
         </div>
 
         <BiteForecast lat={spot.latitude} lon={spot.longitude} name={spot.name} slug={spot.slug} />
