@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import AIChatButton from '@/components/AIChatButton';
 import PwaRegister from '@/components/PwaRegister';
 import OnlineHeartbeat from '@/components/OnlineHeartbeat';
+import Clarity, { MainContent } from '@/components/Clarity';
 import { I18nProvider } from '@/components/I18nProvider';
 import { getLocale } from '@/lib/i18n/server';
 import { loadMessages, english } from '@/lib/i18n/messages';
@@ -109,11 +110,12 @@ export default async function RootLayout({
         <I18nProvider locale={locale} messages={messages}>
         <a href="#main-content" className="skip-link">{translate(messages, english, 'nav.skip')}</a>
         <Navbar />
-        <main id="main-content">{children}</main>
+        <MainContent>{children}</MainContent>
         <Footer />
         <AIChatButton />
         <PwaRegister />
         <OnlineHeartbeat />
+        <Clarity />
         </I18nProvider>
       </body>
     </html>

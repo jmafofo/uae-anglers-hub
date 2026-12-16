@@ -11,7 +11,9 @@ export const metadata: Metadata = {
 
 export default async function PrivacyPolicyPage() {
   const { t, dir, locale } = await getT();
-  const date = new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 4, 2));
+  const fmt = new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'long', year: 'numeric' });
+  const date = fmt.format(new Date(2026, 4, 2));
+  const updated = fmt.format(new Date(2026, 11, 17));
   return (
     <div dir={dir} className="min-h-screen bg-[#f5f8f7] text-[#15313f]">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
@@ -34,7 +36,7 @@ export default async function PrivacyPolicyPage() {
             <strong className="text-[#15313f]">{t('legal.effective')}</strong> {date}
           </p>
           <p className="text-slate-700 text-sm mt-1">
-            <strong className="text-[#15313f]">{t('legal.updated')}</strong> {date}
+            <strong className="text-[#15313f]">{t('legal.updated')}</strong> {updated}
           </p>
         </div>
 
@@ -55,6 +57,7 @@ export default async function PrivacyPolicyPage() {
             <li>{t('privacy.b08')}</li>
             <li>{t('privacy.b09')}</li>
             <li>{t('privacy.b10')}</li>
+            <li><RichText text={t('privacy.b48')} /></li>
           </ul>
 
           <h3 className="text-lg font-semibold text-[#15313f] mt-6 mb-2">{t('privacy.b11')}</h3>
@@ -83,6 +86,7 @@ export default async function PrivacyPolicyPage() {
           <p className="text-slate-700 leading-relaxed">{t('privacy.b25')}</p>
           <ul className="space-y-2 text-slate-700 list-disc ps-5">
             <li><RichText text={t('privacy.b26')} /></li>
+            <li><RichText text={t('privacy.b49')} /></li>
             <li><RichText text={t('privacy.b27')} /></li>
             <li><RichText text={t('privacy.b28')} /></li>
             <li><RichText text={t('privacy.b29')} /></li>
