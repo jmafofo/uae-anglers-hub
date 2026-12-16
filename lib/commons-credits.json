@@ -964,5 +964,93 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:Korfakhan_Port.jpg",
     "source": "Wikimedia Commons"
+  },
+  "remora": {
+    "kind": "species",
+    "src": "/fish-species/commons/remora.jpg",
+    "author": "NOAA Photo Library",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Echeneis_naucrates_-_Reef1980.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "duskytail-grouper": {
+    "kind": "species",
+    "src": "/fish-species/commons/duskytail-grouper.jpg",
+    "author": "Hamid Badar Osmany",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Epinephelus_bleekeri_1.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "coast-trevally": {
+    "kind": "species",
+    "src": "/fish-species/commons/coast-trevally.jpg",
+    "author": "Kare Kare",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Coastal_trevally_Bali.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "spottail-shark": {
+    "kind": "species",
+    "src": "/fish-species/commons/spottail-shark.jpg",
+    "author": "Tassapon Krajangdara",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Carcharhinus_sorrah_phuket.JPG",
+    "source": "Wikimedia Commons"
+  },
+  "blackbanded-trevally": {
+    "kind": "species",
+    "src": "/fish-species/commons/blackbanded-trevally.jpg",
+    "author": "Kare Kare",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Black_banded_kingfish.JPG",
+    "source": "Wikimedia Commons"
+  },
+  "japanese-threadfin-bream": {
+    "kind": "species",
+    "src": "/fish-species/commons/japanese-threadfin-bream.jpg",
+    "author": "Neeraj Kumar Muniyasamy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:The_Japanese_threadfin_bream.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "al-mirfa-public-beach": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/al-mirfa-public-beach.jpg",
+    "author": "Rizwan Ullah Wazir",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Al_Marfa_Beach_Adnoc_pump_2_-_panoramio.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "khor-al-mamzar": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/khor-al-mamzar.jpg",
+    "author": "trolvag",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Mamzar_beach,_Dubai_-_United_Arab_Emirates_-_panoramio_(2).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "al-heera-beach": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/al-heera-beach.jpg",
+    "author": "Nyx Ning",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Al_Muntazah_-_Sharjah_-_United_Arab_Emirates_-_panoramio.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "abu-dhabi-corniche-fishing-sites": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/abu-dhabi-corniche-fishing-sites.jpg",
+    "author": "comedian44",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Corniche_in_Abu_Dhabi.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "creek-park-dubai-creek": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/creek-park-dubai-creek.jpg",
+    "author": "Vladimir Yaitskiy",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Dubai_Children's_City,_creek_-_panoramio.jpg",
+    "source": "Wikimedia Commons"
   }
 }

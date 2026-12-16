@@ -27,7 +27,7 @@ const CACHE_HEADERS = {
 };
 
 // Increment this when species data changes to bust mobile caches
-const SPECIES_VERSION = '2026-12-field-data-v3';
+const SPECIES_VERSION = '2026-12-161-species';
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);

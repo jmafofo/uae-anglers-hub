@@ -180,13 +180,9 @@
   ]
  },
  "sultan-ibrahim": {
-  "habitat": "Mabuhangin at maputik na sahig ng dagat, offshore trawling ground",
-  "description": "Ang Sultan Ibrahim ay isa sa pinakamamahal na pagkaing isda sa UAE, kahit maliit lang. Ang pinkish at malambot nitong laman at matingkad na pulang buntot ay agad makikilala sa mga fish market sa buong bansa. Karamihan ay hinuhuli ng mga commercial trawler sa mabuhanging bahagi ng Arabian Gulf.",
-  "funFacts": [
-   "Ang \"Sultan Ibrahim\" ay magalang na titulo — ituturing itong royalty sa mga maliliit na table fish ng Gulf.",
-   "Ang matingkad na pulang buntot (humahaba ang ibabang lobe bilang mahabang filament) ay natatanging palatandaan ng species.",
-   "Pinakamasarap kapag sariwa, bahagyang may pampalasa, at prinito sa kawali — pangunahing putahe sa tradisyunal na lutong Emirati."
-  ]
+  "habitat": "Bukas na buhangin, buhanging may banlik (silty sand), o buhangin at batuhan malapit sa reef at mabatong umbok",
+  "description": "Maliit at mapulang goatfish na may dalawang balbas sa baba, kayumangging guhit na dumaraan sa mata, at mapusyaw na asul na batik sa mga kaliskis. Sultan Ibrahim ang Arabic na pangalang ibinibigay dito ng FAO Gulf guide, at ito raw ang pinakakaraniwang goatfish malapit sa coral reef. Tandaan: sa ngayon, ginagamit ng guide na ito ang Sultan Ibrahim para sa isang threadfin bream, na walang balbas.",
+  "funFacts": []
  },
  "blue-spotted-boxfish": {
   "habitat": "Coral reef, mabatong lugar na may coral",
@@ -198,12 +194,12 @@
   ]
  },
  "lionfish": {
-  "habitat": "Coral at mabatong reef, batuhang lugar, wreck",
-  "description": "Kilala sa lokal bilang \"Dick Al Bahr\" (Tandang ng Dagat), ang Lionfish ay native sa mga reef ng Gulf of Oman sa tubig ng UAE — kumpirmado sa opisyal na listahan ng MOCCAE 2023. Ang parang pamaypay nitong pectoral fin at matitingkad na guhit ay babala sa makamandag nitong dorsal spine. Kahit delikado, masarap ang laman kapag natanggal na ang mga tinik.",
+  "habitat": "Coral at mabatong reef, batuhang lugar, lumubog na barko",
+  "description": "Ang karaniwang lionfish sa mga reef ng UAE, mapula hanggang kulay-kape na may maraming manipis na maitim na bar, malalaking pectoral fin na parang pamaypay at maitim na batik sa tail fin. Napakamakamandag ng mga spine sa dorsal fin nito at maaaring magdulot ng napakasakit na sugat, kaya hawakan lang ito gamit ang makapal na guwantes — o huwag na lang hawakan. Ang Plaintail Turkeyfish (Pterois russellii), na nahuhuli ng mga trawler sa malambot na sahig, ay walang maitim na batik sa buntot.",
   "funFacts": [
-   "Native sa Gulf of Oman — tunay na UAE species ang Lionfish at nakalista ito sa opisyal na fish list ng MOCCAE 2023.",
-   "Ang 13 dorsal spine ay makamandag at sobrang sakit ng tusok — laging gumamit ng makapal na guwantes.",
-   "Kahit makamandag, ligtas na kainin ang laman kapag maingat na natanggal ang mga tinik."
+   "Pterois miles at P. russellii ang nakalista sa FAO Gulf guide at sa FishBase UAE checklist para sa rehiyon, hindi P. volitans.",
+   "Karamihan ng mga photo record sa UAE ay mula sa mga dive site sa Gulf of Oman gaya ng Dibba Rock, Snoopy Island at Martini Rock, at may ilan mula sa Abu Dhabi.",
+   "Kumalat na ito mula sa Red Sea hanggang sa silangang Mediterranean."
   ]
  },
  "indian-flathead": {
@@ -406,29 +402,20 @@
  },
  "yellowfin-hind": {
   "habitat": "Mababaw na coral at mabatong reef",
-  "description": "Makulay na maliit na grouper na mapula-pulang kayumanggi ang katawan, punô ng maputlang asul na batik at may kakaibang dilaw na palikpik. Karaniwan sa mababaw na reef ng Gulf at Gulf of Oman. Kilala sa lokal bilang Arousa dahil sa gandang itsura.",
+  "description": "Maliit na grouper na mapula-kayumanggi hanggang pula — mas mapula sa mas malalim na tubig — na may asul na batik na may maitim na gilid sa ulo at ibabang katawan pero wala sa itaas na likod. Mas maitim kaysa katawan ang buntot at ang hulihang bahagi ng dorsal at anal fin nito, at ang pectoral fin ay may malapad at malinaw na dilaw na panlabas na gilid. Nakatira ito sa mababaw na reef sa baybayin ng Gulf at ng Gulf of Oman.",
   "funFacts": [
    "Isa sa pinakamakukulay na grouper sa tubig ng UAE.",
-   "Ang matingkad na dilaw na palikpik ang agad nagpapakilala nito sa mga diver.",
-   "Protogynous hermaphrodite tulad ng karamihan ng grouper."
+   "Dahil sa matingkad na dilaw na palikpik, agad itong nakikilala ng mga diver.",
+   "Protogynous hermaphrodite gaya ng karamihan ng grouper."
   ]
  },
  "spinycheek-grouper": {
-  "habitat": "Mabatong at coral reef, offshore ledge",
-  "description": "Reef-associated na grouper na makikilala sa kapansin-pansing mga tinik sa preopercle (bahagi ng pisngi). Nakatira sa mas malalim na gilid ng reef at offshore na mabatong lugar. Regular na nahuhuli bilang bycatch sa grouper fishery ng UAE.",
+  "habitat": "Mabato at coral reef, mga offshore ledge",
+  "description": "Grouper na nakikilala sa kapansin-pansing mga spine sa preopercle (bahagi ng pisngi). Nakatira ito sa mas malalim na gilid ng reef at mabatong lugar. Walang tala ang FAO nito mula sa Arabian Gulf, kaya sa UAE, asahan lang itong makita sa baybayin ng Gulf of Oman.",
   "funFacts": [
-   "Ang pangalang \"spinycheek\" ay galing sa kitang-kitang preopercular spine nito.",
-   "Karaniwang nasa mas malalim na tubig kaysa sa mga grouper na malapit sa pampang.",
-   "Tulad ng lahat ng grouper, sequential hermaphrodite ito."
-  ]
- },
- "striped-grouper": {
-  "habitat": "Coral reef at mabatong lugar",
-  "description": "Maliit pero kapansin-pansing grouper na may serye ng maitim na mapula-pulang kayumangging patayong guhit sa maputlang katawan. Karaniwan sa mga reef sa buong UAE. Kilala sa lokal bilang Bortam, madalas na huli ng mga reef angler.",
-  "funFacts": [
-   "Tinatawag na Blacktip Grouper sa ibang lugar dahil sa maitim na dulo ng palikpik.",
-   "Kahit maliit, agresibong ambush predator ito sa reef.",
-   "Puwedeng magkaiba-iba ang kulay ng bawat isda depende sa mood at kapaligiran."
+   "Ang pangalang \"spinycheek\" ay tumutukoy sa kapansin-pansing mga spine nito sa preopercle.",
+   "Karaniwang matatagpuan sa mas malalim kaysa sa mga grouper malapit sa pampang.",
+   "Gaya ng lahat ng grouper, sequential hermaphrodite ito."
   ]
  },
  "smalltooth-emperor": {
@@ -693,12 +680,11 @@
   ]
  },
  "onespot-seabream": {
-  "habitat": "Offshore na mabatong at mabuhanging reef",
-  "description": "Makikilala sa nag-iisang kitang-kitang itim na batik sa puno ng pectoral fin. Hinahanap na seabream na matatagpuan sa offshore na mabatong at mabuhanging ground sa magkabilang baybayin ng UAE. Mataas ang tingin bilang table fish na matigas at puti ang laman.",
+  "habitat": "Mabatong sahig sa tubig sa baybayin; ang mga bata ay nasa kubling bahagi ng estero",
+  "description": "Seabream na kulay-rosas sa itaas at pilak sa ibaba, may malalabong pulang bar; ang mga bata ay may mga anim na mas maitim na pink na bar. Maiikli ang unang dalawang dorsal spine at mahahaba ang sumunod na lima, at may pangil ito sa harap ng magkabilang panga pero walang bagang (molar). Ang King Soldierbream (Kofer) ay may mahahabang dorsal spine din pero may mga hanay ng bagang at mas matarik na ulo; ang tunay na Onespot Seabream (Imshawah) ay Diplodus kotschyi.",
   "funFacts": [
-   "Ang nag-iisang batik sa puno ng pectoral fin ang palatandaan at agad itong nakikilala.",
-   "Kilala bilang Santer sa South Africa kung saan sikat din itong sport fish.",
-   "Magandang fighting fish sa medium tackle para sa mga boat angler sa UAE."
+   "Kilala bilang Santer sa South Africa, sa kabilang dulo ng saklaw nito sa kanlurang Indian Ocean.",
+   "Ayon sa FAO Gulf guide, nahuhuli ito sa handline at trawl sa tubig sa baybayin."
   ]
  },
  "silver-sillago": {
@@ -906,8 +892,8 @@
   "funFacts": []
  },
  "blackbanded-trevally": {
-  "habitat": "Tubig-dagat sa kanlurang baybayin ng UAE",
-  "description": "Nakalista bilang Halwayoh sa fishing calendar ng MOCCAE para sa kanlurang baybayin. Kahit minsan tinatawag ng mga angler na amberjack, kabilang ito sa Seriolina at hiwalay sa greater amberjack, Seriola dumerili. Hinihintay pa ang pagpapatunay ng karagdagang sukat at detalye ng habitat.",
+  "habitat": "Offshore reef at mabatong sahig sa continental shelf, kadalasang mas malalim sa 20 m; nag-iisa",
+  "description": "Nag-iisang jack ng offshore reef, asul-abuhin hanggang itim sa itaas at puti hanggang madilim sa ibaba; ang mga bata ay may 5–7 maitim na pahilis na banda na kumukupas habang tumatanda. Wala itong scute sa lateral line, na nagpapaiba rito sa mga trevally, at may uka ito sa itaas at ibaba ng puno ng buntot. Wala ring scute ang Greater Amberjack, kaya suriing mabuti ang kulay at hugis ng katawan.",
   "funFacts": []
  },
  "gulf-parrotfish": {
@@ -924,5 +910,307 @@
   "habitat": "Mababaw na reef; ang mga bata sa mabuhangin, maputik, at mangrove na baybayin",
   "description": "Maliit na snapper na naitala sa buong tubig ng UAE at sa fisheries monitoring ng Abu Dhabi. Hiwalay itong species sa one-spot snapper, Lutjanus monostigma. Ang mga bata ay gumagamit ng mapagkukublihang baybayin habang ang mga adult ay nasa reef.",
   "funFacts": []
+ },
+ "tigertooth-croaker": {
+  "habitat": "Tubig sa baybayin na may malambot na sahig; pati sa brackish na tubig",
+  "description": "Isang payat na croaker na ibinebenta sa mga palengke sa Gulf bilang Nuwaibi. Ang pinakamalinaw na palatandaan ay ang bibig: malalaking pangil sa harap ng magkabilang panga. Ang blackspotted croaker sa guide na ito ay mas malapad ang katawan at may itim na batik sa likod, at ang mga sea bream gaya ng Sobaity ay walang mahahabang pangil.",
+  "funFacts": []
+ },
+ "blackspotted-croaker": {
+  "habitat": "Tubig sa baybayin na may maputik at iba pang malambot na sahig; umaakyat sa mga ilog na inaabot ng tide at sa mga estero",
+  "description": "Malaking croaker sa baybayin ng Gulf, kilala sa FAO Gulf guide bilang Nuwaibi saghir. Marami itong itim na batik sa likod, sa dorsal fin at sa buntot, at may mga limang maitim na bar sa kahabaan ng likod. Mas payat ang tigertooth croaker at halata ang mga pangil nito sa harap.",
+  "funFacts": [
+   "Ayon sa FishBase, ibinebenta sa mga palengke ang pinatuyong swim bladder nito."
+  ]
+ },
+ "fourfinger-threadfin": {
+  "habitat": "Mababaw at maputik na sahig sa baybayin; ang mga bata ay nasa estero; pumapasok din sa mga ilog",
+  "description": "Kilala bilang Sheem sa FAO Gulf guide, ang threadfin na ito ay may apat na mahahaba at hiwalay na ray na parang pangkapa (feeler) sa ilalim ng bawat pectoral fin. Nakatira ito sa mababaw at maputik na sahig at pumapasok din sa mga ilog. Walang ibang isda sa guide na ito ang may hiwalay na sinulid sa pectoral fin.",
+  "funFacts": []
+ },
+ "indian-halibut": {
+  "habitat": "Mabuhangin at maputik na sahig; nakabaon sa araw at nangangaso sa gabi",
+  "description": "Makapal at hugis-itlog na flatfish na may malaking bibig na puno ng matitibay na ngipin. Di tulad ng ibang flatfish, ang dorsal fin nito ay nagsisimula nang malayo sa likod ng mga mata, at ang itaas na mata ay nasa mismong gilid ng ulo. Tinatawag itong Khaufa sa FAO Gulf guide, pangalang ginagamit din para sa largetooth flounder.",
+  "funFacts": [
+   "Ayon sa FishBase, madalas itong lumangoy nang patayo sa halip na nakalapat sa sahig."
+  ]
+ },
+ "largetooth-flounder": {
+  "habitat": "Mababaw na maputik at mabuhanging sahig at mga estero; ang mga bata ay nasa brackish na tubig",
+  "description": "Flounder ng mababaw na buhangin at putik, na may dalawang maitim na mantsa sa tuwid na bahagi ng lateral line. May hanay ito ng pangil sa mga panga. Mas makapal ang Indian halibut, at nagsisimula ang dorsal fin nito sa likod ng mga mata.",
+  "funFacts": []
+ },
+ "largescale-tonguesole": {
+  "habitat": "Maputik at mabuhanging sahig ng continental shelf; pumapasok sa mga estero",
+  "description": "Isang sole na hugis-dila mula sa maputik na trawling ground, tinatawag na Lisan sa FAO Gulf guide. Nakadugtong ang dorsal at anal fin sa matulis na buntot, kaya walang hiwalay na tail fin. Nakakatulong ang maitim na patse sa takip ng hasang para maihiwalay ito sa ibang tonguesole.",
+  "funFacts": []
+ },
+ "silver-pomfret": {
+  "habitat": "Mga kawan malapit sa pampang sa maputik na sahig",
+  "description": "Ang Zubaidi ay malapad, kulay-pilak at hugis-itlog na pomfret na walang pelvic fin at may maliit na bibig sa ilalim ng nguso. Ayon sa FAO Gulf guide, isa ito sa pinakapinahahalagahang isdang pagkain sa Kuwait. Mas maitim ang black pomfret at may matigas na kilya ng mga scute bago ang buntot.",
+  "funFacts": []
+ },
+ "black-pomfret": {
+  "habitat": "Continental shelf sa baybayin na may maputik na sahig; malapit sa sahig sa araw at sa ibabaw sa gabi",
+  "description": "Malapad, pipis at maitim-kayumangging pomfret na nawawalan ng pelvic fin kapag lumaki nang lampas mga 10 cm. Ang mahihinang scute sa hulihang bahagi ng lateral line ay patunay na jack ito, hindi tunay na pomfret. Ayon sa FishBase, napakahusay itong isdang pagkain.",
+  "funFacts": [
+   "Parehong binabanggit ng FishBase at ng FAO Gulf guide na minsan itong nakikitang lumalangoy nang nakatagilid malapit sa ibabaw."
+  ]
+ },
+ "javelin-grunter": {
+  "habitat": "Malabong tubig malapit sa pampang na may mabuhangin hanggang maputik na sahig, mga estero at lumubog na barko malapit sa pampang",
+  "description": "Kulay pilak-abuhing grunt na may mga hanay ng maitim na batik sa dobleng patayong linya na kumukupas habang tumatanda. Ayon sa FAO Gulf guide, ang sikat na isdang pagkain na tinatawag na Nagroor sa hilagang Gulf ay kadalasang ang species na ito, hindi ang silver grunt. Ayon sa FishBase, magandang isdang pagkain ito.",
+  "funFacts": []
+ },
+ "greater-lizardfish": {
+  "habitat": "Maputik na sahig at trawling ground",
+  "description": "Mandaragit na hugis-tabako na may matulis at pipis na ulo, matatagpuan sa maputik na trawling ground. Ibinebenta itong sariwa. Ang brushtooth lizardfish, na naitala rin sa UAE, ay may hanay ng maitim na batik sa dorsal fin at sa itaas na bahagi ng buntot — wala nito ang species na ito.",
+  "funFacts": []
+ },
+ "red-cornetfish": {
+  "habitat": "Mga baybayin, kadalasan sa malambot na sahig na mas malalim sa 10 m; minsan malapit sa ibabaw ang mga bata",
+  "description": "Napakahaba at napakanipis na isda na may hugis-tubong nguso at parang latigong hibla sa gitna ng buntot. Nahuhuli ito sa bottom trawl, gillnet at sa tali. Ang mapulang kulay at hanay ng mga butong plato sa gitnang linya ng katawan ang nagpapaiba rito sa bluespotted cornetfish (Fistularia commersonii).",
+  "funFacts": [
+   "Ayon sa FishBase, kahit may naiulat na 200 cm, walang alam si J.E. Randall na specimen na lampas 100 cm."
+  ]
+ },
+ "tripletail": {
+  "habitat": "Mga look, maputik na estero at tubig sa baybayin; pati sa laot malapit sa mga lumulutang na bagay",
+  "description": "Mabigat ang katawan at mabagal na isda na madalas naaanod nang nakatagilid sa ilalim ng lumulutang na kalat. Ang bilugang hulihang dorsal, anal at tail fin ay magkakahanay kaya mukhang tatlong buntot. Ayon sa FAO Gulf guide, Subaiti ang Arabic na pangalan nito, malapit sa pangalan ng Sobaity sea bream — kaya tingnan ang mga palikpik, hindi lang ang pangalan.",
+  "funFacts": [
+   "Ayon sa FAO Gulf guide, ang mga bata ay naaanod nang nakatagilid, kamukha ng patay na dahon ng mangrove."
+  ]
+ },
+ "orbfish": {
+  "habitat": "Mababaw na tubig sa maputik na sahig",
+  "description": "Maliit at halos bilog na kulay-pilak na spadefish na may apat o limang malabong bar at mahahabang gitnang spine sa dorsal fin. Nahuhuli ito sa handline at bitag sa maputik na sahig. Mas matangkad ang mga batfish, na may napakataas na dorsal at anal fin.",
+  "funFacts": []
+ },
+ "longfin-batfish": {
+  "habitat": "Coral reef, mabatong baybayin, lumubog na barko at kubling look; ang mga bata ay kasama ng lumulutang na kalat",
+  "description": "Matangkad at hugis-disc na batfish na madalas makitang grupo-grupo sa paligid ng wreck at reef. Ang mga adult ay may itim na bar na dumaraan sa mata, isa pa sa likod ng ulo, at itim na mantsa sa mismong harap ng anal fin. Ayon sa FishBase, nakakain ito pero hindi gaanong pinahahalagahan.",
+  "funFacts": []
+ },
+ "orbicular-batfish": {
+  "habitat": "Kubling tubig sa baybayin, lagoon, channel at reef; ang mga bata ay nasa mangrove",
+  "description": "Bilog at kulay-pilak na batfish na may maitim na bar na dumaraan sa mata at isa pa sa mismong likod ng ulo. Ang maliliit na bata ay mapula-pulang kayumanggi at mukhang naaanod na patay na dahon. Wala itong itim na mantsa sa harap ng anal fin na palatandaan ng longfin batfish.",
+  "funFacts": []
+ },
+ "spotted-sicklefish": {
+  "habitat": "Mabuhangin o maputik na sahig malapit sa pampang, reef, estero at daungan",
+  "description": "Malapad at kulay-pilak na isda na may 4 hanggang 11 patayong hanay ng maliliit na abuhing-itim na batik at napakahaba, hugis-karit na pectoral fin. Nahuhuli ito sa handline, bitag at trawl. Ginagamit ng FAO Gulf guide ang Arabic na pangalang Imad para rito at para rin sa longfin batfish.",
+  "funFacts": []
+ },
+ "common-ponyfish": {
+  "habitat": "Malambot at maputik na sahig malapit sa pampang, bunganga ng ilog, mangrove creek",
+  "description": "Maliit, malapad at kulay-pilak na isda na may umbok sa likod at bibig na biglang humahaba pababa kapag inilabas. Grupo-grupong gumagalaw ang mga adult sa malambot na sahig, at sa mga mangrove creek naman ang mga bata. Mas malapad ang katawan nito kaysa sa mga silver biddy sa guide na ito.",
+  "funFacts": []
+ },
+ "striped-eel-catfish": {
+  "habitat": "Reef sa baybayin, mabuhanging dalampasigan, seagrass bed, tide pool at estero; ang mga bata ay nasa siksik na kawang hugis-bola",
+  "description": "Maliit at may guhit na catfish na hugis-igat, may apat na pares ng balbas (barbels). Napakamakamandag ng mga spine sa unang dorsal fin at sa dalawang pectoral fin at nagdudulot ng napakasakit na sugat, kaya hawakan ito nang maingat. Ang giant catfish sa guide na ito ay may hating buntot at hiwalay na malamang palikpik (adipose fin), hindi mahabang palikpik na parang sa igat.",
+  "funFacts": []
+ },
+ "stonefish": {
+  "habitat": "Mabuhangin o batuhang reef flat, mababaw na lagoon at tide pool; napakahusay magtago",
+  "description": "Reef fish na napakagaling magbalatkayo, nagtatago sa batuhan at buhangin, minsan nababalot pa ng lumot. Ang 12–14 nitong dorsal spine ay may glandula ng kamandag, at ang tusok nito ay napakasakit at minsan nakamamatay. Ayon sa FishBase, ito ang pinakamakamandag na isda sa mundo. Humingi agad ng emergency na tulong medikal kapag natusok.",
+  "funFacts": [
+   "Ayon sa FishBase, may antivenom para dito at pinakamabisa ito kapag naibigay agad pagkatapos matusok."
+  ]
+ },
+ "red-sea-stonefish": {
+  "habitat": "Buhangin at mabatong reef malapit sa pampang",
+  "description": "Maliit na stonefish na naitala sa Gulf. Nagbababala ang FAO Gulf guide na ang makamandag nitong mga spine ay maaaring magdulot ng napakasakit at posibleng nakamamatay na sugat. Ayon din sa guide na iyon, ang ilang ulat sa Gulf tungkol sa mas malaking stonefish (Synanceia verrucosa) ay maaaring ang species na ito talaga.",
+  "funFacts": []
+ },
+ "blackfin-stonefish": {
+  "habitat": "Maputik na sahig",
+  "description": "Maliit at mapurol ang kulay na stonefish ng maputik na sahig, na ayon sa FAO Gulf guide ay karaniwang nahuhuli sa trawl. May glandula ng kamandag ang mga dorsal spine nito, at ang tusok ay maaaring napakasakit at posibleng nakamamatay. Mag-ingat dito kapag nag-aayos ng bycatch o trawl bait.",
+  "funFacts": []
+ },
+ "silver-cheeked-toadfish": {
+  "habitat": "Mabuhangin at maputik na sahig, madalas malapit sa coral at offshore reef",
+  "description": "Malaki at pahabang puffer na may matingkad na pilak na guhit sa tagiliran at maliliit na maitim na batik sa maberdeng likod. Ayon sa FishBase, may tetrodotoxin ito at nakapagdulot na ng pagkalason, kaya huwag na huwag itong kakainin. Nahuhuli ito bilang bycatch sa trawl at bitag.",
+  "funFacts": [
+   "Binabanggit ng FishBase ang 13 kaso ng pagkalason na naitala sa Israel noong Disyembre 2008, lahat dahil sa pagkain ng isdang ito."
+  ]
+ },
+ "lunartail-puffer": {
+  "habitat": "Mabuhanging sahig, madalas malapit sa reef sa baybayin; paminsan-minsan sa estero",
+  "description": "Katamtamang laki na puffer na may buntot na hugis-buwan (crescent) at maliliit na tinik sa likod. Nakalista ito sa FishBase bilang nakalalason kapag kinain. Nakatira ito sa mabuhanging sahig at nahuhuli bilang bycatch sa trawl.",
+  "funFacts": []
+ },
+ "milkspotted-puffer": {
+  "habitat": "Mabuhangin at maputik na bahagi ng baybayin (mudflat), estero at mangrove creek, malapit sa coral reef",
+  "description": "Puffer na kayumanggi ang likod at puno ng malalaking hugis-itlog na batik na kulay puting-gatas, karaniwan sa estero at mangrove. Nakalista ito sa FishBase bilang nakalalason kapag kinain. Ang starry blowfish sa guide na ito ay mas malaki at may maliliit na puting batik sa maitim na katawan.",
+  "funFacts": []
+ },
+ "spotted-porcupinefish": {
+  "habitat": "Lagoon at reef sa gawing dagat, mga kuweba at butas sa mababaw na reef",
+  "description": "Malaking porcupinefish na may mahahabang tinik na nakalapat hangga't hindi ito lumolobo, at maraming maliliit na itim na batik sa katawan at palikpik. Nakalista ito sa FishBase bilang nakalalason kapag kinain. Sa mga tala sa UAE, nakikita ito ng mga diver sa reef ng Fujairah at Dibba; wala ito sa listahan ng FAO ng mga isda sa Gulf.",
+  "funFacts": []
+ },
+ "starry-triggerfish": {
+  "habitat": "Sahig sa baybayin na may buhangin, putik, sponge at damong-dagat; pati sa paligid ng reef",
+  "description": "Malaking triggerfish ng buhangin, sponge at damong-dagat, na may tatlong malaking maputing batik sa likod. Maliit pero malakas ang bibig nito para dumurog ng alimango, kabibe at sea urchin. Ang pipis na puno ng buntot at buntot na may dobleng uka ay magandang palatandaan sa patay na isda.",
+  "funFacts": []
+ },
+ "picasso-triggerfish": {
+  "habitat": "Mababaw na buhangin at batuhang bahagi ng coral reef; ang mga bata ay nasa reef flat",
+  "description": "Reef triggerfish na may matapang na disenyo: asul na guhit sa pagitan ng mga mata at matingkad na dilaw na singsing sa paligid ng puwitan. Madalas itong makita ng mga diver sa reef ng Fujairah, at nakalista rin ito sa Gulf sa FAO Gulf guide. Paminsan-minsan itong nahuhuli sa bitag.",
+  "funFacts": []
+ },
+ "gilded-goatfish": {
+  "habitat": "Tubig sa baybayin, grupo-grupo",
+  "description": "Maliit na goatfish na naggugrupo sa trawling ground sa baybayin, may dalawang balbas sa baba at makikitid na dilaw na guhit. Kinolekta ito at na-DNA-barcode sa baybayin ng UAE sa Gulf nina Ludt et al. (2020). Ayon sa FAO Gulf guide, ang mga tala sa Gulf na pinangalanang Upeneus sulphureus ay talagang species na ito.",
+  "funFacts": []
+ },
+ "sohal-surgeonfish": {
+  "habitat": "Panlabas na gilid ng reef na hinahampas ng alon",
+  "description": "Surgeonfish na may mga guhit at malalim na hugis-buwan na buntot, karaniwan sa panlabas na gilid ng reef na hinahampas ng alon. Ayon sa FishBase, agresibo at teritoryal ito. Kumakain ito ng algae, lalo na ng Sargassum.",
+  "funFacts": []
+ },
+ "highfin-sea-chub": {
+  "habitat": "Mababaw na reef at bato sa baybayin, reef flat na hinahampas ng alon; ang mga bata ay kasama ng lumulutang na Sargassum",
+  "description": "Hugis-itlog na reef fish na nagtitipon sa mga batong nababalot ng algae at sa reef flat na hinahampas ng alon. Mas mataas ang malambot na bahagi ng dorsal fin nito kaysa sa matinik na bahagi. Nakalista ito sa FishBase bilang nakalalason kapag kinain dahil mas madalas itong maiugnay sa hallucinogenic fish poisoning kaysa sa mga kamag-anak nito, pero ayon sa FAO guide, nakakain ang laman pero hindi pinahahalagahan.",
+  "funFacts": []
+ },
+ "purple-spotted-bigeye": {
+  "habitat": "Coral o mabatong lugar; ang maliliit ay malapit sa pampang",
+  "description": "Isdang pang-ilalim na may napakalaking mata, nahuhuli sa trawl at handline sa coral at mabatong lugar. May ilang itim na batik ang mga pelvic fin. Hamra ang pangalang ibinibigay dito ng FAO Gulf guide, na ginagamit din para sa Malabar blood snapper, kaya tingnan ang mata at mga palikpik.",
+  "funFacts": []
+ },
+ "largehead-hairtail": {
+  "habitat": "Maputik na sahig ng mababaw na tubig sa baybayin; pumapasok sa estero; umaakyat malapit sa ibabaw sa gabi",
+  "description": "Mahaba, parang laso at kulay pilak-bakal na isda na ang buntot ay numinipis hanggang matulis na dulo, walang tail fin. May malalaking ngipin itong parang pangil. Mahaba rin ang katawan ng needlefish, pero may panga itong parang tuka at tunay na tail fin.",
+  "funFacts": []
+ },
+ "indo-pacific-sailfish": {
+  "habitat": "Ibabaw na bahagi ng laot (oceanic epipelagic), kadalasan sa itaas ng thermocline at malapit sa baybayin at mga isla",
+  "description": "Payat na billfish na may napakalaking unang dorsal fin na parang layag at mahaba at bilog na tuka (bill). Faras ang Arabic na pangalan nito ayon sa FAO Gulf guide, at nakalista ito sa Gulf. Bukod sa swordfish, ito lang ang billfish sa FishBase checklist para sa UAE.",
+  "funFacts": []
+ },
+ "skipjack-tuna": {
+  "habitat": "Ibabaw ng tubig sa malayong laot, madalas naggugrupo kasama ng mga ibon at lumulutang na bagay",
+  "description": "Maliit at matabang oceanic tuna na may 4 hanggang 6 na maitim na guhit sa ibabang tagiliran at tiyan. Naitala ito sa UAE checklist pero wala sa FAO Gulf guide, kaya asahan itong makita sa laot ng east coast. Ang mackerel tuna ay may kulot-kulot na bar sa likod sa halip na guhit sa tiyan.",
+  "funFacts": []
+ },
+ "indo-pacific-king-mackerel": {
+  "habitat": "Pelagic sa baybayin; minsan pumapasok sa malabong estero; maliliit na grupo",
+  "description": "Mas maliit na pinsan ng kingfish (Kanaad) na may hanay ng bilog at maitim na batik sa halip na kulot-kulot na bar. Dahan-dahang bumababa ang lateral line nito sa ilalim ng ikalawang dorsal fin, di tulad ng biglang pagbaba sa narrowbarred Spanish mackerel. Khubbat ang tawag dito ng FAO Gulf guide.",
+  "funFacts": []
+ },
+ "indian-oil-sardine": {
+  "habitat": "Mga kawang pelagic sa baybayin; malayo ang nilalakbay (migratory)",
+  "description": "Sardinas sa baybayin na naggugrupo, ibinebentang sariwa, tuyo, tinapa at de-lata. Ginagamit ng FAO Gulf guide ang Arabic na pangalang Um para sa ilang sardinas at dilis. Bilugan ang tiyan nito at may malabong gintong batik at guhit sa likod ng takip ng hasang.",
+  "funFacts": []
+ },
+ "indian-anchovy": {
+  "habitat": "Pelagic sa baybayin; kaya ang brackish na tubig",
+  "description": "Maliit, payat at halos malinaw na dilis na may pilak na guhit sa bawat tagiliran. Naggugrupo ito sa tubig sa baybayin, at ayon sa FishBase, ginagamit itong pain sa ilang pangisdaan. Ang mahaba nitong itaas na panga ang nagpapaiba rito sa mga sardinas.",
+  "funFacts": []
+ },
+ "giant-guitarfish": {
+  "habitat": "Mabuhangin at maputik na sahig malapit sa pampang at mababaw na estero",
+  "description": "Malaking ray na parang pating, may matulis na nguso, naitala sa tubig ng Abu Dhabi. May itim na batik ito na napapalibutan ng mga puting batik sa bawat gilid sa itaas ng pectoral fin. Lubhang nanganganib (Critically Endangered) ito, kaya pakawalan nang maingat. Ayon sa FishBase, madalas mapagkamalan ang mga wedgefish sa hilagang Indian Ocean sa mga kamag-anak na species.",
+  "funFacts": []
+ },
+ "cowtail-stingray": {
+  "habitat": "Lagoon, reef flat at gilid ng reef; pumapasok din sa ilog",
+  "description": "Malaki at payak na maitim na stingray na may malapad na buntot na may mataas na tupi ng balat sa ilalim, parang buntot ng baka. May isa o dalawang mahahabang makamandag na tinik sa bandang likod ng buntot. Ang ibinigay na pinakamalaking sukat ay lapad ng disc. Ang whiptail stingray sa guide na ito ay may disenyong parang pulot-pukyutan (honeycomb) at manipis na buntot na parang latigo, walang malalim na tupi.",
+  "funFacts": []
+ },
+ "scalloped-hammerhead": {
+  "habitat": "Pelagic sa baybayin at semi-oceanic; pumapasok sa look at estero, ang mga bata ay nasa baybayin",
+  "description": "Hammerhead na ang harapang gilid ng ulo ay kurbado at may malinaw na uka sa gitna, kaya mukhang alon-alon (scalloped). Mababa ang ikalawang dorsal fin nito at mas mahaba ang base ng anal fin kaysa sa ikalawang dorsal. Tinasa itong lubhang nanganganib (Critically Endangered).",
+  "funFacts": []
+ },
+ "great-hammerhead": {
+  "habitat": "Pelagic sa baybayin at semi-oceanic; malapit at malayo sa pampang sa ibabaw ng shelf, lagoon at reef",
+  "description": "Ang pinakamalaking hammerhead, halos tuwid ang harapang gilid ng ulo sa mga adult at may napakataas at hugis-karit na unang dorsal fin. Ayon sa FishBase, posibleng mapanganib ito sa tao, bagaman kaunti o halos walang kumpirmadong atake. Lubhang nanganganib (Critically Endangered) ito.",
+  "funFacts": []
+ },
+ "dory-snapper": {
+  "habitat": "Coral reef, reef sa baybayin at malalim na lagoon; ang mga bata ay nasa estero na may mangrove",
+  "description": "Maliit na snapper na may 6 o 7 dilaw na guhit at itim na batik na halos nasa ilalim ng lateral line. Nakalista ito ng EAD sa mga pangunahing species na inaahon sa Abu Dhabi sa pangalang Aqalah. Ang blackspot snapper (Lutjanus ehrenbergii) sa guide na ito ay may batik na nakasentro sa lateral line at mas kaunti at mas makikitid na guhit.",
+  "funFacts": []
+ },
+ "johns-snapper": {
+  "habitat": "Malapit sa reef; ang mga bata ay nasa estero na may mangrove",
+  "description": "Malaking snapper na bronse-dilaw, may maitim na tuldok sa bawat kaliskis na bumubuo ng mga linya sa tagiliran at, madalas, malaking itim na mantsa sa itaas ng lateral line. Nahuhuli ito sa handline at bitag malapit sa reef. Mas maitim ang mangrove red snapper sa guide na ito at wala itong mga linya ng tuldok sa kaliskis.",
+  "funFacts": []
+ },
+ "whiteblotched-grouper": {
+  "habitat": "Malinaw hanggang malabong tubig; ang mga bata ay nasa reef malapit sa pampang, mas malalim ang mga adult",
+  "description": "Maitim na purplish-abuhing grouper na may kalat-kalat at hindi regular na puting mantsa. Lumilipat ang mga adult sa mas malalim na tubig, hanggang mga 90 m. Burtam ang tawag dito ng FAO Gulf guide, kapareho ng pangalang ibinibigay nito sa striped grouper. Ang Hammour sa guide na ito ay may orange-kayumangging batik sa halip na puting mantsa.",
+  "funFacts": [
+   "Ayon sa FishBase, maaaring ginagaya ng mga bata ang herbivorous na Arabian demoiselle (Neopomacentrus sindensis), posibleng para makalapit sa biktima."
+  ]
+ },
+ "yellowtail-scad": {
+  "habitat": "Mangrove at mga look sa baybayin; naggugrupo malapit sa pampang",
+  "description": "Maliit na scad na naggugrupo, may makapal na matabang talukap (fatty eyelid) na halos tumatakip sa buong mata. Nakalista ito ng EAD sa mga pangunahing species na inaahon sa Abu Dhabi sa pangalang Durduman. Ang mga huling ray ng dorsal at anal fin ay bumubuo ng maliliit na dulong parang finlet.",
+  "funFacts": []
+ },
+ "bigeye-trevally": {
+  "habitat": "Tubig sa baybayin at laot sa paligid ng reef; ang mga bata ay nasa estero",
+  "description": "Pilak-olive na trevally na may maliit na itim na batik sa itaas ng takip ng hasang at puting dulo sa ikalawang dorsal fin. Ayon sa FishBase, bumubuo ito ng malalaking kawan sa araw at kumakain nang mag-isa sa gabi. Ang giant trevally (GT) ay kadalasang may bahaging walang kaliskis sa dibdib at walang puting dulo sa dorsal.",
+  "funFacts": []
+ },
+ "hound-needlefish": {
+  "habitat": "Pelagic sa ibabaw ng lagoon at reef sa gawing dagat, malapit at malayo sa pampang",
+  "description": "Malaking needlefish na may mahahabang panga na parang tuka at puno ng ngipin, at maliit na itim na kilya sa bawat gilid ng puno ng buntot. Nakalista ito ng EAD sa mga pangunahing species sa Abu Dhabi sa pangalang Haqool. Ayon sa FishBase, ang tumatalong needlefish ay maaaring magdulot ng saksak na sugat, at maberde ang laman nito.",
+  "funFacts": []
+ },
+ "bull-shark": {
+  "habitat": "Baybayin, estero at ilog; kadalasan napakalapit sa pampang",
+  "description": "Napakalaking pating na may napakaikli, malapad at bilugang nguso at maliliit na mata. Nakalista ito sa FishBase bilang mapanganib (traumatogenic). Mataas at hugis-tatsulok ang unang dorsal fin at walang tagaytay (ridge) sa pagitan ng mga dorsal fin. Ginagamit ng FAO Gulf guide ang Jarjur para sa maraming requiem shark.",
+  "funFacts": []
+ },
+ "tiger-shark": {
+  "habitat": "Pelagic sa baybayin sa ibabaw ng shelf, estero, daungan at lagoon; lumalabas din sa laot",
+  "description": "Malaking pating na may maikli, kuwadrado at mapurol na nguso at maitim na patayong bar sa likod na kumukupas habang tumatanda. Nakalista ito sa FishBase bilang mapanganib (traumatogenic). Ang ngipin nito na hugis-palong ng tandang at may gilid na parang lagari (serrated) ay hindi katulad ng sa ibang pating sa guide na ito.",
+  "funFacts": []
+ },
+ "blacktip-reef-shark": {
+  "habitat": "Mababaw na reef malapit sa pampang, reef flat, mangrove at lagoon",
+  "description": "Maliit na reef shark na may matingkad na itim na dulo sa unang dorsal fin, na lalong litaw dahil sa puting guhit sa ilalim nito. Madalas itong lumangoy sa napakababaw na tubig. Ayon sa FishBase, maaari itong maging agresibo sa mga spearfisher at nakakagat na ng mga taong lumulusong sa tubig. Ang blacktip shark ay may mas malabong hangganan ng itim na dulo at mas mahabang nguso.",
+  "funFacts": []
+ },
+ "zebra-shark": {
+  "habitat": "Buhangin, batuhan at coral na sahig malapit sa pampang; matamlay sa araw",
+  "description": "Mabagal na pating na pang-ilalim na may napakalaking tail fin na halos kasinghaba ng katawan at mga tagaytay sa likod. Maputla ang mga adult na may maitim na batik, habang maitim ang mga bata na may maputlang bar — kaya ganito ang pangalan nito. Nanganganib (Endangered) ito, at ayon sa FishBase, maaari itong mangagat kapag ginalit.",
+  "funFacts": []
+ },
+ "whale-shark": {
+  "habitat": "Epipelagic, sa laot at baybayin; minsan malapit sa pampang sa ibabaw ng tubig",
+  "description": "Ang pinakamalaking isda sa mundo, isang hindi mapanganib na filter feeder na may malapad at pipis na ulo at disenyong parang checkerboard ng mapuputlang batik at guhit. Nanganganib (Endangered) ito. Maaaring makita ito ng mga angler at boater malapit sa ibabaw; hindi ito target species.",
+  "funFacts": [
+   "Ayon sa FishBase, 20 m ang pinakamahabang sukat ng babae at 34 tonelada ang pinakamabigat na nailathalang timbang."
+  ]
+ },
+ "arabian-carpetshark": {
+  "habitat": "Coral reef, mabatong baybayin at estero na may mangrove; malapit at malayo sa pampang",
+  "description": "Maliit, payat at payak ang kulay na pating na pang-ilalim, na may balbas sa butas ng ilong at mahaba at makapal na buntot. Karaniwan ito sa Gulf at naitala sa mga pag-aaral sa Abu Dhabi. Hindi ito mapanganib at maliit ang halaga sa pangisdaan.",
+  "funFacts": []
+ },
+ "haffara-seabream": {
+  "habitat": "Mababaw na tubig sa paligid ng coral reef at sa mabuhangin o maputik-mabuhanging sahig",
+  "description": "Pilak-abuhing sea bream na may gintong batik sa puno ng bawat kaliskis at maitim na mantsa kung saan nagsisimula ang lateral line. Ayon sa FAO Gulf guide, karaniwan ito sa maraming palengke. Ang silver bream (Qabit) sa guide na ito naman ay may matitingkad na gintong guhit sa katawan.",
+  "funFacts": []
+ },
+ "onespot-seabream-imshawah": {
+  "habitat": "Mabatong mababaw na tubig sa baybayin",
+  "description": "Pilak-abuhing sea bream na may iisang bilog na itim na mantsa sa puno ng buntot. Ayon sa FAO Gulf guide, karaniwan ito sa maraming palengke. Nakalista rin sa guide na ito ang Cheimerius nufar bilang \"One-spot Sea Bream\", pero Santer seabream ang tawag ng FAO sa species na iyon, kaya gamitin ang batik sa puno ng buntot para makilala ang isang ito.",
+  "funFacts": []
+ },
+ "japanese-threadfin-bream": {
+  "habitat": "Maputik at mabuhanging sahig sa baybayin, kadalasang grupo-grupo; karamihan nahuhuli sa trawl",
+  "description": "Maliit na pink at pilak na threadfin bream ng maputik at mabuhanging sahig, karamihan nahuhuli ng mga trawler at medyo karaniwan sa mga fish market sa Gulf. Hanapin ang 11–12 dilaw-gintong guhit sa katawan, pula-at-dilaw na mantsa sa mismong ilalim ng simula ng lateral line, at dilaw na hibla sa itaas na lobe ng buntot. Ang Notchedfin Threadfin Bream ay may malalim na uka sa mga lamad sa pagitan ng mga dorsal spine at walang hibla sa buntot.",
+  "funFacts": [
+   "Basij ang Arabic na pangalang ibinibigay ng FAO Gulf guide sa isdang ito, at pati sa Delagoa at Notchedfin threadfin bream.",
+   "Napakahaba ng pectoral fin nito, umaabot halos hanggang sa simula ng anal fin.",
+   "Nakalista ito sa FishBase bilang commercial species na ibinebentang sariwa, frozen, tuyo at inasnan, at bilang fish ball."
+  ]
  }
 }

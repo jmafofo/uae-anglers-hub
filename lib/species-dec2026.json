@@ -1,0 +1,3195 @@
+{
+ "newSpecies": [
+  {
+   "id": "tigertooth-croaker",
+   "slug": "tigertooth-croaker",
+   "name": "Tigertooth Croaker",
+   "localName": "نويبي",
+   "scientificName": "Otolithes ruber",
+   "family": "Sciaenidae",
+   "habitat": "Coastal waters over soft bottoms; also brackish water",
+   "habitatCategory": "Demersal",
+   "depth": "10–50 m",
+   "diet": "Fishes, prawns and other invertebrates",
+   "maxSizeCm": 90,
+   "maxWeightKg": 7,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A slender croaker sold in Gulf markets as Nuwaibi. Its strongest clue is the mouth: big canine teeth at the front of both jaws. The blackspotted croaker in this guide is deeper bodied with black spots on the back, and sea breams such as Sobaity have no long fangs.",
+   "funFacts": [],
+   "morphology": "Elongate, slender fusiform croaker (FishBase body shape fusiform/normal); upper jaw with 1–2 pairs of strong canines at the front and a pair of canines at the tip of the lower jaw (diagnostic fangs visible in an open-mouth photo); long continuous dorsal with a deep notch between spiny (10–11 spines) and long soft part (27–30 rays); short anal fin with 2 spines; caudal fin pointed/rhomboid, not forked (FAO illustration); 8–11 gill rakers on lower limb. Look-alikes: Blackspotted Croaker (deeper, black spots and bars on back, mouth nearly horizontal); Indian Mackerel and Narrowbarred Spanish Mackerel (forked/lunate tails and finlets, no croaker notch); Silver Sillago (small mouth, no fangs).",
+   "aliases": [
+    "Nuwaibi",
+    "Newaiby",
+    "Otolithes argenteus"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 190",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Tigertooth croaker (Otolithes ruber)",
+     "url": "https://www.fishbase.se/summary/Otolithes-ruber.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Otolithes ruber (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2400242&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2016), as reported by FishBase"
+  },
+  {
+   "id": "blackspotted-croaker",
+   "slug": "blackspotted-croaker",
+   "name": "Blackspotted Croaker",
+   "localName": "نويبي صغير",
+   "scientificName": "Protonibea diacanthus",
+   "family": "Sciaenidae",
+   "habitat": "Coastal waters over muddy and other soft bottoms; ascends tidal rivers and estuaries",
+   "habitatCategory": "Demersal",
+   "depth": "5–100 m",
+   "diet": "Mainly crustaceans and small fishes",
+   "maxSizeCm": 165,
+   "maxWeightKg": null,
+   "conservationStatus": "Near Threatened",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A large croaker of the Gulf coast, known in the FAO Gulf guide as Nuwaibi saghir. It carries many black spots on the back, dorsal and tail fins, and about five dark bars along the back. The tigertooth croaker is more slender with obvious front fangs.",
+   "funFacts": [
+    "FishBase notes that its dried swim bladder is sold in markets."
+   ],
+   "morphology": "Robust, moderately deep croaker; big, nearly horizontal terminal mouth; long dorsal fin notched between spiny (10–11) and soft parts; anal fin with 2 spines; 7–8 gill rakers on lower limb. Marks: many black spots on back, dorsal and caudal fins and about 5 dark bars along the back. Look-alikes: Tigertooth Croaker (slender, fang-like canines, no spots); Hammour/Orange-spotted Grouper (spots orange-brown, rounded tail, 11 dorsal spines in one continuous fin, no lateral line onto tail).",
+   "aliases": [
+    "Spotted croaker",
+    "Nuwaibi saghir",
+    "Protonibea diacantha"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 191",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Blackspotted croaker (Protonibea diacanthus)",
+     "url": "https://www.fishbase.se/summary/Protonibea-diacanthus.html"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2018), as reported by FishBase"
+  },
+  {
+   "id": "fourfinger-threadfin",
+   "slug": "fourfinger-threadfin",
+   "name": "Fourfinger Threadfin",
+   "localName": "شيم",
+   "scientificName": "Eleutheronema tetradactylum",
+   "family": "Polynemidae",
+   "habitat": "Shallow muddy coastal bottoms; juveniles in estuaries; also enters rivers",
+   "habitatCategory": "Coastal",
+   "depth": "0–23 m",
+   "diet": "Prawns and fish (mullets, anchovies, croakers); occasionally polychaetes",
+   "maxSizeCm": 200,
+   "maxWeightKg": 145,
+   "conservationStatus": "Not Evaluated",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "Known as Sheem in the FAO Gulf guide, this threadfin has four long, free feeler-like rays under each pectoral fin. It lives over shallow muddy bottoms and also enters rivers. No other fish in this guide has free pectoral threads.",
+   "funFacts": [],
+   "morphology": "Elongate, compressed body (FishBase); two separate dorsal fins (first with 9 spines, second 13–15 soft rays); deeply forked caudal fin (FAO illustration) with blackish rear and yellowish base; 4 free filamentous rays below the pectoral fin, white in life (diagnostic, usually survives a sandy or bloody photo); 71–80 pored lateral-line scales; pelvic fin with yellow front edge. Look-alikes: Large-scale Mullet and Bluespot Mullet (two dorsals but no pectoral threads); Cobia (torpedo body, short isolated dorsal spines).",
+   "aliases": [
+    "Sheem",
+    "Giant threadfin"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 188",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Fourfinger threadfin (Eleutheronema tetradactylum)",
+     "url": "https://www.fishbase.se/summary/Eleutheronema-tetradactylum.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Eleutheronema tetradactylum (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2393382&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "FishBase lists the global IUCN status as Not Evaluated"
+  },
+  {
+   "id": "indian-halibut",
+   "slug": "indian-halibut",
+   "name": "Indian Halibut",
+   "localName": "خوفة",
+   "scientificName": "Psettodes erumei",
+   "family": "Psettodidae",
+   "habitat": "Sand and mud bottoms; buries by day and hunts at night",
+   "habitatCategory": "Demersal",
+   "depth": "1–100 m (usually 20–50 m)",
+   "diet": "Mainly fishes",
+   "maxSizeCm": 64,
+   "maxWeightKg": 9,
+   "conservationStatus": "Data Deficient",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A thick, oval flatfish with a large mouth full of strong teeth. Unlike other flatfish, its dorsal fin starts well behind the eyes and the upper eye sits right on the edge of the head. The FAO Gulf guide calls it Khaufa, a name also used for the largetooth flounder.",
+   "funFacts": [
+    "FishBase notes it often swims upright rather than flat on the bottom."
+   ],
+   "morphology": "Flatfish (both eyes on one side, left or right); body oval and thicker than most flatfishes; upper eye immediately below the dorsal edge of the head; very large mouth, maxilla extending well beyond lower eye, with strong teeth; dorsal fin origin well behind the eyes and its first rays spiny (unique among UAE flatfish); lateral line almost straight; caudal fin truncate (FAO illustration). Colour brown or grey, sometimes 4 broad dark bars; tips of dorsal, anal and caudal fins black. Look-alikes: Largetooth Flounder (dorsal fin starts in front of/over the eye, no spines, two dark blotches on lateral line); Largescale Tonguesole (tongue-shaped, fins joined round tail).",
+   "aliases": [
+    "Indian spiny turbot",
+    "Khaufa"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 228",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Indian halibut (Psettodes erumei)",
+     "url": "https://www.fishbase.se/summary/Psettodes-erumei.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Psettodes erumei (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2409818&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2019), as reported by FishBase"
+  },
+  {
+   "id": "largetooth-flounder",
+   "slug": "largetooth-flounder",
+   "name": "Largetooth Flounder",
+   "localName": "خوفة",
+   "scientificName": "Pseudorhombus arsius",
+   "family": "Paralichthyidae",
+   "habitat": "Shallow muddy and sandy bottoms and estuaries; juveniles in brackish water",
+   "habitatCategory": "Demersal",
+   "depth": "0–200 m",
+   "diet": "Bottom-living animals",
+   "maxSizeCm": 45,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A flounder of shallow sand and mud, marked by two dark blotches on the straight part of the lateral line. It has a row of canine teeth in the jaws. The Indian halibut is thicker, with the dorsal fin starting behind the eyes.",
+   "funFacts": [],
+   "morphology": "Flatfish (both eyes on one side); oval, compressed, fairly deep body (FishBase short/deep); dorsal fin starting in front of the eyes and running to the tail (no spines, 71–84 rays); anal fin 53–62 rays; moderately large mouth with pairs of canines at the front of both jaws and 6–13 canines in the lower jaw of the blind side; caudal fin rounded (FAO illustration). Marks: 2 dark blotches on the lateral line plus pale speckles. Look-alikes: Indian Halibut (dorsal fin begins behind eyes, spiny front rays, upper eye on head edge); Largescale Tonguesole (no separate tail fin, hooked snout).",
+   "aliases": [
+    "Khaufa"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 230",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Largetooth flounder (Pseudorhombus arsius)",
+     "url": "https://www.fishbase.se/summary/Pseudorhombus-arsius.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Pseudorhombus arsius (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2408813&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2021), as reported by FishBase"
+  },
+  {
+   "id": "largescale-tonguesole",
+   "slug": "largescale-tonguesole",
+   "name": "Largescale Tonguesole",
+   "localName": "لسان",
+   "scientificName": "Cynoglossus arel",
+   "family": "Cynoglossidae",
+   "habitat": "Muddy and sandy bottoms of the continental shelf; enters estuaries",
+   "habitatCategory": "Demersal",
+   "depth": "9–125 m",
+   "diet": "Bottom-living invertebrates",
+   "maxSizeCm": 40,
+   "maxWeightKg": null,
+   "conservationStatus": "Data Deficient",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A tongue-shaped sole of muddy trawling grounds, called Lisan in the FAO Gulf guide. The dorsal and anal fins join the pointed tail with no separate tail fin. A dark patch on the gill cover helps separate it from other tonguesoles.",
+   "funFacts": [],
+   "morphology": "Flatfish (both eyes on one side); very elongate tongue-shaped body (depth 20–26% of SL) tapering to a point; dorsal (116–130 rays) and anal fins confluent with the pointed caudal fin; snout obtusely pointed with a short rostral hook; corner of mouth reaching to or beyond the lower eye; two or more lateral lines on eyed side with 7–9 scale rows between them; large scales (56–70 midlateral). Colour uniform brown with a dark patch on the gill cover; blind side white. Look-alikes: Largetooth Flounder and Indian Halibut (separate tail fin, oval body, big mouth).",
+   "aliases": [
+    "Lisan",
+    "Cynoglossus macrolepidotus"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 231",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Largescale tonguesole (Cynoglossus arel)",
+     "url": "https://www.fishbase.se/summary/Cynoglossus-arel.html"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2019), as reported by FishBase"
+  },
+  {
+   "id": "silver-pomfret",
+   "slug": "silver-pomfret",
+   "name": "Silver Pomfret",
+   "localName": "زبيدي",
+   "scientificName": "Pampus argenteus",
+   "family": "Stromateidae",
+   "habitat": "Inshore schools over muddy bottoms",
+   "habitatCategory": "Coastal",
+   "depth": "5–110 m",
+   "diet": "Jellyfish, salps, ctenophores and other zooplankton",
+   "maxSizeCm": 60,
+   "maxWeightKg": null,
+   "conservationStatus": "Not Evaluated",
+   "edibility": "Excellent",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "Zubaidi is a deep, silvery, oval pomfret with no pelvic fins and a small under-slung mouth. The FAO Gulf guide calls it one of the most prized food fishes in Kuwait. The black pomfret is darker and has a bony keel of scutes before the tail.",
+   "funFacts": [],
+   "morphology": "Very deep, oval, strongly compressed body (FishBase body shape short/deep); small inferior, oblique mouth; operculum absent, gill opening reduced to a vertical slit; pelvic fins absent; dorsal and anal fins preceded by 5–10 small blade-like spines and with elevated, sickle-shaped front lobes; caudal fin deeply forked with lower lobe longer than upper; no scutes on caudal peduncle. Colour grey above, silvery below with fine black dots. Look-alikes: Black Pomfret (scutes on rear lateral line, brown body); Snubnose Pompano and Indian Pompano (pelvic fins present, terminal mouth, long dorsal/anal lobes on a carangid body).",
+   "aliases": [
+    "Zubaidi",
+    "Zobaidy",
+    "Pomfret"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 227",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Silver pomfret (Pampus argenteus)",
+     "url": "https://www.fishbase.se/summary/Pampus-argenteus.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Pampus argenteus (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2397682&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "FishBase lists the global IUCN status as Not Evaluated"
+  },
+  {
+   "id": "black-pomfret",
+   "slug": "black-pomfret",
+   "name": "Black Pomfret",
+   "localName": "حلوايوه",
+   "scientificName": "Parastromateus niger",
+   "family": "Carangidae",
+   "habitat": "Coastal shelf over muddy bottoms; near the bottom by day and the surface at night",
+   "habitatCategory": "Coastal",
+   "depth": "15–105 m (usually 15–40 m)",
+   "diet": "Zooplankton",
+   "maxSizeCm": 75,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Excellent",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A deep, compressed, dark brown pomfret that loses its pelvic fins once it grows past about 10 cm. Weak scutes along the rear lateral line show it is a jack, not a true pomfret. FishBase describes it as an excellent food fish.",
+   "funFacts": [
+    "FishBase and the FAO Gulf guide both note it is sometimes seen swimming on its side near the surface."
+   ],
+   "morphology": "Very deep, strongly compressed, rhomboid-oval body (FAO illustration); long-based soft dorsal and anal fins with high front lobes; pelvic fins absent in fish over ~10 cm; deeply forked caudal fin; lateral line ending in weakly developed scutes on the caudal peduncle (key difference from Silver Pomfret). Colour brown above, silvery-white below; front of dorsal and anal fins bluish-grey. Look-alikes: Silver Pomfret (no scutes, inferior mouth, silvery with fine dots); Snubnose Pompano (pelvic fins present, no scutes, vertical forehead).",
+   "aliases": [
+    "Halwayuh",
+    "Apolectus niger",
+    "Formio niger"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 163",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Black pomfret (Parastromateus niger)",
+     "url": "https://www.fishbase.se/summary/Parastromateus-niger.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Parastromateus niger (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2391217&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2017), as reported by FishBase"
+  },
+  {
+   "id": "javelin-grunter",
+   "slug": "javelin-grunter",
+   "name": "Javelin Grunter",
+   "localName": "نقرور",
+   "scientificName": "Pomadasys kaakan",
+   "family": "Haemulidae",
+   "habitat": "Turbid inshore waters with sandy to muddy bottoms, estuaries and inshore wrecks",
+   "habitatCategory": "Coastal",
+   "depth": "To 75 m",
+   "diet": "Crustaceans and fish",
+   "maxSizeCm": 80,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Good",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A silvery-grey grunt with rows of dark spots in double vertical lines that fade with age. The FAO Gulf guide notes that the popular food fish called Nagroor in the northern Gulf is often this species, not the silver grunt. FishBase calls it a good food fish.",
+   "funFacts": [],
+   "morphology": "Oblong, moderately deep body (depth 2.5–3 times in SL, BD~0.33–0.40); head blunt with convex upper profile; small mouth with maxilla reaching the eye; chin with 2 pores followed by a median pit; continuous dorsal fin XII,13–15; anal III,7–8; 43–50 lateral-line scales; caudal fin slightly emarginate. Marks: body silvery grey with 7–11 double vertical rows of dark spots (distinct in subadults, fading in large fish). Look-alikes: Silver Grunt (Pomadasys argenteus: numerous scattered dark brown spots on upper sides, 47–50 lateral-line scales, smaller); Black-spotted Rubberlip (thick lips, 13 dorsal spines, spots over whole body and fins).",
+   "aliases": [
+    "Naqrur",
+    "Nagroor"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 178",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Javelin grunter (Pomadasys kaakan)",
+     "url": "https://www.fishbase.se/summary/Pomadasys-kaakan.html"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2020), as reported by FishBase"
+  },
+  {
+   "id": "greater-lizardfish",
+   "slug": "greater-lizardfish",
+   "name": "Greater Lizardfish",
+   "localName": "كاسور",
+   "scientificName": "Saurida tumbil",
+   "family": "Synodontidae",
+   "habitat": "Muddy bottoms and trawling grounds",
+   "habitatCategory": "Demersal",
+   "depth": "Usually 20–60 m (reported to 700 m)",
+   "diet": "Fishes, crustaceans and squids",
+   "maxSizeCm": 60,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A cigar-shaped predator with a pointed, flattened head, found on muddy trawling grounds. It is sold fresh. The brushtooth lizardfish, also recorded in the UAE, has rows of dark spots on the dorsal fin and upper tail, which this species lacks.",
+   "funFacts": [],
+   "morphology": "Cigar-shaped body, round in cross-section; head pointed and depressed, snout broader than long; teeth on roof of mouth in bands (anterior palatine teeth in 3 or more rows); single short dorsal fin near mid-body (11–13 rays); 9 pelvic rays, inner rays not much longer than outer; forked caudal; tips of dorsal, pectoral and lower caudal lobe blackish; no dark spots on dorsal-fin rays or upper caudal ray. Look-alikes: Brushtooth Lizardfish (not in this guide: about 8 dark spots on dorsal and upper caudal rays, palatine teeth in 2 rows); Indian Flathead (very flat head, two dorsal fins, rounded tail); Silver Sillago (small mouth, two dorsals); Great Barracuda (two widely separated dorsals).",
+   "aliases": [
+    "Kasur"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 123",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Greater lizardfish (Saurida tumbil)",
+     "url": "https://www.fishbase.se/summary/Saurida-tumbil.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Saurida tumbil (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2401145&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2015), as reported by FishBase"
+  },
+  {
+   "id": "red-cornetfish",
+   "slug": "red-cornetfish",
+   "name": "Red Cornetfish",
+   "localName": "أبيري",
+   "scientificName": "Fistularia petimba",
+   "family": "Fistulariidae",
+   "habitat": "Coastal areas, usually over soft bottoms deeper than 10 m; juveniles sometimes near the surface",
+   "habitatCategory": "Coastal",
+   "depth": "10–200 m (usually 18–57 m)",
+   "diet": "Small fishes and shrimps, sucked in through the tubular snout",
+   "maxSizeCm": 200,
+   "maxWeightKg": 4.7,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "An extremely long, thin fish with a tube-shaped snout and a whip-like filament from the middle of the tail. It is caught in bottom trawls, gillnets and on lines. Reddish colour and a row of bony plates along the midline separate it from the bluespotted cornetfish (Fistularia commersonii).",
+   "funFacts": [
+    "FishBase notes that although 200 cm is reported, J.E. Randall knew of no specimen over 100 cm."
+   ],
+   "morphology": "Extremely elongate pipe-like body; very long tubular snout with tiny terminal mouth; single short-based dorsal and anal fins set far back, opposite each other, no spines; forked caudal fin with a long central filament (diagnostic); row of elongate bony plates in front of the dorsal fin and posterior lateral-line ossifications with sharp backward spines. Colour reddish or orange-brown. Look-alikes: Yellowfin Needlefish and Hound Needlefish (both jaws long beaks with teeth, not a tube; no tail filament); Giant Moray (no tubular snout, continuous fins).",
+   "aliases": [
+    "Ubairi",
+    "Cornetfish",
+    "Flutemouth"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 134",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Red cornetfish (Fistularia petimba)",
+     "url": "https://www.fishbase.se/summary/Fistularia-petimba.html"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2024), as reported by FishBase"
+  },
+  {
+   "id": "tripletail",
+   "slug": "tripletail",
+   "name": "Tripletail",
+   "localName": "صبيطي",
+   "scientificName": "Lobotes surinamensis",
+   "family": "Lobotidae",
+   "habitat": "Bays, muddy estuaries and coastal waters; also offshore near floating objects",
+   "habitatCategory": "Coastal",
+   "depth": "0–70 m",
+   "diet": "Benthic crustaceans and small fish",
+   "maxSizeCm": 110,
+   "maxWeightKg": 19.2,
+   "conservationStatus": "Least Concern",
+   "edibility": "Excellent",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A heavy-bodied, sluggish fish that often drifts on its side under floating debris. The rounded rear dorsal, anal and tail fins line up to look like three tails. The FAO Gulf guide gives its Arabic name as Subaiti, close to the name of the Sobaity sea bream, so check the fins and not just the name.",
+   "funFacts": [
+    "The FAO Gulf guide says juveniles drift on their sides, resembling dead mangrove leaves."
+   ],
+   "morphology": "Deep, compressed body (FishBase short/deep); roof of mouth and tongue toothless; preopercle coarsely serrate; dorsal XI–XIII,13–16 and anal III,9–12 with rounded soft lobes reaching back close to the rounded caudal fin, giving a three-lobed tail outline (diagnostic). Adults dark brown or greenish-yellow above. Look-alikes: Hammour/Orange-spotted Grouper (no tail-like soft lobes, spotted, smooth preopercle with spines); Mangrove Red Snapper (forked/emarginate tail, canines); Sobaity Sea Bream (forked tail, silvery).",
+   "aliases": [
+    "Subaiti"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 175",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Tripletail (Lobotes surinamensis)",
+     "url": "https://www.fishbase.se/summary/Lobotes-surinamensis.html"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2012), as reported by FishBase"
+  },
+  {
+   "id": "orbfish",
+   "slug": "orbfish",
+   "name": "Orbfish (Spadefish)",
+   "localName": "ثور",
+   "scientificName": "Ephippus orbis",
+   "family": "Ephippidae",
+   "habitat": "Shallow water over mud bottoms",
+   "habitatCategory": "Demersal",
+   "depth": "10–30 m",
+   "diet": "Benthic invertebrates and small fishes",
+   "maxSizeCm": 25,
+   "maxWeightKg": null,
+   "conservationStatus": "Not Evaluated",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A small, almost circular silvery spadefish with four or five faint bars and long middle spines in the dorsal fin. It is taken by handline and traps over mud. Batfish are much taller with very high dorsal and anal fins.",
+   "funFacts": [],
+   "morphology": "Orbicular, strongly compressed body, depth more than twice head length (BD>0.7); steep head profile, small mouth not reaching the eye, eye set above the mouth line; spiny dorsal (IX) with the middle spines longest and filament-like, soft dorsal and anal rounded; preopercle distinctly serrate with broad naked margin; no teeth on palate. Colour silvery blue-green with 4–5 faint dark bars. Look-alikes: Longfin Batfish and Orbicular Batfish (much taller fins, last dorsal spines longest, dark eye bar); Spotted Sicklefish (rows of small spots, very long sickle pectoral); Silver Pomfret (no pelvic fins, forked tail).",
+   "aliases": [
+    "Thuwar",
+    "Spadefish",
+    "Orbfish"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 217",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Orbfish (Ephippus orbis)",
+     "url": "https://www.fishbase.se/summary/Ephippus-orbis.html"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "FishBase lists the global IUCN status as Not Evaluated"
+  },
+  {
+   "id": "longfin-batfish",
+   "slug": "longfin-batfish",
+   "name": "Longfin Batfish",
+   "localName": "عماد",
+   "scientificName": "Platax teira",
+   "family": "Ephippidae",
+   "habitat": "Coral reefs, rocky shores, wrecks and sheltered bays; juveniles with floating debris",
+   "habitatCategory": "Reef",
+   "depth": "3–25 m",
+   "diet": "Not verified",
+   "maxSizeCm": 70,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A tall, disc-shaped batfish often seen in groups around wrecks and reefs. Adults have a black bar through the eye, another behind the head, and a black blotch just in front of the anal fin. FishBase calls it edible but not highly regarded.",
+   "funFacts": [],
+   "morphology": "Orbicular, extremely compressed body, depth about equal to SL (0.9–1.2 × SL); very high dorsal and anal fins swept back; last dorsal spines longest; 40–45 scales from lateral line to dorsal-fin origin. Marks: dark bar through eye, dark bar from dorsal origin across the pectoral base to the belly, black blotch above and in front of the anal fin (diagnostic vs Orbicular Batfish). Look-alikes: Orbicular Batfish (no anal-fin blotch, 25–30 scales LL to dorsal); Orbfish (much smaller fins, long middle dorsal spines); Pennant Coralfish (white with black bands and one long dorsal filament).",
+   "aliases": [
+    "'Imad",
+    "Teira batfish",
+    "Platax pinnatus (misidentification)"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 217",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Longfin batfish (Platax teira)",
+     "url": "https://www.fishbase.se/summary/Platax-teira.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Platax teira (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2394312&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2018), as reported by FishBase"
+  },
+  {
+   "id": "orbicular-batfish",
+   "slug": "orbicular-batfish",
+   "name": "Orbicular Batfish",
+   "localName": "",
+   "scientificName": "Platax orbicularis",
+   "family": "Ephippidae",
+   "habitat": "Sheltered coastal waters, lagoons, channels and reefs; juveniles among mangroves",
+   "habitatCategory": "Reef",
+   "depth": "0–30 m",
+   "diet": "Algae, invertebrates and small fishes",
+   "maxSizeCm": 60,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A round, silvery batfish with a dark bar through the eye and another just behind the head. Small juveniles are reddish-brown and look like drifting dead leaves. It lacks the black blotch before the anal fin that marks the longfin batfish.",
+   "funFacts": [],
+   "morphology": "Orbicular, extremely compressed body; high dorsal and anal fins with last dorsal spines longest; 25–30 scales from lateral line to dorsal-fin origin; pelvic fins black in adults. Marks: dark bar through eye and a second just behind head; occasionally a few small scattered black spots; small black spot at base of last dorsal and anal rays. Look-alikes: Longfin Batfish (black blotch before anal fin, 40–45 scales LL to dorsal); Orbfish (low fins, long middle dorsal spines); Yellowbar Angelfish (large yellow vertical blotch on sides).",
+   "aliases": [
+    "Circular batfish",
+    "Round batfish"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 217",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Orbicular batfish (Platax orbicularis)",
+     "url": "https://www.fishbase.se/summary/Platax-orbicularis.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Platax orbicularis (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2394300&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2018), as reported by FishBase"
+  },
+  {
+   "id": "spotted-sicklefish",
+   "slug": "spotted-sicklefish",
+   "name": "Spotted Sicklefish",
+   "localName": "عماد",
+   "scientificName": "Drepane punctata",
+   "family": "Drepaneidae",
+   "habitat": "Inshore sand or mud bottoms, reefs, estuaries and harbours",
+   "habitatCategory": "Coastal",
+   "depth": "10–49 m",
+   "diet": "Invertebrates and benthic fishes",
+   "maxSizeCm": 50,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A deep, silvery fish with 4 to 11 vertical rows of small grey-black spots and very long, sickle-shaped pectoral fins. It is caught by handline, traps and trawls. The FAO Gulf guide uses the Arabic name Imad for both this fish and the longfin batfish.",
+   "funFacts": [],
+   "morphology": "Deep, strongly compressed, almost round body (FishBase short/deep); dorsal with 8–10 spines and 20–22 soft rays; anal III,17–19; pectoral fins very long and pointed (diagnostic). Marks: silvery with greenish back and 4–11 vertical rows of small grey-black spots on the upper sides. Look-alikes: Orbfish (bars not spot rows, short pectoral, long middle dorsal spines); Silver Pomfret (no pelvic fins, forked tail); Longfin Batfish (dark eye bar, very tall fins).",
+   "aliases": [
+    "'Imad",
+    "Sicklefish"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 194",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Spotted sicklefish (Drepane punctata)",
+     "url": "https://www.fishbase.se/summary/Drepane-punctata.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Drepane punctata (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2374434&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2023), as reported by FishBase"
+  },
+  {
+   "id": "common-ponyfish",
+   "slug": "common-ponyfish",
+   "name": "Common Ponyfish",
+   "localName": "رياشة عريضة",
+   "scientificName": "Leiognathus equula",
+   "family": "Leiognathidae",
+   "habitat": "Soft muddy bottoms inshore, river mouths, mangrove creeks",
+   "habitatCategory": "Coastal",
+   "depth": "10–110 m (adults usually 10–70 m)",
+   "diet": "Polychaetes, small crustaceans, small fishes and worms",
+   "maxSizeCm": 28,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A small, deep-bodied silvery fish with a humped back and a mouth that shoots downward when extended. Adults move in schools over soft bottoms, and juveniles use mangrove creeks. It is much deeper bodied than the silver biddies in this guide.",
+   "funFacts": [],
+   "morphology": "Very deep, compressed body with strongly humped back (depth 1.7–1.9 in SL, BD~0.53–0.59); small, highly protrusible mouth that extends downward; head and breast scaleless; dorsal VIII,15–16, anal III,14–15; 61–66 tubed lateral-line scales. Marks: back greyish with many narrow, irregular dark bars; dark saddle on caudal peduncle; dark pectoral axil. Look-alikes: Common Mojarra/Whipfin Silver Biddy/Silver Biddy (less deep body, no strongly humped back); Gizzard Shad (no fin spines).",
+   "aliases": [
+    "Rayasha 'aridha",
+    "Leiognathus equulus"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 169",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Common ponyfish (Leiognathus equula)",
+     "url": "https://www.fishbase.se/summary/Leiognathus-equula.html"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2016), as reported by FishBase"
+  },
+  {
+   "id": "striped-eel-catfish",
+   "slug": "striped-eel-catfish",
+   "name": "Striped Eel Catfish",
+   "localName": "",
+   "scientificName": "Plotosus lineatus",
+   "family": "Plotosidae",
+   "habitat": "Coastal reefs, sandy shores, seagrass beds, tide pools and estuaries; juveniles in dense ball-shaped schools",
+   "habitatCategory": "Coastal",
+   "depth": "1–60 m",
+   "diet": "Crustaceans, molluscs, worms and sometimes fish",
+   "maxSizeCm": 35.2,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "venomous",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A small, eel-shaped striped catfish with four pairs of barbels. The spines in the first dorsal fin and both pectoral fins are highly venomous and cause very painful wounds, so handle it with care. The giant catfish in this guide has a forked tail and a separate fleshy fin, not a long eel-like fin.",
+   "funFacts": [],
+   "morphology": "Eel-like elongate catfish tapering to a pointed tail; 4 pairs of barbels around the mouth; short first dorsal with a single serrate venomous spine, and a serrate venomous spine on each pectoral fin; second dorsal, caudal and anal fins joined into one continuous fin fold (diagnostic). Marks: longitudinal stripes (common name). Look-alikes: Giant Catfish (deep forked tail, adipose fin, 3 pairs of barbels); Giant Moray (no barbels, no pectoral fins, no spines).",
+   "aliases": [
+    "Eel catfish",
+    "Plotosus anguillaris"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 123",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Striped eel catfish (Plotosus lineatus)",
+     "url": "https://www.fishbase.se/summary/Plotosus-lineatus.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Plotosus lineatus (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=7965247&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2023), as reported by FishBase"
+  },
+  {
+   "id": "stonefish",
+   "slug": "stonefish",
+   "name": "Stonefish",
+   "localName": "فريالة",
+   "scientificName": "Synanceia verrucosa",
+   "family": "Synanceiidae",
+   "habitat": "Sandy or rubble reef flats, shallow lagoons and tide pools; well camouflaged",
+   "habitatCategory": "Reef",
+   "depth": "0–30 m",
+   "diet": "Fishes and crustaceans",
+   "maxSizeCm": 40,
+   "maxWeightKg": 2.4,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "venomous",
+   "regions": [
+    "Fujairah"
+   ],
+   "coast": "Gulf of Oman",
+   "description": "A superbly camouflaged reef fish that hides among rubble and sand, sometimes covered in algae. Its 12–14 dorsal spines carry venom glands, and stings are extremely painful and occasionally fatal. FishBase calls it the world's most venomous fish. Get urgent medical help after a sting.",
+   "funFacts": [
+    "FishBase notes an antivenom exists and works best if given soon after a sting."
+   ],
+   "morphology": "Squat, camouflaged body (colour matches surroundings, sometimes covered with algae); eyes and mouth directed upwards; dorsal fin with 12–14 (usually 13) stout grooved spines, each with a venom sac at its base, soft dorsal without black margin; pelvic and anal spines similarly developed; lowest pectoral-fin ray joined to the rest of the fin; pectoral rays not reaching beyond end of anal-fin base. Look-alikes: Lionfish (pectoral rays greatly elongate, reaching beyond anal base); Indian Flathead (flat head, elongated body); Red Sea Stonefish (usually 14 spines, smaller); Blackfin Stonefish (16–17 spines, black edge to soft dorsal, mud habitat).",
+   "aliases": [
+    "Reef stonefish",
+    "Firyala"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 138",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Stonefish (Synanceia verrucosa)",
+     "url": "https://www.fishbase.se/summary/Synanceia-verrucosa.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Synanceia verrucosa (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=5201174&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2017), as reported by FishBase"
+  },
+  {
+   "id": "red-sea-stonefish",
+   "slug": "red-sea-stonefish",
+   "name": "Red Sea Stonefish",
+   "localName": "فريالة",
+   "scientificName": "Synanceia nana",
+   "family": "Synanceiidae",
+   "habitat": "Inshore sand and rocky reefs",
+   "habitatCategory": "Reef",
+   "depth": "4–18 m",
+   "diet": "Not verified",
+   "maxSizeCm": 13.5,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "venomous",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A small stonefish recorded in the Gulf. The FAO Gulf guide warns that its venomous spines can cause extremely painful and perhaps fatal wounds. The same guide suggests some Gulf reports of the larger stonefish (Synanceia verrucosa) may in fact be this species.",
+   "funFacts": [],
+   "morphology": "Small stonefish; eyes and mouth directed upwards; dorsal fin usually 14 spines (venomous), soft dorsal without black margin; pectoral rays not reaching beyond the end of the anal fin base; lowest pectoral ray joined to the rest of the fin. Look-alikes: Stonefish (S. verrucosa, usually 13 spines, larger); Blackfin Stonefish (16–17 spines, black margin on soft dorsal); Lionfish (pectoral rays greatly elongate).",
+   "aliases": [
+    "Dwarf stonefish",
+    "Dwarf scorpionfish",
+    "Firyala"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 138",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Red Sea stonefish (Synanceia nana)",
+     "url": "https://www.fishbase.se/summary/Synanceia-nana.html"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2017), as reported by FishBase"
+  },
+  {
+   "id": "blackfin-stonefish",
+   "slug": "blackfin-stonefish",
+   "name": "Blackfin Stonefish",
+   "localName": "فريالة",
+   "scientificName": "Pseudosynanceia melanostigma",
+   "family": "Synanceiidae",
+   "habitat": "Muddy bottoms",
+   "habitatCategory": "Demersal",
+   "depth": "Not verified",
+   "diet": "Not verified",
+   "maxSizeCm": 13,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "venomous",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A small, drab stonefish of muddy bottoms, commonly caught in trawls according to the FAO Gulf guide. Its dorsal spines have venom glands, and stings can be extremely painful and perhaps fatal. Watch for it when sorting bycatch or trawl bait.",
+   "funFacts": [],
+   "morphology": "Small stonefish; eyes and mouth directed upwards; dorsal fin with 16–17 spines (venomous); soft portion of dorsal fin with black margin and dark blotch (diagnostic \"blackfin\"); lowest pectoral ray joined to the rest; pectoral rays not reaching beyond end of anal base. Look-alikes: Stonefish and Red Sea Stonefish (12–14 spines, no black dorsal margin); Indian Flathead (very flat head, two separate dorsals).",
+   "aliases": [
+    "Firyala"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 136",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Blackfin stonefish (Pseudosynanceia melanostigma)",
+     "url": "https://www.fishbase.se/summary/Pseudosynanceia-melanostigma.html"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2017), as reported by FishBase"
+  },
+  {
+   "id": "silver-cheeked-toadfish",
+   "slug": "silver-cheeked-toadfish",
+   "name": "Silver-cheeked Toadfish",
+   "localName": "فقل",
+   "scientificName": "Lagocephalus sceleratus",
+   "family": "Tetraodontidae",
+   "habitat": "Sand and mud bottoms, often near coral and offshore reefs",
+   "habitatCategory": "Demersal",
+   "depth": "18–100 m",
+   "diet": "Marine invertebrates",
+   "maxSizeCm": 110,
+   "maxWeightKg": 9,
+   "conservationStatus": "Least Concern",
+   "edibility": "Avoid",
+   "dangerLevel": "toxic",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A large, elongated puffer with a bright silver stripe along the side and small dark spots on a greenish back. FishBase records that it contains tetrodotoxin and has caused poisonings, so it must never be eaten. It is caught as bycatch in trawls and traps.",
+   "funFacts": [
+    "FishBase cites 13 poisoning cases registered in Israel in December 2008, all from eating this fish."
+   ],
+   "morphology": "Elongate puffer (FAO illustration; FishBase body shape fusiform); single short dorsal (10–13 rays) and anal (8–12) set far back; tail fin concave (FAO illustration). Marks: greenish-grey back with small dark spots, bright silver stripe from mouth to tail, silver blotch before eye, white belly. Look-alikes: Lunartail Puffer (no silver side stripe, prickles from nape to tail base); Starry Blowfish (dense spots over body, small spinules on head and body); Mackerels (two dorsals, finlets).",
+   "aliases": [
+    "Elongate puffer",
+    "Silverstripe blaasop",
+    "Fuqul"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 240",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Silver-cheeked toadfish (Lagocephalus sceleratus)",
+     "url": "https://www.fishbase.se/summary/Lagocephalus-sceleratus.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Lagocephalus sceleratus (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2407758&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2011), as reported by FishBase"
+  },
+  {
+   "id": "lunartail-puffer",
+   "slug": "lunartail-puffer",
+   "name": "Lunartail Puffer",
+   "localName": "فقل",
+   "scientificName": "Lagocephalus lunaris",
+   "family": "Tetraodontidae",
+   "habitat": "Sandy bottoms, often near coastal reefs; occasionally estuaries",
+   "habitatCategory": "Demersal",
+   "depth": "Not verified",
+   "diet": "Marine invertebrates",
+   "maxSizeCm": 45,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Avoid",
+   "dangerLevel": "toxic",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A medium puffer with a crescent-shaped tail and prickles along the back. FishBase lists it as poisonous to eat. It lives over sandy bottoms and is caught as trawl bycatch.",
+   "funFacts": [],
+   "morphology": "Puffer with body covered in prickles, those on the back extending from nape to caudal peduncle (FishBase); dorsal 11–14 rays, anal 10–13 rays; caudal fin lunate (common name, FAO illustration). Look-alikes: Silver-cheeked Toadfish (bright silver lateral stripe, dark spots on back); Milkspotted Puffer (large white ovate spots on brown back); Starry Blowfish (dense spots all over).",
+   "aliases": [
+    "Green rough-backed puffer",
+    "Fuqul"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 240",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Lunartail puffer (Lagocephalus lunaris)",
+     "url": "https://www.fishbase.se/summary/Lagocephalus-lunaris.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Lagocephalus lunaris (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2407773&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2011), as reported by FishBase"
+  },
+  {
+   "id": "milkspotted-puffer",
+   "slug": "milkspotted-puffer",
+   "name": "Milkspotted Puffer",
+   "localName": "فقل",
+   "scientificName": "Chelonodon patoca",
+   "family": "Tetraodontidae",
+   "habitat": "Coastal sand and mudflats, estuaries and mangrove creeks, near coral reefs",
+   "habitatCategory": "Coastal",
+   "depth": "4–60 m",
+   "diet": "Wide variety of marine invertebrates",
+   "maxSizeCm": 38,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Avoid",
+   "dangerLevel": "toxic",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A brown-backed puffer covered in large oval milky-white spots, common in estuaries and mangroves. FishBase lists it as poisonous to eat. The starry blowfish in this guide is far larger and has small white spots on a dark body.",
+   "funFacts": [],
+   "morphology": "Short, deep puffer (FishBase short/deep); body covered with prickles; dorsal 9–11 rays, anal 8–10 rays, anal origin below middle of dorsal base. Marks: back brown with large ovate white spots, belly white. Look-alikes: Starry Blowfish (Arothron stellatus, much larger, dense small white or dark spots over entire body); Lunartail Puffer (lunate tail, no white spots); Blue-spotted Boxfish (rigid box carapace).",
+   "aliases": [
+    "Fuqul"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 240",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Milkspotted puffer (Chelonodon patoca)",
+     "url": "https://www.fishbase.se/summary/Chelonodon-patoca.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Chelonodon patoca (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2407317&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2020), as reported by FishBase"
+  },
+  {
+   "id": "spotted-porcupinefish",
+   "slug": "spotted-porcupinefish",
+   "name": "Spotted Porcupinefish",
+   "localName": "",
+   "scientificName": "Diodon hystrix",
+   "family": "Diodontidae",
+   "habitat": "Lagoon and seaward reefs, caves and holes in shallow reefs",
+   "habitatCategory": "Reef",
+   "depth": "2–50 m",
+   "diet": "Hard-shelled invertebrates such as sea urchins, gastropods and hermit crabs",
+   "maxSizeCm": 91,
+   "maxWeightKg": 2.8,
+   "conservationStatus": "Least Concern",
+   "edibility": "Avoid",
+   "dangerLevel": "toxic",
+   "regions": [
+    "Fujairah"
+   ],
+   "coast": "Gulf of Oman",
+   "description": "A large porcupinefish with long spines that lie flat until it inflates, and many small black spots over the body and fins. FishBase lists it as poisonous to eat. In UAE records it is seen by divers on Fujairah and Dibba reefs; it is not in the FAO list of Gulf fishes.",
+   "funFacts": [],
+   "morphology": "Robust, broad-headed body covered with long, sharp, movable spines folded back when not inflated (about 16–20 between snout and dorsal fin); teeth united in each jaw without a central division; dorsal region of caudal peduncle spiny; belly spiny. Marks: grey-tan with many small black spots on body and fins, no large blotches, white belly with dusky ring. Look-alikes: Starry Blowfish and other puffers (small prickles or spinules, not long spines); Blue-spotted Boxfish (rigid carapace, no spines).",
+   "aliases": [
+    "Porcupinefish",
+    "Spot-fin porcupinefish"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FishBase — Spot-fin porcupinefish (Diodon hystrix)",
+     "url": "https://www.fishbase.se/summary/Diodon-hystrix.html"
+    },
+    {
+     "title": "GBIF — UAE records of Diodon hystrix (iNaturalist research-grade and Diveboard observations, Fujairah)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&scientificName=Diodon+hystrix&limit=50"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2011), as reported by FishBase"
+  },
+  {
+   "id": "starry-triggerfish",
+   "slug": "starry-triggerfish",
+   "name": "Starry Triggerfish",
+   "localName": "",
+   "scientificName": "Abalistes stellatus",
+   "family": "Balistidae",
+   "habitat": "Coastal sand, mud, sponge and weed bottoms; also around reefs",
+   "habitatCategory": "Demersal",
+   "depth": "7–350 m",
+   "diet": "Benthic animals such as crabs, molluscs and sea urchins",
+   "maxSizeCm": 60,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A large triggerfish of sand, sponge and weed bottoms, with three large whitish spots along the back. It has a small but powerful mouth for crushing crabs, molluscs and urchins. The flattened tail base and double-notched tail are good clues on a dead fish.",
+   "funFacts": [],
+   "morphology": "Oval, compressed triggerfish body (FishBase short/deep); small terminal mouth with strong teeth; groove in front of the eye about 1 eye-diameter long; first dorsal of 3 spines, the third not shortened; enlarged scales above pectoral base behind gill slit; scales of rear body with keels forming longitudinal ridges; caudal peduncle distinctly depressed (flattened); caudal fin double emarginate with prolonged upper and lower rays in adults. Marks: 3 large whitish spots along back. Look-alikes: Picasso Triggerfish (blue face bands, short third spine); Blue-spotted Boxfish (rigid carapace, no locking spine).",
+   "aliases": [
+    "Humara",
+    "Abalistes stellaris"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 236",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Starry triggerfish (Abalistes stellatus)",
+     "url": "https://www.fishbase.se/summary/Abalistes-stellatus.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Abalistes stellatus (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2407216&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2022), as reported by FishBase"
+  },
+  {
+   "id": "picasso-triggerfish",
+   "slug": "picasso-triggerfish",
+   "name": "Picasso Triggerfish",
+   "localName": "",
+   "scientificName": "Rhinecanthus assasi",
+   "family": "Balistidae",
+   "habitat": "Shallow sandy and rubble areas of coral reefs; juveniles on reef flats",
+   "habitatCategory": "Reef",
+   "depth": "Not verified",
+   "diet": "Benthic invertebrates",
+   "maxSizeCm": 30,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A boldly patterned reef triggerfish with blue bands between the eyes and a bright yellow ring around the anus. Divers often see it on Fujairah reefs, and the FAO Gulf guide also lists it in the Gulf. It is occasionally taken in traps.",
+   "funFacts": [],
+   "morphology": "Triggerfish with long pointed snout; third dorsal spine minute; rear body with longitudinal scale ridges forming dark stripes. Marks: 4 blue bands between the eyes separated by brown; deep yellow around the anus. Look-alikes: Starry Triggerfish (3 whitish back spots, depressed caudal peduncle, double-emarginate tail); Blue-spotted Boxfish (rigid box carapace).",
+   "aliases": [
+    "Arabian Picassofish",
+    "Assasi triggerfish",
+    "Humara"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 236",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Picasso triggerfish (Rhinecanthus assasi)",
+     "url": "https://www.fishbase.se/summary/Rhinecanthus-assasi.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Rhinecanthus assasi (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2407230&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2022), as reported by FishBase"
+  },
+  {
+   "id": "sultan-ibrahim",
+   "slug": "sultan-ibrahim",
+   "name": "Sultan Ibrahim (Pearly Goatfish)",
+   "localName": "سلطان إبراهيم",
+   "scientificName": "Parupeneus margaritatus",
+   "family": "Mullidae",
+   "habitat": "Open sand, silty sand or sand and rubble near reefs and rocky outcrops",
+   "habitatCategory": "Reef",
+   "depth": "1–55 m",
+   "diet": "Small benthic organisms and infauna",
+   "maxSizeCm": 23,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A small reddish goatfish with two chin barbels, a brown stripe through the eye, and pale blue spots on the scales. The FAO Gulf guide gives it the Arabic name Sultan Ibrahim and calls it the most common goatfish near coral reefs. Note that this guide currently uses Sultan Ibrahim for a threadfin bream, which has no barbels.",
+   "funFacts": [],
+   "morphology": "Moderately elongate body (depth 3.5–4.05 in SL, BD~0.25–0.29); snout long (1.75–2.3 in head length); pair of chin barbels (1.4–1.65 in head length per FishBase; 1.2–1.4 per FAO); two separate dorsal fins (VIII; 9); no teeth on palatines or vomer. Marks: grey to brownish-red above, pale below; brown stripe from snout through eye to front of body; small pale blue spot on scales on and below the lateral line. Look-alikes: Sultan Ibrahim (Threadfin Bream, Nemipterus japonicus: no barbels, single continuous dorsal, trailing caudal filament); Gilded Goatfish (silvery with yellow stripe, teeth on vomer); Silver Sillago (no barbels).",
+   "aliases": [
+    "Pearly goatfish",
+    "Sultan Ibrahim",
+    "Goatfish"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 192",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Pearly goatfish (Parupeneus margaritatus)",
+     "url": "https://www.fishbase.se/summary/Parupeneus-margaritatus.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Parupeneus margaritatus (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2396637&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2019), as reported by FishBase"
+  },
+  {
+   "id": "gilded-goatfish",
+   "slug": "gilded-goatfish",
+   "name": "Gilded Goatfish",
+   "localName": "",
+   "scientificName": "Upeneus doriae",
+   "family": "Mullidae",
+   "habitat": "Coastal waters, in schools",
+   "habitatCategory": "Demersal",
+   "depth": "To 45 m",
+   "diet": "Not verified",
+   "maxSizeCm": 20,
+   "maxWeightKg": null,
+   "conservationStatus": "Data Deficient",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A small schooling goatfish of coastal trawling grounds, with two chin barbels and narrow yellow stripes. It was collected and DNA-barcoded on the UAE Gulf coast by Ludt et al. (2020). The FAO Gulf guide notes that Gulf records named Upeneus sulphureus belong to this species.",
+   "funFacts": [],
+   "morphology": "Slightly elongate, compressed goatfish (body depth 23–26% SL); pair of white chin barbels (15–20% SL); two separate dorsal fins (VIII; 9), second dorsal spine longest; 33–35 lateral-line scales; teeth on vomer and palatines; 29–33 gill rakers; caudal fin without bars. Marks: silvery-white below, dark grey above, a yellow lateral stripe at the level of the upper edge of the eye (FishBase); FAO notes narrow yellow stripes and a first dorsal with white and yellow stripes and a brown tip. Look-alikes: Pearly Goatfish (Sultan Ibrahim: reddish, blue-spotted scales, eye stripe, no vomer teeth); Silver Sillago (no barbels); Yellow Scad (no barbels, scutes on lateral line).",
+   "aliases": [
+    "Upeneus sulphureus (misidentification in the Gulf)"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 193",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Gilded goatfish (Upeneus doriae)",
+     "url": "https://www.fishbase.se/summary/Upeneus-doriae.html"
+    },
+    {
+     "title": "Ludt et al. (2020) — Reference collection and DNA barcoding of the coastal fishes of the UAE (J. Ocean Sci. Found. 35:54–64)",
+     "url": "https://zenodo.org/records/3934741"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Upeneus doriae (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2396800&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2019), as reported by FishBase"
+  },
+  {
+   "id": "sohal-surgeonfish",
+   "slug": "sohal-surgeonfish",
+   "name": "Sohal Surgeonfish",
+   "localName": "جرح الملكي",
+   "scientificName": "Acanthurus sohal",
+   "family": "Acanthuridae",
+   "habitat": "Seaward edges of reefs exposed to surge",
+   "habitatCategory": "Reef",
+   "depth": "Usually 0–20 m",
+   "diet": "Algae, mainly Sargassum and fine filamentous green algae",
+   "maxSizeCm": 40,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A striped surgeonfish with a deeply lunate tail, common on surge-swept outer reef edges. FishBase describes it as aggressive and territorial. It grazes algae, mainly Sargassum.",
+   "funFacts": [],
+   "morphology": "Oval, compressed body; convex snout profile (FAO); dorsal fin with 9 spines; caudal fin deeply lunate with long pointed lobes (FAO illustration). Marks: many thin horizontal lines on body (FAO illustration). Look-alikes: rabbitfish (Streaked/White-spotted Spinefoot: venomous fin spines, forked tail, no horizontal line pattern); Yellowtail tang (not in this guide: concave snout, 5 dorsal spines); Blue-barred Parrotfish (beak teeth).",
+   "aliases": [
+    "Sohal",
+    "Jarah al-maliki",
+    "Sohal tang"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 218",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Sohal surgeonfish (Acanthurus sohal)",
+     "url": "https://www.fishbase.se/summary/Acanthurus-sohal.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Acanthurus sohal (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=5209184&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2010), as reported by FishBase"
+  },
+  {
+   "id": "highfin-sea-chub",
+   "slug": "highfin-sea-chub",
+   "name": "Highfin Sea Chub",
+   "localName": "",
+   "scientificName": "Kyphosus cinerascens",
+   "family": "Kyphosidae",
+   "habitat": "Shallow coastal reefs and rocks, surf-swept reef flats; juveniles with floating Sargassum",
+   "habitatCategory": "Reef",
+   "depth": "0–45 m",
+   "diet": "Mainly seaweed and associated invertebrates",
+   "maxSizeCm": 53,
+   "maxWeightKg": 3.6,
+   "conservationStatus": "Least Concern",
+   "edibility": "Avoid",
+   "dangerLevel": "toxic",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "An oval reef fish that gathers over algae-coated rocks and surf-swept reef flats. Its soft dorsal fin is taller than the spiny part. FishBase lists it as poisonous to eat because it is linked to hallucinogenic fish poisoning more than related species, while the FAO guide says the flesh is edible but not esteemed.",
+   "funFacts": [],
+   "morphology": "Oval, compressed body (FishBase cross-section compressed); incisor-like teeth with a radially striated plate inside the mouth; dorsal XI,12 with soft part higher than longest spine and soft-dorsal base shorter than spinous base (diagnostic vs other chubs); anal III,11–12; forked caudal (FAO illustration). Look-alikes: Black Seabream/Yellowfin Seabream (molar teeth, spinous dorsal higher than soft); Silver Grunt (spotted, chin pores).",
+   "aliases": [
+    "Blue sea chub",
+    "Highfin chub",
+    "Rudderfish"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 195",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Blue sea chub (Kyphosus cinerascens)",
+     "url": "https://www.fishbase.se/summary/Kyphosus-cinerascens.html"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2014), as reported by FishBase"
+  },
+  {
+   "id": "purple-spotted-bigeye",
+   "slug": "purple-spotted-bigeye",
+   "name": "Purple-spotted Bigeye",
+   "localName": "حمرة",
+   "scientificName": "Priacanthus tayenus",
+   "family": "Priacanthidae",
+   "habitat": "Coral or rocky areas; smaller fish inshore",
+   "habitatCategory": "Reef",
+   "depth": "20–200 m",
+   "diet": "Wide variety of benthic animals",
+   "maxSizeCm": 35,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A bottom fish with very big eyes, caught by trawls and handlines over coral and rocky areas. The pelvic fins carry several black spots. The FAO Gulf guide gives it the name Hamra, which is also used for the Malabar blood snapper, so check the eye and fins.",
+   "funFacts": [],
+   "morphology": "Oblong body (FishBase fusiform); very big eyes; upturned mouth (FAO illustration); continuous dorsal fin with pointed soft portion; pelvic fins with several black spots (diagnostic); caudal fin lunate in large adults. Look-alikes: Moontail bullseye (not in this guide: rounded soft dorsal, black spot at pelvic base, emarginate tail); Malabar Blood Snapper (smaller eyes, no spotted pelvic fins); Bigeye Snapper (no spotted pelvic fins).",
+   "aliases": [
+    "Hamra",
+    "Bigeye",
+    "Bullseye"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 148",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Purple-spotted bigeye (Priacanthus tayenus)",
+     "url": "https://www.fishbase.se/summary/Priacanthus-tayenus.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Priacanthus tayenus (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2375019&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2015), as reported by FishBase"
+  },
+  {
+   "id": "largehead-hairtail",
+   "slug": "largehead-hairtail",
+   "name": "Largehead Hairtail",
+   "localName": "",
+   "scientificName": "Trichiurus lepturus",
+   "family": "Trichiuridae",
+   "habitat": "Muddy bottoms of shallow coastal waters; enters estuaries; rises towards the surface at night",
+   "habitatCategory": "Demersal",
+   "depth": "0–589 m (usually 100–350 m)",
+   "diet": "Adults mainly fishes, occasionally squids and crustaceans",
+   "maxSizeCm": 234,
+   "maxWeightKg": 5,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A long, ribbon-like, steel-silver fish with a tail that tapers to a thin point and no tail fin. It has big fang-like teeth. Needlefish also have long bodies but they have beak jaws and a proper tail fin.",
+   "funFacts": [],
+   "morphology": "Extremely elongate, strongly compressed, ribbon-like body tapering to a point; no caudal fin and no pelvic fins; long-based dorsal fin along entire back; anal fin reduced to minute spinules; large mouth with strong barbed fangs in both jaws and a dermal process at tip of each jaw; lateral line descending obliquely then running close to the belly. Colour steely blue to silver. Look-alikes: Yellowfin Needlefish (beak jaws, forked tail, dorsal/anal far back); Giant Moray (thick body, no pectoral fins, rounded tail tip, no silver); Dorab Wolfherring (forked tail, short dorsal).",
+   "aliases": [
+    "Ribbonfish",
+    "Cutlassfish",
+    "I'saba",
+    "Trichiurus haumela"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 223",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Largehead hairtail (Trichiurus lepturus)",
+     "url": "https://www.fishbase.se/summary/Trichiurus-lepturus.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Trichiurus lepturus (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2389407&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2013), as reported by FishBase"
+  },
+  {
+   "id": "indo-pacific-sailfish",
+   "slug": "indo-pacific-sailfish",
+   "name": "Indo-Pacific Sailfish",
+   "localName": "فرس",
+   "scientificName": "Istiophorus platypterus",
+   "family": "Istiophoridae",
+   "habitat": "Oceanic epipelagic, usually above the thermocline and close to coasts and islands",
+   "habitatCategory": "Open Ocean",
+   "depth": "0–200 m",
+   "diet": "Mainly fishes, crustaceans and cephalopods",
+   "maxSizeCm": 348,
+   "maxWeightKg": 100.2,
+   "conservationStatus": "Vulnerable",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A slender billfish with a huge sail-like first dorsal fin and a long round bill. The FAO Gulf guide gives its Arabic name as Faras and lists it in the Gulf. Apart from the swordfish, it is the only billfish in the FishBase checklist for the UAE.",
+   "funFacts": [],
+   "morphology": "Slender, elongate, compressed body; upper jaw prolonged into a long round bill; very high sail-like first dorsal fin (higher than body depth) running most of the back; small second dorsal; very long, narrow pelvic fins; two keels on each side of caudal peduncle; deeply forked caudal. Marks: dark back with about 20 bluish vertical bars, pale silver belly, sail membrane blue-black with many dark spots. Look-alikes: Cobia (no bill, low isolated dorsal spines); Yellowfin Needlefish and Hound Needlefish (both jaws elongated, small rear dorsal); Narrowbarred Spanish Mackerel (no bill, finlets).",
+   "aliases": [
+    "Sailfish",
+    "Faras"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 227",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Indo-Pacific sailfish (Istiophorus platypterus)",
+     "url": "https://www.fishbase.se/summary/Istiophorus-platypterus.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Istiophorus platypterus (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=5211984&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2021), as reported by FishBase"
+  },
+  {
+   "id": "skipjack-tuna",
+   "slug": "skipjack-tuna",
+   "name": "Skipjack Tuna",
+   "localName": "",
+   "scientificName": "Katsuwonus pelamis",
+   "family": "Scombridae",
+   "habitat": "Offshore oceanic surface waters, often schooling with birds and drifting objects",
+   "habitatCategory": "Open Ocean",
+   "depth": "0–260 m",
+   "diet": "Fishes, crustaceans, cephalopods and molluscs",
+   "maxSizeCm": 110,
+   "maxWeightKg": 34.5,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Fujairah"
+   ],
+   "coast": "Gulf of Oman",
+   "description": "A small, stocky oceanic tuna with 4 to 6 dark stripes along the lower sides and belly. It is recorded in the UAE checklist but not listed in the FAO Gulf guide, so expect it off the east coast. The mackerel tuna has wavy bars on the back instead of belly stripes.",
+   "funFacts": [],
+   "morphology": "Fusiform, rounded, stocky tuna; two dorsal fins separated by a small gap (not larger than eye), the first with 14–16 spines; 7–9 dorsal and 7–8 anal finlets; short pectoral fins; body scaleless except for corselet and lateral line; strong keel on each side of caudal peduncle between 2 smaller keels; lunate caudal. Marks: dark purplish-blue back, 4–6 very conspicuous dark longitudinal bands on lower sides and belly (may look like broken lines of blotches in live fish). Look-alikes: Mackerel Tuna (wavy oblique bars on upper back, black spots between pectoral and pelvic); Frigate Tuna (dorsal fins widely separated); Striped Bonito (stripes on upper back, not belly).",
+   "aliases": [
+    "Skipjack",
+    "Bonito (market name)",
+    "Striped tuna"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FishBase — Skipjack tuna (Katsuwonus pelamis)",
+     "url": "https://www.fishbase.se/summary/Katsuwonus-pelamis.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Katsuwonus pelamis (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2374191&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2021), as reported by FishBase"
+  },
+  {
+   "id": "indo-pacific-king-mackerel",
+   "slug": "indo-pacific-king-mackerel",
+   "name": "Indo-Pacific King Mackerel",
+   "localName": "خباط",
+   "scientificName": "Scomberomorus guttatus",
+   "family": "Scombridae",
+   "habitat": "Coastal pelagic; sometimes enters turbid estuaries; small schools",
+   "habitatCategory": "Pelagic",
+   "depth": "15–200 m (usually 20–90 m)",
+   "diet": "Small schooling fishes (sardines, anchovies), squids and crustaceans",
+   "maxSizeCm": 81.5,
+   "maxWeightKg": 4,
+   "conservationStatus": "Data Deficient",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A smaller cousin of the kingfish (Kanaad) with rows of round dark spots instead of wavy bars. Its lateral line slopes gently downward under the second dorsal fin, unlike the sharp drop seen in the narrowbarred Spanish mackerel. The FAO Gulf guide calls it Khubbat.",
+   "funFacts": [],
+   "morphology": "Elongate, fusiform mackerel; strong, compressed, knife-like teeth; two dorsal fins, the first with 15–18 spines and black membrane; finlets behind second dorsal and anal; lateral line gently curving down below the second dorsal (vs abruptly bent in S. commerson); 2 small keels and a large median keel on caudal peduncle; lunate caudal. Marks: silvery sides with about 3 irregular rows of round dark brownish spots. Look-alikes: Narrowbarred Spanish Mackerel (Kanaad, wavy vertical bars, abrupt LL drop); Indian Mackerel (no keel, short head, two rows of spots high on back); Cobia.",
+   "aliases": [
+    "Khubbat",
+    "Spotted Spanish mackerel",
+    "Spotted seerfish"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 226",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Indo-Pacific king mackerel (Scomberomorus guttatus)",
+     "url": "https://www.fishbase.se/summary/Scomberomorus-guttatus.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Scomberomorus guttatus (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2374233&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2022), as reported by FishBase"
+  },
+  {
+   "id": "indian-oil-sardine",
+   "slug": "indian-oil-sardine",
+   "name": "Indian Oil Sardine",
+   "localName": "عوم",
+   "scientificName": "Sardinella longiceps",
+   "family": "Clupeidae",
+   "habitat": "Coastal pelagic schools; strongly migratory",
+   "habitatCategory": "Pelagic",
+   "depth": "20–200 m",
+   "diet": "Mainly phytoplankton (diatoms) and small crustaceans",
+   "maxSizeCm": 23,
+   "maxWeightKg": 0.2,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A schooling coastal sardine marketed fresh, dried, smoked and canned. The FAO Gulf guide uses the Arabic name Um for several sardines and anchovies. It has a rounded belly and a faint golden spot and line behind the gill cover.",
+   "funFacts": [],
+   "morphology": "Small, sub-cylindrical, elongate herring-like body; rounded belly with a row of scutes; terminal mouth, long head; single dorsal fin; pelvic fin with 9 rays (i 8, diagnostic in the region); forked caudal. Marks: faint golden spot behind gill opening and golden midlateral line; dark spot at rear edge of gill cover. Look-alikes: Gizzard Shad (deeper body); Indian Anchovy (long maxilla, silver stripe, few prepelvic scutes); Herring Scad and Yellow Scad (spiny dorsal, scutes on lateral line).",
+   "aliases": [
+    "'Um",
+    "Oom",
+    "Indian oil sardinella"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 112",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Indian oil sardine (Sardinella longiceps)",
+     "url": "https://www.fishbase.se/summary/Sardinella-longiceps.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Sardinella longiceps (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2412881&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2019), as reported by FishBase"
+  },
+  {
+   "id": "indian-anchovy",
+   "slug": "indian-anchovy",
+   "name": "Indian Anchovy",
+   "localName": "عوم",
+   "scientificName": "Stolephorus indicus",
+   "family": "Engraulidae",
+   "habitat": "Coastal pelagic; tolerates brackish water",
+   "habitatCategory": "Pelagic",
+   "depth": "20–50 m",
+   "diet": "Most likely zooplankton",
+   "maxSizeCm": 15.5,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A small, slender, translucent anchovy with a silver stripe along each side. It schools in coastal waters, and FishBase notes it is used as bait in some fisheries. Its long upper jaw separates it from the sardines.",
+   "funFacts": [],
+   "morphology": "Small, slender anchovy, rather round in cross-section with rounded belly; maxilla tip pointed, reaching to or just beyond front border of preopercle; 3–5 small needle-like scutes in front of the pelvic fins, none behind; single dorsal mid-body; anal fin origin below middle of dorsal; forked caudal. Marks: translucent fleshy brown with a broad silver midlateral stripe. Look-alikes: Indian Oil Sardine (terminal mouth, short jaw, golden lateral line); Silver Sillago (two dorsals, small mouth); Yellowtip Halfbeak (long lower jaw).",
+   "aliases": [
+    "'Um",
+    "Oom",
+    "Anchoviella indica"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 117",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Indian anchovy (Stolephorus indicus)",
+     "url": "https://www.fishbase.se/summary/Stolephorus-indicus.html"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2017), as reported by FishBase"
+  },
+  {
+   "id": "giant-guitarfish",
+   "slug": "giant-guitarfish",
+   "name": "Giant Guitarfish (Wedgefish)",
+   "localName": "حريري",
+   "scientificName": "Rhynchobatus djiddensis",
+   "family": "Rhinidae",
+   "habitat": "Inshore sandy and muddy bottoms and shallow estuaries",
+   "habitatCategory": "Demersal",
+   "depth": "1–75 m",
+   "diet": "Crabs, lobsters, bivalves, small fishes and squids",
+   "maxSizeCm": 310,
+   "maxWeightKg": 227,
+   "conservationStatus": "Critically Endangered",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A large, shark-like ray with a pointed snout, recorded in Abu Dhabi waters. It has a black spot ringed with white spots on each side above the pectoral fins. It is Critically Endangered, so release it carefully. FishBase notes that wedgefish in the northern Indian Ocean are often confused with related species.",
+   "funFacts": [],
+   "morphology": "Shark-like ray: long, pointed, wedge-shaped snout and flattened triangular disc (pectorals fused to head) grading into a thick shark-like tail; two large dorsal fins and a shark-like caudal fin with short lower lobe; paired fins triangular; small mouth with flattened, pavement-like teeth. Marks: olive-green above with rows of small white spots, a black spot edged with about 4 white spots on each pectoral base, dark cross-mark between eyes. Look-alikes: sharks such as Blacktip Shark and Milk Shark (gill slits on the side, no flat disc); Whiptail Stingray and Cowtail Stingray (round disc, whip tail with sting, no dorsal fins).",
+   "aliases": [
+    "Hariri",
+    "Whitespotted wedgefish",
+    "Giant shovelnose ray"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 73",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Giant guitarfish (Rhynchobatus djiddensis)",
+     "url": "https://www.fishbase.se/summary/Rhynchobatus-djiddensis.html"
+    },
+    {
+     "title": "Bruns, Al Hameli & Henderson (2026) — Elasmobranchs of Khor Faridah, Abu Dhabi (Diversity 18(1):29)",
+     "url": "https://www.mdpi.com/1424-2818/18/1/29"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Rhynchobatus djiddensis (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2418935&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2018), as reported by FishBase"
+  },
+  {
+   "id": "cowtail-stingray",
+   "slug": "cowtail-stingray",
+   "name": "Cowtail Stingray",
+   "localName": "لخمة",
+   "scientificName": "Pastinachus sephen",
+   "family": "Dasyatidae",
+   "habitat": "Lagoons, reef flats and reef faces; also enters rivers",
+   "habitatCategory": "Coastal",
+   "depth": "0–60 m",
+   "diet": "Bony fishes, worms, shrimp and crabs",
+   "maxSizeCm": 183,
+   "maxWeightKg": null,
+   "conservationStatus": "Near Threatened",
+   "edibility": "Not verified",
+   "dangerLevel": "venomous",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A large, plain dark stingray with a broad tail that carries a tall skin fold underneath, like a cow's tail. One or two long venomous stings sit well back along the tail. The maximum size given is disc width. The whiptail stingray in this guide has a honeycomb pattern and a thin whip tail without the deep fold.",
+   "funFacts": [],
+   "morphology": "Large rhomboid-oval disc with angular snout (max size measured as disc width); plain dark brown to black above, white below; tail broad-based, less than twice body length, with 1–2 long venomous stings set further back than in most stingrays; very prominent lower tail fold 2–3 times the tail depth, not reaching tail tip, no upper fold (diagnostic \"cowtail\"); no large thorns; tail black. Look-alikes: Whiptail Stingray (Himantura uarnak, reticulated/leopard pattern, long thin whip tail); Giant Guitarfish (shark-like tail with dorsal fins).",
+   "aliases": [
+    "Lukhma",
+    "Feathertail stingray"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 75",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Cowtail stingray (Pastinachus sephen)",
+     "url": "https://www.fishbase.se/summary/Pastinachus-sephen.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Pastinachus sephen (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2419714&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2017), as reported by FishBase"
+  },
+  {
+   "id": "scalloped-hammerhead",
+   "slug": "scalloped-hammerhead",
+   "name": "Scalloped Hammerhead",
+   "localName": "أقرن",
+   "scientificName": "Sphyrna lewini",
+   "family": "Sphyrnidae",
+   "habitat": "Coastal-pelagic and semi-oceanic; enters bays and estuaries, juveniles in coastal areas",
+   "habitatCategory": "Pelagic",
+   "depth": "0–1043 m (usually 0–25 m)",
+   "diet": "Wide range of fish prey and invertebrates",
+   "maxSizeCm": 430,
+   "maxWeightKg": 152.4,
+   "conservationStatus": "Critically Endangered",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A hammerhead whose head has a curved front edge with a clear central notch, giving a scalloped outline. Its second dorsal fin is low and the anal fin base is longer than the second dorsal. It is assessed as Critically Endangered.",
+   "funFacts": [],
+   "morphology": "Shark with laterally expanded \"hammer\" head (cephalofoil), eyes at the ends; front margin of head broadly arched with a prominent median indentation and lateral indentations (scalloped); first dorsal moderately high, second dorsal and pelvic fins low; anal fin base noticeably longer than second dorsal base; dusky pectoral tips. Look-alikes: Great Hammerhead (front of head nearly straight in adults, very tall falcate first dorsal, high falcate pelvic and 2nd dorsal); other sharks in this guide (Blacktip, Spottail, Milk Shark) have normal pointed snouts.",
+   "aliases": [
+    "Aqrun",
+    "Hammerhead shark"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 65",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Scalloped hammerhead (Sphyrna lewini)",
+     "url": "https://www.fishbase.se/summary/Sphyrna-lewini.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Sphyrna lewini (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2418789&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2018), as reported by FishBase"
+  },
+  {
+   "id": "great-hammerhead",
+   "slug": "great-hammerhead",
+   "name": "Great Hammerhead",
+   "localName": "أقرن",
+   "scientificName": "Sphyrna mokarran",
+   "family": "Sphyrnidae",
+   "habitat": "Coastal-pelagic and semi-oceanic; inshore and offshore over shelves, lagoons and reefs",
+   "habitatCategory": "Pelagic",
+   "depth": "1–300 m (usually 1–100 m)",
+   "diet": "Prefers stingrays and other rays, groupers and sea catfishes; also other fishes, crabs, squid",
+   "maxSizeCm": 610,
+   "maxWeightKg": 449.5,
+   "conservationStatus": "Critically Endangered",
+   "edibility": "Not verified",
+   "dangerLevel": "potentially dangerous",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "The largest hammerhead, with an almost straight front edge to the head in adults and a very tall, sickle-shaped first dorsal fin. FishBase says it is potentially dangerous to people, though few if any attacks are confirmed. It is Critically Endangered.",
+   "funFacts": [],
+   "morphology": "Very large hammerhead; front margin of cephalofoil nearly straight in adults with a small median notch (gently curved in juveniles); first dorsal fin very tall and falcate; second dorsal high with deeply concave rear margin; pelvic fins high and falcate; fins without conspicuous markings. Look-alikes: Scalloped Hammerhead (arched, scalloped head; low second dorsal); Blacktip Shark (normal snout, black fin tips).",
+   "aliases": [
+    "Aqrun",
+    "Hammerhead shark"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 65",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Great hammerhead (Sphyrna mokarran)",
+     "url": "https://www.fishbase.se/summary/Sphyrna-mokarran.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Sphyrna mokarran (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2418792&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2018), as reported by FishBase"
+  },
+  {
+   "id": "dory-snapper",
+   "slug": "dory-snapper",
+   "name": "Dory Snapper",
+   "localName": "نيسرة",
+   "scientificName": "Lutjanus fulviflamma",
+   "family": "Lutjanidae",
+   "habitat": "Coral reefs, coastal reefs and deep lagoons; juveniles in mangrove estuaries",
+   "habitatCategory": "Reef",
+   "depth": "3–35 m",
+   "diet": "Mainly fishes, shrimps, crabs and other crustaceans",
+   "maxSizeCm": 50,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A small snapper with 6 or 7 yellow stripes and a black spot that sits mostly below the lateral line. EAD lists it among the main species landed in Abu Dhabi under the name Aqalah. The blackspot snapper (Lutjanus ehrenbergii) in this guide has a spot centred on the lateral line and fewer, narrower stripes.",
+   "funFacts": [],
+   "morphology": "Moderately deep snapper (depth 2.6–2.9 in SL, BD~0.34–0.38); eye closer to upper head profile; preopercular notch and knob poorly developed; dorsal X,12–14 continuous; caudal truncate to slightly emarginate; scale rows above lateral line rising obliquely. Marks: brown back, 6–7 yellow stripes on sides, prominent black spot mostly BELOW the lateral line under the soft dorsal. Look-alikes: Blackspot Snapper (L. ehrenbergii: spot bisected by lateral line, 4–5 narrow stripes below LL, back scale rows parallel); One-spot Snapper (L. monostigma: spot on LL, no yellow stripes, yellow fins); Five-lined Snapper (blue stripes on yellow).",
+   "aliases": [
+    "Naisara",
+    "Aqalah"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 171",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "Environment Agency – Abu Dhabi — The State of Abu Dhabi Fisheries and Aquaculture 2023",
+     "url": "https://www.ead.gov.ae/-/media/Project/EAD/EAD/Documents/KnowledgeHub/Resources-and-Materials/The-State-of-Abu-Dhabi-Fisheries-and-Aquaculture-2023--ENG.pdf"
+    },
+    {
+     "title": "FishBase — Dory snapper (Lutjanus fulviflamma)",
+     "url": "https://www.fishbase.se/summary/Lutjanus-fulviflamma.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Lutjanus fulviflamma (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2384777&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2015), as reported by FishBase"
+  },
+  {
+   "id": "johns-snapper",
+   "slug": "johns-snapper",
+   "name": "John's Snapper",
+   "localName": "نيسرة",
+   "scientificName": "Lutjanus johnii",
+   "family": "Lutjanidae",
+   "habitat": "Near reefs; juveniles in mangrove estuaries",
+   "habitatCategory": "Reef",
+   "depth": "0–80 m",
+   "diet": "Fishes and benthic invertebrates including shrimps, crabs and cephalopods",
+   "maxSizeCm": 106,
+   "maxWeightKg": 28.5,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A large bronze-yellow snapper with a dark spot on each scale forming lines along the side and, often, a big black blotch above the lateral line. It is caught on handlines and in traps near reefs. The mangrove red snapper in this guide is darker and lacks the scale-spot lines.",
+   "funFacts": [],
+   "morphology": "Robust, moderately deep snapper; steep dorsal head profile; wide gap between upper jaw and eye (4.9–6.0 in head length); preopercular notch and knob poorly developed; dorsal X,13–14; caudal emarginate to truncate; scale rows on back parallel to lateral line. Marks: yellowish with bronze-silver sheen; centre of each scale with a reddish-brown spot forming horizontal lines; large black blotch mostly ABOVE the lateral line below the front soft dorsal (may fade). Look-alikes: Mangrove Red Snapper (dark greenish-brown to reddish, no scale-spot lines); One-spot Snapper (smaller spot centred on LL, yellow fins); Dory Snapper (yellow stripes, spot below LL).",
+   "aliases": [
+    "Naisara",
+    "Golden snapper",
+    "Fingermark"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 171",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — John's snapper (Lutjanus johnii)",
+     "url": "https://www.fishbase.se/summary/Lutjanus-johnii.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Lutjanus johnii (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2384936&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2015), as reported by FishBase"
+  },
+  {
+   "id": "whiteblotched-grouper",
+   "slug": "whiteblotched-grouper",
+   "name": "Whiteblotched Grouper",
+   "localName": "برطام",
+   "scientificName": "Epinephelus multinotatus",
+   "family": "Serranidae",
+   "habitat": "Clear to turbid water; juveniles on inshore reefs, adults deeper",
+   "habitatCategory": "Reef",
+   "depth": "1–110 m",
+   "diet": "Small fishes and crabs",
+   "maxSizeCm": 100,
+   "maxWeightKg": 9,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A dark purplish-grey grouper with scattered irregular white blotches. Adults move into deeper water, to about 90 m. The FAO Gulf guide calls it Burtam, the same name it gives the striped grouper. The hammour in this guide has orange-brown spots instead of white blotches.",
+   "funFacts": [
+    "FishBase notes juveniles may mimic the herbivorous Arabian demoiselle (Neopomacentrus sindensis), perhaps to get closer to prey."
+   ],
+   "morphology": "Typical robust grouper (depth 2.5–3.0 in SL, BD~0.33–0.40); head length 2.4–2.7 in SL, convex interorbital; dorsal XI,15–17 with interspinous membranes not incised; short pelvic fins; caudal fin truncate to slightly emarginate. Marks: dark purplish-grey with scattered irregular whitish spots and blotches (fade after death). Look-alikes: Hammour/Orange-spotted Grouper (orange-brown spots, rounded tail); Malabar Grouper (dark blotches and bars, truncate tail, larger); Greasy Grouper (dense dark hexagonal spots).",
+   "aliases": [
+    "Burtam",
+    "White-blotched grouper",
+    "Epinephelus jayakari"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 145",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — White-blotched grouper (Epinephelus multinotatus)",
+     "url": "https://www.fishbase.se/summary/Epinephelus-multinotatus.html"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2023), as reported by FishBase"
+  },
+  {
+   "id": "yellowtail-scad",
+   "slug": "yellowtail-scad",
+   "name": "Yellowtail Scad",
+   "localName": "حمام",
+   "scientificName": "Atule mate",
+   "family": "Carangidae",
+   "habitat": "Mangroves and coastal bays; schools in inshore waters",
+   "habitatCategory": "Coastal",
+   "depth": "1–80 m",
+   "diet": "Mainly crustaceans and planktonic invertebrates, including cephalopods",
+   "maxSizeCm": 30,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A small schooling scad with a heavy fatty eyelid that covers almost the whole eye. EAD lists it among the main species landed in Abu Dhabi under the name Durduman. The last rays of the dorsal and anal fins form small finlet-like tips.",
+   "funFacts": [],
+   "morphology": "Small, compressed, fusiform carangid; adipose eyelid well developed, covering the eye except for a vertical slit over the pupil (diagnostic); shoulder-girdle margin smooth; upper jaw with 2–3 rows of small canines in front; two dorsal fins; last dorsal and anal rays finlet-like (about twice as long as adjacent rays); lateral line gently arched with hardened scutes on straight rear part; forked caudal, yellowish. Look-alikes: Herring Scad and Arabian Scad (Alepes, no finlet-like last rays); Yellow Scad (broad yellow stripe, black opercular spot); Torpedo Scad (7+ detached finlets, huge scutes).",
+   "aliases": [
+    "Hammam",
+    "Durduman",
+    "Alepes mate",
+    "Caranx mate"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 157",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "Environment Agency – Abu Dhabi — The State of Abu Dhabi Fisheries and Aquaculture 2023",
+     "url": "https://www.ead.gov.ae/-/media/Project/EAD/EAD/Documents/KnowledgeHub/Resources-and-Materials/The-State-of-Abu-Dhabi-Fisheries-and-Aquaculture-2023--ENG.pdf"
+    },
+    {
+     "title": "FishBase — Yellowtail scad (Atule mate)",
+     "url": "https://www.fishbase.se/summary/Atule-mate.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Atule mate (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2390522&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2015), as reported by FishBase"
+  },
+  {
+   "id": "bigeye-trevally",
+   "slug": "bigeye-trevally",
+   "name": "Bigeye Trevally",
+   "localName": "جاش",
+   "scientificName": "Caranx sexfasciatus",
+   "family": "Carangidae",
+   "habitat": "Coastal and oceanic waters around reefs; juveniles in estuaries",
+   "habitatCategory": "Reef",
+   "depth": "0–146 m",
+   "diet": "Mainly fishes, squids and crustaceans",
+   "maxSizeCm": 120,
+   "maxWeightKg": 18,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A silvery-olive trevally with a small black spot at the top of the gill cover and a white tip on the second dorsal fin. FishBase says it forms large schools by day and feeds alone at night. The giant trevally (GT) usually has a scaleless patch on the breast and no white dorsal tip.",
+   "funFacts": [],
+   "morphology": "Elongate-oval, compressed trevally; large eye with well-developed adipose eyelid; dorsal profile moderately convex; upper jaw with outer row of strong canines plus inner band of fine teeth; breast completely scaled; straight part of lateral line with 27–36 strong dark scutes; deeply forked caudal. Marks: silvery-olive to blue-green above, small black spot on upper margin of the gill cover, white tip on second dorsal-fin lobe. Look-alikes: Giant Trevally (usually a scaleless patch on the breast, no white dorsal tip); Blacktip Trevally (black tips on caudal lobes, bronze body); Golden Trevally (toothless rubbery lips).",
+   "aliases": [
+    "Jash",
+    "Bigeye jack"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 161",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Bigeye trevally (Caranx sexfasciatus)",
+     "url": "https://www.fishbase.se/summary/Caranx-sexfasciatus.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Caranx sexfasciatus (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2390776&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2018), as reported by FishBase"
+  },
+  {
+   "id": "hound-needlefish",
+   "slug": "hound-needlefish",
+   "name": "Hound Needlefish",
+   "localName": "دوالمي",
+   "scientificName": "Tylosurus crocodilus",
+   "family": "Belonidae",
+   "habitat": "Pelagic over lagoon and seaward reefs, coastal and offshore",
+   "habitatCategory": "Pelagic",
+   "depth": "0–13 m",
+   "diet": "Fishes",
+   "maxSizeCm": 150,
+   "maxWeightKg": 6.4,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "potentially dangerous",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A large needlefish with long tooth-studded beak jaws and a small black keel on each side of the tail base. EAD lists it among the main Abu Dhabi species under the name Haqool. FishBase notes leaping needlefish can cause puncture wounds, and its flesh is greenish.",
+   "funFacts": [],
+   "morphology": "Very elongate body, rounded in cross-section; both jaws extended into a long, stout beak armed with sharp teeth; no gill rakers; dorsal (21–24 rays) and anal (19–22) fins set far back with high front lobes; caudal fin deeply emarginate, lower lobe much longer than upper; small distinct black lateral keel on each side of the caudal peduncle (diagnostic). Look-alikes: Yellowfin Needlefish (Strongylura, laterally compressed nearly rectangular body, no peduncle keel, smaller); Yellowtip Halfbeak (only lower jaw long); Red Cornetfish (tubular toothless snout, tail filament).",
+   "aliases": [
+    "Dawalmi",
+    "Haqool",
+    "Crocodile needlefish"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 129",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "Environment Agency – Abu Dhabi — The State of Abu Dhabi Fisheries and Aquaculture 2023",
+     "url": "https://www.ead.gov.ae/-/media/Project/EAD/EAD/Documents/KnowledgeHub/Resources-and-Materials/The-State-of-Abu-Dhabi-Fisheries-and-Aquaculture-2023--ENG.pdf"
+    },
+    {
+     "title": "FishBase — Hound needlefish (Tylosurus crocodilus)",
+     "url": "https://www.fishbase.se/summary/Tylosurus-crocodilus.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Tylosurus crocodilus (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=4286150&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2012), as reported by FishBase"
+  },
+  {
+   "id": "bull-shark",
+   "slug": "bull-shark",
+   "name": "Bull Shark",
+   "localName": "جرجور",
+   "scientificName": "Carcharhinus leucas",
+   "family": "Carcharhinidae",
+   "habitat": "Coastal, estuarine and riverine; usually close inshore",
+   "habitatCategory": "Coastal",
+   "depth": "1–164 m (usually 1–30 m)",
+   "diet": "Bony fishes, other sharks and rays, mantis shrimps, crabs, squid; also turtles and mammals",
+   "maxSizeCm": 400,
+   "maxWeightKg": 316.5,
+   "conservationStatus": "Vulnerable",
+   "edibility": "Not verified",
+   "dangerLevel": "dangerous",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A massive shark with a very short, broad, rounded snout and small eyes. FishBase lists it as dangerous (traumatogenic). The first dorsal fin is tall and triangular and there is no ridge between the dorsal fins. The FAO Gulf guide uses Jarjur for many requiem sharks.",
+   "funFacts": [],
+   "morphology": "Massive, stout requiem shark; very short, broad, bluntly rounded snout (shorter than mouth width); small eyes; first dorsal large, broadly triangular, up to 3.1 times height of second dorsal; second dorsal upper margin concave; no interdorsal ridge; upper teeth broad, triangular, serrated; fins with slightly dusky tips, no bold markings. Look-alikes: Blacktip Shark and Spottail Shark (pointed snout, black-tipped fins); Milk Shark (long snout, small); Pigeye shark (not in guide; second dorsal margin straight).",
+   "aliases": [
+    "Jarjur",
+    "Zambezi shark"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 61",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Bull shark (Carcharhinus leucas)",
+     "url": "https://www.fishbase.se/summary/Carcharhinus-leucas.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Carcharhinus leucas (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2418036&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2020), as reported by FishBase"
+  },
+  {
+   "id": "tiger-shark",
+   "slug": "tiger-shark",
+   "name": "Tiger Shark",
+   "localName": "جرجور",
+   "scientificName": "Galeocerdo cuvier",
+   "family": "Galeocerdonidae",
+   "habitat": "Coastal-pelagic over shelves, estuaries, harbours and lagoons; excursions offshore",
+   "habitatCategory": "Pelagic",
+   "depth": "0–800 m (usually 0–140 m)",
+   "diet": "Very wide range: sharks, rays, bony fishes, turtles, sea snakes, seabirds, marine mammals, squids",
+   "maxSizeCm": 750,
+   "maxWeightKg": 807.4,
+   "conservationStatus": "Near Threatened",
+   "edibility": "Not verified",
+   "dangerLevel": "dangerous",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A large shark with a short, square, blunt snout and dark vertical bars on the back that fade with age. FishBase lists it as dangerous (traumatogenic). Its cockscomb-shaped, serrated teeth are unlike any other shark in this guide.",
+   "funFacts": [],
+   "morphology": "Huge, thick-bodied shark; very short, broad, bluntly squared snout (length much less than mouth width); long upper labial furrows reaching front of eyes; large spiracle slits; teeth cockscomb-shaped with coarse serrations and notched outer edges; prominent lateral keel on caudal peduncle. Marks: dark grey-brown with vertical dark bars and spots on back and sides (bold in young, fading in adults). Look-alikes: Bull Shark (no keel, no bars, triangular teeth); Zebra Shark (very long tail fin, ridges, spots, barbels).",
+   "aliases": [
+    "Jarjur"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 63",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Tiger shark (Galeocerdo cuvier)",
+     "url": "https://www.fishbase.se/summary/Galeocerdo-cuvier.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Galeocerdo cuvier (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2418234&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2018), as reported by FishBase"
+  },
+  {
+   "id": "blacktip-reef-shark",
+   "slug": "blacktip-reef-shark",
+   "name": "Blacktip Reef Shark",
+   "localName": "جرجور",
+   "scientificName": "Carcharhinus melanopterus",
+   "family": "Carcharhinidae",
+   "habitat": "Shallow inshore reefs, reef flats, mangroves and lagoons",
+   "habitatCategory": "Reef",
+   "depth": "0–75 m",
+   "diet": "Mostly fishes; also crustaceans, cephalopods and other molluscs",
+   "maxSizeCm": 200,
+   "maxWeightKg": null,
+   "conservationStatus": "Vulnerable",
+   "edibility": "Not verified",
+   "dangerLevel": "potentially dangerous",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A small reef shark with a bold black tip on the first dorsal fin set off by a white band below it. It often swims in very shallow water. FishBase notes it may become aggressive to spearfishers and has bitten people wading. The blacktip shark has a less sharply outlined tip and a longer snout.",
+   "funFacts": [],
+   "morphology": "Small, slender requiem shark; short, bluntly rounded snout; horizontally oval eyes; no interdorsal ridge; large second dorsal. Marks: first dorsal with a crisp black tip set off by a pale/white band below it (diagnostic); second dorsal, pectoral and anal tips black; black blotch on lower caudal lobe and black rear edge of caudal; dark band on flank reaching pelvic fins. Look-alikes: Blacktip Shark (C. limbatus, longer pointed snout, black tips without white band, white flank band); Spottail Shark (no black tip on first dorsal).",
+   "aliases": [
+    "Jarjur"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 62",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Blacktip reef shark (Carcharhinus melanopterus)",
+     "url": "https://www.fishbase.se/summary/Carcharhinus-melanopterus.html"
+    },
+    {
+     "title": "Bruns, Al Hameli & Henderson (2026) — Elasmobranchs of Khor Faridah, Abu Dhabi (Diversity 18(1):29)",
+     "url": "https://www.mdpi.com/1424-2818/18/1/29"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Carcharhinus melanopterus (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2417981&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2020), as reported by FishBase"
+  },
+  {
+   "id": "zebra-shark",
+   "slug": "zebra-shark",
+   "name": "Zebra Shark",
+   "localName": "حياسة",
+   "scientificName": "Stegostoma tigrinum",
+   "family": "Stegostomatidae",
+   "habitat": "Inshore sand, rubble and coral bottoms; sluggish by day",
+   "habitatCategory": "Reef",
+   "depth": "0–90 m (usually 5–30 m)",
+   "diet": "Mainly molluscs; also small bony fishes, crustaceans and sea snakes",
+   "maxSizeCm": 354,
+   "maxWeightKg": null,
+   "conservationStatus": "Endangered",
+   "edibility": "Not verified",
+   "dangerLevel": "potentially dangerous",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A slow bottom shark with an enormous tail fin about as long as the body and ridges along the back. Adults are pale with dark spots, while young are dark with pale bars, hence the name. It is Endangered, and FishBase notes it may bite when provoked.",
+   "funFacts": [],
+   "morphology": "Elongate, cylindrical body with five prominent longitudinal ridges along back and sides; very long caudal fin (about half total length); mouth well in front of eyes with two short barbels; large spiracles; broad rounded pectoral fins; first dorsal set far back above pelvic fins. Marks: adults spotted, young dark with pale bars (FAO illustration). Look-alikes: Arabian Carpetshark (much smaller, no ridges, normal tail); Whale Shark (huge, terminal mouth, checkerboard spots); Tiger Shark (bars but normal shark tail).",
+   "aliases": [
+    "Hayyasa",
+    "Leopard shark",
+    "Stegostoma fasciatum",
+    "Stegostoma varium"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 57",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Zebra shark (Stegostoma tigrinum)",
+     "url": "https://www.fishbase.se/summary/Stegostoma-tigrinum.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Stegostoma tigrinum (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2417450&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2023), as reported by FishBase"
+  },
+  {
+   "id": "whale-shark",
+   "slug": "whale-shark",
+   "name": "Whale Shark",
+   "localName": "قرش الحوت",
+   "scientificName": "Rhincodon typus",
+   "family": "Rhincodontidae",
+   "habitat": "Epipelagic, oceanic and coastal; sometimes close inshore near the surface",
+   "habitatCategory": "Open Ocean",
+   "depth": "0–1928 m (usually 0–100 m)",
+   "diet": "Plankton and small nektonic organisms (filter feeder)",
+   "maxSizeCm": 2000,
+   "maxWeightKg": 34000,
+   "conservationStatus": "Endangered",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "The world's largest fish, a harmless filter feeder with a wide flat head and a checkerboard of pale spots and stripes. It is Endangered. Anglers and boaters may see it near the surface; it is not a target species.",
+   "funFacts": [
+    "FishBase gives a maximum length of 20 m for females and a maximum published weight of 34 tonnes."
+   ],
+   "morphology": "Gigantic shark; broad, flattened head with huge transverse terminal mouth in front of the eyes (not underslung); 5 very large gill slits; prominent longitudinal ridges on back and sides, the lowest ending in a strong keel on the caudal peduncle. Marks: grey to blue-grey back with checkerboard pattern of white or yellow spots and thin horizontal and vertical stripes; pale belly. Look-alikes: Zebra Shark (very long tail, small underslung mouth); Tiger Shark (bars, normal snout).",
+   "aliases": [
+    "Qirsh al-hoot"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 58",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Whale shark (Rhincodon typus)",
+     "url": "https://www.fishbase.se/summary/Rhincodon-typus.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Rhincodon typus (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2417522&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2025), as reported by FishBase"
+  },
+  {
+   "id": "arabian-carpetshark",
+   "slug": "arabian-carpetshark",
+   "name": "Arabian Carpetshark",
+   "localName": "حياسة",
+   "scientificName": "Chiloscyllium arabicum",
+   "family": "Hemiscylliidae",
+   "habitat": "Coral reefs, rocky shores and mangrove estuaries; inshore and offshore",
+   "habitatCategory": "Demersal",
+   "depth": "2–100 m",
+   "diet": "Squid, shelled molluscs, crustaceans and snake eels",
+   "maxSizeCm": 89,
+   "maxWeightKg": 0.645,
+   "conservationStatus": "Near Threatened",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A small, slender, plain-coloured bottom shark with barbels at the nostrils and a long, thick tail. It is common in the Gulf and recorded in Abu Dhabi studies. It is harmless and of little fishery value.",
+   "funFacts": [],
+   "morphology": "Small, slender bamboo shark; mouth well in front of eyes; barbels present; two spineless dorsal fins of similar size set far back, larger than pelvic fins, with projecting free rear tips; interdorsal space about twice first-dorsal base; greatly elongated thick precaudal tail; long low anal fin just before the caudal; prominent ridges in front of and between dorsals. Colour plain light brown, no pattern. Look-alikes: Zebra Shark (huge tail, ridges, spots); Milk Shark and Blacktip Shark (pointed snout, large first dorsal over body middle, no barbels).",
+   "aliases": [
+    "Hayyasa",
+    "Arabian bambooshark",
+    "Chiloscyllium confusum"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 57",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Arabian carpetshark (Chiloscyllium arabicum)",
+     "url": "https://www.fishbase.se/summary/Chiloscyllium-arabicum.html"
+    },
+    {
+     "title": "Bruns, Al Hameli & Henderson (2026) — Elasmobranchs of Khor Faridah, Abu Dhabi (Diversity 18(1):29)",
+     "url": "https://www.mdpi.com/1424-2818/18/1/29"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Chiloscyllium arabicum (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2417601&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2017), as reported by FishBase"
+  },
+  {
+   "id": "haffara-seabream",
+   "slug": "haffara-seabream",
+   "name": "Haffara Seabream",
+   "localName": "قرقفان",
+   "scientificName": "Rhabdosargus haffara",
+   "family": "Sparidae",
+   "habitat": "Shallow water around coral reefs and over sandy or mud-sandy bottoms",
+   "habitatCategory": "Reef",
+   "depth": "From about 10 m",
+   "diet": "Benthic invertebrates",
+   "maxSizeCm": 35,
+   "maxWeightKg": null,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah",
+    "Fujairah"
+   ],
+   "coast": "Both",
+   "description": "A silvery-grey sea bream with a golden spot at the base of each scale and a dark blotch where the lateral line starts. The FAO Gulf guide says it is common in many markets. The silver bream (Qabit) in this guide has bright golden lines along the body instead.",
+   "funFacts": [],
+   "morphology": "Fairly elongate sparid (depth 2.5–3 in SL, BD~0.33–0.40); blunt snout with small terminal mouth; 4–6 enlarged incisor-like teeth at front of each jaw followed by 3–5 rows of molars, the innermost rear one greatly enlarged; dorsal XI,12–14; anal III,10–12; forked caudal. Marks: silvery grey with a golden spot on each scale base, darkish blotch at origin of lateral line, fins pale pink to clear. Look-alikes: Silver Bream (Rhabdosargus sarba, gold stripes, yellow pelvic/anal fins); Yellowfin Seabream and Two-bar Seabream (Acanthopagrus, deeper bodies, no dark lateral-line origin blotch); Onespot Seabream (black spot on tail base).",
+   "aliases": [
+    "Qurqufan"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 182",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Haffara seabream (Rhabdosargus haffara)",
+     "url": "https://www.fishbase.se/summary/Rhabdosargus-haffara.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Rhabdosargus haffara (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2392343&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026",
+   "conservationScope": "Global IUCN assessment (2009), as reported by FishBase"
+  },
+  {
+   "id": "onespot-seabream-imshawah",
+   "slug": "onespot-seabream-imshawah",
+   "name": "Onespot Seabream (Imshawah)",
+   "localName": "",
+   "scientificName": "Diplodus kotschyi",
+   "family": "Sparidae",
+   "habitat": "Rocky shallow coastal waters",
+   "habitatCategory": "Coastal",
+   "depth": "Not verified",
+   "diet": "Algae and small invertebrates",
+   "maxSizeCm": 30,
+   "maxWeightKg": null,
+   "conservationStatus": "Not verified",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah",
+    "Ajman",
+    "Umm Al Quwain",
+    "Ras Al Khaimah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A silvery-grey sea bream with one round black blotch on the tail base. The FAO Gulf guide says it is common in many markets. This guide also lists Cheimerius nufar as \"One-spot Sea Bream\", but FAO calls that species the Santer seabream, so use the tail-base spot to identify this one.",
+   "funFacts": [],
+   "morphology": "Oval, compressed sparid; small terminal mouth with 8 broad incisor-like teeth at the front of each jaw followed by 2–4 rows of rounded molars; continuous dorsal fin; forked caudal. Marks: silvery grey with a distinct round black blotch on the caudal peduncle (diagnostic). Look-alikes: One-spot Sea Bream (Cheimerius nufar, rosy pink, 4–6 canines, first dorsal spines short then elongate); Haffara Seabream (dark spot at lateral-line origin, not on tail); One-spot Snapper (spot on side under dorsal, canines).",
+   "aliases": [
+    "Imshawah",
+    "Diplodus sargus kotschyi",
+    "One spot seabream"
+   ],
+   "sources": [
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 182",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — One spot seabream (Diplodus kotschyi)",
+     "url": "https://www.fishbase.se/summary/Diplodus-kotschyi.html"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Diplodus kotschyi (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=9535349&limit=300&offset=0&hasCoordinate=true"
+    }
+   ],
+   "reviewedAt": "December 2026"
+  },
+  {
+   "id": "japanese-threadfin-bream",
+   "slug": "japanese-threadfin-bream",
+   "name": "Japanese Threadfin Bream",
+   "localName": "باسج",
+   "scientificName": "Nemipterus japonicus",
+   "family": "Nemipteridae",
+   "habitat": "Coastal mud and sand bottoms, usually in schools; caught mostly by trawl",
+   "habitatCategory": "Demersal",
+   "depth": "5–80 m",
+   "diet": "Small fish, crustaceans, molluscs (especially cephalopods), polychaete worms, echinoderms",
+   "maxSizeCm": 34,
+   "maxWeightKg": 0.6,
+   "conservationStatus": "Least Concern",
+   "edibility": "Not verified",
+   "dangerLevel": "none",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Sharjah"
+   ],
+   "coast": "Persian Gulf",
+   "description": "A small pink-and-silver threadfin bream of mud and sand bottoms, caught mostly by trawlers and fairly common in Gulf fish markets. Look for 11–12 golden-yellow stripes along the body, a red-and-yellow blotch just below the start of the lateral line, and a yellow filament on the upper tail lobe. The Notchedfin Threadfin Bream has deeply notched membranes between its dorsal spines and no tail filament.",
+   "funFacts": [
+    "The FAO Gulf guide gives the Arabic name Basij to this fish and also to the Delagoa and Notchedfin threadfin breams.",
+    "Its pectoral fins are very long, reaching about to the start of the anal fin.",
+    "FishBase lists it as a commercial species sold fresh, frozen, dried-salted and as fish balls."
+   ],
+   "morphology": "Slender, elongated, compressed body (FishBase: 'elongated'); small terminal mouth; dorsal fin X,9 with membranes between spines NOT deeply incised; anal III,7; very long pectoral fins reaching about to anal-fin origin; caudal moderately forked with the UPPER lobe produced into a short to moderately long yellow filament. MARKINGS: pink above, silvery below; 11-12 golden-yellow stripes along body; prominent red-and-yellow blotch below lateral-line origin. Separate from Notchedfin Threadfin Bream (deeply incised dorsal membranes, no caudal filament) and from Pearly Goatfish (2 chin barbels, two separate dorsal fins)",
+   "aliases": [
+    "Japanese threadfin bream",
+    "Basij",
+    "threadfin bream"
+   ],
+   "sources": [
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 185",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Japanese threadfin bream (Nemipterus japonicus)",
+     "url": "https://www.fishbase.se/summary/Nemipterus-japonicus.html"
+    },
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Nemipterus japonicus (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2380041&limit=300&hasCoordinate=true"
+    }
+   ],
+   "conservationScope": "Global IUCN assessment (2018), as reported by FishBase",
+   "reviewedAt": "December 2026"
+  }
+ ],
+ "corrections": {
+  "striped-grouper": {
+   "name": "Blacktip Grouper",
+   "localName": "",
+   "maxSizeCm": 52,
+   "maxWeightKg": null,
+   "description": "A small grouper, pale greenish-grey to scarlet, usually with 5–6 faint dark bars. The outer part of the spiny dorsal fin is black with a pale spot behind each spine tip, which gives the 'blacktip' name. It is not listed in the FAO Gulf guide or the FishBase UAE checklist, so a UAE catch is worth photographing; the Gulf's 'Striped grouper' (Burtam) is a different, much larger fish, Epinephelus latifasciatus.",
+   "funFacts": [
+    "FishBase lists reports of ciguatera poisoning for this species.",
+    "Its colour varies widely, from pale grey-green to bright scarlet."
+   ],
+   "morphology": "Small compact grouper (FishBase max 52cm TL); rounded caudal; dorsal XI,15-17; anal III,8. MARKINGS: pale greenish-grey to scarlet, often 5-6 faint dark bars (last on caudal peduncle); outer part of dorsal-fin membranes BLACK with a pale yellow or white spot behind each spine tip (key feature). Not the same as Burtam (E. latifasciatus, striped, to 157cm; E. multinotatus, white blotches)",
+   "sources": [
+    {
+     "title": "FishBase — Blacktip grouper (Epinephelus fasciatus)",
+     "url": "https://www.fishbase.se/summary/Epinephelus-fasciatus.html"
+    },
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 145 (Epinephelus latifasciatus = Striped grouper, Burtam)",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    }
+   ]
+  },
+  "onespot-seabream": {
+   "name": "Santer Seabream",
+   "localName": "نهاش",
+   "habitat": "Rocky bottoms in coastal waters; juveniles in sheltered areas of estuaries",
+   "depth": "20–300 m",
+   "maxSizeCm": 75,
+   "maxWeightKg": null,
+   "edibility": "Not verified",
+   "coast": "Persian Gulf",
+   "regions": [
+    "Abu Dhabi",
+    "Dubai",
+    "Ras Al Khaimah"
+   ],
+   "aliases": [
+    "Santer",
+    "Nahash",
+    "Dentex nufar"
+   ],
+   "description": "A seabream that is rosy pink above and silvery below, with faint red crossbars; juveniles show about six darker pink bars. The first two dorsal spines are short and the next five are long, and it has canine teeth at the front of both jaws but no molars. The King Soldierbream (Kofer) also has long dorsal spines but has rows of molars and a steeper head; the true Onespot Seabream (Imshawah) is Diplodus kotschyi.",
+   "funFacts": [
+    "Known as Santer in South Africa, at the other end of its western Indian Ocean range.",
+    "The FAO Gulf guide notes it is caught by handlines and trawls in coastal waters."
+   ],
+   "morphology": "Moderately deep, compressed sparid; first 2 dorsal spines short followed by 5 ELONGATE spines; dorsal XI-XII,10-11; anal III,8; 4-6 enlarged canines in front of both jaws, NO molars. MARKINGS: rosy pink above, silvery below, faint red crossbars; juveniles with ~6 darker pink bars (FAO). NO black pectoral spot. Separate from King Soldierbream (Argyrops spinifer: 2 rows of molars, very steep head) and Onespot Seabream (Diplodus kotschyi)",
+   "sources": [
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 181",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Santer seabream (Cheimerius nufar)",
+     "url": "https://www.fishbase.se/summary/Cheimerius-nufar.html"
+    },
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    }
+   ]
+  },
+  "lionfish": {
+   "name": "Lionfish (Devil Firefish)",
+   "localName": "ديش",
+   "scientificName": "Pterois miles",
+   "depth": "0–85 m",
+   "maxSizeCm": 43,
+   "maxWeightKg": null,
+   "regions": [
+    "Fujairah",
+    "Sharjah",
+    "Abu Dhabi"
+   ],
+   "coast": "Both",
+   "aliases": [
+    "Deesh",
+    "Devil firefish",
+    "Military turkeyfish",
+    "Lionfish",
+    "Dick Al Bahr",
+    "ديك البحر"
+   ],
+   "description": "The common lionfish of UAE reefs, reddish to tan with many thin dark bars, huge fan-like pectoral fins and dark spots on the tail fin. Its dorsal-fin spines are highly venomous and can cause very painful wounds, so handle it only with thick gloves or not at all. The Plaintail Turkeyfish (Pterois russellii), caught by trawlers on soft bottoms, has no dark spots on its tail.",
+   "funFacts": [
+    "The FAO Gulf guide and the FishBase UAE checklist list Pterois miles and P. russellii for the region, not P. volitans.",
+    "Most UAE photo records come from Gulf of Oman dive sites such as Dibba Rock, Snoopy Island and Martini Rock, with a few from Abu Dhabi.",
+    "It has spread from the Red Sea into the eastern Mediterranean."
+   ],
+   "morphology": "BD~0.35; compressed body; extremely large fan-like pectoral fins with rays reaching beyond end of anal-fin base; 13 long venomous dorsal spines; tentacle above eye; rounded caudal WITH dark spots (P. russellii: caudal plain, no spots); reddish-tan with many thin dark bars; unmistakable outline",
+   "sources": [
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 136",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Devil firefish (Pterois miles)",
+     "url": "https://www.fishbase.se/summary/Pterois-miles.html"
+    },
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Pterois miles (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2334433&limit=300&hasCoordinate=true"
+    }
+   ]
+  },
+  "blackbanded-trevally": {
+   "localName": "دبسه",
+   "aliases": [
+    "Dibsa",
+    "Black-banded trevally",
+    "Blackbanded amberjack",
+    "Zonichthys nigrofasciata"
+   ],
+   "habitat": "Offshore reefs and rocky bottoms on the continental shelf, usually below 20 m; solitary",
+   "habitatCategory": "Reef",
+   "depth": "20–150 m",
+   "diet": "Bottom-living fish, cephalopods, shrimp",
+   "maxSizeCm": 77.5,
+   "maxWeightKg": 5.2,
+   "conservationStatus": "Least Concern",
+   "edibility": "Excellent",
+   "description": "A solitary jack of offshore reefs, bluish-grey to black above and white to dusky below; young fish have 5–7 dark oblique bands that fade with age. It has no scutes along the lateral line, which separates it from the trevallies, and it has grooves above and below the tail base. The Greater Amberjack also lacks scutes, so check the colour and body shape carefully.",
+   "sources": [
+    {
+     "title": "FAO species identification guide — Living marine resources of Kuwait, eastern Saudi Arabia, Bahrain, Qatar and the UAE (Carpenter et al. 1997), p. 166",
+     "url": "https://www.fao.org/4/v8729e/v8729e00.htm"
+    },
+    {
+     "title": "FishBase — Blackbanded trevally (Seriolina nigrofasciata)",
+     "url": "https://www.fishbase.se/summary/Seriolina-nigrofasciata.html"
+    },
+    {
+     "title": "FishBase — checklist of fishes recorded in the United Arab Emirates",
+     "url": "https://www.fishbase.se/Country/CountryChecklist.php?c_code=784&vhabitat=all2&csub_code=&cpresence=present&what=list&trophic=&showAll=yes"
+    },
+    {
+     "title": "GBIF — UAE occurrence records of Seriolina nigrofasciata (used for coast)",
+     "url": "https://api.gbif.org/v1/occurrence/search?country=AE&taxonKey=2391232&limit=300&hasCoordinate=true"
+    }
+   ],
+   "conservationScope": "Global IUCN assessment (2015), as reported by FishBase",
+   "reviewedAt": "December 2026"
+  }
+ }
+}

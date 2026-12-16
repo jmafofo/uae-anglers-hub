@@ -24,10 +24,12 @@ export interface FishingSpot {
 export interface SpotAccessPoint { latitude: number; longitude: number; kind: 'parking' | 'launch' }
 
 import localPhotos from './local-photos.json';
+import dec2026 from './spots-dec2026.json';
 
 // Pins found to be in the wrong place (checked against satellite imagery, 1 Dec 2026) whose true position is not yet
 // confirmed. No directions or map pin until someone confirms them.
-const UNCONFIRMED = new Set(['salam-corniche', 'mussafah-bridge', 'al-jazeera-al-hamra-beach', 'al-rams-beach', 'dhayah-bay', 'rak-offshore']);
+// al-jazeera-al-hamra-beach was re-pinned and checked on satellite imagery (17 Dec 2026).
+const UNCONFIRMED = new Set(['al-rams-beach', 'rak-offshore']);
 export const isConfirmed = (slug: string) => !UNCONFIRMED.has(slug);
 
 /** A real photograph of this spot, if we have one. */
@@ -43,6 +45,18 @@ const NEARBY: Record<string, { src: string; place: string }> = {
   'al-jazeera-al-hamra-beach': { src: '/spot-photos/commons/al-hamra-marina.jpg', place: 'Al Hamra Village' },
   'salam-corniche': { src: '/spot-photos/commons/marina-mall-island.jpg', place: 'Abu Dhabi Breakwater' },
   'mussafah-bridge': { src: '/spot-photos/al-aryam-island.jpg', place: 'Al Aryam Island' },
+  // New spots (December 2026) until a free photo of the exact place is found.
+  'kalba-suhaila-beach': { src: '/spot-photos/commons/khor-kalba.jpg', place: 'Kalba' },
+  'al-lulayyah-beach-khor-fakkan': { src: '/spot-photos/commons/khor-fakkan.jpg', place: 'Khor Fakkan Beach' },
+  'dibba-al-hisn-canal': { src: '/spot-photos/commons/dibba.jpg', place: 'Dibba' },
+  'dibba-al-fujairah-akamiya-beach': { src: '/spot-photos/commons/dibba.jpg', place: 'Dibba' },
+  'al-heera-beach': { src: '/spot-photos/commons/ajman-beach.jpg', place: 'Ajman Beach' },
+  'rak-old-corniche-public-beach': { src: '/spot-photos/commons/flamingo-beach.jpg', place: 'Ras Al Khaimah Corniche' },
+  'al-qawasim-corniche-creek': { src: '/spot-photos/commons/flamingo-beach.jpg', place: 'Ras Al Khaimah Corniche' },
+  'abu-dhabi-corniche-fishing-sites': { src: '/spot-photos/commons/al-bateen.jpg', place: 'Al Bateen' },
+  'jumeirah-3-sunset-mall-breakwaters': { src: '/spot-photos/commons/jumeirah-beach.jpg', place: 'Jumeirah Beach' },
+  'al-sufouh-beach-breakwaters': { src: '/spot-photos/commons/umm-suqeim-beach.jpg', place: 'Umm Suqeim Beach' },
+  'creek-park-dubai-creek': { src: '/spot-photos/dubai-creek-park.jpg', place: 'Dubai Creek' },
 };
 export function getNearbyPhoto(slug: string): { src: string; place: string } | null {
   return NEARBY[slug] ?? null;
@@ -103,7 +117,10 @@ export function generateSpotDescription(spot: FishingSpot): string {
     `Anglers exploring ${spot.emirate} should keep ${spot.name} on their list, especially those looking for ${spot.accessType.toLowerCase()} fishing with decent facilities nearby.`,
   ];
 
-  const accessStatements = [
+  // Long researched access notes (permits, banned stretches) are shown in full under Access; don't paste them into prose.
+  const accessStatements = spot.access.length > 90 ? [
+    `Access is ${spot.accessType.toLowerCase()}; read the access and permit notes for this spot before you go.`,
+  ] : [
     `Access is ${spot.accessType.toLowerCase()}: ${access}.`,
     `The spot is reached by ${spot.accessType.toLowerCase()} access, and ${access}.`,
     `Getting to the water is straightforward — ${access}, with ${spot.accessType.toLowerCase()} access.`,
@@ -204,7 +221,7 @@ export function generateSpotDescription(spot: FishingSpot): string {
   const sentences = [
     pickFrom(openings, seed),
     pickFrom(accessStatements, seed),
-    accessTypeNotes[spot.accessType] ?? pickFrom(accessStatements, seed),
+    accessTypeNotes[spot.accessType] ?? '',
     pickFrom(speciesStatements, seed),
     pickFrom(timeStatements, seed),
     pickFrom(facilityStatements, seed),
@@ -322,7 +339,15 @@ const rawSpots = [
   { name: 'Al Zorah Nature Reserve', latitude: 25.422, longitude: 55.472, emirate: 'Ajman', accessType: 'Mangrove/Flats', species: 'Mullet, Trevally, Barracuda, Grouper, Sea Bass, Rabbitfish', access: 'Public - Kayak rentals available at reserve entrance', bestTime: 'Early morning, high tide for best results', facilities: 'Kayak rental, nature trails, flamingo colony, mangrove boardwalk' },
 ];
 
-export const fishingSpots: FishingSpot[] = rawSpots.map((s, i) => {
+// December 2026 review: spots in places where shore fishing is banned or not on the emirate's permitted list
+// are hidden (Dubai Municipality and Sharjah EPAA lists, protected areas, inland lakes); researched changes and
+// new spots come from OpenStreetMap positions checked on satellite imagery, with sources kept in the research notes.
+type SpotUpdate = Partial<Pick<FishingSpot, 'latitude' | 'longitude' | 'accessType' | 'access' | 'bestTime' | 'species' | 'parking'>>;
+const HIDDEN = new Set(dec2026.hidden);
+const updates = dec2026.updates as Record<string, SpotUpdate>;
+const addedSpots = dec2026.new as (Omit<FishingSpot, 'id'>)[];
+
+const baseSpots: FishingSpot[] = rawSpots.map((s, i) => {
   const species = s.species.split(',').map((sp) => sp.trim());
   const facilities = s.facilities.split(',').map((f) => f.trim());
   const spot: FishingSpot = {
@@ -338,8 +363,14 @@ export const fishingSpots: FishingSpot[] = rawSpots.map((s, i) => {
     bestTime: s.bestTime,
     facilities,
   };
-  return { ...spot, description: generateSpotDescription(spot) };
+  const updated = { ...spot, ...updates[spot.slug] };
+  return { ...updated, description: generateSpotDescription(updated) };
 });
+
+export const fishingSpots: FishingSpot[] = [
+  ...baseSpots.filter(s => !HIDDEN.has(s.slug)),
+  ...addedSpots.map((s, i) => ({ ...s, id: String(rawSpots.length + i + 1) })),
+];
 
 export const emirates = ['Abu Dhabi', 'Dubai', 'Sharjah', 'Ajman', 'Umm Al Quwain', 'Ras Al Khaimah', 'Fujairah'];
 

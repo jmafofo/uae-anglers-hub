@@ -1,0 +1,427 @@
+{
+ "hidden": [
+  "safa-park-lake",
+  "salam-corniche",
+  "mussafah-bridge",
+  "khor-kalba",
+  "dhayah-bay",
+  "al-mamzah-beach",
+  "khor-fakkan",
+  "sharjah-corniche",
+  "jebel-ali-beach",
+  "the-palm-jumeirah",
+  "al-seef-district"
+ ],
+ "updates": {
+  "al-maktoum-bridge": {
+   "access": "Dubai Municipality recreational permit covers the Bur Dubai side of the bridge only; no fishing on the Deira side. Rod and line only; no new permits are issued June-October."
+  },
+  "al-garhoud-bridge": {
+   "access": "Dubai Municipality recreational permit covers the Deira side of the bridge only. Rod and line only; no new permits are issued June-October."
+  },
+  "dubai-marina": {
+   "access": "Charter boats leave from Dubai Marina. Shore fishing from the marina walk is not on Dubai Municipality's list of permitted recreational fishing areas, and most walkways are private or managed."
+  },
+  "hameem-beach": {
+   "access": "Public beach on the Abu Dhabi coast. Recreational fishing licence (TAMM) required. Access has been reported both closed and open in recent years; check locally before travelling. Camping rules may apply."
+  },
+  "mangrove-village": {
+   "access": "Kayak and paddleboard launch area. This shore borders the Mangrove Marine National Park, where Visit Abu Dhabi lists fishing as prohibited; check the Hadaq map and the signs before casting. Recreational licence (TAMM) required."
+  },
+  "al-bateen": {
+   "access": "Abu Dhabi Municipality designated recreational fishing site: a new fishing platform at Al Bateen Beach (190 m², up to 45 m of frontage, open 6 am to midnight) plus Al Bateen Public Beach. TAMM recreational licence required; rod and line only; no nets, bicycles or glass.",
+   "bestTime": "6 am to midnight (platform hours); evenings are popular"
+  },
+  "mina-breakwater": {
+   "access": "Public breakwater by the port. Abu Dhabi recreational licence (TAMM) required. Fishing is allowed only where it is not signposted as prohibited."
+  },
+  "marbella-resort-area": {
+   "access": "Charter departures only. Shore fishing here is not on Sharjah's list of permitted recreational fishing sites."
+  },
+  "al-khan-lagoon": {
+   "access": "Sharjah designated recreational fishing site, in the Al Khan area behind Sharjah Aquarium. Sharjah recreational permit required (EPAA, via the Sharjah Executive Council portal); rod and line only; permit service suspended in July and August."
+  },
+  "al-hamriyah-port": {
+   "access": "In 2021 Sharjah moved the Hamriyah recreational fishing site to the entrance of Khor Al Hamriyah. Fishing inside fishermen's harbours is not allowed. Sharjah permit required; rod and line only."
+  },
+  "al-zorah-nature-reserve": {
+   "latitude": 25.42658,
+   "longitude": 55.45105,
+   "accessType": "Shore",
+   "access": "Public beach at the south-west end of Al Zorah, outside the reserve. Anglers, including the Golden Anglers club, fish here day and night; camping is no longer allowed. A March 2026 report says the beach looks closed to the public but still sees daytime fishing. Check access on arrival. Ajman Municipality regulates recreational fishing.",
+   "species": [
+    "Great Barracuda",
+    "Narrowbarred Spanish Mackerel",
+    "Queenfish",
+    "Yellowfin Seabream"
+   ]
+  },
+  "uaq-lagoons": {
+   "species": [
+    "Great Barracuda",
+    "Spangled Emperor",
+    "Large-scale Mullet",
+    "Orange-spotted Spinefoot (Rabbitfish)",
+    "Milkfish"
+   ]
+  },
+  "fujairah-beaches": {
+   "latitude": 25.11973,
+   "longitude": 56.35759
+  },
+  "al-hamra-marina": {
+   "access": "Charter boats from Al Hamra Marina. A Ras Al Khaimah recreational fishing licence from EPDA is needed for all fishing in RAK waters."
+  },
+  "al-jazeera-al-hamra-beach": {
+   "latitude": 25.70023,
+   "longitude": 55.77993
+  },
+  "rak-offshore": {
+   "parking": {
+    "latitude": 25.69497,
+    "longitude": 55.7804,
+    "kind": "launch"
+   }
+  }
+ },
+ "new": [
+  {
+   "name": "Kalba Suhaila Beach",
+   "slug": "kalba-suhaila-beach",
+   "latitude": 25.082,
+   "longitude": 56.36035,
+   "emirate": "Sharjah",
+   "accessType": "Shore",
+   "species": [
+    "Queenfish",
+    "Snubnose Pompano",
+    "Spangled Emperor",
+    "Yellowfin Seabream",
+    "Great Barracuda",
+    "Silver Sillago"
+   ],
+   "access": "Sharjah designated recreational fishing site. Sharjah recreational fishing permit (Environment and Protected Areas Authority) required; rod/hook and line only; take fishing waste away; follow the signs marking allowed and banned stretches. Reported permit service pause in July-August.",
+   "bestTime": "Early morning and evening on a moving tide; October to April",
+   "facilities": [
+    "Parking",
+    "Corniche park",
+    "Cafes nearby"
+   ],
+   "description": "Sandy town beach in the Suhaila area of Kalba, next to Kalba Corniche Park. Sharjah lists Suhaila Beach in Kalba as one of its designated recreational fishing sites, on the side of the small fishermen's port that signs mark as allowed. The gated corniche park itself is not the fishing area; anglers fish from the open beach.",
+   "parking": {
+    "latitude": 25.08068,
+    "longitude": 56.3597,
+    "kind": "parking"
+   }
+  },
+  {
+   "name": "Al Lulayyah Beach (Khor Fakkan)",
+   "slug": "al-lulayyah-beach-khor-fakkan",
+   "latitude": 25.3894,
+   "longitude": 56.3628,
+   "emirate": "Sharjah",
+   "accessType": "Shore",
+   "species": [
+    "Queenfish",
+    "Yellowfin Seabream",
+    "Spangled Emperor",
+    "Great Barracuda",
+    "Coast Trevally",
+    "Indian Mackerel"
+   ],
+   "access": "Sharjah designated recreational fishing site. Sharjah recreational fishing permit (Environment and Protected Areas Authority) required; rod/hook and line only; take fishing waste away; follow the signs marking allowed and banned stretches. Reported permit service pause in July-August.",
+   "bestTime": "Dawn and dusk; cooler months October to April",
+   "facilities": [
+    "Camping area",
+    "Family beach",
+    "Small harbour nearby"
+   ],
+   "description": "Long sandy beach in Al Lulayyah, north of Khor Fakkan town, running south from a small floating-pier harbour. Sharjah names Al Lulayyah Beach in Khor Fakkan as a designated recreational fishing site; it also has a camping area. A 2025 guide describes a dedicated fishing zone there."
+  },
+  {
+   "name": "Dibba Al Hisn Canal",
+   "slug": "dibba-al-hisn-canal",
+   "latitude": 25.62023,
+   "longitude": 56.2743,
+   "emirate": "Sharjah",
+   "accessType": "Tidal Inlet",
+   "species": [
+    "Queenfish",
+    "Great Barracuda",
+    "Coast Trevally",
+    "Large-scale Mullet",
+    "Yellowfin Seabream",
+    "Mangrove Red Snapper"
+   ],
+   "access": "Sharjah designated recreational fishing site. Sharjah recreational fishing permit (Environment and Protected Areas Authority) required; rod/hook and line only; take fishing waste away; follow the signs marking allowed and banned stretches. Reported permit service pause in July-August.",
+   "bestTime": "Moving tide at the canal mouth, early morning or evening; October to April",
+   "facilities": [
+    "Beach park",
+    "Public beach",
+    "Fish market nearby"
+   ],
+   "description": "Sea-water canal in Dibba Al Hisn that opens to the sea between the harbour breakwater and the public beach, near the port, the fish market and the Grand Mosque. Sharjah lists the Dibba Al Hisn Canal as a designated recreational fishing site. Fish gather where the current runs at the canal mouth."
+  },
+  {
+   "name": "Dibba Al Fujairah Corniche (Akamiya Beach)",
+   "slug": "dibba-al-fujairah-akamiya-beach",
+   "latitude": 25.6101,
+   "longitude": 56.3038,
+   "emirate": "Fujairah",
+   "accessType": "Shore",
+   "species": [
+    "Queenfish",
+    "Great Barracuda",
+    "Coast Trevally",
+    "Yellowfin Seabream",
+    "Indian Mackerel"
+   ],
+   "access": "Public beach on the Dibba Al Fujairah corniche. A Fujairah recreational fishing licence is required (issuing body reported as Fujairah Municipality or Fujairah Environment Authority; confirm). Do not fish inside the Dibba marine reserves (Dibba Rock, Al Faqeet/Bird Island, Dadna) which are no-take.",
+   "bestTime": "Early morning and evening; October to April",
+   "facilities": [
+    "Parking nearby",
+    "Park and playground",
+    "Corniche promenade"
+   ],
+   "description": "Public beach on the Dibba Al Fujairah corniche, next to Al Raffi Park. Guides describe shore casters fishing the Dibba promenade for queenfish and barracuda, and anglers have filmed shore fishing around Dibba."
+  },
+  {
+   "name": "Al Heera Beach",
+   "slug": "al-heera-beach",
+   "latitude": 25.3878,
+   "longitude": 55.4089,
+   "emirate": "Sharjah",
+   "accessType": "Shore",
+   "species": [
+    "Spangled Emperor",
+    "Silver Sillago",
+    "Yellowfin Seabream",
+    "Queenfish",
+    "Snubnose Pompano"
+   ],
+   "access": "Public beach along Al Muntazah Street, from north of Sharjah Ladies Club to Al Rifaah beach. One of the recreational fishing sites set by Sharjah's Environment and Protected Areas Authority. Signs on the beach show where fishing is allowed and where it is not. A Sharjah recreational fishing permit is needed (Sharjah Executive Council portal); rod and line only.",
+   "bestTime": "October to April; early morning and evening on a moving tide. Permit service has been suspended in July and August in past years.",
+   "facilities": [
+    "Promenade",
+    "Toilets",
+    "Food outlets",
+    "Street parking"
+   ],
+   "description": "A long sandy public beach on the Sharjah coast between the city and the Ajman border. Sharjah lists Al Heera Beach as one of its permitted recreational fishing sites, with marked fishing and no-fishing sections. Inspectors check permits here, so carry yours and stay inside the marked fishing areas."
+  },
+  {
+   "name": "RAK Old Corniche Public Beach",
+   "slug": "rak-old-corniche-public-beach",
+   "latitude": 25.80143,
+   "longitude": 55.94681,
+   "emirate": "Ras Al Khaimah",
+   "accessType": "Shore",
+   "species": [
+    "Spangled Emperor",
+    "Queenfish",
+    "Great Barracuda",
+    "Yellowfin Seabream",
+    "Silver Sillago"
+   ],
+   "access": "Public beach on Al Qasimi Corniche Road in old Ras Al Khaimah town, seaward side. Lit car park next to the beach. A recreational fishing licence from RAK's Environment Protection and Development Authority (EPDA) is needed everywhere in RAK waters.",
+   "bestTime": "October to April; early morning, sunset and evening sessions.",
+   "facilities": [
+    "Car park",
+    "Lighting",
+    "Promenade"
+   ],
+   "description": "Sandy public beach on the open Gulf side of old Ras Al Khaimah town, listed by Visit Ras Al Khaimah as one of the emirate's shore fishing spots. Families and anglers use the lit car park and the beach in the evening. Carry an EPDA licence.",
+   "parking": {
+    "latitude": 25.80058,
+    "longitude": 55.94793,
+    "kind": "parking"
+   }
+  },
+  {
+   "name": "Al Qawasim Corniche (RAK Creek)",
+   "slug": "al-qawasim-corniche-creek",
+   "latitude": 25.78118,
+   "longitude": 55.94213,
+   "emirate": "Ras Al Khaimah",
+   "accessType": "Lagoon/Mangrove",
+   "species": [
+    "Great Barracuda",
+    "Mangrove Red Snapper",
+    "Yellowfin Seabream",
+    "Large-scale Mullet",
+    "Orange-spotted Spinefoot (Rabbitfish)"
+   ],
+   "access": "Promenade of about 3 km along the west bank of Ras Al Khaimah creek (Khor RAK), by Al Qawasim Corniche Road. Free to walk. EPDA recreational licence needed. Keep clear of the fishermen's wharf and the abra landing further north on the creek.",
+   "bestTime": "Year-round; evenings and the first hours of the rising tide.",
+   "facilities": [
+    "Promenade",
+    "Cafes",
+    "Play area",
+    "Street parking"
+   ],
+   "description": "City waterfront along the sheltered, mangrove-lined Ras Al Khaimah creek. A RAK guide names the corniche and creek as accessible city-side casting, and Fishbrain users have logged catches in the creek, most often great barracuda. Treat the mangroves with care and stay off the working fishermen's wharf.",
+   "parking": {
+    "latitude": 25.7818,
+    "longitude": 55.9421,
+    "kind": "parking"
+   }
+  },
+  {
+   "name": "Al Mirfa Public Beach",
+   "slug": "al-mirfa-public-beach",
+   "latitude": 24.1027,
+   "longitude": 53.48447,
+   "emirate": "Abu Dhabi",
+   "accessType": "Shore/Fishing Village",
+   "species": [
+    "Silver Sillago",
+    "Yellowfin Seabream",
+    "Queenfish",
+    "Orange-spotted Spinefoot (Rabbitfish)",
+    "Silver Biddy"
+   ],
+   "access": "Free public beach in Al Mirfa town, Al Dhafra, about 1.5-2 hours west of Abu Dhabi city on the E11. Abu Dhabi recreational fishing licence (TAMM) required; rod and line only.",
+   "bestTime": "Early morning and evening, October to May",
+   "facilities": [
+    "Free public beach",
+    "Picnic areas",
+    "Promenade",
+    "Fish market nearby"
+   ],
+   "description": "Sandy town beach next to Al Mirfa's small harbour and fish market. Guides say fishing is allowed here, and a local guide names the harbour breakwater west of the town as a popular fishing spot. Water is shallow and calm, suited to light bottom rigs."
+  },
+  {
+   "name": "Abu Dhabi Corniche Fishing Sites (Lake Park / Formal Park)",
+   "slug": "abu-dhabi-corniche-fishing-sites",
+   "latitude": 24.49793,
+   "longitude": 54.36076,
+   "emirate": "Abu Dhabi",
+   "accessType": "Shore",
+   "species": [
+    "Queenfish",
+    "Great Barracuda",
+    "Yellowfin Seabream",
+    "Hammour (Orange-spotted Grouper)",
+    "Spangled Emperor"
+   ],
+   "access": "Municipality-designated fishing points on the Corniche waterfront in front of Lake Park and Formal Park. Licensed anglers only (TAMM), rod and line only; no bicycles or glass containers at the sites.",
+   "bestTime": "Sunset and evening; October to May",
+   "facilities": [
+    "Seating",
+    "Waste bins",
+    "Water coolers",
+    "Parking along Corniche Street"
+   ],
+   "description": "Abu Dhabi City Municipality lists designated recreational fishing sites along the Corniche, including four at Lake Garden and three at Formal Park. OSM maps four fishing points on this stretch of seawall. Sites are equipped with seating, bins and water coolers.",
+   "parking": {
+    "latitude": 24.49407,
+    "longitude": 54.35797,
+    "kind": "parking"
+   }
+  },
+  {
+   "name": "Khor Al Mamzar (Al Mamzar Park creek side)",
+   "slug": "khor-al-mamzar",
+   "latitude": 25.31668,
+   "longitude": 55.34967,
+   "emirate": "Dubai",
+   "accessType": "Lagoon/Mangrove",
+   "species": [
+    "Great Barracuda",
+    "Hammour (Orange-spotted Grouper)",
+    "Yellowfin Seabream",
+    "Pickhandle Barracuda",
+    "Queenfish"
+   ],
+   "access": "Khor Al Mamzar is one of the areas covered by the Dubai Municipality recreational fishing permit. Avoid the Mamzar Corniche, swimming beaches, investment areas and boat landing points. New permits are not issued June to October.",
+   "bestTime": "Early morning and evening, November to May",
+   "facilities": [
+    "Al Mamzar Park nearby (paid entry)",
+    "Public slipway to the south"
+   ],
+   "description": "Sheltered lagoon between Al Mamzar Park and the Sharjah border. Gulf News lists Khor Al Mamzar in the Dubai recreational permit area. Guides report barracuda, jacks and grouper."
+  },
+  {
+   "name": "Jumeirah 3 Breakwaters (behind Sunset Mall)",
+   "slug": "jumeirah-3-sunset-mall-breakwaters",
+   "latitude": 25.18389,
+   "longitude": 55.22211,
+   "emirate": "Dubai",
+   "accessType": "Shore/Breakwater",
+   "species": [
+    "Hammour (Orange-spotted Grouper)",
+    "Great Barracuda",
+    "Queenfish",
+    "Yellowfin Seabream",
+    "Narrowbarred Spanish Mackerel"
+   ],
+   "access": "Jumeirah and Umm Suqeim beaches are in the Dubai Municipality recreational permit area. Fish from the rock breakwaters, not the swimming areas or the fishermen's harbours. New permits are not issued June to October.",
+   "bestTime": "Early morning, November to May",
+   "facilities": [
+    "Public beach",
+    "Parking"
+   ],
+   "description": "Open public beach in Jumeirah 3 with rock groynes behind Sunset Mall. Guides point anglers to the breakwaters here and at Umm Suqeim. The Umm Suqeim 1 fishing harbour breakwater is about 1.6 km south-west.",
+   "parking": {
+    "latitude": 25.18481,
+    "longitude": 55.22471,
+    "kind": "parking"
+   }
+  },
+  {
+   "name": "Al Sufouh Beach Breakwaters",
+   "slug": "al-sufouh-beach-breakwaters",
+   "latitude": 25.11773,
+   "longitude": 55.16741,
+   "emirate": "Dubai",
+   "accessType": "Shore/Breakwater",
+   "species": [
+    "Hammour (Orange-spotted Grouper)",
+    "Great Barracuda",
+    "Queenfish",
+    "Yellowfin Seabream",
+    "Indian Mackerel"
+   ],
+   "access": "Al Sufouh beach is in the Dubai Municipality recreational permit area. Fish from the breakwaters; stay out of swimming and investment areas. New permits are not issued June to October.",
+   "bestTime": "Early morning and evening, November to May",
+   "facilities": [
+    "Public beach",
+    "Parking"
+   ],
+   "description": "Public beach in Al Sufouh between Umm Suqeim and the Palm. Guides say its breakwaters are a good option for shore anglers. Dubai Municipality's permit names Al Sufouh beach as a permitted area.",
+   "parking": {
+    "latitude": 25.11666,
+    "longitude": 55.16833,
+    "kind": "parking"
+   }
+  },
+  {
+   "name": "Creek Park (Dubai Creek)",
+   "slug": "creek-park-dubai-creek",
+   "latitude": 25.23804,
+   "longitude": 55.32917,
+   "emirate": "Dubai",
+   "accessType": "Shore",
+   "species": [
+    "Yellowfin Seabream",
+    "Spangled Emperor",
+    "Hammour (Orange-spotted Grouper)",
+    "Queenfish",
+    "Large-scale Mullet"
+   ],
+   "access": "Creek Park's creek frontage is named in the Dubai Municipality recreational permit. Park entry is paid. New permits are not issued June to October.",
+   "bestTime": "Early morning and evening, November to May",
+   "facilities": [
+    "Park toilets",
+    "Shade",
+    "Parking"
+   ],
+   "description": "Waterfront of Creek Park on the Bur Dubai bank of Dubai Creek, south of Al Maktoum Bridge. Gulf News lists Creek Park among the Dubai Creek areas covered by the recreational permit. Calm creek water with sheltered bottom fishing.",
+   "parking": {
+    "latitude": 25.23665,
+    "longitude": 55.32599,
+    "kind": "parking"
+   }
+  }
+ ]
+}
