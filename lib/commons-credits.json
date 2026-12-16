@@ -1052,5 +1052,405 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:Dubai_Children's_City,_creek_-_panoramio.jpg",
     "source": "Wikimedia Commons"
+  },
+  "sultan-ibrahim": {
+    "kind": "species",
+    "src": "/fish-species/commons/sultan-ibrahim.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Múlido_(Parupeneus_margaritatus),_islas_Ad_Dimaniyat,_Omán,_2024-08-13,_DD_56.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "indian-halibut": {
+    "kind": "species",
+    "src": "/fish-species/commons/indian-halibut.jpg",
+    "author": "The Great Mule of Eupatoria",
+    "license": "CC0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Indian_halibut_by_Fahad.png",
+    "source": "Wikimedia Commons"
+  },
+  "black-pomfret": {
+    "kind": "species",
+    "src": "/fish-species/commons/black-pomfret.jpg",
+    "author": "Galib Tufan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Black_pomfret_in_India.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "javelin-grunter": {
+    "kind": "species",
+    "src": "/fish-species/commons/javelin-grunter.jpg",
+    "author": "Dinh D. Tran, FiMSeA",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:PomadasKaakanffish.asia_(1).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "fourfinger-threadfin": {
+    "kind": "species",
+    "src": "/fish-species/commons/fourfinger-threadfin.jpg",
+    "author": "Wibowo Djatmiko (Wie146)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Senangin_110818-16446_hsk.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "striped-eel-catfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/striped-eel-catfish.jpg",
+    "author": "Stan Shebs",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Plotosus_lineatus_1.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "stonefish": {
+    "kind": "species",
+    "src": "/fish-species/commons/stonefish.jpg",
+    "author": "David Burdick (NOAA)",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Reef0915_-_Flickr_-_NOAA_Photo_Library.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "silver-cheeked-toadfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/silver-cheeked-toadfish.jpg",
+    "author": "Andre Hosper",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Lagocephalus_sceleratus_277141610.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "hound-needlefish": {
+    "kind": "species",
+    "src": "/fish-species/commons/hound-needlefish.jpg",
+    "author": "Philippe Bourjon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tylosurus_crocodilus_crocodilus_Réunion.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "tripletail": {
+    "kind": "species",
+    "src": "/fish-species/commons/tripletail.jpg",
+    "author": "Spittea",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Atlantic_tripletale_fish_picture.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "bigeye-trevally": {
+    "kind": "species",
+    "src": "/fish-species/commons/bigeye-trevally.jpg",
+    "author": "Richard Ling",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Caranx_sexfasciatus.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "dory-snapper": {
+    "kind": "species",
+    "src": "/fish-species/commons/dory-snapper.jpg",
+    "author": "Erics",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Lutjanus_fulviflamma.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "johns-snapper": {
+    "kind": "species",
+    "src": "/fish-species/commons/johns-snapper.jpg",
+    "author": "Rick Stuart-Smith / Reef Life Survey",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:LutjanusJohniiRLS.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "blackspotted-croaker": {
+    "kind": "species",
+    "src": "/fish-species/commons/blackspotted-croaker.jpg",
+    "author": "Hamid Badar Osmany",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Protonibea.png",
+    "source": "Wikimedia Commons"
+  },
+  "largetooth-flounder": {
+    "kind": "species",
+    "src": "/fish-species/commons/largetooth-flounder.jpg",
+    "author": "Hamid Badar Osmany",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Pseudorhombus_arsius.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "largescale-tonguesole": {
+    "kind": "species",
+    "src": "/fish-species/commons/largescale-tonguesole.jpg",
+    "author": "Hamid Badar Osmany",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Cynoglossus_arel.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "red-cornetfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/red-cornetfish.jpg",
+    "author": "SEFSC Pascagoula Laboratory, NOAA/NMFS",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Fistularia_petimba.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "orbfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/orbfish.jpg",
+    "author": "Sahat Ratmuangkhwang",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ephippus_orbis.png",
+    "source": "Wikimedia Commons"
+  },
+  "common-ponyfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/common-ponyfish.jpg",
+    "author": "タウナギ",
+    "license": "CC0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Leiognathus_equula_Churaumi.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "orbicular-batfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/orbicular-batfish.jpg",
+    "author": "Alexander Vasenin",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Platax_Orbicularis_in_the_Egyptian_Red_Sea.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "spotted-sicklefish": {
+    "kind": "species",
+    "src": "/fish-species/commons/spotted-sicklefish.jpg",
+    "author": "Afsar Nayakkan",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Drepane_punctata_412539365.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "longfin-batfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/longfin-batfish.jpg",
+    "author": "Richard Ling",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Platax_teira_2.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "red-sea-stonefish": {
+    "kind": "species",
+    "src": "/fish-species/commons/red-sea-stonefish.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Pez_piedra_del_mar_rojo_(Synanceia_nana),_parque_nacional_Ras_Muhammad,_Egipto,_2022-03-28,_DD_76.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "blackfin-stonefish": {
+    "kind": "species",
+    "src": "/fish-species/commons/blackfin-stonefish.jpg",
+    "author": "Hamid Badar Osmany",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Blackfin_stonefish.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "milkspotted-puffer": {
+    "kind": "species",
+    "src": "/fish-species/commons/milkspotted-puffer.jpg",
+    "author": "Rickard Zerpe",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Milkspotted_puffer_(Chelonodon_patoca)_(45876731492).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "spotted-porcupinefish": {
+    "kind": "species",
+    "src": "/fish-species/commons/spotted-porcupinefish.jpg",
+    "author": "Philippe Bourjon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Diodon_hystrix,_de_nuit.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "starry-triggerfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/starry-triggerfish.jpg",
+    "author": "Rickard Zerpe",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Starry_triggerfish_(Abalistes_stellatus)_(41454709491).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "picasso-triggerfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/picasso-triggerfish.jpg",
+    "author": "Rob",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Picasso_Triggerfish.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "sohal-surgeonfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/sohal-surgeonfish.jpg",
+    "author": "William Clifford",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Acanthurus_sohal_2.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "purple-spotted-bigeye": {
+    "kind": "species",
+    "src": "/fish-species/commons/purple-spotted-bigeye.jpg",
+    "author": "Motu purkait",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Priacanthus_tayenus_(31665).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "largehead-hairtail": {
+    "kind": "species",
+    "src": "/fish-species/commons/largehead-hairtail.jpg",
+    "author": "Naotake Murayama",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Trichiurus_lepturus_(2678125857).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "skipjack-tuna": {
+    "kind": "species",
+    "src": "/fish-species/commons/skipjack-tuna.jpg",
+    "author": "Jo Langeneck",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Katsuwonus_pelamis_Cyprus.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "indian-oil-sardine": {
+    "kind": "species",
+    "src": "/fish-species/commons/indian-oil-sardine.jpg",
+    "author": "Nithin bolar k",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Indian_Oil_Sardine.JPG",
+    "source": "Wikimedia Commons"
+  },
+  "indian-anchovy": {
+    "kind": "species",
+    "src": "/fish-species/commons/indian-anchovy.jpg",
+    "author": "BEDO (Thailand)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Stolephorus_indicus.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "giant-guitarfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/giant-guitarfish.jpg",
+    "author": "Peter Giger",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Rhynchobatus_djiddensis_durban.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "cowtail-stingray": {
+    "kind": "species",
+    "src": "/fish-species/commons/cowtail-stingray.jpg",
+    "author": "Frédéric Ducarme",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Pastinachus_sephen_Landaagiraavaru.JPG",
+    "source": "Wikimedia Commons"
+  },
+  "scalloped-hammerhead": {
+    "kind": "species",
+    "src": "/fish-species/commons/scalloped-hammerhead.jpg",
+    "author": "Xvic",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Hammer_Head.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "great-hammerhead": {
+    "kind": "species",
+    "src": "/fish-species/commons/great-hammerhead.jpg",
+    "author": "Dan Schofield",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Great_Hammerhead_(Sphyrna_mokarran)_471864941.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "whiteblotched-grouper": {
+    "kind": "species",
+    "src": "/fish-species/commons/whiteblotched-grouper.jpg",
+    "author": "Amada44",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Epinephelus_multinotatus_2577.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "yellowtail-scad": {
+    "kind": "species",
+    "src": "/fish-species/commons/yellowtail-scad.jpg",
+    "author": "portioid",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Atule_mate_340437582.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "bull-shark": {
+    "kind": "species",
+    "src": "/fish-species/commons/bull-shark.jpg",
+    "author": "Albert Kok",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Bull_shark_(2007).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "tiger-shark": {
+    "kind": "species",
+    "src": "/fish-species/commons/tiger-shark.jpg",
+    "author": "Albert Kok",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tiger_shark.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "blacktip-reef-shark": {
+    "kind": "species",
+    "src": "/fish-species/commons/blacktip-reef-shark.jpg",
+    "author": "KoS",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Aquarium_tropical_du_Palais_de_la_Porte_Dorée_-_Carcharhinus_melanopterus.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "zebra-shark": {
+    "kind": "species",
+    "src": "/fish-species/commons/zebra-shark.jpg",
+    "author": "TANAKA Juuyoh (田中十洋)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Leopard_Shark_-_Stegostoma_varium_-_Stegostoma_fasciatum_(1581245811).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "whale-shark": {
+    "kind": "species",
+    "src": "/fish-species/commons/whale-shark.jpg",
+    "author": "Holmbergius",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:2006_March_15_jason2.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "arabian-carpetshark": {
+    "kind": "species",
+    "src": "/fish-species/commons/arabian-carpetshark.jpg",
+    "author": "Hamid Badar Osmany",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Chiloscyllium_arabicum_pakistan_side.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "haffara-seabream": {
+    "kind": "species",
+    "src": "/fish-species/commons/haffara-seabream.jpg",
+    "author": "Hamid Badar Osmany",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Rhabdosargus_haffara.png",
+    "source": "Wikimedia Commons"
+  },
+  "indo-pacific-sailfish": {
+    "kind": "species",
+    "src": "/fish-species/commons/indo-pacific-sailfish.jpg",
+    "author": "Fanchon Varenne (IFREMER)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Voilier_de_l'Indo-Pacifique_(Istiophorus_platypterus)_(Ifremer_00761-87277).jpg",
+    "source": "Wikimedia Commons"
+  },
+  "silver-pomfret": {
+    "kind": "species",
+    "src": "/fish-species/commons/silver-pomfret.jpg",
+    "author": "Navaneeth Sini George",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Pampus_argenteus_100969499.jpg",
+    "source": "Wikimedia Commons"
+  },
+  "tigertooth-croaker": {
+    "kind": "species",
+    "src": "/fish-species/commons/tigertooth-croaker.jpg",
+    "author": "Dinh D. Tran",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:OtolithRuberDinhDTran.jpg",
+    "source": "Wikimedia Commons"
   }
 }
