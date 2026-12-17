@@ -20,11 +20,11 @@ import { answerLanguage } from '@/lib/language';
  *     (e.g. before the migration is applied).
  */
 
-import { premiumRequired } from '@/lib/premium';
+import { aiAllowanceGate, recordAiUsage } from '@/lib/premium';
 import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
 import { MODEL_FAST } from '@/lib/ai-models';
-import { requireAuth, getUserSupabase } from '@/lib/api-auth';
+import { requireAuth } from '@/lib/api-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { z } from 'zod';
 
@@ -96,8 +96,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const sb = getUserSupabase(auth.token);
-    const locked = await premiumRequired(sb, auth.user.id, 'The UAEAngler assistant');
+    const locked = await aiAllowanceGate(auth.user.id, 'assistant');
     if (locked) return locked;
 
     let rawBody: unknown;
@@ -132,6 +131,7 @@ export async function POST(req: NextRequest) {
       async start(controller) {
         let responseChars = 0;
         let succeeded = false;
+        let usage: Anthropic.Usage | null = null;
         try {
           const anthropicStream = client.messages.stream({
             model: MODEL_FAST,
@@ -155,6 +155,7 @@ export async function POST(req: NextRequest) {
               controller.enqueue(encoder.encode(delta));
             }
           }
+          usage = (await anthropicStream.finalMessage()).usage;
           succeeded = true;
           controller.close();
         } catch (err) {
@@ -172,6 +173,7 @@ export async function POST(req: NextRequest) {
         // returned the response by this point). Service-role client
         // because assistant_usage RLS denies user-token writes.
         if (succeeded) {
+          await recordAiUsage(auth.user.id, 'assistant', MODEL_FAST, usage);
           try {
             const admin = getSupabaseAdmin();
             const { error: insertErr } = await admin.from('assistant_usage').insert({

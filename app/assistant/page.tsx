@@ -101,10 +101,10 @@ export default function AssistantPage() {
       // Auth/validation/rate-limit errors come back as JSON, not a stream.
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        const msg = res.status === 429
-          ? t('chat.rate_limited', { s: data.retryAfterSec ?? 60 })
-          : data.premiumRequired
-            ? `${data.error} ${data.upgrade}`
+        const msg = data.allowanceUsed
+          ? t(data.premiumRequired ? 'chat.allowance_free' : 'chat.allowance_premium', { n: data.allowance ?? 10 })
+          : res.status === 429
+            ? t('chat.rate_limited', { s: data.retryAfterSec ?? 60 })
             : data.error || t('chat.connect_error');
         setMessages((m) => [...m, { role: 'assistant', content: msg }]);
         return;

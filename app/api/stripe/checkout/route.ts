@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getStripe } from '@/lib/stripe';
 import { createClient } from '@supabase/supabase-js';
-import { PREMIUM_YEARLY_FILS } from '@/lib/ocean-sentinel';
+import { PREMIUM_MONTHLY_FILS, PREMIUM_YEARLY_FILS } from '@/lib/ocean-sentinel';
 
 function adminSupabase() {
   return createClient(
@@ -66,15 +66,19 @@ export async function POST(req: NextRequest) {
       );
     }
     const stripe = getStripe();
-    // The yearly plan is the same Premium product, billed once a year.
-    let lineItem: { price: string; quantity: number } | { price_data: { currency: string; product: string; unit_amount: number; recurring: { interval: 'year' } }; quantity: number };
-    if (plan === 'year') {
-      const monthly = await stripe.prices.retrieve(priceId);
-      const product = typeof monthly.product === 'string' ? monthly.product : monthly.product.id;
-      lineItem = { price_data: { currency: 'aed', product, unit_amount: PREMIUM_YEARLY_FILS, recurring: { interval: 'year' } }, quantity: 1 };
-    } else {
-      lineItem = { price: priceId, quantity: 1 };
-    }
+    // Both plans bill the same Premium product (the product of the
+    // STRIPE_PRICE_OCEAN_SENTINEL price) at the amounts in lib/ocean-sentinel.ts.
+    const premiumPrice = await stripe.prices.retrieve(priceId);
+    const product = typeof premiumPrice.product === 'string' ? premiumPrice.product : premiumPrice.product.id;
+    const yearly = plan === 'year';
+    const lineItem = {
+      price_data: {
+        currency: 'aed', product,
+        unit_amount: yearly ? PREMIUM_YEARLY_FILS : PREMIUM_MONTHLY_FILS,
+        recurring: { interval: yearly ? 'year' as const : 'month' as const },
+      },
+      quantity: 1,
+    };
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       line_items: [lineItem],

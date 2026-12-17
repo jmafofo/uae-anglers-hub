@@ -25,7 +25,7 @@
  * can identify (see lib/premium.ts).
  */
 
-import { premiumRequired } from '@/lib/premium';
+import { aiAllowanceGate, recordAiUsage } from '@/lib/premium';
 import { NextRequest, NextResponse } from 'next/server';
 import type { ImageBlockParam } from '@anthropic-ai/sdk/resources/messages';
 import Anthropic from '@anthropic-ai/sdk';
@@ -153,7 +153,7 @@ export async function POST(req: NextRequest) {
   const authHeader = req.headers.get('authorization');
   if (!authHeader?.startsWith('Bearer ')) {
     return NextResponse.json(
-      { error: 'Sign in to identify fish. Identification is part of Ocean Sentinel Premium.' },
+      { error: 'Sign in to identify fish.' },
       { status: 401 },
     );
   }
@@ -169,7 +169,7 @@ export async function POST(req: NextRequest) {
   }
   const userId = user.id;
 
-  const locked = await premiumRequired(sb, userId, 'Fish identification');
+  const locked = await aiAllowanceGate(userId, 'identify');
   if (locked) return locked;
 
   // ── Parse body ────────────────────────────────────────────────────────────
@@ -235,8 +235,8 @@ export async function POST(req: NextRequest) {
   // ── System prompt ─────────────────────────────────────────────────────────
   const systemPrompt = `You are a senior marine biologist specialising in the fish fauna of the UAE, Arabian Gulf, and Gulf of Oman. You have decades of field experience identifying fish from angler beach photos.
 Identify the fish in the photo. Respond ONLY with valid JSON — no markdown, no text outside the JSON object.
+Where the fish was caught, when known, is given at the end of these instructions.
 
-${locationCtx ? locationCtx + '\n' : ''}${coast ? `Focus on ${coast} species — the angler is fishing in this region.\n` : ''}
 ━━━ CRITICAL FIELD CONDITIONS ━━━
 UAE beach fishing photos are taken immediately after landing. The fish is typically:
 • Alive and thrashing on wet sand — coated in a layer of sand, mud, or algae
@@ -345,6 +345,11 @@ Rules:
 - Never let subtle colour shades alone drive the ranking; bold markings in a clean photo are valid evidence
 - If the fish clearly belongs to a family but its markings match none of the listed species in that family, say so in notes and keep confidence_pct at or below 0.50, or return matched=false`;
 
+  // Changes with every photo, so it sits after the cached instructions.
+  const whereCaught = locationCtx || coast
+    ? `\n━━━ WHERE THIS FISH WAS CAUGHT ━━━\n${locationCtx ? locationCtx + '\n' : ''}${coast ? `Focus on ${coast} species — the angler is fishing in this region.\n` : ''}`
+    : '';
+
   // ── Image block ───────────────────────────────────────────────────────────
   const validMime = (mimeType ?? 'image/jpeg') as
     | 'image/jpeg'
@@ -375,12 +380,18 @@ Rules:
 
   // ── Claude Sonnet Vision ──────────────────────────────────────────────────
   let raw: string;
+  let usage: Anthropic.Usage | null = null;
   try {
     const response = await client.messages.create({
       model: MODEL_VISION,
       max_tokens: 16000,
       output_config: { effort: 'medium' },
-      system: systemPrompt + exemplarPrompt + languageInstruction(answerLanguage(req.headers), 'every key_features entry, every reasoning and the notes'),
+      // The instructions and species list are the same for every angler on a
+      // coast, so they are cached; location, references and language follow.
+      system: [
+        { type: 'text', text: systemPrompt, cache_control: { type: 'ephemeral' } },
+        { type: 'text', text: whereCaught + exemplarPrompt + languageInstruction(answerLanguage(req.headers), 'every key_features entry, every reasoning and the notes') },
+      ],
       messages: [
         {
           role: 'user',
@@ -396,6 +407,7 @@ Rules:
       ],
     });
     raw = replyText(response);
+    usage = response.usage;
   } catch (err) {
     console.error('[identify] Claude error:', err);
     return NextResponse.json({ error: 'AI service unavailable' }, { status: 502 });
@@ -425,8 +437,11 @@ Rules:
     parsed = JSON.parse(clean);
   } catch {
     console.error('[identify] Failed to parse Claude response:', raw);
+    await recordAiUsage(userId, 'identify', MODEL_VISION, usage, false);
     return NextResponse.json({ error: 'AI returned unreadable response' }, { status: 502 });
   }
+
+  await recordAiUsage(userId, 'identify', MODEL_VISION, usage);
 
   // ── Resolve candidates → species objects ──────────────────────────────────
   const CONF_FALLBACK: Record<string, number> = { high: 0.85, medium: 0.60, low: 0.30 };

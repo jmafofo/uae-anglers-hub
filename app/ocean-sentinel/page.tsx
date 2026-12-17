@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { Fish, WifiOff, Database, Link as LinkIcon, ChevronRight, Smartphone, Star, X, Bell, Check, Download, BadgeCheck, BookOpen, Camera, RefreshCw, MapPin, Image as ImageIcon, House, Map as MapIcon, List } from 'lucide-react';
 
-import { APP_STORE_URL, GOOGLE_PLAY_URL, ANDROID_APK_URL } from '@/lib/ocean-sentinel';
+import { APP_STORE_URL, GOOGLE_PLAY_URL, ANDROID_APK_URL, PREMIUM_MONTH_LABEL, PREMIUM_YEAR_LABEL, PREMIUM_YEAR_PER_MONTH_LABEL } from '@/lib/ocean-sentinel';
 import { fishSpecies } from '@/lib/species';
 import { getSupabase } from '@/lib/supabase';
 import { useT } from '@/components/I18nProvider';
@@ -469,6 +469,8 @@ export default function OceanSentinelPage() {
                   t('os.free_4'),
                   t('os.free_5'),
                   t('os.free_6'),
+                  t('os.free_7'),
+                  t('os.free_8'),
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-teal-800 mt-0.5 shrink-0" />
@@ -489,8 +491,8 @@ export default function OceanSentinelPage() {
                 {t('os.best_value')}
               </div>
               <p className="text-teal-800 text-sm font-semibold mb-1">Premium</p>
-              <p className="text-4xl font-extrabold text-[#15313f] mb-1">AED 25</p>
-              <p className="text-slate-600 text-xs mb-6">{t('os.premium_terms', { month: 'AED 25', year: 'AED 250' })}</p>
+              <p className="text-4xl font-extrabold text-[#15313f] mb-1">{PREMIUM_MONTH_LABEL}</p>
+              <p className="text-slate-600 text-xs mb-6">{t('os.premium_terms', { month: PREMIUM_MONTH_LABEL, year: PREMIUM_YEAR_LABEL })}</p>
               <ul className="space-y-2.5 text-sm text-slate-700 flex-1 mb-8">
                 {[
                   t('os.prem_1'),
@@ -511,14 +513,14 @@ export default function OceanSentinelPage() {
                   onClick={() => handleSubscribe('year')}
                   className="flex flex-col items-center justify-center bg-[#23675e] hover:bg-[#174e47] text-white font-semibold rounded-xl py-3 text-sm transition-all"
                 >
-                  <span className="flex items-center gap-2"><BadgeCheck className="w-4 h-4" />{t('os.go_yearly', { price: 'AED 250' })}</span>
-                  <span className="text-xs font-normal text-teal-50">{t('os.yearly_note', { price: 'AED 21' })}</span>
+                  <span className="flex items-center gap-2"><BadgeCheck className="w-4 h-4" />{t('os.go_yearly', { price: PREMIUM_YEAR_LABEL })}</span>
+                  <span className="text-xs font-normal text-teal-50">{t('os.yearly_note', { price: PREMIUM_YEAR_PER_MONTH_LABEL })}</span>
                 </button>
                 <button
                   onClick={() => handleSubscribe('month')}
                   className="flex items-center justify-center gap-2 border border-[#23675e] bg-white hover:bg-teal-50 text-[#23675e] font-semibold rounded-xl py-3 text-sm transition-all"
                 >
-                  {t('os.monthly', { price: 'AED 25' })}
+                  {t('os.monthly', { price: PREMIUM_MONTH_LABEL })}
                 </button>
               </div>
             </div>

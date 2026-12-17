@@ -52,7 +52,7 @@ export async function runHealthChecks(): Promise<Check[]> {
   else {
     const r = await call('https://api.stripe.com/v1/balance', { headers: { Authorization: `Bearer ${sk}` } });
     out.push({ name: 'Stripe', uses: 'Payments', status: r.ok ? 'ok' : 'fail', detail: r.ok ? `Key accepted (${/^(sk|rk)_live_/.test(sk) ? 'live' : 'test'} mode)` : `HTTP ${r.status}: ${errorText(r.body)}.${shape(sk, ['sk_live_', 'rk_live_'])}` });
-    for (const [k, uses] of [['STRIPE_PRICE_OCEAN_SENTINEL', 'Premium AED 25 a month'], ['STRIPE_PRICE_BUSINESS', 'Dealer plan']] as const) {
+    for (const [k, uses] of [['STRIPE_PRICE_OCEAN_SENTINEL', 'Premium AED 14.99 a month'], ['STRIPE_PRICE_BUSINESS', 'Dealer plan']] as const) {
       const id = env(k);
       if (!id) { out.push({ name: k, uses, status: 'missing', detail: 'Not set' }); continue; }
       const p = await call(`https://api.stripe.com/v1/prices/${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${sk}` } });

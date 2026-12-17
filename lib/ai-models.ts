@@ -19,3 +19,27 @@ export function replyText(res: Anthropic.Message): string {
   if (res.stop_reason === 'refusal') return '';
   return res.content.flatMap(b => (b.type === 'text' ? [b.text] : [])).join('');
 }
+
+/** List prices in USD per million tokens (checked 2026-12-17). Used only to estimate cost in ai_usage. */
+const PRICES: Record<string, { input: number; output: number }> = {
+  'claude-sonnet-5-5': { input: 2, output: 10 },
+  'claude-haiku-5-5': { input: 0.1, output: 0.5 },
+};
+
+export type TokenUsage = {
+  input_tokens?: number | null;
+  output_tokens?: number | null;
+  cache_read_input_tokens?: number | null;
+  cache_creation_input_tokens?: number | null;
+};
+
+/** Estimated cost of one call: cache writes at 1.25× input, cache reads at 0.1×. */
+export function estimateCostUsd(model: string, u: TokenUsage | null | undefined): number | null {
+  const p = PRICES[model];
+  if (!p || !u) return null;
+  const perToken = (n: number | null | undefined, rate: number) => ((n ?? 0) * rate) / 1_000_000;
+  return perToken(u.input_tokens, p.input)
+    + perToken(u.cache_creation_input_tokens, p.input * 1.25)
+    + perToken(u.cache_read_input_tokens, p.input * 0.1)
+    + perToken(u.output_tokens, p.output);
+}

@@ -27,8 +27,8 @@ import { answerLanguage, languageInstruction } from '@/lib/language';
 import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
 import { MODEL_VISION, replyText } from '@/lib/ai-models';
-import { requireAuth, getUserSupabase } from '@/lib/api-auth';
-import { premiumRequired } from '@/lib/premium';
+import { requireAuth } from '@/lib/api-auth';
+import { aiAllowanceGate, recordAiUsage } from '@/lib/premium';
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
   // Auth required — vision calls are expensive
   const auth = await requireAuth(req);
   if (!auth.ok) return auth.response;
-  const locked = await premiumRequired(getUserSupabase(auth.token), auth.user.id, 'Water pollution checks');
+  const locked = await aiAllowanceGate(auth.user.id, 'pollution');
   if (locked) return locked;
 
   let body: Record<string, unknown>;
@@ -101,9 +101,8 @@ export async function POST(req: NextRequest) {
       }],
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Claude API error';
-    console.error('[pollution POST] Claude error:', msg);
-    return NextResponse.json({ error: msg }, { status: 502 });
+    console.error('[pollution POST] Claude error:', err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: 'The water check is not available right now. Please try again shortly.' }, { status: 502 });
   }
 
   const rawText = replyText(message);
@@ -117,8 +116,11 @@ export async function POST(req: NextRequest) {
     parsed = JSON.parse(clean);
   } catch {
     console.error('[pollution POST] JSON parse failed:', rawText.slice(0, 200));
+    await recordAiUsage(auth.user.id, 'pollution', MODEL_VISION, message.usage, false);
     return NextResponse.json({ error: 'Could not parse analysis result' }, { status: 502 });
   }
+
+  await recordAiUsage(auth.user.id, 'pollution', MODEL_VISION, message.usage);
 
   const detectedPollutants = (parsed.pollutants ?? []).filter(p => p.detected);
   const overallScore = detectedPollutants.length > 0
