@@ -8,12 +8,13 @@ import { filterSpots } from '@/lib/discovery';
 import PageHero from '@/components/PageHero';
 import SpotGrid from './SpotGrid';
 import { getT } from '@/lib/i18n/server';
+import { localizedMetadata } from '@/lib/seo-locale';
 
-export const metadata: Metadata = {
-  title: 'Fishing spots across the UAE',
-  description: 'Find your next fishing spot. Search by location or fish species, and filter by emirate and access type.',
-  alternates: { canonical: 'https://uaeangler.com/spots' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  const m = await localizedMetadata('/spots', t('seo.spots_title'), t('seo.spots_desc'));
+  return { title: m.title, description: m.description, alternates: m.alternates };
+}
 
 type Filters = { q?: string; emirate?: string; access?: string; sort?: string };
 export default async function SpotsPage({ searchParams }: { searchParams: Promise<Filters> }) {

@@ -1,6 +1,8 @@
 import { createServerClient } from '@supabase/ssr'
 import { createClient } from '@supabase/supabase-js'
 import { NextResponse, type NextRequest } from 'next/server'
+import { LOCALE_COOKIE } from '@/lib/i18n/config'
+import { PATH_LOCALE_HEADER, hasLocalePath, splitLocalePath } from '@/lib/i18n/paths'
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({
@@ -8,6 +10,20 @@ export async function middleware(request: NextRequest) {
   })
 
   const pathname = request.nextUrl.pathname
+
+  // ── Language addresses: /ar/spots/x shows /spots/x in Arabic ─────────────────
+  const [pathLocale, rest] = splitLocalePath(pathname)
+  if (pathLocale) {
+    const url = request.nextUrl.clone()
+    url.pathname = rest
+    // Pages not translated in full have no Arabic address: go to the English one, keeping the choice.
+    const res = hasLocalePath(rest)
+      ? NextResponse.rewrite(url, { request: { headers: withHeader(request.headers, PATH_LOCALE_HEADER, pathLocale) } })
+      : NextResponse.redirect(url, 308)
+    // Remember the language, so links from this page (to /spots/y) stay in it.
+    res.cookies.set(LOCALE_COOKIE, pathLocale, { path: '/', maxAge: 365 * 86400, sameSite: 'lax' })
+    return res
+  }
 
   // ── CORS headers for /api/* ────────────────────────────────────────────────
   if (pathname.startsWith('/api/')) {
@@ -102,6 +118,13 @@ export async function middleware(request: NextRequest) {
   return response
 }
 
+function withHeader(h: Headers, name: string, value: string) {
+  const out = new Headers(h)
+  out.set(name, value)
+  return out
+}
+
 export const config = {
-  matcher: ['/api/:path*'],
+  // One pair per language in PATH_LOCALES (lib/i18n/paths.ts).
+  matcher: ['/api/:path*', '/ar', '/ar/:path*'],
 }

@@ -17,6 +17,10 @@ import { accessLabel } from '@/lib/i18n/access';
 import { findGuideSpot } from '@/lib/community-spots';
 import { directionsLinks, walkMetres, isBoatSpot } from '@/lib/spot-guide';
 import { licenceKey } from '@/lib/licence-rules';
+import { speciesHref } from '@/lib/species-links';
+import { placeName } from '@/lib/i18n/place';
+import { localizedMetadata } from '@/lib/seo-locale';
+import { emirates } from '@/lib/spots';
 import { ShieldCheck } from 'lucide-react';
 
 interface PageProps {
@@ -45,23 +49,30 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const spot = await findGuideSpot(slug);
   if (!spot) return {};
 
+  const { t, locale } = await getT();
+  const name = (await localizeSpot(spot, locale)).name;
+  const emirate = placeName(t, spot.emirate);
   const catches = spot.species.slice(0, 4).join(', ');
-  const description = CUSTOM_DESCRIPTIONS[slug] ?? `Fishing at ${spot.name}, ${spot.emirate}${catches ? `: ${catches}` : ''}. Directions, best times, a 7-day biting index with tides, and the ${spot.emirate} licence rules.`;
-
-  const pageUrl = `https://uaeangler.com/spots/${spot.slug}`;
-  const { t, dir } = await getT();
+  // The catch list is stored in English, so only English descriptions carry it.
+  const description = locale === 'en'
+    ? CUSTOM_DESCRIPTIONS[slug] ?? (catches ? t('seo.spot_desc_catches', { name, emirate, catches }) : t('seo.spot_desc', { name, emirate }))
+    : t('seo.spot_desc', { name, emirate });
+  // An angler's spot with no translation has only its English page.
+  const translated = !spot.community || locale === 'en' || !!spot.translations?.ar;
+  const m = await localizedMetadata(`/spots/${spot.slug}`, t('seo.spot_title', { name, emirate }), description, undefined, translated);
   const ogImageUrl = `https://uaeangler.com/api/og?title=${encodeURIComponent(`${spot.name} — ${spot.emirate}`)}&subtitle=${encodeURIComponent(`Fishing spot in ${spot.emirate}, UAE`)}`;
 
   return {
-    title: `${spot.name} Fishing Guide: Species, Tides & Access (${spot.emirate})`,
+    title: m.title,
     description,
-    alternates: {
-      canonical: pageUrl,
-    },
+    alternates: m.alternates,
     openGraph: {
-      title: `${spot.name} — UAE Fishing Spot`,
+      siteName: 'UAEAngler',
+      type: 'website',
+      locale: m.openGraph?.locale,
+      title: `${name} — ${emirate}`,
       description,
-      url: pageUrl,
+      url: m.alternates?.canonical as string,
       images: [
         {
           url: ogImageUrl,
@@ -90,6 +101,8 @@ export default async function SpotPage({ params }: PageProps) {
   const [anglerPhotos, recent] = await Promise.all([approvedSpotPhotos(spot.slug, 12).catch(() => []), recentCatchesAt(spot.slug).catch(() => [])]);
 
   const pageUrl = `https://uaeangler.com/spots/${spot.slug}`;
+  const emirateName = emirates.find(e => e === spot.emirate);
+  const emirateSlug = emirateName?.toLowerCase().replaceAll(' ', '-');
   const { t, dir, locale } = await getT();
   const text = await localizeSpot(spot, locale);
 
@@ -128,9 +141,15 @@ export default async function SpotPage({ params }: PageProps) {
             name: 'Fishing Spots',
             item: 'https://uaeangler.com/spots',
           },
-          {
+          ...(emirateSlug ? [{
             '@type': 'ListItem',
             position: 3,
+            name: `Fishing in ${spot.emirate}`,
+            item: `https://uaeangler.com/fishing/${emirateSlug}`,
+          }] : []),
+          {
+            '@type': 'ListItem',
+            position: emirateSlug ? 4 : 3,
             name: spot.name,
             item: pageUrl,
           },
@@ -146,11 +165,14 @@ export default async function SpotPage({ params }: PageProps) {
         <SpotPhoto spot={spot} priority sizes="100vw" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#15313f]/95 via-[#15313f]/35 to-transparent" />
         <div className="absolute bottom-0 inset-x-0 px-4 pb-6 max-w-3xl mx-auto">
-          <Link href="/spots" className="inline-flex items-center gap-1.5 text-slate-100 hover:text-white text-sm mb-4 transition-colors">
-            <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t('spot.all_spots')}
-          </Link>
-          <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-white drop-shadow-lg">{spot.name}</h1>
-          <p className="text-slate-100 text-sm mt-1 flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />{t('spot.guide_subtitle', { emirate: spot.emirate })}</p>
+          <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-4 text-sm">
+            <Link href="/spots" className="inline-flex items-center gap-1.5 text-slate-100 hover:text-white transition-colors">
+              <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t('spot.all_spots')}
+            </Link>
+            {emirateSlug && emirateName && <Link href={`/fishing/${emirateSlug}`} className="text-slate-100 underline underline-offset-2 hover:text-white">{t('emirate.title', { name: placeName(t, emirateName) })}</Link>}
+          </nav>
+          <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-white drop-shadow-lg">{text.name}</h1>
+          <p className="text-slate-100 text-sm mt-1 flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />{t('spot.guide_subtitle', { emirate: placeName(t, spot.emirate) })}</p>
         </div>
       </div>
 
@@ -263,14 +285,13 @@ export default async function SpotPage({ params }: PageProps) {
             </div>
             <div className="flex flex-wrap gap-2">
               {spot.species.length === 0 && <p className="text-slate-700 text-sm">{t('guide.not_known_yet')}</p>}
-              {spot.species.map((s) => (
-                <span
-                  key={s}
-                  className="text-xs bg-teal-500/10 text-teal-800 border border-teal-500/20 px-2.5 py-1 rounded-full"
-                >
-                  {s}
-                </span>
-              ))}
+              {spot.species.map((s) => {
+                const href = speciesHref(s);
+                const cls = 'text-xs bg-teal-500/10 text-teal-800 border border-teal-500/20 px-2.5 py-1 rounded-full';
+                return href
+                  ? <Link key={s} href={href} className={`${cls} underline-offset-2 hover:underline`}>{s}</Link>
+                  : <span key={s} className={cls}>{s}</span>;
+              })}
             </div>
           </div>
 

@@ -16,13 +16,22 @@ import { TodayPanel } from '@/components/home/TodayPanel';
 import { OceanSentinelBand } from '@/components/home/OceanSentinelBand';
 import { LicenceRules } from '@/components/home/LicenceRules';
 import { getT } from '@/lib/i18n/server';
-import { publicMetadata, SITE_URL, SITE_DESCRIPTION, SOCIAL_IMAGE, SOCIAL_TITLE, SOCIAL_DESCRIPTION } from '@/lib/seo';
+import type { Metadata } from 'next';
+import { localizedMetadata } from '@/lib/seo-locale';
+import { SITE_URL, SITE_DESCRIPTION, SOCIAL_IMAGE, SOCIAL_TITLE, SOCIAL_DESCRIPTION } from '@/lib/seo';
 
-const homeMetadata = publicMetadata('/', 'UAE Fishing Spots, Tides & Licence Rules', `Find ${fishingSpots.length} fishing spots across all 7 emirates with directions, a 7-day fish biting index and tides, ${fishSpecies.length} species, and the fishing licence rules for each emirate.`);
-export const metadata = { ...homeMetadata,
-  openGraph: { ...homeMetadata.openGraph, title: SOCIAL_TITLE, description: SOCIAL_DESCRIPTION, images: [{ url: SOCIAL_IMAGE, width: 1200, height: 630, type: 'image/jpeg', alt: 'UAEAngler — Your next great fishing day. Angling at golden hour.' }] },
-  twitter: { card: 'summary_large_image' as const, title: SOCIAL_TITLE, description: SOCIAL_DESCRIPTION, images: [SOCIAL_IMAGE] },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t, locale } = await getT();
+  const title = t('seo.home_title');
+  const description = t('seo.home_desc', { spots: fishingSpots.length, species: fishSpecies.length });
+  const m = await localizedMetadata('/', title, description);
+  // English keeps the brand's social card wording; other languages share the translated title.
+  const social = locale === 'en' ? { title: SOCIAL_TITLE, description: SOCIAL_DESCRIPTION } : { title, description };
+  return { ...m,
+    openGraph: { ...m.openGraph, ...social, images: [{ url: SOCIAL_IMAGE, width: 1200, height: 630, type: 'image/jpeg', alt: 'UAEAngler — Your next great fishing day. Angling at golden hour.' }] },
+    twitter: { card: 'summary_large_image', ...social, images: [SOCIAL_IMAGE] },
+  };
+}
 
 // Paid placements must be checked against current booking state on every request.
 export const revalidate = 0;

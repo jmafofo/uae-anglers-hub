@@ -1,13 +1,17 @@
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
-import { publicMetadata, breadcrumbs, jsonLd } from '@/lib/seo';
+import { breadcrumbs, jsonLd } from '@/lib/seo';
+import { localizedMetadata } from '@/lib/seo-locale';
 import { getT } from '@/lib/i18n/server';
 import { intlLocale } from '@/lib/i18n/config';
 import { RULES_CHECKED } from '@/lib/licence-rules';
 
 // Step-by-step licence guide. Facts come from official pages only (u.ae, Abu Dhabi Media Office);
 // fees are left out on purpose because no official page publishes them. Re-check with /regulations.
-export const metadata = publicMetadata('/fishing-licence', 'How to Get a Fishing Licence in the UAE (2026)', 'How to get a recreational fishing licence in Abu Dhabi, Dubai, Ras Al Khaimah and the other emirates: who issues it, who can apply, and the rules that come with it.');
+export async function generateMetadata() {
+  const { t } = await getT();
+  return localizedMetadata('/fishing-licence', t('seo.licence_title'), t('seo.licence_desc'));
+}
 
 const SOURCES = [
   ['UAE Government (u.ae): Regulating fishing practices', 'https://u.ae/en/information-and-services/environment-and-energy/Nature-and-wildlife/regulating-fishing-practices'],

@@ -1,11 +1,14 @@
-import { localizeSpecies } from '@/lib/i18n/content';
+import { localizeSpecies, localizeSpot } from '@/lib/i18n/content';
+import { placeName } from '@/lib/i18n/place';
+import { spotsForSpecies, speciesSlugForAlias } from '@/lib/species-links';
+import { emirates } from '@/lib/spots';
 import ShareLinks from '@/components/ShareLinks';
 import { SITE_URL } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import commonsCredits from '@/lib/commons-credits.json';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { loadDiscoveredBySlug } from '@/lib/field-data-db';
 import { DiscoveredDetail } from '@/components/DiscoveredSpecies';
 import { intlLocale } from '@/lib/i18n/config';
@@ -16,6 +19,7 @@ import ResearchPanel from './ResearchPanel';
 import RegulationAlert from './RegulationAlert';
 import Byline from '@/components/Byline';
 import { getT } from '@/lib/i18n/server';
+import { localizedMetadata } from '@/lib/seo-locale';
 import { vocab } from '@/lib/i18n/vocab';
 
 interface PageProps {
@@ -29,6 +33,21 @@ export async function generateStaticParams() {
   return fishSpecies.map((s) => ({ slug: s.slug }));
 }
 
+const ARABIC = /[\u0600-\u06FF]/;
+const squash = (v: string) => v.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** The names UAE anglers search by, in English: "Kingfish / Kanaad" for the narrowbarred Spanish mackerel. */
+function searchedNames(species: { name: string; aliases?: string[] }): string[] {
+  const own = squash(species.name);
+  const out: string[] = [];
+  for (const a of species.aliases ?? []) {
+    const k = squash(a);
+    if (!k || ARABIC.test(a) || own.includes(k) || out.some(o => squash(o) === k)) continue;
+    out.push(a);
+  }
+  return out.slice(0, 2);
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const species = getSpeciesBySlug(slug);
@@ -37,19 +56,36 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return found ? { title: `${found.name} (${found.scientificName}) — recorded by UAE anglers`, description: found.description || undefined, alternates: { canonical: `https://uaeangler.com/species/${found.slug}` } } : {};
   }
 
-  const pageUrl = `https://uaeangler.com/species/${species.slug}`;
+  const { t, locale } = await getT();
+  const text = await localizeSpecies(species, locale);
+  const names = searchedNames(species);
+  let title: string;
+  let description: string;
+  if (locale === 'en') {
+    // Lead with the names people type ("Kingfish"), then the standard name and the Arabic one.
+    title = names.length ? `${names.join(' / ')} (${species.name})` : `${species.name} (${species.scientificName})`;
+    if (species.localName && title.length + species.localName.length < 64) title += ` — ${species.localName}`;
+    const aka = names.length ? `Also called ${names.join(', ')}${species.localName ? ` (Arabic: ${species.localName})` : ''}. ` : '';
+    description = `${aka}${species.description} Found in: ${species.regions.join(', ')}. Conservation status: ${species.conservationStatus}.`;
+  } else {
+    const shown = locale === 'ar' && species.localName ? `${species.localName} (${species.name})` : species.name;
+    title = t('seo.species_title', { name: shown });
+    description = text.description;
+  }
+  const m = await localizedMetadata(`/species/${species.slug}`, title, description);
   const ogImageUrl = `https://uaeangler.com/api/og?title=${encodeURIComponent(species.name)}&subtitle=${encodeURIComponent(species.scientificName)}`;
 
   return {
-    title: `${species.name} (${species.scientificName}) — UAE Fish Species`,
-    description: `${species.description} Found in: ${species.regions.join(', ')}. Conservation status: ${species.conservationStatus}. Depth: ${species.depth}.`,
-    alternates: {
-      canonical: pageUrl,
-    },
+    title: m.title,
+    description,
+    alternates: m.alternates,
     openGraph: {
-      title: `${species.name} — UAE Fish Species Guide`,
-      description: species.description,
-      url: pageUrl,
+      siteName: 'UAEAngler',
+      type: 'website',
+      locale: m.openGraph?.locale,
+      title: m.title as string,
+      description: text.description,
+      url: m.alternates?.canonical as string,
       images: [
         {
           url: ogImageUrl,
@@ -68,7 +104,12 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
   if (!species) {
     // Species confirmed from anglers' reports have their own simpler page.
     const found = await loadDiscoveredBySlug(slug);
-    if (!found) notFound();
+    if (!found) {
+      // A common name or misspelling in the address (/species/kingfish, /species/hamour) goes to the species' page.
+      const to = speciesSlugForAlias(slug);
+      if (to) permanentRedirect(`/species/${to}`);
+      notFound();
+    }
     const { t, dir, locale } = await getT();
     const firstSeen = new Date(found.firstSeenAt).toLocaleDateString(intlLocale(locale), { month: 'long', year: 'numeric' });
     return <DiscoveredDetail s={found} t={t} dir={dir} firstSeen={firstSeen} locale={locale} />;
@@ -77,6 +118,7 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
   const text = await localizeSpecies(species, locale);
 
   const related = getRelatedSpecies(species);
+  const spots = await Promise.all(spotsForSpecies(species.slug).map(async spot => ({ spot, name: (await localizeSpot(spot, locale)).name })));
   const credit = habitatPhotoCredits[species.slug];
   const heroPhoto = (speciesPhotos as Record<string, string[]>)[species.slug]?.[0];
   const commonsCredit = heroPhoto ? Object.values(commonsCredits).find(c => c.src === heroPhoto) : undefined;
@@ -246,17 +288,23 @@ export default async function SpeciesDetailPage({ params }: PageProps) {
               <section>
                 <h2 className="text-lg font-semibold text-[#15313f] mb-3">{t('spp.found_in')}</h2>
                 <div className="flex flex-wrap gap-2">
-                  {species.regions.map((r) => (
-                    <span
-                      key={r}
-                      className="flex items-center gap-1.5 text-sm text-slate-700 bg-white border border-slate-200 px-3 py-1 rounded-full"
-                    >
-                      <MapPin className="w-3 h-3 text-teal-800" />
-                      {r}
-                    </span>
-                  ))}
+                  {species.regions.map((r) => {
+                    const cls = 'flex items-center gap-1.5 text-sm text-slate-700 bg-white border border-slate-200 px-3 py-1 rounded-full';
+                    return emirates.includes(r)
+                      ? <Link key={r} href={`/fishing/${r.toLowerCase().replaceAll(' ', '-')}`} className={`${cls} hover:border-teal-600 hover:text-teal-800`}><MapPin className="w-3 h-3 text-teal-800" />{placeName(t, r)}</Link>
+                      : <span key={r} className={cls}><MapPin className="w-3 h-3 text-teal-800" />{r}</span>;
+                  })}
                 </div>
               </section>
+
+              {spots.length > 0 && <section>
+                <h2 className="text-lg font-semibold text-[#15313f] mb-3">{t('spp.where_spots')}</h2>
+                <ul className="grid gap-2 sm:grid-cols-2">
+                  {spots.map(({ spot, name }) => (
+                    <li key={spot.slug}><Link href={`/spots/${spot.slug}`} className="flex items-center gap-1.5 text-teal-800 underline underline-offset-2"><MapPin className="w-3.5 h-3.5 shrink-0" />{name}<span className="text-slate-500 no-underline">· {placeName(t, spot.emirate)}</span></Link></li>
+                  ))}
+                </ul>
+              </section>}
             </div>
 
             {/* Sidebar */}

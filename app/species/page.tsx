@@ -4,14 +4,15 @@ import { fishSpecies } from '@/lib/species';
 import PageHero from '@/components/PageHero';
 import SpeciesSearchBar, { type SpeciesFilters } from './SearchBar';
 import { getT } from '@/lib/i18n/server';
+import { localizedMetadata } from '@/lib/seo-locale';
 import { loadDiscoveredSpecies } from '@/lib/field-data-db';
 import { DiscoveredSection } from '@/components/DiscoveredSpecies';
 
-export const metadata: Metadata = {
-  title: 'UAE fish species guide',
-  description: 'Explore fish species in UAE waters by common, Arabic, or scientific name. Discover habitats, conservation status, and species information.',
-  alternates: { canonical: 'https://uaeangler.com/species' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  const m = await localizedMetadata('/species', t('seo.species_index_title'), t('seo.species_index_desc'));
+  return { title: m.title, description: m.description, alternates: m.alternates };
+}
 export default async function SpeciesPage({ searchParams }: { searchParams: Promise<SpeciesFilters> }) {
   const filters = await searchParams;
   const { t, dir, locale } = await getT();

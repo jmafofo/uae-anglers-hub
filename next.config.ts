@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // One address for the site: www.uaeangler.com goes to uaeangler.com.
+  async redirects() {
+    return [{ source: '/:path*', has: [{ type: 'host', value: 'www.uaeangler.com' }], destination: 'https://uaeangler.com/:path*', permanent: true }];
+  },
   async headers() {
     return [
       {

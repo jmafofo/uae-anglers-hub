@@ -5,9 +5,10 @@ import { loadCommunitySpots } from '@/lib/community-spots';
 export const revalidate = 600;
 
 export const metadata: Metadata = {
-  title: 'Fishing Spots Map — UAE Anglers',
+  title: 'UAE Fishing Spots Map',
   description:
-    'Every verified shore, boat, and deep-sea fishing spot in the UAE on one interactive map. Filter by emirate, access type, and target species.',
+    'Every shore, boat and deep-sea fishing spot in the UAEAngler guide on one interactive map. Filter by emirate, access type and target species.',
+  alternates: { canonical: 'https://uaeangler.com/spots/map' },
 };
 
 export default async function SpotsMapPage() {

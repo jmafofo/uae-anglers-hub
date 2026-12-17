@@ -4,6 +4,7 @@ import { emirates } from '@/lib/spots';
 import { allGuideSpots } from '@/lib/community-spots';
 import { fishSpecies } from '@/lib/species';
 import { SITE_URL } from '@/lib/seo';
+import { PATH_LOCALES, hasLocalePath, localePath } from '@/lib/i18n/paths';
 
 export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -11,11 +12,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/beginners-guide', '/charters', '/shop', '/dealers/join', '/videos', '/videos/submit', '/catch-of-the-month', '/community', '/advertise', '/assistant',
     '/conservation', '/research', '/research/biogenome', '/ocean-sentinel', '/downloads',
     '/privacy-policy', '/terms-of-service', '/editorial-policy', '/species/photo-credits'];
+  // A page translated in full is listed once per language address, each naming the others (hreflang).
+  const withLanguages = (path: string, translated = true): MetadataRoute.Sitemap => {
+    if (!translated || !hasLocalePath(path || '/')) return [{ url: SITE_URL + path }];
+    const languages: Record<string, string> = { en: SITE_URL + path };
+    for (const l of PATH_LOCALES) languages[l] = SITE_URL + localePath(path || '/', l);
+    return Object.values(languages).map(url => ({ url, alternates: { languages: { ...languages, 'x-default': SITE_URL + path } } }));
+  };
   const entries: MetadataRoute.Sitemap = [
-    ...paths.map(path => ({ url: SITE_URL + path })),
-    ...emirates.map(name => ({ url: SITE_URL + '/fishing/' + name.toLowerCase().replaceAll(' ', '-') })),
-    ...(await allGuideSpots()).map(spot => ({ url: SITE_URL + '/spots/' + spot.slug })),
-    ...fishSpecies.map(species => ({ url: SITE_URL + '/species/' + species.slug })),
+    ...paths.flatMap(path => withLanguages(path)),
+    ...emirates.flatMap(name => withLanguages('/fishing/' + name.toLowerCase().replaceAll(' ', '-'))),
+    ...(await allGuideSpots()).flatMap(spot => withLanguages('/spots/' + spot.slug, !spot.community || !!spot.translations?.ar)),
+    ...fishSpecies.flatMap(species => withLanguages('/species/' + species.slug)),
   ];
   // Omit lastModified unless a genuine content-update date is available.
   // Anonymous reads obey the same RLS as public detail pages.

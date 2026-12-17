@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Check, Globe } from 'lucide-react';
 import { locales, localeLabels, localeEnglish, LOCALE_COOKIE, type Locale } from '@/lib/i18n/config';
 import { useT } from '@/components/I18nProvider';
+import { localePath, splitLocalePath } from '@/lib/i18n/paths';
 
 /** Language menu: every language in its own script, the English name under it. */
 export default function LocaleSwitcher() {
@@ -23,7 +24,12 @@ export default function LocaleSwitcher() {
   function choose(locale: Locale) {
     document.cookie = `${LOCALE_COOKIE}=${locale}; max-age=${365 * 86400}; path=/; SameSite=Lax`;
     setOpen(false);
-    router.refresh();
+    // Move to the page's address in the new language (/ar/spots/x, or /spots/x for English and
+    // languages without their own addresses); stay put when that is this address.
+    const [, path] = splitLocalePath(window.location.pathname);
+    const next = localePath(path, locale);
+    if (next !== window.location.pathname) window.location.assign(next + window.location.search + window.location.hash);
+    else router.refresh();
   }
 
   return (
