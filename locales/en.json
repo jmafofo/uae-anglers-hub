@@ -407,6 +407,7 @@
   "bite.today": "Today",
   "bite.tomorrow": "Tomorrow",
   "bite.too_rough": "Too windy or rough for most of the day",
+  "bite.sea_unknown": "Sea forecast unavailable, so wave conditions are unknown. Check the NCM marine forecast before going out.",
   "booking.24h": "The operator has 24 hours to answer.",
   "booking.aria": "Request a trip",
   "booking.book_boat": "Book this boat",

@@ -407,6 +407,7 @@
   "bite.today": "今天",
   "bite.tomorrow": "明天",
   "bite.too_rough": "一天中大部分时间风浪过大",
+  "bite.sea_unknown": "暂时无法获取海况预报，浪况未知。出海前请先查看 NCM 海洋预报。",
   "booking.24h": "船东需在 24 小时内答复。",
   "booking.aria": "申请预订行程",
   "booking.book_boat": "预订这条船",

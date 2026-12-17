@@ -49,7 +49,7 @@ export async function BiteForecast({ lat, lon, name, slug }: { lat: number; lon:
             <span className="col-span-2 text-xs text-slate-600 sm:col-span-1">
               {d.best.length
                 ? <>{t('bite.best_windows', { windows: d.best.slice(0, 2).map(w => `${w.start}–${w.end}`).join(' · ') })}{d.best[0].reasons.length > 0 && <> · {d.best[0].reasons.slice(0, 3).map(reason).join(', ')}</>}</>
-                : d.unsafeHours > 12 ? t('bite.too_rough') : t('bite.no_window')}
+                : (d.seaUnknownHours ?? 0) > 12 ? <span className="font-medium text-amber-800">{t('bite.sea_unknown')}</span> : d.unsafeHours > 12 ? t('bite.too_rough') : t('bite.no_window')}
               <span className="ms-2 inline-flex items-center gap-1 text-slate-500"><Moon size={12} aria-hidden />{t(`bite.moon_${keyPart(d.moon.phase)}`)}</span>
               {d.tides.high.length > 0 && <span className="ms-2 inline-flex items-center gap-1 text-slate-500"><Waves size={12} aria-hidden />{t('bite.high_tide', { times: d.tides.high.join(', ') })}</span>}
             </span>

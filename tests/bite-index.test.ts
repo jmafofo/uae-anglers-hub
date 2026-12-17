@@ -60,3 +60,44 @@ test('missing waves alone fall back to the wind', () => {
   const [rough] = buildDays(windy, sun('2026-12-12'), LAT, LON);
   assert.equal(rough.unsafeHours, 24);
 });
+
+test('when the sea forecast fails, no hour is safe and the day says sea state unknown, not rough', () => {
+  const hours = day('2026-12-12', { wind: 8 }).map(h => ({ ...h, wave: null, seaLevel: null, seaUnknown: true }));
+  const [d] = buildDays(hours, sun('2026-12-12'), LAT, LON);
+  assert.equal(d.best.length, 0);
+  assert.equal(d.seaUnknownHours, 24);
+  assert.equal(d.unsafeHours, 0);
+});
+
+test('the normal twice-daily pressure swing is not reported as falling pressure', () => {
+  // Two days: about 3 hPa peak-to-trough twice a day, no front.
+  const hours = [...day('2026-12-12'), ...day('2026-12-13')].map(h => {
+    const hr = new Date(h.ms).getUTCHours() + 4;
+    return { ...h, pressure: 1014 + 1.5 * Math.cos((4 * Math.PI * (hr - 10)) / 24) };
+  });
+  const days = buildDays(hours, [...sun('2026-12-12'), ...sun('2026-12-13')], LAT, LON);
+  for (const d of days) for (const w of d.best) assert.ok(!w.reasons.includes('Falling pressure'));
+});
+
+test('a real front (pressure 4 hPa lower than the same hour yesterday) is reported', () => {
+  const hours = day('2026-12-12').map(h => ({ ...h, pressure24: -4 }));
+  const [d] = buildDays(hours, sun('2026-12-12'), LAT, LON);
+  assert.ok(d.best.some(w => w.reasons.includes('Falling pressure')));
+});
+
+test('tides are scored in absolute terms: a neap day scores lower than a spring day at the same spot', () => {
+  const ref = 0.4; // the spot's spring-tide rate, m/h
+  const spring = day('2026-12-12').map(h => ({ ...h, seaLevel: 1.0 * Math.sin((2 * Math.PI * new Date(h.ms).getUTCHours()) / 12.4) }));
+  const neap = day('2026-12-12').map(h => ({ ...h, seaLevel: 0.3 * Math.sin((2 * Math.PI * new Date(h.ms).getUTCHours()) / 12.4) }));
+  const [s] = buildDays(spring, sun('2026-12-12'), LAT, LON, ref);
+  const [n] = buildDays(neap, sun('2026-12-12'), LAT, LON, ref);
+  assert.ok(s.score > n.score, `${s.score} > ${n.score}`);
+});
+
+test('springRate takes the 95th percentile of hourly rates', async () => {
+  const { springRate } = await import('../lib/bite-index');
+  const levels = Array.from({ length: 24 * 21 }, (_, i) => Math.sin((2 * Math.PI * i) / 12.42));
+  const r = springRate(levels)!;
+  assert.ok(r > 0.45 && r <= 0.51, String(r)); // max rate of a unit sine with 12.42 h period ≈ 0.506 m/h
+  assert.equal(springRate([1, 2, 3]), null);
+});

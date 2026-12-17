@@ -3,11 +3,19 @@
  * from free inputs only (no AI), so it costs nothing per user.
  *
  *  - Tide movement (Open-Meteo marine sea level): moving water feeds fish.
+ *    Scored in absolute terms: metres per hour against this spot's own
+ *    spring-tide rate (from the last two weeks plus this week), so a neap
+ *    week scores lower than a spring week and spots are comparable.
  *  - Solunar periods: moon overhead or underfoot (major), moonrise or moonset (minor).
  *  - Dawn and dusk.
  *  - Moon phase: strongest around new and full moon.
- *  - Pressure trend: a slowly falling barometer is good, a fast rise is poor.
+ *  - Pressure: only a real front counts (3 hPa or more over 24 hours, same
+ *    hour). The 3-hour trend used before fired every day on the normal
+ *    twice-daily tropical pressure cycle. Small weight; little evidence.
  * Wind and waves then cut the score, and flag hours that are not safe to fish.
+ * If the sea forecast itself failed, no hour is called safe: sea state is
+ * unknown (seaUnknown), which is different from a sheltered spot the wave
+ * model does not reach (judged on wind).
  */
 
 const RAD = Math.PI / 180;
@@ -22,15 +30,21 @@ export type Hour = {
   wave: number | null;
   wind: number | null;   // km/h
   pressure: number | null;
+  /** Pressure now minus pressure 24 hours earlier (hPa), when known. */
+  pressure24?: number | null;
+  /** True when the sea forecast could not be fetched for this hour. */
+  seaUnknown?: boolean;
 };
 export type Reason = 'Tide running' | 'Moon overhead' | 'Moon underfoot' | 'Moonrise' | 'Moonset' | 'Dawn' | 'Dusk' | 'Falling pressure';
-export type ScoredHour = { time: string; score: number; safe: boolean; reasons: Reason[] };
+export type ScoredHour = { time: string; score: number; safe: boolean; seaUnknown: boolean; reasons: Reason[] };
 export type Window = { start: string; end: string; score: number; reasons: Reason[] };
 export type BiteDay = {
   date: string; score: number; label: 'Excellent' | 'Good' | 'Fair' | 'Poor';
   moon: { phase: string; illumination: number };
   tides: { high: string[]; low: string[] };
   best: Window[]; unsafeHours: number;
+  /** Hours whose sea state is unknown because the sea forecast failed. Not counted in unsafeHours. */
+  seaUnknownHours: number;
 };
 
 // ── Moon (low-precision ephemeris, about 1°: event times within ~10 minutes) ──
@@ -92,18 +106,31 @@ const near = (ms: number, at: number, full: number, zero: number) => {
   return m <= full ? 1 : m >= zero ? 0 : 1 - (m - full) / (zero - full);
 };
 
-export function scoreHours(hours: Hour[], sun: { rise: number; set: number }[], lat: number, lon: number): ScoredHour[] {
+/** Tide rate (m/h) from hourly sea level, centred difference. */
+export function tideRates(levels: (number | null)[]) {
+  return levels.map((v, i) => {
+    const a = levels[i - 1], b = levels[i + 1];
+    return a != null && b != null ? Math.abs(b - a) / 2 : v == null ? null : 0;
+  });
+}
+
+/** This spot's typical strong (spring) tide rate: the 95th percentile of hourly rates. */
+export function springRate(levels: (number | null)[]) {
+  const r = tideRates(levels).filter((x): x is number => x != null).sort((a, b) => a - b);
+  if (r.length < 48) return null;
+  return Math.max(0.02, r[Math.floor(0.95 * (r.length - 1))]);
+}
+
+export function scoreHours(hours: Hour[], sun: { rise: number; set: number }[], lat: number, lon: number, tideRef?: number | null): ScoredHour[] {
   if (!hours.length) return [];
   const events = solunarEvents(hours[0].ms - 3_600_000, hours[hours.length - 1].ms + 3_600_000, lat, lon);
-  const rate = hours.map((h, i) => {
-    const a = hours[i - 1]?.seaLevel, b = hours[i + 1]?.seaLevel;
-    return a != null && b != null ? Math.abs(b - a) / 2 : h.seaLevel == null ? null : 0;
-  });
-  const maxRate = Math.max(0.01, ...rate.filter((r): r is number => r != null));
+  const rate = tideRates(hours.map(h => h.seaLevel));
+  // Without a longer record, fall back to this week's strongest rate.
+  const ref = tideRef ?? Math.max(0.01, ...rate.filter((r): r is number => r != null));
 
   return hours.map((h, i) => {
     const reasons: Reason[] = [];
-    const tide = rate[i] == null ? 0.5 : (rate[i] as number) / maxRate;
+    const tide = rate[i] == null ? 0.5 : Math.min(1, (rate[i] as number) / ref);
     if (tide >= 0.6) reasons.push('Tide running');
 
     let sol = 0;
@@ -124,23 +151,25 @@ export function scoreHours(hours: Hour[], sun: { rise: number; set: number }[], 
 
     const phase = Math.abs(Math.cos((2 * Math.PI * moonAge(h.ms)) / SYNODIC));
 
+    // Same hour yesterday, so the twice-daily tropical cycle cancels out.
     let pressure = 0.6;
-    const p0 = hours[i - 3]?.pressure;
-    if (p0 != null && h.pressure != null) {
-      const dp = h.pressure - p0;
-      pressure = dp <= -3 ? 0.6 : dp <= -0.5 ? 1 : dp < 1.5 ? 0.6 : 0.3;
-      if (dp <= -0.5 && dp > -3) reasons.push('Falling pressure');
+    const p24 = h.pressure24 ?? (h.pressure != null && hours[i - 24]?.pressure != null ? h.pressure - (hours[i - 24].pressure as number) : null);
+    if (p24 != null) {
+      if (p24 <= -3) { pressure = 1; reasons.push('Falling pressure'); }
+      else if (p24 >= 3) pressure = 0.3;
     }
 
-    let score = 100 * (0.3 * tide + 0.25 * sol + 0.2 * light + 0.1 * phase + 0.15 * pressure);
+    let score = 100 * (0.3 * tide + 0.25 * sol + 0.3 * light + 0.1 * phase + 0.05 * pressure);
     // No wind forecast means we cannot say the hour is safe. Waves may be
     // missing for sheltered spots the sea model does not reach; the hour is
     // then judged on wind alone, never assumed calm.
-    const wind = h.wind, wave = h.wave;
-    const safe = wind != null && wind <= 35 && (wave == null || wave <= 2);
+    // If the sea forecast failed, the waves are unknown, not calm: an exposed
+    // spot can have swell with no local wind. Such hours are never safe.
+    const wind = h.wind, wave = h.wave, seaUnknown = !!h.seaUnknown;
+    const safe = !seaUnknown && wind != null && wind <= 35 && (wave == null || wave <= 2);
     if (!safe) score *= 0.4;
     else if (wind > 25 || (wave != null && wave > 1.2)) score *= 0.75;
-    return { time: h.time, score: Math.round(Math.min(100, score)), safe, reasons };
+    return { time: h.time, score: Math.round(Math.min(100, score)), safe, seaUnknown, reasons };
   });
 }
 
@@ -179,8 +208,8 @@ function windows(scored: ScoredHour[]): Window[] {
   return out.sort((a, b) => b.score - a.score).slice(0, 3);
 }
 
-export function buildDays(hours: Hour[], sun: { date: string; rise: number; set: number }[], lat: number, lon: number): BiteDay[] {
-  const scored = scoreHours(hours, sun, lat, lon);
+export function buildDays(hours: Hour[], sun: { date: string; rise: number; set: number }[], lat: number, lon: number, tideRef?: number | null): BiteDay[] {
+  const scored = scoreHours(hours, sun, lat, lon, tideRef);
   const dates = [...new Set(hours.map(h => h.time.slice(0, 10)))];
   return dates.map(date => {
     const idx = hours.map((h, i) => (h.time.startsWith(date) ? i : -1)).filter(i => i >= 0);
@@ -193,33 +222,49 @@ export function buildDays(hours: Hour[], sun: { date: string; rise: number; set:
       moon: { phase: moonPhaseName(noon), illumination: Math.round(50 * (1 - Math.cos((2 * Math.PI * moonAge(noon)) / SYNODIC))) },
       tides: tideTurns(idx.map(i => hours[i])),
       best: windows(day),
-      unsafeHours: day.filter(d => !d.safe).length,
+      unsafeHours: day.filter(d => !d.safe && !d.seaUnknown).length,
+      seaUnknownHours: day.filter(d => d.seaUnknown).length,
     };
   });
 }
 
 // ── Data ─────────────────────────────────────────────────────────────────────
-type Forecast = { days: BiteDay[]; source: string };
+type Forecast = { days: BiteDay[]; source: string; seaUnknown: boolean };
 
 /** 7-day forecast for a point, refreshed hourly. UAE time (UTC+4, no daylight saving). */
 export async function biteForecast(lat: number, lon: number): Promise<Forecast> {
   const q = `latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&forecast_days=7&timezone=Asia%2FDubai`;
   const opts = { next: { revalidate: 3600 } } as RequestInit;
+  // Yesterday's weather for the 24-hour pressure change; the last 14 days of
+  // sea level so tides are scored against this spot's own spring rate.
   const [w, m] = await Promise.all([
-    fetch(`https://api.open-meteo.com/v1/forecast?${q}&hourly=pressure_msl,wind_speed_10m&daily=sunrise,sunset`, opts),
-    fetch(`https://marine-api.open-meteo.com/v1/marine?${q}&hourly=sea_level_height_msl,wave_height`, opts),
+    fetch(`https://api.open-meteo.com/v1/forecast?${q}&past_days=1&hourly=pressure_msl,wind_speed_10m&daily=sunrise,sunset`, opts),
+    fetch(`https://marine-api.open-meteo.com/v1/marine?${q}&past_days=14&hourly=sea_level_height_msl,wave_height`, opts).catch(() => null),
   ]);
   if (!w.ok) throw new Error(`weather ${w.status}`);
   const wx = await w.json();
-  const sea = m.ok ? await m.json() : null;
+  const sea = m?.ok ? await m.json().catch(() => null) : null;
+  const seaFailed = !sea?.hourly?.time?.length;
   const toMs = (local: string) => Date.parse(`${local}:00+04:00`);
   const seaAt = new Map<string, { s: number | null; v: number | null }>();
   sea?.hourly?.time?.forEach((t: string, i: number) => seaAt.set(t, { s: sea.hourly.sea_level_height_msl?.[i] ?? null, v: sea.hourly.wave_height?.[i] ?? null }));
-  const hours: Hour[] = wx.hourly.time.map((t: string, i: number) => ({
-    time: t, ms: toMs(t),
-    seaLevel: seaAt.get(t)?.s ?? null, wave: seaAt.get(t)?.v ?? null,
-    wind: wx.hourly.wind_speed_10m?.[i] ?? null, pressure: wx.hourly.pressure_msl?.[i] ?? null,
-  }));
-  const sun = wx.daily.time.map((d: string, i: number) => ({ date: d, rise: toMs(wx.daily.sunrise[i]), set: toMs(wx.daily.sunset[i]) }));
-  return { days: buildDays(hours, sun, lat, lon), source: 'Open-Meteo weather and marine forecasts; moon calculated' };
+  const pressureAt = new Map<string, number | null>();
+  wx.hourly.time.forEach((t: string, i: number) => pressureAt.set(t, wx.hourly.pressure_msl?.[i] ?? null));
+  const today = wx.daily.time[1] ?? wx.daily.time[0]; // daily[0] is yesterday (past_days=1)
+  const hours: Hour[] = [];
+  wx.hourly.time.forEach((t: string, i: number) => {
+    if (t.slice(0, 10) < today) return;
+    const p = wx.hourly.pressure_msl?.[i] ?? null;
+    const prev = pressureAt.get(new Date(toMs(t) - 86_400_000 + 4 * 3_600_000).toISOString().slice(0, 16));
+    hours.push({
+      time: t, ms: toMs(t),
+      seaLevel: seaAt.get(t)?.s ?? null, wave: seaAt.get(t)?.v ?? null,
+      wind: wx.hourly.wind_speed_10m?.[i] ?? null, pressure: p,
+      pressure24: p != null && prev != null ? p - prev : null,
+      seaUnknown: seaFailed,
+    });
+  });
+  const tideRef = springRate(sea?.hourly?.sea_level_height_msl ?? []);
+  const sun = wx.daily.time.map((d: string, i: number) => ({ date: d, rise: toMs(wx.daily.sunrise[i]), set: toMs(wx.daily.sunset[i]) })).filter((x: { date: string }) => x.date >= today);
+  return { days: buildDays(hours, sun, lat, lon, tideRef), seaUnknown: seaFailed, source: 'Open-Meteo weather and marine forecasts; moon calculated' };
 }

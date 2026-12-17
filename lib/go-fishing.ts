@@ -1,6 +1,8 @@
 import type { BiteDay } from '@/lib/bite-index';
 
-export const ALERT_SCORE = 70;
+// 74 since 2026-12-17: the bite index re-weighting (light up, pressure down)
+// lifted scores about 5 points; this keeps the number of alerts about the same.
+export const ALERT_SCORE = 74;
 
 export type Follow = { id: string; user_id: string; spot_key: string; name: string; latitude: number; longitude: number; last_sent_for: string | null };
 export type Alert = { userId: string; followId: string; date: string; title: string; body: string; spotKey: string };
