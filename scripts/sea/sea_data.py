@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def points(conn):
     pts = {p["spot"]: p for p in json.load(open(os.path.join(HERE, "points.json")))}
     with conn.cursor() as cur:
-        cur.execute("select slug, latitude, longitude from public.spots where verified = true and latitude is not null and longitude is not null")
+        cur.execute("select slug, center_lat, center_lon from public.spots where verified = true and center_lat is not null and center_lon is not null")
         for slug, lat, lon in cur.fetchall():
             pts.setdefault(slug, {"spot": slug, "lat": float(lat), "lon": float(lon)})
     return list(pts.values())
