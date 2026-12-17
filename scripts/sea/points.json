@@ -1,8 +1,8 @@
 [
  {
   "spot": "al-garhoud-bridge",
-  "lat": 25.2524,
-  "lon": 55.3425
+  "lat": 25.23438,
+  "lon": 55.33945
  },
  {
   "spot": "al-maktoum-bridge",
@@ -11,18 +11,18 @@
  },
  {
   "spot": "dubai-creek",
-  "lat": 25.2631,
-  "lon": 55.3289
+  "lat": 25.24537,
+  "lon": 55.32603
  },
  {
   "spot": "jumeirah-beach",
-  "lat": 25.2048,
-  "lon": 55.2708
+  "lat": 25.21551,
+  "lon": 55.24744
  },
  {
   "spot": "dubai-marina",
-  "lat": 25.0804,
-  "lon": 55.1398
+  "lat": 25.07362,
+  "lon": 55.13643
  },
  {
   "spot": "umm-suqeim-beach",
@@ -36,18 +36,18 @@
  },
  {
   "spot": "mina-breakwater",
-  "lat": 24.5345,
-  "lon": 54.366
+  "lat": 24.52808,
+  "lon": 54.36262
  },
  {
   "spot": "marina-mall-island",
-  "lat": 24.4764,
-  "lon": 54.3219
+  "lat": 24.47676,
+  "lon": 54.33013
  },
  {
   "spot": "al-bateen",
-  "lat": 24.4514,
-  "lon": 54.338
+  "lat": 24.42775,
+  "lon": 54.37429
  },
  {
   "spot": "mina-zayed",
@@ -66,23 +66,23 @@
  },
  {
   "spot": "marbella-resort-area",
-  "lat": 25.3415,
-  "lon": 55.3849
+  "lat": 25.34186,
+  "lon": 55.3837
  },
  {
   "spot": "ajman-marina",
-  "lat": 25.4136,
-  "lon": 55.437
+  "lat": 25.422,
+  "lon": 55.4465
  },
  {
   "spot": "ajman-corniche",
-  "lat": 25.4193345,
-  "lon": 55.442767
+  "lat": 25.4193,
+  "lon": 55.4383
  },
  {
   "spot": "ajman-beach",
   "lat": 25.405,
-  "lon": 55.445
+  "lon": 55.42763
  },
  {
   "spot": "uaq-coastline",
@@ -101,7 +101,7 @@
  },
  {
   "spot": "al-marjan-island",
-  "lat": 25.6811,
+  "lat": 25.68321,
   "lon": 55.7433
  },
  {
@@ -112,12 +112,12 @@
  {
   "spot": "al-rams-beach",
   "lat": 25.8682,
-  "lon": 56.0146
+  "lon": 56.003
  },
  {
   "spot": "mina-al-arab-lagoon",
-  "lat": 25.7222,
-  "lon": 55.839
+  "lat": 25.7202,
+  "lon": 55.83849
  },
  {
   "spot": "khor-al-beidah",
@@ -136,8 +136,8 @@
  },
  {
   "spot": "fujairah-marine-club",
-  "lat": 25.115,
-  "lon": 56.3456
+  "lat": 25.12637,
+  "lon": 56.35767
  },
  {
   "spot": "fujairah-port-area",
@@ -146,13 +146,13 @@
  },
  {
   "spot": "dibba",
-  "lat": 25.6055,
-  "lon": 56.2735
+  "lat": 25.60686,
+  "lon": 56.2895
  },
  {
   "spot": "fujairah-beaches",
   "lat": 25.11973,
-  "lon": 56.35759
+  "lon": 56.35815
  },
  {
   "spot": "hameem-beach",
@@ -181,8 +181,8 @@
  },
  {
   "spot": "dibba-al-hisn-canal",
-  "lat": 25.62023,
-  "lon": 56.2743
+  "lat": 25.62198,
+  "lon": 56.27447
  },
  {
   "spot": "dibba-al-fujairah-akamiya-beach",

@@ -67,7 +67,7 @@
   },
   "fujairah-beaches": {
    "latitude": 25.11973,
-   "longitude": 56.35759
+   "longitude": 56.35815
   },
   "al-hamra-marina": {
    "access": "Charter boats from Al Hamra Marina. A Ras Al Khaimah recreational fishing licence from EPDA is needed for all fishing in RAK waters."
@@ -141,8 +141,8 @@
   {
    "name": "Dibba Al Hisn Canal",
    "slug": "dibba-al-hisn-canal",
-   "latitude": 25.62023,
-   "longitude": 56.2743,
+   "latitude": 25.62198,
+   "longitude": 56.27447,
    "emirate": "Sharjah",
    "accessType": "Tidal Inlet",
    "species": [
