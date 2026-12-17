@@ -1,0 +1,237 @@
+[
+ {
+  "spot": "al-garhoud-bridge",
+  "lat": 25.2524,
+  "lon": 55.3425
+ },
+ {
+  "spot": "al-maktoum-bridge",
+  "lat": 25.2522,
+  "lon": 55.3212
+ },
+ {
+  "spot": "dubai-creek",
+  "lat": 25.2631,
+  "lon": 55.3289
+ },
+ {
+  "spot": "jumeirah-beach",
+  "lat": 25.2048,
+  "lon": 55.2708
+ },
+ {
+  "spot": "dubai-marina",
+  "lat": 25.0804,
+  "lon": 55.1398
+ },
+ {
+  "spot": "umm-suqeim-beach",
+  "lat": 25.1426,
+  "lon": 55.1876
+ },
+ {
+  "spot": "al-aryam-island",
+  "lat": 24.3068,
+  "lon": 54.2266
+ },
+ {
+  "spot": "mina-breakwater",
+  "lat": 24.5345,
+  "lon": 54.366
+ },
+ {
+  "spot": "marina-mall-island",
+  "lat": 24.4764,
+  "lon": 54.3219
+ },
+ {
+  "spot": "al-bateen",
+  "lat": 24.4514,
+  "lon": 54.338
+ },
+ {
+  "spot": "mina-zayed",
+  "lat": 24.5279708,
+  "lon": 54.3760574
+ },
+ {
+  "spot": "al-khan-lagoon",
+  "lat": 25.3202,
+  "lon": 55.3658
+ },
+ {
+  "spot": "al-hamriyah-port",
+  "lat": 25.4739,
+  "lon": 55.4946
+ },
+ {
+  "spot": "marbella-resort-area",
+  "lat": 25.3415,
+  "lon": 55.3849
+ },
+ {
+  "spot": "ajman-marina",
+  "lat": 25.4136,
+  "lon": 55.437
+ },
+ {
+  "spot": "ajman-corniche",
+  "lat": 25.4193345,
+  "lon": 55.442767
+ },
+ {
+  "spot": "ajman-beach",
+  "lat": 25.405,
+  "lon": 55.445
+ },
+ {
+  "spot": "uaq-coastline",
+  "lat": 25.5808,
+  "lon": 55.5555
+ },
+ {
+  "spot": "uaq-lagoons",
+  "lat": 25.5599,
+  "lon": 55.564
+ },
+ {
+  "spot": "al-hamra-marina",
+  "lat": 25.694973,
+  "lon": 55.7803987
+ },
+ {
+  "spot": "al-marjan-island",
+  "lat": 25.6811,
+  "lon": 55.7433
+ },
+ {
+  "spot": "al-jazeera-al-hamra-beach",
+  "lat": 25.70023,
+  "lon": 55.77993
+ },
+ {
+  "spot": "al-rams-beach",
+  "lat": 25.8682,
+  "lon": 56.0146
+ },
+ {
+  "spot": "mina-al-arab-lagoon",
+  "lat": 25.7222,
+  "lon": 55.839
+ },
+ {
+  "spot": "khor-al-beidah",
+  "lat": 25.5967,
+  "lon": 55.6389
+ },
+ {
+  "spot": "rak-offshore",
+  "lat": 25.8,
+  "lon": 56.2
+ },
+ {
+  "spot": "flamingo-beach",
+  "lat": 25.7644,
+  "lon": 55.9133
+ },
+ {
+  "spot": "fujairah-marine-club",
+  "lat": 25.115,
+  "lon": 56.3456
+ },
+ {
+  "spot": "fujairah-port-area",
+  "lat": 25.125,
+  "lon": 56.355
+ },
+ {
+  "spot": "dibba",
+  "lat": 25.6055,
+  "lon": 56.2735
+ },
+ {
+  "spot": "fujairah-beaches",
+  "lat": 25.11973,
+  "lon": 56.35759
+ },
+ {
+  "spot": "hameem-beach",
+  "lat": 24.240377,
+  "lon": 54.306735
+ },
+ {
+  "spot": "mangrove-village",
+  "lat": 24.435,
+  "lon": 54.442
+ },
+ {
+  "spot": "al-zorah-nature-reserve",
+  "lat": 25.42658,
+  "lon": 55.45105
+ },
+ {
+  "spot": "kalba-suhaila-beach",
+  "lat": 25.082,
+  "lon": 56.36035
+ },
+ {
+  "spot": "al-lulayyah-beach-khor-fakkan",
+  "lat": 25.3894,
+  "lon": 56.3628
+ },
+ {
+  "spot": "dibba-al-hisn-canal",
+  "lat": 25.62023,
+  "lon": 56.2743
+ },
+ {
+  "spot": "dibba-al-fujairah-akamiya-beach",
+  "lat": 25.6101,
+  "lon": 56.3038
+ },
+ {
+  "spot": "al-heera-beach",
+  "lat": 25.3878,
+  "lon": 55.4089
+ },
+ {
+  "spot": "rak-old-corniche-public-beach",
+  "lat": 25.80143,
+  "lon": 55.94681
+ },
+ {
+  "spot": "al-qawasim-corniche-creek",
+  "lat": 25.78118,
+  "lon": 55.94213
+ },
+ {
+  "spot": "al-mirfa-public-beach",
+  "lat": 24.1027,
+  "lon": 53.48447
+ },
+ {
+  "spot": "abu-dhabi-corniche-fishing-sites",
+  "lat": 24.49793,
+  "lon": 54.36076
+ },
+ {
+  "spot": "khor-al-mamzar",
+  "lat": 25.31668,
+  "lon": 55.34967
+ },
+ {
+  "spot": "jumeirah-3-sunset-mall-breakwaters",
+  "lat": 25.18389,
+  "lon": 55.22211
+ },
+ {
+  "spot": "al-sufouh-beach-breakwaters",
+  "lat": 25.11773,
+  "lon": 55.16741
+ },
+ {
+  "spot": "creek-park-dubai-creek",
+  "lat": 25.23804,
+  "lon": 55.32917
+ }
+]

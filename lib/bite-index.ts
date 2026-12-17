@@ -244,7 +244,11 @@ export async function biteForecast(lat: number, lon: number): Promise<Forecast> 
   if (!w.ok) throw new Error(`weather ${w.status}`);
   const wx = await w.json();
   const sea = m?.ok ? await m.json().catch(() => null) : null;
-  const seaFailed = !sea?.hourly?.time?.length;
+  // Waves: Copernicus Marine first (free, 1/12°, written 4x a day by the
+  // sea-data job), Open-Meteo marine as the fallback.
+  const { copernicusSea } = await import('./sea-data');
+  const cmems = await copernicusSea(lat, lon);
+  const seaFailed = !sea?.hourly?.time?.length && !cmems;
   const toMs = (local: string) => Date.parse(`${local}:00+04:00`);
   const seaAt = new Map<string, { s: number | null; v: number | null }>();
   sea?.hourly?.time?.forEach((t: string, i: number) => seaAt.set(t, { s: sea.hourly.sea_level_height_msl?.[i] ?? null, v: sea.hourly.wave_height?.[i] ?? null }));
@@ -258,7 +262,7 @@ export async function biteForecast(lat: number, lon: number): Promise<Forecast> 
     const prev = pressureAt.get(new Date(toMs(t) - 86_400_000 + 4 * 3_600_000).toISOString().slice(0, 16));
     hours.push({
       time: t, ms: toMs(t),
-      seaLevel: seaAt.get(t)?.s ?? null, wave: seaAt.get(t)?.v ?? null,
+      seaLevel: seaAt.get(t)?.s ?? null, wave: cmems?.hours.get(t)?.wave ?? seaAt.get(t)?.v ?? null,
       wind: wx.hourly.wind_speed_10m?.[i] ?? null, pressure: p,
       pressure24: p != null && prev != null ? p - prev : null,
       seaUnknown: seaFailed,
@@ -266,5 +270,5 @@ export async function biteForecast(lat: number, lon: number): Promise<Forecast> 
   });
   const tideRef = springRate(sea?.hourly?.sea_level_height_msl ?? []);
   const sun = wx.daily.time.map((d: string, i: number) => ({ date: d, rise: toMs(wx.daily.sunrise[i]), set: toMs(wx.daily.sunset[i]) })).filter((x: { date: string }) => x.date >= today);
-  return { days: buildDays(hours, sun, lat, lon, tideRef), seaUnknown: seaFailed, source: 'Open-Meteo weather and marine forecasts; moon calculated' };
+  return { days: buildDays(hours, sun, lat, lon, tideRef), seaUnknown: seaFailed, source: cmems ? 'Open-Meteo weather and tides; waves: E.U. Copernicus Marine Service; moon calculated' : 'Open-Meteo weather and marine forecasts; moon calculated' };
 }

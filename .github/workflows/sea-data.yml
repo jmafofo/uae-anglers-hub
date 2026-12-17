@@ -1,0 +1,36 @@
+name: Sea forecast (Copernicus Marine)
+
+# Free Copernicus Marine wave, current, sea-temperature and sea-level
+# forecasts for every fishing spot, written to Supabase (sea_points, sea_fc).
+# Copernicus global forecasts update daily; 4 runs keep the data fresh and
+# give retries if one fails.
+on:
+  schedule:
+    - cron: '20 1,7,13,19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sea-data
+  cancel-in-progress: false
+
+jobs:
+  sea:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/sea/requirements.txt
+      - run: pip install -r scripts/sea/requirements.txt
+      - name: Download and store
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: python scripts/sea/sea_data.py

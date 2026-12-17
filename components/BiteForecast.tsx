@@ -22,7 +22,8 @@ function dayName(date: string, i: number, t: T, locale: string) {
 /** 7-day fish biting index for a spot. Renders nothing if the forecast is unavailable. */
 export async function BiteForecast({ lat, lon, name, slug }: { lat: number; lon: number; name: string; slug: string }) {
   let days: BiteDay[];
-  try { days = (await biteForecast(lat, lon)).days; } catch { return null; }
+  let copernicus = false;
+  try { const f = await biteForecast(lat, lon); days = f.days; copernicus = f.source.includes('Copernicus'); } catch { return null; }
   const best = days.reduce((a, b) => (b.score > a.score ? b : a), days[0]);
   const { t, locale } = await getT();
   const loc = intlLocale(locale);
@@ -63,6 +64,8 @@ export async function BiteForecast({ lat, lon, name, slug }: { lat: number; lon:
         url={`${SITE_URL}/spots/${slug}`}
       />
       <p className="mt-3 text-xs text-slate-500">{t('bite.method_note')}</p>
+      {/* Licence credit, kept in English like other data credits. */}
+      {copernicus && <p className="mt-1 text-[11px] text-slate-400" dir="ltr">Waves: E.U. Copernicus Marine Service Information</p>}
     </section>
   );
 }
