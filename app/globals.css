@@ -91,6 +91,8 @@ body {
 /* Light coastal hero with a larger creator showcase. */
 .coastal-hero-wide { width: min(100% - 3rem, 1600px); }
 .coastal-cinematic .coastal-display { font-size: clamp(2.65rem, 4vw, 4.5rem); }
+/* Laptops: the whole first section should fit on one screen at 100% zoom. */
+@media (min-width: 1024px) { .coastal-cinematic .coastal-display { font-size: clamp(2.5rem, 3.2vw, 4.25rem); } }
 .coastal-cinematic .coastal-display, .coastal-cinematic strong { color: #15313f; }
 .coastal-cinematic .coastal-display em, .coastal-cinematic .coastal-eyebrow { color: #18594f; }
 .coastal-cinematic .coastal-button.secondary { background: rgb(255 255 255 / .85); border-color: #aebfbe; color: #15313f; }
