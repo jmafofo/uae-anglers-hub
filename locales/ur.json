@@ -2966,7 +2966,7 @@
   "chat.allowance_free": "آپ آج کے {n} مفت اسسٹنٹ سوال استعمال کر چکے ہیں۔ یہ کل دوبارہ ملیں گے، یا Premium حد کو روزانہ 200 تک بڑھا دیتا ہے۔",
   "chat.allowance_premium": "آپ آج کی {n} اسسٹنٹ سوالوں کی حد تک پہنچ گئے ہیں۔ یہ کل دوبارہ شروع ہوگی۔",
   "bite.sea_now": "سمندر اس وقت",
-  "bite.sea_water": "پانی {t} °C",
+  "bite.sea_water": "پانی ⁦{t} °C⁩",
   "bite.sea_waves": "لہریں {h} میٹر",
   "bite.sea_waves_period": "لہریں {h} میٹر، ہر {s} سیکنڈ",
   "bite.sea_swell": "لمبی لہریں {h} میٹر",

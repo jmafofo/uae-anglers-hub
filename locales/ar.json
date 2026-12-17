@@ -2966,7 +2966,7 @@
   "chat.allowance_free": "استخدمت أسئلتك المجانية الـ{n} للمساعد اليوم. تتجدد غدًا، أو يرفع Premium الحد إلى 200 سؤال يوميًا.",
   "chat.allowance_premium": "بلغت حد اليوم وهو {n} سؤالًا للمساعد. يتجدد غدًا.",
   "bite.sea_now": "البحر الآن",
-  "bite.sea_water": "الماء {t} °C",
+  "bite.sea_water": "الماء ⁦{t} °C⁩",
   "bite.sea_waves": "الأمواج {h} م",
   "bite.sea_waves_period": "الأمواج {h} م، كل {s} ث",
   "bite.sea_swell": "الموج الطويل {h} م",

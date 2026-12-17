@@ -2966,7 +2966,7 @@
   "chat.allowance_free": "{n} پرسش رایگان امروز از دستیار را استفاده کرده‌اید. فردا دوباره در دسترس است، یا Premium سقف را به روزی ۲۰۰ می‌رساند.",
   "chat.allowance_premium": "به سقف امروز یعنی {n} پرسش از دستیار رسیده‌اید. فردا دوباره شروع می‌شود.",
   "bite.sea_now": "وضعیت فعلی دریا",
-  "bite.sea_water": "آب {t} °C",
+  "bite.sea_water": "آب ⁦{t} °C⁩",
   "bite.sea_waves": "موج {h} متر",
   "bite.sea_waves_period": "موج {h} متر، هر {s} ثانیه",
   "bite.sea_swell": "موج دوردست {h} متر",
