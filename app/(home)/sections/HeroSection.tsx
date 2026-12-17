@@ -25,16 +25,16 @@ export async function HeroSection({ spotCount, speciesCount }: { spotCount: numb
   return <section className="coastal-hero">
     <div className="coastal-cinematic relative isolate overflow-hidden">
     <RealWaterBackdrop />
-    <div className="coastal-wrap coastal-hero-wide relative z-[1] grid items-center gap-10 py-10 pb-24 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.4fr)] lg:gap-14 lg:pt-16 lg:pb-20">
+    <div className="coastal-wrap coastal-hero-wide relative z-[1] grid items-center gap-10 py-10 pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12 lg:pt-16 lg:pb-20 min-[1440px]:grid-cols-[minmax(0,.8fr)_minmax(0,1.4fr)] min-[1440px]:gap-14 hero-grid">
       <div className="max-w-2xl">
         <p className="coastal-eyebrow">{t('hero.eyebrow')}</p>
         <h1 className="coastal-display mt-5 lg:mt-4">{t('hero.title_1')}<br />{t('hero.title_2')} <em>{t('hero.title_3')}</em></h1>
-        <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#293f4c] lg:mt-5 lg:text-base">{t('hero.intro')}</p>
-        <ul className="mt-5 grid max-w-lg grid-cols-2 gap-x-5 gap-y-2 text-sm">
+        <p className="hero-intro mt-6 max-w-lg text-lg leading-relaxed text-[#293f4c] lg:mt-5 lg:text-base">{t('hero.intro')}</p>
+        <ul className="hero-features mt-5 grid max-w-lg grid-cols-2 gap-x-5 gap-y-2 text-sm">
           {FEATURES.map(([href, label, Icon]) => <li key={href}><Link href={href} className="flex items-center gap-2 text-[#205b52] hover:underline"><Icon size={16} strokeWidth={1.7} className="shrink-0" />{t(label)}</Link></li>)}
         </ul>
-        <div className="mt-8 flex flex-wrap gap-3 lg:mt-6"><Link className="coastal-button" href="/spots">{t('hero.cta_spots')}</Link><Link className="coastal-button secondary" href="/community">{t('hero.cta_community')}</Link></div>
-        <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-slate-200 pt-6 lg:mt-7 lg:pt-5">
+        <div className="hero-ctas mt-8 flex flex-wrap gap-3 lg:mt-6"><Link className="coastal-button" href="/spots">{t('hero.cta_spots')}</Link><Link className="coastal-button secondary" href="/community">{t('hero.cta_community')}</Link></div>
+        <div className="hero-stats mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-slate-200 pt-6 lg:mt-7 lg:pt-5">
           {[[spotCount, t('hero.stat_spots')], [speciesCount, t('hero.stat_species')], [7, t('hero.stat_emirates')]].map(([value, label]) => <div key={label}><strong className="block text-2xl font-medium tracking-tight text-slate-900">{value}</strong><span className="text-sm text-[#293f4c]">{label}</span></div>)}
         </div>
         <div className="mt-8 max-w-md lg:mt-6"><HeroBrandSpotlight /></div>
