@@ -34,8 +34,10 @@ import dec2026 from './spots-dec2026.json';
 // 17 Dec 2026 pin audit (every pin measured against satellite water; 17 re-pinned to the water's edge and checked on
 // imagery, al-rams-beach included). No lawful public fishing point found for these four, so no pin until reviewed:
 // al-aryam-island (shore fishing restricted, island reported closed), mina-zayed (inside the port; the public
-// seawall is mina-breakwater), fujairah-port-area (commercial port), mangrove-village (Mangrove National Park edge).
-const UNCONFIRMED = new Set(['al-aryam-island', 'mina-zayed', 'fujairah-port-area', 'mangrove-village']);
+// seawall is mina-breakwater), fujairah-port-area (commercial port).
+// mangrove-village re-pinned 18 Dec 2026 to the Rabdan causeway the user marked (old text described the Eastern
+// Mangroves, a no-fishing park).
+const UNCONFIRMED = new Set(['al-aryam-island', 'mina-zayed', 'fujairah-port-area']);
 export const isConfirmed = (slug: string) => !UNCONFIRMED.has(slug);
 
 /** A real photograph of this spot, if we have one. */
@@ -340,7 +342,7 @@ const rawSpots = [
 
   // Community additions
   { name: 'Hameem Beach', latitude: 24.240377, longitude: 54.306735, emirate: 'Abu Dhabi', accessType: 'Shore/Camping', species: 'Hammour, Kingfish, Barracuda, Emperor Fish, Trevally, Spangled Emperor, Queen Fish, Cobia, Grouper, Bream', access: 'Public - Remote pristine beach on the Abu Dhabi coast. No restrictions. Camping permitted overnight.', bestTime: 'Early morning, evening, and overnight — one of the best night fishing beaches in Abu Dhabi', facilities: 'Camping allowed, fire pits, crystal clear shallow water, pristine unspoiled shoreline, very low fishing pressure' },
-  { name: 'Mangrove Village', latitude: 24.435, longitude: 54.442, emirate: 'Abu Dhabi', accessType: 'Mangrove/Flats', species: 'Mullet, Trevally, Barracuda, Grouper, Sea Bass', access: 'Public - Kayak and paddleboard launch area', bestTime: 'Early morning, incoming tide', facilities: 'Kayak rentals nearby, mangrove boardwalks, sheltered water' },
+  { name: 'Mangrove Village', latitude: 24.38923, longitude: 54.4996, emirate: 'Abu Dhabi', accessType: 'Shore/Breakwater', species: 'Mullet, Trevally, Barracuda, Grouper, Sea Bass', access: "Rock causeway beside the Mangrove Village compound in Rabdan (near Bawabat Abu Dhabi), and the reclaimed sand island it leads to, on the channel facing Musaffah. Fish from the causeway rocks or the island's south-west corner. This shore is not on Abu Dhabi Municipality's list of designated fishing sites, so obey any no-fishing signs. Recreational fishing licence (TAMM) required.", bestTime: "Early morning and evening, on a moving tide", facilities: "Rock causeway, Open sand island, Channel water with tidal flow" },
   { name: 'Al Mamzah Beach', latitude: 25.326, longitude: 55.407, emirate: 'Dubai', accessType: 'Shore', species: 'Kingfish, Queenfish, Trevally, Barracuda, Bream, Sultan Ibrahim', access: 'Public beach park (small entry fee)', bestTime: 'Early morning, evening, good year-round', facilities: 'Beach park, parking, showers, nearby cafes, calm sheltered water' },
   { name: 'Al Zorah Nature Reserve', latitude: 25.422, longitude: 55.472, emirate: 'Ajman', accessType: 'Mangrove/Flats', species: 'Mullet, Trevally, Barracuda, Grouper, Sea Bass, Rabbitfish', access: 'Public - Kayak rentals available at reserve entrance', bestTime: 'Early morning, high tide for best results', facilities: 'Kayak rental, nature trails, flamingo colony, mangrove boardwalk' },
 ];
