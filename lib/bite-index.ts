@@ -133,10 +133,13 @@ export function scoreHours(hours: Hour[], sun: { rise: number; set: number }[], 
     }
 
     let score = 100 * (0.3 * tide + 0.25 * sol + 0.2 * light + 0.1 * phase + 0.15 * pressure);
-    const wind = h.wind ?? 0, wave = h.wave ?? 0;
-    const safe = wind <= 35 && wave <= 2;
+    // No wind forecast means we cannot say the hour is safe. Waves may be
+    // missing for sheltered spots the sea model does not reach; the hour is
+    // then judged on wind alone, never assumed calm.
+    const wind = h.wind, wave = h.wave;
+    const safe = wind != null && wind <= 35 && (wave == null || wave <= 2);
     if (!safe) score *= 0.4;
-    else if (wind > 25 || wave > 1.2) score *= 0.75;
+    else if (wind > 25 || (wave != null && wave > 1.2)) score *= 0.75;
     return { time: h.time, score: Math.round(Math.min(100, score)), safe, reasons };
   });
 }

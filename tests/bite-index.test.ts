@@ -44,3 +44,19 @@ test('tide turns are found', () => {
   assert.equal(d.tides.high.length, 2);
   assert.equal(d.tides.low.length, 2);
 });
+
+test('an hour with no wind forecast is never shown as safe', () => {
+  const hours = day('2026-12-12').map(h => ({ ...h, wind: null, wave: null }));
+  const [d] = buildDays(hours, sun('2026-12-12'), LAT, LON);
+  assert.equal(d.unsafeHours, 24);
+  assert.equal(d.best.length, 0);
+});
+
+test('missing waves alone fall back to the wind', () => {
+  const calm = day('2026-12-12').map(h => ({ ...h, wave: null }));
+  const [ok] = buildDays(calm, sun('2026-12-12'), LAT, LON);
+  assert.equal(ok.unsafeHours, 0);
+  const windy = day('2026-12-12', { wind: 45 }).map(h => ({ ...h, wave: null }));
+  const [rough] = buildDays(windy, sun('2026-12-12'), LAT, LON);
+  assert.equal(rough.unsafeHours, 24);
+});
