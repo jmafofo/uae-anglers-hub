@@ -343,7 +343,9 @@ const rawSpots = [
 // are hidden (Dubai Municipality and Sharjah EPAA lists, protected areas, inland lakes); researched changes and
 // new spots come from OpenStreetMap positions checked on satellite imagery, with sources kept in the research notes.
 type SpotUpdate = Partial<Pick<FishingSpot, 'latitude' | 'longitude' | 'accessType' | 'access' | 'bestTime' | 'species' | 'parking'>>;
-const HIDDEN = new Set(dec2026.hidden);
+/** Guide spots taken down (fishing not permitted or unverified); their old database copies must stay hidden too. */
+export const HIDDEN_SPOT_SLUGS: ReadonlySet<string> = new Set(dec2026.hidden);
+const HIDDEN = HIDDEN_SPOT_SLUGS;
 const updates = dec2026.updates as Record<string, SpotUpdate>;
 const addedSpots = dec2026.new as (Omit<FishingSpot, 'id'>)[];
 

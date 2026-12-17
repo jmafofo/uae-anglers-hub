@@ -4,7 +4,7 @@
  */
 import { unstable_cache } from 'next/cache';
 import { getSupabaseAdmin } from './supabase-admin';
-import { fishingSpots, getSpotBySlug, type FishingSpot, type SpotAccessPoint } from './spots';
+import { fishingSpots, getSpotBySlug, HIDDEN_SPOT_SLUGS, type FishingSpot, type SpotAccessPoint } from './spots';
 import { rowToSpot, type SpotRow } from './spot-guide';
 
 export const SPOTS_TAG = 'spots';
@@ -20,7 +20,7 @@ async function load(): Promise<Loaded> {
     db.from('spot_waypoints').select('latitude,longitude,kind,confirm_count,spot:spots(slug)')
       .in('kind', ['parking', 'launch']).eq('verified', true).eq('is_private', false).order('confirm_count', { ascending: false }).limit(2000),
   ]);
-  const spots = ((spotsRes.data ?? []) as SpotRow[]).filter(r => !STATIC_SLUGS.has(r.slug)).map(rowToSpot);
+  const spots = ((spotsRes.data ?? []) as SpotRow[]).filter(r => !STATIC_SLUGS.has(r.slug) && !HIDDEN_SPOT_SLUGS.has(r.slug)).map(rowToSpot);
   const parking: Record<string, SpotAccessPoint> = {};
   for (const w of (wpRes.data ?? []) as unknown as { latitude: number; longitude: number; kind: 'parking' | 'launch'; spot: { slug: string } | null }[]) {
     const slug = w.spot?.slug;
@@ -31,7 +31,7 @@ async function load(): Promise<Loaded> {
 
 const cached = unstable_cache(async () => {
   try { return await load(); } catch { return { spots: [], parking: {} } as Loaded; }
-}, ['community-spots-v1'], { revalidate: 600, tags: [SPOTS_TAG] });
+}, ['community-spots-v2'], { revalidate: 600, tags: [SPOTS_TAG] });
 
 function withParking(s: FishingSpot, parking: Record<string, SpotAccessPoint>): FishingSpot {
   return parking[s.slug] ? { ...s, parking: parking[s.slug] } : s;
