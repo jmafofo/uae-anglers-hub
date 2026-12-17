@@ -64,7 +64,9 @@ def main():
     now = dt.datetime.now(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
     start, end = now - dt.timedelta(hours=1), now + dt.timedelta(days=7)
     hours = np.array([np.datetime64((start + dt.timedelta(hours=h)).replace(tzinfo=None)) for h in range(int((end - start).total_seconds() // 3600) + 1)])
-    s, e = start.isoformat(), end.isoformat()
+    # Load a margin either side so 3-hourly products (waves) can be interpolated
+    # onto every hour, whatever hour the job starts.
+    s, e = (start - dt.timedelta(hours=6)).isoformat(), (end + dt.timedelta(hours=6)).isoformat()
 
     sources = {}
     jobs = {
@@ -90,8 +92,10 @@ def main():
         for p in pts:
             cells = {}
             for key, ds in sources.items():
-                first = ds[list(ds.data_vars)[0]].isel(time=0).values
-                cells[key] = nearest_wet(first, ds.latitude.values, ds.longitude.values, p["lat"], p["lon"])
+                # A cell is sea if it has data at any hour (one empty hour must not mask the sea).
+                vals = ds[list(ds.data_vars)[0]].values
+                anyhour = np.where(np.isfinite(vals).any(axis=0), 0.0, np.nan)
+                cells[key] = nearest_wet(anyhour, ds.latitude.values, ds.longitude.values, p["lat"], p["lon"])
             w = cells.get("wave")
             phk = next((k for k in ("temp", "cur", "sl") if cells.get(k) is not None), None)
             ph = cells[phk] if phk else None
