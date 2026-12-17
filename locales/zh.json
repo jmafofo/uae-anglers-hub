@@ -2964,5 +2964,12 @@
   "os.free_7": "每月 5 次 AI 识鱼和 5 次 AI 水质检查，每天向助手提问 10 次",
   "os.free_8": "每记录一条带照片的渔获，额外获得 1 次免费识鱼，每月最多再加 5 次",
   "chat.allowance_free": "你今天的 {n} 次免费助手提问已用完。明天会恢复，Premium 可将上限提高到每天 200 次。",
-  "chat.allowance_premium": "你已达到今天 {n} 次助手提问的上限，明天重置。"
+  "chat.allowance_premium": "你已达到今天 {n} 次助手提问的上限，明天重置。",
+  "bite.sea_now": "当前海况",
+  "bite.sea_water": "水温 {t} °C",
+  "bite.sea_waves": "浪高 {h} 米",
+  "bite.sea_waves_period": "浪高 {h} 米，周期 {s} 秒",
+  "bite.sea_swell": "涌浪 {h} 米",
+  "bite.sea_current": "海流 {kn} 节",
+  "bite.waves_up_to": "最大浪高 {h} 米"
 }

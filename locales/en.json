@@ -2964,5 +2964,12 @@
   "os.free_7": "5 AI fish identifications and 5 AI water checks a month, plus 10 assistant questions a day",
   "os.free_8": "One extra free fish ID for each catch you log with a photo, up to 5 more a month",
   "chat.allowance_free": "You have used today's {n} free assistant questions. They come back tomorrow, or Premium raises the limit to 200 a day.",
-  "chat.allowance_premium": "You have reached today's limit of {n} assistant questions. It resets tomorrow."
+  "chat.allowance_premium": "You have reached today's limit of {n} assistant questions. It resets tomorrow.",
+  "bite.sea_now": "Sea now",
+  "bite.sea_water": "Water {t} °C",
+  "bite.sea_waves": "Waves {h} m",
+  "bite.sea_waves_period": "Waves {h} m, every {s} s",
+  "bite.sea_swell": "Swell {h} m",
+  "bite.sea_current": "Current {kn} kn",
+  "bite.waves_up_to": "Waves up to {h} m"
 }

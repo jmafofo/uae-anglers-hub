@@ -32,3 +32,29 @@ export async function copernicusSea(lat: number, lon: number): Promise<SeaForeca
     return null;
   }
 }
+
+export type SeaNow = { time: string; wave: number | null; swell: number | null; period: number | null; sst: number | null; current: number | null };
+export type SeaDay = { waveMax: number | null; currentMax: number | null; sst: number | null };
+
+const r1 = (x: number | null | undefined) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 10) / 10);
+const r0 = (x: number | null | undefined) => (x == null || !Number.isFinite(x) ? null : Math.round(x));
+const maxOf = (xs: (number | null)[]) => { const v = xs.filter((x): x is number => x != null); return v.length ? Math.max(...v) : null; };
+
+/**
+ * What a spot page shows: the sea in the forecast hour that contains `nowKey`
+ * (local "YYYY-MM-DDTHH:MM"), or the next one, and per local date the highest wave,
+ * strongest current and mean water temperature. Rounded for display.
+ */
+export function seaSummary(hours: Map<string, SeaHour>, nowKey: string): { now: SeaNow | null; days: Record<string, SeaDay> } {
+  const keys = [...hours.keys()].sort();
+  const k = keys.find(t => t >= nowKey.slice(0, 13)) ?? null;
+  const h = k ? hours.get(k)! : null;
+  const now = h && k ? { time: k, wave: r1(h.wave), swell: r1(h.swell), period: r0(h.period), sst: r0(h.sst), current: r1(h.current) } : null;
+  const days: Record<string, SeaDay> = {};
+  for (const date of new Set(keys.map(t => t.slice(0, 10)))) {
+    const day = keys.filter(t => t.startsWith(date)).map(t => hours.get(t)!);
+    const sst = day.map(d => d.sst).filter((x): x is number => x != null);
+    days[date] = { waveMax: r1(maxOf(day.map(d => d.wave))), currentMax: r1(maxOf(day.map(d => d.current))), sst: sst.length ? r0(sst.reduce((a, b) => a + b, 0) / sst.length) : null };
+  }
+  return { now, days };
+}

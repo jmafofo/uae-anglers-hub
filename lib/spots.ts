@@ -29,7 +29,9 @@ import dec2026 from './spots-dec2026.json';
 // Pins found to be in the wrong place (checked against satellite imagery, 1 Dec 2026) whose true position is not yet
 // confirmed. No directions or map pin until someone confirms them.
 // al-jazeera-al-hamra-beach was re-pinned and checked on satellite imagery (17 Dec 2026).
-const UNCONFIRMED = new Set(['al-rams-beach', 'rak-offshore']);
+// rak-offshore was inland (Hajar mountains); now an open-water fishing-area pin ~18 km off RAK city, checked on
+// satellite imagery (17 Dec 2026). Its launch point stays Al Hamra marina.
+const UNCONFIRMED = new Set(['al-rams-beach']);
 export const isConfirmed = (slug: string) => !UNCONFIRMED.has(slug);
 
 /** A real photograph of this spot, if we have one. */
@@ -324,7 +326,7 @@ const rawSpots = [
   { name: 'Mina Al Arab Lagoon', latitude: 25.7222, longitude: 55.839, emirate: 'Ras Al Khaimah', accessType: 'Lagoon/Family', species: 'Rabbitfish, Small Barracuda, Emperor Fish', access: 'Public - Beginner friendly', bestTime: 'All day', facilities: 'Safe waters, mangroves' },
   { name: 'Dhayah Bay', latitude: 25.878, longitude: 56.051, emirate: 'Ras Al Khaimah', accessType: 'Deep Sea', species: 'Deep sea species', access: 'Charter boats', bestTime: 'Various', facilities: 'Deep sea access' },
   { name: 'Khor Al Beidah', latitude: 25.5967, longitude: 55.6389, emirate: 'Umm Al Quwain', accessType: 'Mangrove/Flats', species: 'Trevally, Mullet, Small Reef Fish', access: 'Public', bestTime: 'Various', facilities: 'Mangroves, shallow flats' },
-  { name: 'RAK Offshore', latitude: 25.8, longitude: 56.2, emirate: 'Ras Al Khaimah', accessType: 'Deep Sea/Offshore', species: 'Sailfish, Tuna, Dorado, Giant Trevally, Sharks', access: 'Full-day charters only', bestTime: 'All year', facilities: 'Big-game fishing' },
+  { name: 'RAK Offshore', latitude: 25.85, longitude: 55.8, emirate: 'Ras Al Khaimah', accessType: 'Deep Sea/Offshore', species: 'Sailfish, Tuna, Dorado, Giant Trevally, Sharks', access: 'Full-day charters only', bestTime: 'All year', facilities: 'Big-game fishing' },
   { name: 'Flamingo Beach', latitude: 25.7644, longitude: 55.9133, emirate: 'Ras Al Khaimah', accessType: 'Shore', species: 'Various coastal species', access: 'Public', bestTime: 'Various', facilities: 'Beach access' },
   { name: 'Fujairah Marine Club', latitude: 25.115, longitude: 56.3456, emirate: 'Fujairah', accessType: 'Marina/Deep Sea', species: 'Dorado, Sailfish, Amberjack, Yellowfin Tuna, Trevally, Striped Marlin', access: 'Charter boats', bestTime: 'October to March', facilities: 'Full charter services' },
   { name: 'Fujairah Port Area', latitude: 25.125, longitude: 56.355, emirate: 'Fujairah', accessType: 'Shore/Port', species: 'Various', access: 'Public areas', bestTime: 'Various', facilities: 'Port access' },

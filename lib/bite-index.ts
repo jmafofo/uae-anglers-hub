@@ -45,6 +45,8 @@ export type BiteDay = {
   best: Window[]; unsafeHours: number;
   /** Hours whose sea state is unknown because the sea forecast failed. Not counted in unsafeHours. */
   seaUnknownHours: number;
+  /** Copernicus Marine daily sea summary, when available. */
+  sea?: { waveMax: number | null; currentMax: number | null; sst: number | null };
 };
 
 // ── Moon (low-precision ephemeris, about 1°: event times within ~10 minutes) ──
@@ -229,7 +231,8 @@ export function buildDays(hours: Hour[], sun: { date: string; rise: number; set:
 }
 
 // ── Data ─────────────────────────────────────────────────────────────────────
-type Forecast = { days: BiteDay[]; source: string; seaUnknown: boolean };
+type SeaNowOut = { time: string; wave: number | null; swell: number | null; period: number | null; sst: number | null; current: number | null };
+type Forecast = { days: BiteDay[]; source: string; seaUnknown: boolean; seaNow?: SeaNowOut | null };
 
 /** 7-day forecast for a point, refreshed hourly. UAE time (UTC+4, no daylight saving). */
 export async function biteForecast(lat: number, lon: number): Promise<Forecast> {
@@ -270,5 +273,11 @@ export async function biteForecast(lat: number, lon: number): Promise<Forecast> 
   });
   const tideRef = springRate(sea?.hourly?.sea_level_height_msl ?? []);
   const sun = wx.daily.time.map((d: string, i: number) => ({ date: d, rise: toMs(wx.daily.sunrise[i]), set: toMs(wx.daily.sunset[i]) })).filter((x: { date: string }) => x.date >= today);
-  return { days: buildDays(hours, sun, lat, lon, tideRef), seaUnknown: seaFailed, source: cmems ? 'Open-Meteo weather and tides; waves: E.U. Copernicus Marine Service; moon calculated' : 'Open-Meteo weather and marine forecasts; moon calculated' };
+  const days = buildDays(hours, sun, lat, lon, tideRef);
+  if (!cmems) return { days, seaUnknown: seaFailed, source: 'Open-Meteo weather and marine forecasts; moon calculated' };
+  const { seaSummary } = await import('./sea-data');
+  const nowKey = new Date(Date.now() + 4 * 3_600_000).toISOString().slice(0, 16);
+  const summary = seaSummary(cmems.hours, nowKey);
+  for (const d of days) if (summary.days[d.date]) d.sea = summary.days[d.date];
+  return { days, seaUnknown: seaFailed, seaNow: summary.now, source: 'Open-Meteo weather and tides; waves, water temperature and currents: E.U. Copernicus Marine Service; moon calculated' };
 }

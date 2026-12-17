@@ -1,5 +1,6 @@
-import { Moon, Waves } from 'lucide-react';
+import { Moon, Waves, Thermometer, MoveRight } from 'lucide-react';
 import { biteForecast, type BiteDay } from '@/lib/bite-index';
+import type { SeaNow } from '@/lib/sea-data';
 import { SpotAlertButton } from '@/components/SpotAlertButton';
 import ShareLinks from '@/components/ShareLinks';
 import { SITE_URL } from '@/lib/seo';
@@ -23,7 +24,8 @@ function dayName(date: string, i: number, t: T, locale: string) {
 export async function BiteForecast({ lat, lon, name, slug }: { lat: number; lon: number; name: string; slug: string }) {
   let days: BiteDay[];
   let copernicus = false;
-  try { const f = await biteForecast(lat, lon); days = f.days; copernicus = f.source.includes('Copernicus'); } catch { return null; }
+  let seaNow: SeaNow | null = null;
+  try { const f = await biteForecast(lat, lon); days = f.days; copernicus = f.source.includes('Copernicus'); seaNow = f.seaNow ?? null; } catch { return null; }
   const best = days.reduce((a, b) => (b.score > a.score ? b : a), days[0]);
   const { t, locale } = await getT();
   const loc = intlLocale(locale);
@@ -38,6 +40,15 @@ export async function BiteForecast({ lat, lon, name, slug }: { lat: number; lon:
       <p className="text-slate-600 text-sm mb-4">
         {bestWindow ? t('bite.best_day_window', { name, day: bestDay, window: bestWindow }) : t('bite.best_day', { name, day: bestDay })}
       </p>
+      {seaNow && (seaNow.sst != null || seaNow.wave != null || seaNow.current != null) && (
+        <p className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl bg-sky-50 border border-sky-100 px-4 py-2.5 text-sm text-[#15313f]">
+          <span className="font-semibold">{t('bite.sea_now')}</span>
+          {seaNow.sst != null && <span className="inline-flex items-center gap-1"><Thermometer size={14} aria-hidden className="text-sky-700" />{t('bite.sea_water', { t: seaNow.sst })}</span>}
+          {seaNow.wave != null && <span className="inline-flex items-center gap-1"><Waves size={14} aria-hidden className="text-sky-700" />{seaNow.period != null ? t('bite.sea_waves_period', { h: seaNow.wave, s: seaNow.period }) : t('bite.sea_waves', { h: seaNow.wave })}</span>}
+          {seaNow.swell != null && seaNow.swell >= 0.1 && <span>{t('bite.sea_swell', { h: seaNow.swell })}</span>}
+          {seaNow.current != null && <span className="inline-flex items-center gap-1"><MoveRight size={14} aria-hidden className="text-sky-700" />{t('bite.sea_current', { kn: seaNow.current })}</span>}
+        </p>
+      )}
       <SpotAlertButton spotKey={slug} name={name} latitude={lat} longitude={lon} />
       <ol className="grid gap-2">
         {days.map((d, i) => (
@@ -52,6 +63,7 @@ export async function BiteForecast({ lat, lon, name, slug }: { lat: number; lon:
                 ? <>{t('bite.best_windows', { windows: d.best.slice(0, 2).map(w => `${w.start}–${w.end}`).join(' · ') })}{d.best[0].reasons.length > 0 && <> · {d.best[0].reasons.slice(0, 3).map(reason).join(', ')}</>}</>
                 : (d.seaUnknownHours ?? 0) > 12 ? <span className="font-medium text-amber-800">{t('bite.sea_unknown')}</span> : d.unsafeHours > 12 ? t('bite.too_rough') : t('bite.no_window')}
               <span className="ms-2 inline-flex items-center gap-1 text-slate-500"><Moon size={12} aria-hidden />{t(`bite.moon_${keyPart(d.moon.phase)}`)}</span>
+              {d.sea?.waveMax != null && <span className="ms-2 text-slate-500">{t('bite.waves_up_to', { h: d.sea.waveMax })}</span>}
               {d.tides.high.length > 0 && <span className="ms-2 inline-flex items-center gap-1 text-slate-500"><Waves size={12} aria-hidden />{t('bite.high_tide', { times: d.tides.high.join(', ') })}</span>}
             </span>
           </li>
@@ -65,7 +77,7 @@ export async function BiteForecast({ lat, lon, name, slug }: { lat: number; lon:
       />
       <p className="mt-3 text-xs text-slate-500">{t('bite.method_note')}</p>
       {/* Licence credit, kept in English like other data credits. */}
-      {copernicus && <p className="mt-1 text-[11px] text-slate-400" dir="ltr">Waves: E.U. Copernicus Marine Service Information</p>}
+      {copernicus && <p className="mt-1 text-[11px] text-slate-400" dir="ltr">Sea data: E.U. Copernicus Marine Service Information</p>}
     </section>
   );
 }

@@ -2964,5 +2964,12 @@
   "os.free_7": "5 AI fish identification at 5 AI water check kada buwan, at 10 tanong sa assistant kada araw",
   "os.free_8": "Isang dagdag na libreng fish ID sa bawat catch na i-log mo na may litrato, hanggang 5 pa kada buwan",
   "chat.allowance_free": "Nagamit mo na ang {n} libreng tanong sa assistant ngayong araw. Babalik ang mga ito bukas, o itinataas ng Premium ang limitasyon sa 200 kada araw.",
-  "chat.allowance_premium": "Naabot mo na ang limitasyon ngayong araw na {n} tanong sa assistant. Magre-reset ito bukas."
+  "chat.allowance_premium": "Naabot mo na ang limitasyon ngayong araw na {n} tanong sa assistant. Magre-reset ito bukas.",
+  "bite.sea_now": "Dagat ngayon",
+  "bite.sea_water": "Tubig {t} °C",
+  "bite.sea_waves": "Alon {h} m",
+  "bite.sea_waves_period": "Alon {h} m, bawat {s} s",
+  "bite.sea_swell": "Swell {h} m",
+  "bite.sea_current": "Agos {kn} kn",
+  "bite.waves_up_to": "Alon hanggang {h} m"
 }
