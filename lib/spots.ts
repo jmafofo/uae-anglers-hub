@@ -72,6 +72,9 @@ const NEARBY: Record<string, { src: string; place: string }> = {
   'mirbah-qidfa-beach': { src: '/spot-photos/commons/khor-fakkan.jpg', place: 'Khor Fakkan' },
   'mirbah-south-wall': { src: '/spot-photos/commons/fujairah-port-area.jpg', place: 'Fujairah Port' },
   'banana-island-fujairah': { src: '/spot-photos/commons/fujairah-beaches.jpg', place: 'Fujairah Beaches' },
+  'halah-1': { src: '/spot-photos/mina-zayed.jpg', place: 'Mina Breakwater' },
+  'heart-island': { src: '/spot-photos/mina-zayed.jpg', place: 'Mina Breakwater' },
+  'hudayriyat-island': { src: '/spot-photos/commons/al-bateen.jpg', place: 'Al Bateen' },
 };
 // Videos filmed at a spot, shown on its page (the creator's own uploads, with their go-ahead).
 export type SpotVideo = { id: string; title: string; creator: string };
@@ -267,7 +270,13 @@ export function generateSpotDescription(spot: FishingSpot): string {
  */
 // Spot-specific tips where the generic template would give the wrong advice.
 const HAMEEM_TIP = (name: string) => `At ${name}, travel light and keep moving along the beach. A 2500-size spinning reel on a light 6.5–7 ft rod, 20 lb braid and a 25 lb fluorocarbon leader is enough for queenfish and needlefish. Cast small swimbaits or metals of about 5 to 7 g wherever gizzard shad and minnows are breaking the surface, and retrieve fast. For hamour and other bottom fish, fish cut bait or squid near the drop-off at dawn and dusk. If you camp overnight, bring a headlamp, plenty of water and a cooler, keep noise low, and leave the beach cleaner than you found it.`;
-const TIP_OVERRIDES: Record<string, (name: string) => string> = { 'al-aryam-island': HAMEEM_TIP, 'hameem-beach': HAMEEM_TIP };
+const ISLAND_BOAT_TIP = (name: string) => `Getting to ${name} takes a boat, so plan the trip around the tide: arrive an hour or two before it turns and fish the moving water. A 3000–4000 spinning reel on a 7–8 ft rod with 20–30 lb braid and a 40 lb leader covers most of what you will meet. Cast metal lures, stickbaits and poppers across the current for queenfish, trevally and kingfish, and fish cut bait or squid on the bottom near drop-offs for hamour and snapper. There is no shade or water on the island, so carry plenty of both, keep an eye on the wind, and take all rubbish and line home.`;
+const TIP_OVERRIDES: Record<string, (name: string) => string> = {
+  'al-aryam-island': HAMEEM_TIP, 'hameem-beach': HAMEEM_TIP,
+  'halah-1': ISLAND_BOAT_TIP, 'heart-island': ISLAND_BOAT_TIP,
+  'hudayriyat-island': (name) => `Around ${name}, the channel between the island and the city does the work: fish it while the tide is running, early in the morning or in the evening. From a boat, drift the channel edges with soft plastics or cut bait, and cast metal lures where bait fish break the surface for queenfish and trevally. A 3000-size spinning reel on a 7 ft rod with 15–20 lb braid and a 25 lb leader is enough. From the shore, stick to places where signs allow fishing, such as the designated Al Bateen sites across the water, and watch out for boat traffic.`,
+  'dalma-island': (name) => `On ${name}, fish cut bait, squid or shrimp close to the rocks at dawn and dusk for hamour and emperor, using a 4000-size reel, 30 lb braid and a 40 lb leader so you can pull fish away from the rocks. Cast metal lures and stickbaits along the beaches for queenfish at first and last light. From a boat, deeper water off the island holds cobia and kingfish: troll or jig over drop-offs. The cooler months, October to April, are the most comfortable. Bring spare tackle, because shops on the island are small.`,
+};
 
 export function getSpotFishingTips(spot: FishingSpot): string {
   const override = TIP_OVERRIDES[spot.slug];

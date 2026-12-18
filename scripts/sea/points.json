@@ -248,5 +248,25 @@
   "spot": "banana-island-fujairah",
   "lat": 25.119,
   "lon": 56.36696
+ },
+ {
+  "spot": "halah-1",
+  "lat": 24.4214,
+  "lon": 54.25946
+ },
+ {
+  "spot": "hudayriyat-island",
+  "lat": 24.41126,
+  "lon": 54.34946
+ },
+ {
+  "spot": "dalma-island",
+  "lat": 24.4813,
+  "lon": 52.30226
+ },
+ {
+  "spot": "heart-island",
+  "lat": 24.44384,
+  "lon": 54.22
  }
 ]

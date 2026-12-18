@@ -1452,5 +1452,13 @@
     "license": "CC BY 3.0",
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:OtolithRuberDinhDTran.jpg",
     "source": "Wikimedia Commons"
+  },
+  "dalma-island": {
+    "kind": "spot",
+    "src": "/spot-photos/commons/dalma-island.jpg",
+    "author": "GratiusDante",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Delma_island_shores.jpg",
+    "source": "Wikimedia Commons"
   }
 }
