@@ -48,8 +48,8 @@ export default function NavigateNote({ name, slug, latitude, longitude, compact 
             <p className="mt-2 text-sm text-slate-700">{t('nav.body', { name })}</p>
             {appLink && <a href={appLink} className="mt-4 flex items-center justify-center gap-2 rounded-lg border-2 border-[#23675e] px-4 py-2.5 text-sm font-semibold text-[#23675e] hover:bg-[#eaf1f2]"><Navigation className="w-4 h-4" />{t('nav.open_app')}</a>}
             <div className="mt-4 flex flex-wrap gap-2">
-              {APP_STORE_URL && <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-[#23675e] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174e47]">{t('os.download_on')} App Store</a>}
-              <a href={android} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-[#23675e] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174e47]">{GOOGLE_PLAY_URL ? `${t('os.get_it_on')} Google Play` : `${t('os.download_for')} Android`}</a>
+              {APP_STORE_URL && platform !== 'android' && <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-[#23675e] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174e47]">{t('os.download_on')} App Store</a>}
+              {platform !== 'ios' && <a href={android} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-[#23675e] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174e47]">{GOOGLE_PLAY_URL ? `${t('os.get_it_on')} Google Play` : `${t('os.download_for')} Android`}</a>}
               <Link href="/ocean-sentinel" className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:border-teal-700">{t('nav.more')}</Link>
             </div>
             <p className="mt-5 border-t border-slate-200 pt-3 text-xs text-slate-500">
