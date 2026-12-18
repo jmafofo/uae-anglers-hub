@@ -32,13 +32,15 @@ import dec2026 from './spots-dec2026.json';
 // rak-offshore was inland (Hajar mountains); now an open-water fishing-area pin ~18 km off RAK city, checked on
 // satellite imagery (17 Dec 2026). Its launch point stays Al Hamra marina.
 // 17 Dec 2026 pin audit (every pin measured against satellite water; 17 re-pinned to the water's edge and checked on
-// imagery, al-rams-beach included). No lawful public fishing point found for these four, so no pin until reviewed:
-// al-aryam-island (shore fishing restricted, island reported closed), fujairah-port-area (commercial port).
+// imagery, al-rams-beach included). No lawful public fishing point found, so no pin until reviewed:
+// fujairah-port-area (commercial port).
+// al-aryam-island re-pinned 18 Dec 2026: anglers' "Al Aryam" is the west end of Hameem Beach on the Al Selmiyyah side,
+// facing the island (the user's local knowledge; point B checked on satellite).
 // mangrove-village re-pinned 18 Dec 2026 to the Rabdan causeway the user marked (old text described the Eastern
 // Mangroves, a no-fishing park).
 // mina-zayed re-pinned 18 Dec 2026 to the dhow harbour quay (the user: port and shore edges near the city centre,
 // unlike the rock seawall of mina-breakwater); its old photo shows the breakwater rocks, so it is shown as nearby.
-const UNCONFIRMED = new Set(['al-aryam-island', 'fujairah-port-area']);
+const UNCONFIRMED = new Set(['fujairah-port-area']);
 export const isConfirmed = (slug: string) => !UNCONFIRMED.has(slug);
 
 /** A real photograph of this spot, if we have one. */
@@ -310,7 +312,7 @@ const rawSpots = [
   { name: 'Safa Park Lake', latitude: 25.1855, longitude: 55.2447, emirate: 'Dubai', accessType: 'Freshwater', species: 'Tilapia, Carp, Catfish, Bream', access: 'Public park (entry fee AED 4)', bestTime: 'All day', facilities: 'Park amenities, boat rentals' },
   { name: 'Al Seef District', latitude: 25.2607, longitude: 55.3091, emirate: 'Dubai', accessType: 'Shore/Marina', species: 'Tilapia, Kingfish, Sea Bass', access: 'Marina berths', bestTime: 'All day', facilities: 'Marina facilities, restaurants, heritage area' },
   { name: 'Umm Suqeim Beach', latitude: 25.1426, longitude: 55.1876, emirate: 'Dubai', accessType: 'Shore', species: 'Various species', access: 'Public', bestTime: 'Various', facilities: 'Beach amenities' },
-  { name: 'Al Aryam Island', latitude: 24.3068, longitude: 54.2266, emirate: 'Abu Dhabi', accessType: 'Shore/Camping', species: 'Small fish, Hamour, Poison fish, Puffer fish', access: 'Public - Good for camping', bestTime: 'Overnight/daytime', facilities: 'Camping area, good for families' },
+  { name: 'Al Aryam Island', latitude: 24.2383, longitude: 54.288, emirate: 'Abu Dhabi', accessType: 'Shore/Camping', species: 'Hamour, Small fish', access: "Sandy shore at the west end of Hameem Beach, on the Al Selmiyyah side of the lagoon, facing Al Aryam Island across the water (anglers call the spot Al Aryam; it is on the mainland, not the island). A road runs to the water's edge. Open to anglers and campers. Keep clear of the fenced area with a helipad just south of the road, and obey any signs. Abu Dhabi recreational fishing licence (TAMM) required.", bestTime: 'Early morning, evening and overnight, on a moving tide', facilities: "Camping area, Road to the water's edge, Good for families" },
   { name: 'Mina Breakwater', latitude: 24.52808, longitude: 54.36262, emirate: 'Abu Dhabi', accessType: 'Shore/Breakwater', species: 'Queenfish, Trevally, Barracuda, Kingfish', access: 'Public', bestTime: '10AM onwards', facilities: 'Rock seawall, Open water for long casts' },
   { name: 'Marina Mall Island', latitude: 24.47676, longitude: 54.33013, emirate: 'Abu Dhabi', accessType: 'Shore', species: 'Shari (Ray fish)', access: 'Public', bestTime: 'All day', facilities: 'Mall nearby' },
   { name: 'Salam Corniche', latitude: 24.4425, longitude: 54.4085, emirate: 'Abu Dhabi', accessType: 'Shore', species: 'Mixed catches', access: 'Public - No tents allowed', bestTime: 'Day fishing', facilities: 'Corniche facilities' },
