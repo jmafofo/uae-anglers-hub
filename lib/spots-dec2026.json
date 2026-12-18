@@ -70,8 +70,8 @@
    "access": "Charter boats from Al Hamra Marina. A Ras Al Khaimah recreational fishing licence from EPDA is needed for all fishing in RAK waters."
   },
   "al-jazeera-al-hamra-beach": {
-   "latitude": 25.70023,
-   "longitude": 55.77993
+   "latitude": 25.70021,
+   "longitude": 55.78008
   },
   "rak-offshore": {
    "parking": {
@@ -209,8 +209,8 @@
   {
    "name": "RAK Old Corniche Public Beach",
    "slug": "rak-old-corniche-public-beach",
-   "latitude": 25.80143,
-   "longitude": 55.94681,
+   "latitude": 25.80142,
+   "longitude": 55.94668,
    "emirate": "Ras Al Khaimah",
    "accessType": "Shore",
    "species": [
@@ -423,8 +423,8 @@
   {
    "name": "Mirbah & Qidfa Beach",
    "slug": "mirbah-qidfa-beach",
-   "latitude": 25.285,
-   "longitude": 56.3722,
+   "latitude": 25.28463,
+   "longitude": 56.37324,
    "emirate": "Fujairah",
    "accessType": "Shore",
    "species": [
@@ -445,8 +445,8 @@
   {
    "name": "Mirbah South Wall",
    "slug": "mirbah-south-wall",
-   "latitude": 25.244,
-   "longitude": 56.375,
+   "latitude": 25.24377,
+   "longitude": 56.37507,
    "emirate": "Fujairah",
    "accessType": "Shore/Breakwater",
    "species": [
@@ -463,6 +463,28 @@
     "Harbour channel alongside"
    ],
    "description": "Mirbah South Wall is the rock wall that edges the reclaimed land just south of Mirbah harbour on Fujairah's east coast. It runs from the shore past the harbour entrance to a corner that faces the open Gulf of Oman, so you can fish the calmer channel on one side and deeper open water at the end. Queenfish, trevally and barracuda patrol the edge, and emperor hold among the rocks. Cast metal lures and stickbaits from the corner at first light, or drop cut bait close to the rocks. The rocks are large and uneven, so wear shoes with good grip and take care when they are wet or after dark. Keep out of the harbour and any fenced or signposted area, and check Fujairah's current fishing rules before casting."
+  },
+  {
+   "name": "Banana Island",
+   "slug": "banana-island-fujairah",
+   "latitude": 25.119,
+   "longitude": 56.36696,
+   "emirate": "Fujairah",
+   "accessType": "Shore/Breakwater",
+   "species": [
+    "Queenfish",
+    "Trevally",
+    "Barracuda",
+    "Hamour"
+   ],
+   "access": "Rock breakwater on the reclaimed headland in Al Qurfa, just south of the Fujairah city beaches. Anglers fish from the seaward rocks, mostly where the breakwater meets the headland. Keep clear of the small harbour to the south and of any fenced or signposted area, and check Fujairah's current recreational fishing rules before casting.",
+   "bestTime": "Early morning, evening and night, on a moving tide",
+   "facilities": [
+    "Rock breakwater",
+    "Open sea on the outer side",
+    "Calm bay on the inner side"
+   ],
+   "description": "Banana Island is what anglers call the reclaimed headland and long rock breakwater in Al Qurfa, at the southern end of Fujairah city's beaches. The outer rocks face the open Gulf of Oman, with deep water close in, while the inner side looks over a calm bay. It is one of the most filmed shore spots in Fujairah, with catches of hamour, queenfish, trevally and barracuda, and squid and mackerel after dark. Cast metal lures and stickbaits along the outer rocks at first light, fish cut bait or squid close to the rocks for hamour, and try small squid jigs at night. The boulders are large and uneven: wear shoes with good grip, carry a headlamp after dark, and stay off the rocks when the swell is up. Keep clear of the harbour to the south and of any fenced area, take your rubbish and line home, and check Fujairah's current fishing rules before casting."
   }
  ]
 }

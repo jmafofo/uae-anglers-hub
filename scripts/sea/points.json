@@ -6,8 +6,8 @@
  },
  {
   "spot": "al-maktoum-bridge",
-  "lat": 25.2522,
-  "lon": 55.3212
+  "lat": 25.2516,
+  "lon": 55.31987
  },
  {
   "spot": "dubai-creek",
@@ -26,8 +26,8 @@
  },
  {
   "spot": "umm-suqeim-beach",
-  "lat": 25.1426,
-  "lon": 55.1876
+  "lat": 25.14252,
+  "lon": 55.18818
  },
  {
   "spot": "al-aryam-island",
@@ -57,12 +57,12 @@
  {
   "spot": "al-khan-lagoon",
   "lat": 25.3202,
-  "lon": 55.3658
+  "lon": 55.3644
  },
  {
   "spot": "al-hamriyah-port",
-  "lat": 25.4739,
-  "lon": 55.4946
+  "lat": 25.47409,
+  "lon": 55.49514
  },
  {
   "spot": "marbella-resort-area",
@@ -81,23 +81,23 @@
  },
  {
   "spot": "ajman-beach",
-  "lat": 25.405,
-  "lon": 55.42763
+  "lat": 25.40506,
+  "lon": 55.42754
  },
  {
   "spot": "uaq-coastline",
-  "lat": 25.5808,
-  "lon": 55.5555
+  "lat": 25.58092,
+  "lon": 55.55533
  },
  {
   "spot": "uaq-lagoons",
-  "lat": 25.5599,
-  "lon": 55.564
+  "lat": 25.55966,
+  "lon": 55.56463
  },
  {
   "spot": "al-hamra-marina",
-  "lat": 25.694973,
-  "lon": 55.7803987
+  "lat": 25.69485,
+  "lon": 55.78033
  },
  {
   "spot": "al-marjan-island",
@@ -106,8 +106,8 @@
  },
  {
   "spot": "al-jazeera-al-hamra-beach",
-  "lat": 25.70023,
-  "lon": 55.77993
+  "lat": 25.70021,
+  "lon": 55.78008
  },
  {
   "spot": "al-rams-beach",
@@ -196,8 +196,8 @@
  },
  {
   "spot": "rak-old-corniche-public-beach",
-  "lat": 25.80143,
-  "lon": 55.94681
+  "lat": 25.80142,
+  "lon": 55.94668
  },
  {
   "spot": "al-qawasim-corniche-creek",
@@ -236,12 +236,17 @@
  },
  {
   "spot": "mirbah-qidfa-beach",
-  "lat": 25.285,
-  "lon": 56.3722
+  "lat": 25.28463,
+  "lon": 56.37324
  },
  {
   "spot": "mirbah-south-wall",
-  "lat": 25.244,
-  "lon": 56.375
+  "lat": 25.24377,
+  "lon": 56.37507
+ },
+ {
+  "spot": "banana-island-fujairah",
+  "lat": 25.119,
+  "lon": 56.36696
  }
 ]
