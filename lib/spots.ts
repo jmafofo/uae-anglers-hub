@@ -33,11 +33,12 @@ import dec2026 from './spots-dec2026.json';
 // satellite imagery (17 Dec 2026). Its launch point stays Al Hamra marina.
 // 17 Dec 2026 pin audit (every pin measured against satellite water; 17 re-pinned to the water's edge and checked on
 // imagery, al-rams-beach included). No lawful public fishing point found for these four, so no pin until reviewed:
-// al-aryam-island (shore fishing restricted, island reported closed), mina-zayed (inside the port; the public
-// seawall is mina-breakwater), fujairah-port-area (commercial port).
+// al-aryam-island (shore fishing restricted, island reported closed), fujairah-port-area (commercial port).
 // mangrove-village re-pinned 18 Dec 2026 to the Rabdan causeway the user marked (old text described the Eastern
 // Mangroves, a no-fishing park).
-const UNCONFIRMED = new Set(['al-aryam-island', 'mina-zayed', 'fujairah-port-area']);
+// mina-zayed re-pinned 18 Dec 2026 to the dhow harbour quay (the user: port and shore edges near the city centre,
+// unlike the rock seawall of mina-breakwater); its old photo shows the breakwater rocks, so it is shown as nearby.
+const UNCONFIRMED = new Set(['al-aryam-island', 'fujairah-port-area']);
 export const isConfirmed = (slug: string) => !UNCONFIRMED.has(slug);
 
 /** A real photograph of this spot, if we have one. */
@@ -65,6 +66,7 @@ const NEARBY: Record<string, { src: string; place: string }> = {
   'jumeirah-3-sunset-mall-breakwaters': { src: '/spot-photos/commons/jumeirah-beach.jpg', place: 'Jumeirah Beach' },
   'al-sufouh-beach-breakwaters': { src: '/spot-photos/commons/umm-suqeim-beach.jpg', place: 'Umm Suqeim Beach' },
   'creek-park-dubai-creek': { src: '/spot-photos/dubai-creek-park.jpg', place: 'Dubai Creek' },
+  'mina-zayed': { src: '/spot-photos/mina-zayed.jpg', place: 'Mina Breakwater' },
 };
 export function getNearbyPhoto(slug: string): { src: string; place: string } | null {
   return NEARBY[slug] ?? null;
@@ -309,12 +311,12 @@ const rawSpots = [
   { name: 'Al Seef District', latitude: 25.2607, longitude: 55.3091, emirate: 'Dubai', accessType: 'Shore/Marina', species: 'Tilapia, Kingfish, Sea Bass', access: 'Marina berths', bestTime: 'All day', facilities: 'Marina facilities, restaurants, heritage area' },
   { name: 'Umm Suqeim Beach', latitude: 25.1426, longitude: 55.1876, emirate: 'Dubai', accessType: 'Shore', species: 'Various species', access: 'Public', bestTime: 'Various', facilities: 'Beach amenities' },
   { name: 'Al Aryam Island', latitude: 24.3068, longitude: 54.2266, emirate: 'Abu Dhabi', accessType: 'Shore/Camping', species: 'Small fish, Hamour, Poison fish, Puffer fish', access: 'Public - Good for camping', bestTime: 'Overnight/daytime', facilities: 'Camping area, good for families' },
-  { name: 'Mina Breakwater', latitude: 24.52808, longitude: 54.36262, emirate: 'Abu Dhabi', accessType: 'Shore/Breakwater', species: 'Small fish', access: 'Public', bestTime: '10AM onwards', facilities: 'Breakwater access' },
+  { name: 'Mina Breakwater', latitude: 24.52808, longitude: 54.36262, emirate: 'Abu Dhabi', accessType: 'Shore/Breakwater', species: 'Queenfish, Trevally, Barracuda, Kingfish', access: 'Public', bestTime: '10AM onwards', facilities: 'Rock seawall, Open water for long casts' },
   { name: 'Marina Mall Island', latitude: 24.47676, longitude: 54.33013, emirate: 'Abu Dhabi', accessType: 'Shore', species: 'Shari (Ray fish)', access: 'Public', bestTime: 'All day', facilities: 'Mall nearby' },
   { name: 'Salam Corniche', latitude: 24.4425, longitude: 54.4085, emirate: 'Abu Dhabi', accessType: 'Shore', species: 'Mixed catches', access: 'Public - No tents allowed', bestTime: 'Day fishing', facilities: 'Corniche facilities' },
   { name: 'Mussafah Bridge', latitude: 24.357, longitude: 54.502, emirate: 'Abu Dhabi', accessType: 'Shore', species: 'Various', access: 'Check for restrictions', bestTime: 'Various', facilities: 'Limited' },
   { name: 'Al Bateen', latitude: 24.42775, longitude: 54.37429, emirate: 'Abu Dhabi', accessType: 'Shore/Beach', species: 'Various', access: 'Public', bestTime: 'Evening', facilities: 'Beach area' },
-  { name: 'Mina Zayed', latitude: 24.5279708, longitude: 54.3760574, emirate: 'Abu Dhabi', accessType: 'Shore/Port', species: 'Various', access: 'Port area', bestTime: 'Various', facilities: 'Port facilities, fish market' },
+  { name: 'Mina Zayed', latitude: 24.5164, longitude: 54.3725, emirate: 'Abu Dhabi', accessType: 'Shore/Port', species: 'Trevally, Queenfish, Bream, Barracuda', access: "Flat quayside around the dhow harbour basin at Mina Zayed, between the Iranian Souk, Mina Plaza and the fish market, a short drive from the city centre. Level footing with parking along the quay, an easier choice than the rocks of Mina Breakwater. Give moored dhows, mooring lines and working boats plenty of room, and keep out of fenced port areas. This quay is not on Abu Dhabi Municipality's list of designated fishing sites, so obey any no-fishing signs. Recreational fishing licence (TAMM) required.", bestTime: 'Early morning and evening, on a moving tide', facilities: 'Flat quayside, Parking along the quay, Fish market and souks nearby' },
   { name: 'Al Khan Lagoon', latitude: 25.3202, longitude: 55.3658, emirate: 'Sharjah', accessType: 'Shore/Lagoon', species: 'Kingfish, Queenfish, Trevally, Cobia', access: 'Public - Very accessible', bestTime: 'All day', facilities: 'Natural surroundings' },
   { name: 'Al Hamriyah Port', latitude: 25.4739, longitude: 55.4946, emirate: 'Sharjah', accessType: 'Shore/Boat', species: 'Groupers, Kingfish, Snapper', access: 'Public', bestTime: 'All day', facilities: 'Port access, boat launches' },
   { name: 'Khor Kalba', latitude: 25.055, longitude: 56.355, emirate: 'Sharjah', accessType: 'Tidal Inlet', species: 'Snapper, Barracuda, Catfish', access: 'Public - Check tide charts', bestTime: 'Incoming tide', facilities: 'Mangrove area' },
