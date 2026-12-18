@@ -11,9 +11,9 @@ import { getT } from '@/lib/i18n/server';
  * Click-throughs go via /api/ads/click for first-party attribution.
  *
  * Returns null when there's no eligible campaign — the slot just
- * disappears. Premium-user gating is not yet enforced for web
- * (would require Supabase SSR cookie reading); the mobile API
- * does enforce premium-bypass via Bearer token.
+ * disappears. On the web, wrap it in <HideForPremium> so Premium
+ * members do not see it (pages are cached, so that check runs in the
+ * browser); the mobile API skips ads for Premium via the Bearer token.
  */
 export async function AdSlot({
   placement,

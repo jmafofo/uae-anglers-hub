@@ -455,26 +455,21 @@ export default function OceanSentinelPage() {
         <section id="pricing">
           <h2 className="text-2xl font-bold text-[#15313f] mb-3 text-center">{t('os.pricing')}</h2>
           <p className="text-slate-600 text-center text-sm mb-10">{t('os.pricing_sub')}</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {/* Free */}
             <div className="p-7 rounded-2xl bg-white border border-slate-200 flex flex-col">
               <p className="text-slate-600 text-sm font-semibold mb-1">{t('os.free')}</p>
               <p className="text-4xl font-extrabold text-[#15313f] mb-1">AED 0</p>
-              <p className="text-slate-600 text-xs mb-6">{t('os.free_download')}</p>
-              <ul className="space-y-2.5 text-sm text-slate-700 flex-1 mb-8">
-                {[
-                  t('os.free_1', { n: speciesCount }),
-                  t('os.free_2'),
-                  t('os.free_3'),
-                  t('os.free_4'),
-                  t('os.free_5'),
-                  t('os.free_6'),
-                  t('os.free_7'),
-                  t('os.free_8'),
-                ].map((f) => (
-                  <li key={f} className="flex items-start gap-2">
+              <p className="text-slate-600 text-xs mb-4">{t('os.free_download')}</p>
+              <p className="text-[#15313f] text-sm font-semibold mb-5">{t('os.free_tag')}</p>
+              <ul className="space-y-4 text-sm text-slate-700 flex-1 mb-8">
+                {[1, 2, 3, 4, 5, 6, 7].map((i) => (
+                  <li key={i} className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-teal-800 mt-0.5 shrink-0" />
-                    {f}
+                    <span>
+                      <span className="block font-semibold text-[#15313f]">{t(`os.fr_${i}_t`)}</span>
+                      {t(`os.fr_${i}_d`) && <span className="block text-slate-600 mt-0.5">{t(`os.fr_${i}_d`)}</span>}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -492,19 +487,16 @@ export default function OceanSentinelPage() {
               </div>
               <p className="text-teal-800 text-sm font-semibold mb-1">Premium</p>
               <p className="text-4xl font-extrabold text-[#15313f] mb-1">{PREMIUM_MONTH_LABEL}</p>
-              <p className="text-slate-600 text-xs mb-6">{t('os.premium_terms', { month: PREMIUM_MONTH_LABEL, year: PREMIUM_YEAR_LABEL })}</p>
-              <ul className="space-y-2.5 text-sm text-slate-700 flex-1 mb-8">
-                {[
-                  t('os.prem_1'),
-                  t('os.prem_2'),
-                  t('os.prem_3'),
-                  t('os.prem_4'),
-                  t('os.prem_5'),
-                  t('os.prem_6'),
-                ].map((f) => (
-                  <li key={f} className="flex items-start gap-2">
+              <p className="text-slate-600 text-xs mb-4">{t('os.premium_terms', { month: PREMIUM_MONTH_LABEL, year: PREMIUM_YEAR_LABEL })}</p>
+              <p className="text-[#15313f] text-sm font-semibold mb-5">{t('os.prem_tag')}</p>
+              <ul className="space-y-4 text-sm text-slate-700 flex-1 mb-8">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <li key={i} className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-teal-800 mt-0.5 shrink-0" />
-                    {f}
+                    <span>
+                      <span className="block font-semibold text-[#15313f]">{t(`os.pr_${i}_t`)}</span>
+                      {t(`os.pr_${i}_d`) && <span className="block text-slate-600 mt-0.5">{t(`os.pr_${i}_d`)}</span>}
+                    </span>
                   </li>
                 ))}
               </ul>

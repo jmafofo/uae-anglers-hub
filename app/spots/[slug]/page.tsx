@@ -9,6 +9,7 @@ import SpotPhoto from '@/components/SpotPhoto';
 import { fishingSpots, getSpotPhoto, isConfirmed, getNearbyPhoto, getSpotGallery, getSpotFishingTips, getSpotVideos } from '@/lib/spots';
 import { CreatorWaypoints } from '@/components/CreatorWaypoints';
 import Byline from '@/components/Byline';
+import HideForPremium from '@/components/HideForPremium';
 import NavigateNote from '@/components/NavigateNote';
 import { AdSlot } from '@/components/AdSlot';
 import { BiteForecast } from '@/components/BiteForecast';
@@ -383,7 +384,7 @@ export default async function SpotPage({ params }: PageProps) {
 
         {/* Sponsored placement — emirate-targeted */}
         <div className="mt-8">
-          <AdSlot placement="spot_sidebar" context={{ emirate: spot.emirate }} />
+          <HideForPremium><AdSlot placement="spot_sidebar" context={{ emirate: spot.emirate }} /></HideForPremium>
         </div>
 
         {/* Community pins + creator chips */}
