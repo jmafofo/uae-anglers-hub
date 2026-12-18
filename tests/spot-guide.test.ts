@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseSpotTranslations, rowToSpot, directionsLinks, walkMetres, isBoatSpot } from '../lib/spot-guide';
+import { parseSpotTranslations, rowToSpot, walkMetres, isBoatSpot } from '../lib/spot-guide';
+import { readFileSync } from 'node:fs';
 import { fishingSpots } from '../lib/spots';
 
 test('an approved angler spot becomes a guide spot', () => {
@@ -26,11 +27,10 @@ test('spot translations: bad entries and Persian Gulf wording are dropped', () =
   assert.deepEqual(parseSpotTranslations('not json'), {});
 });
 
-test('directions start turn-by-turn in each maps app', () => {
-  const l = directionsLinks({ latitude: 25.1, longitude: 55.2 });
-  assert.match(l.google, /maps\/dir\/\?api=1&destination=25.1,55.2/);
-  assert.match(l.apple, /daddr=25.1,55.2/);
-  assert.match(l.waze, /ll=25.1,55.2&navigate=yes/);
+test('spot pages send people to Ocean Sentinel, never to a maps app', () => {
+  for (const f of ['app/spots/[slug]/page.tsx', 'app/spots/map/SpotsMapClient.tsx', 'components/NavigateNote.tsx']) {
+    assert.doesNotMatch(readFileSync(f, 'utf8'), /google\.com\/maps|maps\.apple\.com|waze\.com/i, f);
+  }
 });
 
 test('walk from parking is rounded for reading', () => {

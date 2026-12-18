@@ -172,7 +172,7 @@ export default function SpotsMapClient({ extra = [] }: { extra?: FishingSpot[] }
               >
                 {t('map.view_spot')}
               </a>
-              <NavigateNote compact name={selected.name} slug={selected.slug} latitude={selected.latitude} longitude={selected.longitude} />
+              <NavigateNote compact name={selected.name} slug={selected.slug} />
             </div>
           </div>
         )}

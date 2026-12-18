@@ -71,16 +71,6 @@ export function rowToSpot(r: SpotRow): FishingSpot {
   return spot;
 }
 
-/** Links that start turn-by-turn directions in each maps app. */
-export function directionsLinks(p: Point) {
-  const q = `${p.latitude},${p.longitude}`;
-  return {
-    google: `https://www.google.com/maps/dir/?api=1&destination=${q}`,
-    apple: `https://maps.apple.com/?daddr=${q}`,
-    waze: `https://waze.com/ul?ll=${q}&navigate=yes`,
-  };
-}
-
 /** Metres from the parking or launch point to the spot, rounded for reading. */
 export function walkMetres(spot: Point, from: SpotAccessPoint): number {
   const m = kmBetween(spot, from) * 1000;

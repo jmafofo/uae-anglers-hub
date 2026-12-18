@@ -1,30 +1,31 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { Navigation, Smartphone, X } from 'lucide-react';
 import { useT } from '@/components/I18nProvider';
 import { APP_STORE_URL, GOOGLE_PLAY_URL, ANDROID_APK_URL } from '@/lib/ocean-sentinel';
 
+const noSubscribe = () => () => {};
+function phonePlatform(): 'android' | 'ios' | null {
+  const ua = navigator.userAgent;
+  return /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) ? 'ios' : null;
+}
+
 /**
  * "Navigate" opens a note that sends people to the Ocean Sentinel app, where the
- * GPS guide to the spot lives. While the app is not on every store, the note
- * keeps a plain Google Maps link at the bottom so nobody is left without directions.
+ * GPS guide to the spot lives. The site itself never hands people over to Google Maps,
+ * Apple Maps or Waze (owner's decision, 2026-12-18).
  */
-export default function NavigateNote({ name, slug, latitude, longitude, compact = false }: { name: string; slug?: string; latitude: number; longitude: number; compact?: boolean }) {
+export default function NavigateNote({ name, slug, compact = false }: { name: string; slug?: string; compact?: boolean }) {
   const { t } = useT();
   const [open, setOpen] = useState(false);
-  const [platform, setPlatform] = useState<'android' | 'ios' | null>(null);
-  useEffect(() => {
-    const ua = navigator.userAgent;
-    setPlatform(/Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) ? 'ios' : null);
-  }, []);
+  const platform = useSyncExternalStore(noSubscribe, phonePlatform, () => null);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
-  const maps = `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`;
   const android = GOOGLE_PLAY_URL || ANDROID_APK_URL;
   // Opens the spot in the app if it is installed. On Android the intent link falls back to the app page when it is not.
   // iPhones get no fallback (the browser shows an error when the app is missing), so the button waits for the App Store listing.
@@ -53,9 +54,6 @@ export default function NavigateNote({ name, slug, latitude, longitude, compact 
               {platform !== 'ios' && <a href={android} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-[#23675e] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174e47]">{GOOGLE_PLAY_URL ? `${t('os.get_it_on')} Google Play` : `${t('os.download_for')} Android`}</a>}
               <Link href="/ocean-sentinel" className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:border-teal-700">{t('nav.more')}</Link>
             </div>
-            <p className="mt-5 border-t border-slate-200 pt-3 text-xs text-slate-500">
-              <a href={maps} target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-700">{t('nav.continue_maps')}</a>
-            </p>
           </div>
         </div>
       )}

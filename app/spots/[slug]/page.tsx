@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { MapPin, Fish, Clock, Building2, ArrowLeft, Navigation, BookOpen, Images, Smartphone, Users } from 'lucide-react';
+import { MapPin, Clock, Building2, ArrowLeft, Navigation, BookOpen, Smartphone, Users } from 'lucide-react';
 import commonsCredits from '@/lib/commons-credits.json';
 import SpotPhoto from '@/components/SpotPhoto';
 import { fishingSpots, getSpotPhoto, isConfirmed, getNearbyPhoto, getSpotGallery, getSpotFishingTips, getSpotVideos } from '@/lib/spots';
@@ -91,8 +91,6 @@ export default async function SpotPage({ params }: PageProps) {
   const spot = await findGuideSpot(slug);
   if (!spot) notFound();
 
-  // Drive to where the car is left (or the boat launched) when someone marked it; otherwise to the spot itself.
-  const driveTo = spot.parking ?? spot;
   const confirmed = spot.community || isConfirmed(spot.slug);
   const byBoat = isBoatSpot(spot.accessType);
   const shown = getSpotPhoto(spot.slug) ?? getNearbyPhoto(spot.slug)?.src;
@@ -202,15 +200,7 @@ export default async function SpotPage({ params }: PageProps) {
             <li>{t('guide.step_app')}</li>
           </ol>
           <div className="mt-4 flex flex-wrap gap-3">
-            <NavigateNote name={text.name ?? spot.name} slug={spot.slug} latitude={driveTo.latitude} longitude={driveTo.longitude} />
-            {!spot.community && <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${spot.name}, ${spot.emirate}, UAE`)}`}
-              target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 hover:border-teal-700 text-slate-700 hover:text-[#15313f] text-sm font-semibold transition-colors"
-            >
-              <Images className="w-4 h-4" />
-              {t('spot.google_reviews')}
-            </a>}
+            <NavigateNote name={text.name ?? spot.name} slug={spot.slug} />
           </div>
           <p className="mt-4 flex items-start gap-2 text-xs text-slate-600"><Smartphone className="w-4 h-4 shrink-0" /><span>{t('guide.app_note')} <Link href="/ocean-sentinel" className="underline">{t('guide.get_app')}</Link></span></p>
         </section>}
