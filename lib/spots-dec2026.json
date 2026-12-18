@@ -492,7 +492,7 @@
    "latitude": 24.4214,
    "longitude": 54.25946,
    "emirate": "Abu Dhabi",
-   "accessType": "Boat Charter",
+   "accessType": "Boat",
    "species": [
     "Queenfish",
     "Trevally",
@@ -559,7 +559,7 @@
    "latitude": 24.44384,
    "longitude": 54.22,
    "emirate": "Abu Dhabi",
-   "accessType": "Boat Charter",
+   "accessType": "Boat",
    "species": [
     "Kingfish",
     "Hamour",
@@ -581,7 +581,7 @@
    "latitude": 24.39016,
    "longitude": 54.19279,
    "emirate": "Abu Dhabi",
-   "accessType": "Boat Charter",
+   "accessType": "Boat",
    "species": [
     "Queenfish",
     "Trevally",
