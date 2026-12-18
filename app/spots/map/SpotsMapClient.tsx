@@ -1,4 +1,5 @@
 'use client';
+import NavigateNote from '@/components/NavigateNote';
 
 import dynamic from 'next/dynamic';
 import { useMemo, useState } from 'react';
@@ -171,14 +172,7 @@ export default function SpotsMapClient({ extra = [] }: { extra?: FishingSpot[] }
               >
                 {t('map.view_spot')}
               </a>
-              <a
-                href={`https://www.google.com/maps/dir/?api=1&destination=${selected.latitude},${selected.longitude}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-[#cbd5dc] px-4 text-sm font-semibold text-[#18333f] transition-colors hover:bg-[#eaf1f2]"
-              >
-                {t('map.directions')}
-              </a>
+              <NavigateNote compact name={selected.name} latitude={selected.latitude} longitude={selected.longitude} />
             </div>
           </div>
         )}

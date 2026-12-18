@@ -2972,5 +2972,11 @@
   "bite.sea_swell": "Swell {h} m",
   "bite.sea_current": "Current {kn} kn",
   "bite.waves_up_to": "Waves up to {h} m",
-  "spot.video": "Fished on video"
+  "spot.video": "Fished on video",
+  "nav.button": "Navigate",
+  "nav.title": "Your GPS guide is in the Ocean Sentinel app",
+  "nav.body": "Ocean Sentinel gets you to {name}: directions to where you park or launch, then a compass guide for the last stretch on foot or by boat that tells you when you have arrived. The app is free to download.",
+  "nav.more": "About the app",
+  "nav.continue_maps": "No app? Continue to Google Maps instead",
+  "nav.close": "Close"
 }

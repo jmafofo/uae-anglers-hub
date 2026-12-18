@@ -2972,5 +2972,11 @@
   "bite.sea_swell": "الموج الطويل {h} م",
   "bite.sea_current": "التيار {kn} عقدة",
   "bite.waves_up_to": "الأمواج حتى {h} م",
-  "spot.video": "الصيد هنا بالفيديو"
+  "spot.video": "الصيد هنا بالفيديو",
+  "nav.button": "انطلق",
+  "nav.title": "دليلك بنظام GPS في تطبيق Ocean Sentinel",
+  "nav.body": "يوصلك Ocean Sentinel إلى {name}: اتجاهات إلى مكان ركن السيارة أو إنزال القارب، ثم دليل البوصلة في المسافة الأخيرة سيرًا أو بالقارب، ويخبرك عند وصولك. تحميل التطبيق مجاني.",
+  "nav.more": "عن التطبيق",
+  "nav.continue_maps": "لا تملك التطبيق؟ تابع إلى Google Maps",
+  "nav.close": "إغلاق"
 }

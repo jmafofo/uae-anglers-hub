@@ -499,14 +499,14 @@
     "Barracuda",
     "Hamour"
    ],
-   "access": "By boat only: Halah 1 is what local anglers call the sand islet off the north-east tip of Halat Al Bahrani (Al Halah Island), about 20 minutes by boat from the Abu Dhabi breakwater marinas. Anglers fish the eastern point on the channel. Al Maya resort, on the tip of Halat Al Bahrani across the channel to the south, is private: keep off its beach. Every angler needs their own Environment Agency – Abu Dhabi (EAD) recreational fishing licence, applied for through TAMM; if you go with a charter, ask whether its permit covers you, and if in doubt get your own. Check the current catch rules before you go. Abu Dhabi Maritime sets the hours and areas where boats may go, and these changed several times in 2026: check its latest notices before you head out.",
+   "access": "By boat only: Halah 1 is the north-easternmost of the sand islets that local anglers number Halah 1 to 4, off the north-west side of Halat Al Bahrani (Al Halah Island), about 20 minutes by boat from the Abu Dhabi breakwater marinas. Anglers fish the eastern point on the channel. Al Maya resort, on the tip of Halat Al Bahrani across the channel to the south, is private: keep off its beach. Every angler needs their own Environment Agency – Abu Dhabi (EAD) recreational fishing licence, applied for through TAMM; if you go with a charter, ask whether its permit covers you, and if in doubt get your own. Check the current catch rules before you go. Abu Dhabi Maritime sets the hours and areas where boats may go, and these changed several times in 2026: check its latest notices before you head out.",
    "bestTime": "Early morning and evening, on a moving tide",
    "facilities": [
     "No facilities",
     "Sandy point on a deep channel",
     "Boat access only"
    ],
-   "description": "Halah 1 is what local anglers call the long sand islet off the north-east tip of Halat Al Bahrani (Al Halah Island), south-west of Abu Dhabi city. Anglers come by boat to its eastern point, where the tide runs hard along the main channel and pushes bait past the drop-off. Queenfish, trevally and barracuda hunt the current, and hamour hold on the deeper edges. Cast metal lures and stickbaits across the current at first light, or drift cut bait along the drop-off on a moving tide. There is no shade, water or shelter, so bring everything you need and take all rubbish and line home. Al Maya resort across the channel is private, so keep off its beach, and follow any signs on the islands. Every angler needs their own Environment Agency – Abu Dhabi (EAD) recreational fishing licence, applied for through TAMM; if you go with a charter, ask whether its permit covers you, and if in doubt get your own. Check the current catch rules before you go."
+   "description": "Halah 1 is the north-easternmost of a chain of sand islets that local anglers number Halah 1 to 4, off Halat Al Bahrani (Al Halah Island), south-west of Abu Dhabi city. Anglers come by boat to its eastern point, where the tide runs hard along the main channel and pushes bait past the drop-off. Queenfish, trevally and barracuda hunt the current, and hamour hold on the deeper edges. Cast metal lures and stickbaits across the current at first light, or drift cut bait along the drop-off on a moving tide. There is no shade, water or shelter, so bring everything you need and take all rubbish and line home. Al Maya resort across the channel is private, so keep off its beach, and follow any signs on the islands. Every angler needs their own Environment Agency – Abu Dhabi (EAD) recreational fishing licence, applied for through TAMM; if you go with a charter, ask whether its permit covers you, and if in doubt get your own. Check the current catch rules before you go."
   },
   {
    "name": "Hudayriyat Island",
@@ -574,6 +574,28 @@
     "Sheltered lagoon inside the ring"
    ],
    "description": "Heart Island is what anglers call the ring-shaped island off the north-west of Halat Al Bahrani, south-west of Abu Dhabi city: a thin band of sand wrapped around a shallow lagoon, which gives it its heart-like outline from the air. Anglers come by boat and fish the outer beach, which faces the open Gulf and drops into deeper water, for kingfish, trevally, snapper and hamour. Cast metal lures and stickbaits at first light and towards dusk, and fish cut bait or squid on the bottom near the drop-off. There is nothing on the island, so bring shade, water and everything else you need, plan to be back before boating hours end, and take every bit of rubbish and line home. Watch the weather, as the outer beach is exposed when the wind picks up, and follow any signs on the island. Every angler needs their own Environment Agency – Abu Dhabi (EAD) recreational fishing licence, applied for through TAMM; if you go with a charter, ask whether its permit covers you, and if in doubt get your own. Check the current catch rules before you go."
+  },
+  {
+   "name": "Halah 4",
+   "slug": "halah-4",
+   "latitude": 24.39016,
+   "longitude": 54.19279,
+   "emirate": "Abu Dhabi",
+   "accessType": "Boat Charter",
+   "species": [
+    "Queenfish",
+    "Trevally",
+    "Barracuda",
+    "Hamour"
+   ],
+   "access": "By boat only: Halah 4 is the westernmost of the sand islets that local anglers number Halah 1 to 4, off the north-west side of Halat Al Bahrani (Al Halah Island), a little further than Halah 1 from the Abu Dhabi breakwater marinas. Anglers fish the rocky western tip and the north shore facing the open sea. Every angler needs their own Environment Agency – Abu Dhabi (EAD) recreational fishing licence, applied for through TAMM; if you go with a charter, ask whether its permit covers you, and if in doubt get your own. Check the current catch rules before you go. Abu Dhabi Maritime sets the hours and areas where boats may go, and these changed several times in 2026: check its latest notices before you head out.",
+   "bestTime": "Early morning and evening, on a moving tide",
+   "facilities": [
+    "No facilities",
+    "Rocky tip on open water",
+    "Boat access only"
+   ],
+   "description": "Halah 4 is the last and westernmost of the four Halah islets, a long, narrow strip of sand off the north-west side of Halat Al Bahrani, south-west of Abu Dhabi city. Its north shore faces the open Gulf, where waves break on the outer edge, and its western end finishes in a rocky tip. Queenfish, trevally and barracuda patrol the edge, and hamour hold among the rocks. Cast metal lures and stickbaits along the north shore and off the tip at first light, and fish cut bait or squid close to the rocks for hamour on a moving tide. There is no shade, water or shelter, so bring everything you need, plan to be back before boating hours end, and take all rubbish and line home. Follow any signs on the islands. Every angler needs their own Environment Agency – Abu Dhabi (EAD) recreational fishing licence, applied for through TAMM; if you go with a charter, ask whether its permit covers you, and if in doubt get your own. Check the current catch rules before you go."
   }
  ]
 }

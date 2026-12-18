@@ -2972,5 +2972,11 @@
   "bite.sea_swell": "Swell {h} m",
   "bite.sea_current": "Agos {kn} kn",
   "bite.waves_up_to": "Alon hanggang {h} m",
-  "spot.video": "Pangingisda rito, sa video"
+  "spot.video": "Pangingisda rito, sa video",
+  "nav.button": "Mag-navigate",
+  "nav.title": "Nasa Ocean Sentinel app ang iyong GPS guide",
+  "nav.body": "Dadalhin ka ng Ocean Sentinel sa {name}: direksyon papunta sa paparadahan mo o pagbababaan ng bangka, tapos compass guide sa huling bahagi, lakad man o sakay ng bangka, na magsasabi kapag nandoon ka na. Libre ang pag-download ng app.",
+  "nav.more": "Tungkol sa app",
+  "nav.continue_maps": "Walang app? Sa Google Maps na lang",
+  "nav.close": "Isara"
 }

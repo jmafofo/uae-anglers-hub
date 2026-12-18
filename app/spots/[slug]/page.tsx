@@ -3,19 +3,20 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { MapPin, Fish, Clock, Building2, ArrowLeft, Navigation, BookOpen, Images, Car, Smartphone, Users } from 'lucide-react';
+import { MapPin, Fish, Clock, Building2, ArrowLeft, Navigation, BookOpen, Images, Smartphone, Users } from 'lucide-react';
 import commonsCredits from '@/lib/commons-credits.json';
 import SpotPhoto from '@/components/SpotPhoto';
 import { fishingSpots, getSpotPhoto, isConfirmed, getNearbyPhoto, getSpotGallery, getSpotFishingTips, getSpotVideos } from '@/lib/spots';
 import { CreatorWaypoints } from '@/components/CreatorWaypoints';
 import Byline from '@/components/Byline';
+import NavigateNote from '@/components/NavigateNote';
 import { AdSlot } from '@/components/AdSlot';
 import { BiteForecast } from '@/components/BiteForecast';
 import { approvedSpotPhotos, recentCatchesAt } from '@/lib/field-data-db';
 import { getT } from '@/lib/i18n/server';
 import { accessLabel } from '@/lib/i18n/access';
 import { findGuideSpot } from '@/lib/community-spots';
-import { directionsLinks, walkMetres, isBoatSpot } from '@/lib/spot-guide';
+import { walkMetres, isBoatSpot } from '@/lib/spot-guide';
 import { licenceKey } from '@/lib/licence-rules';
 import { speciesHref } from '@/lib/species-links';
 import { placeName } from '@/lib/i18n/place';
@@ -92,7 +93,6 @@ export default async function SpotPage({ params }: PageProps) {
 
   // Drive to where the car is left (or the boat launched) when someone marked it; otherwise to the spot itself.
   const driveTo = spot.parking ?? spot;
-  const links = directionsLinks(driveTo);
   const confirmed = spot.community || isConfirmed(spot.slug);
   const byBoat = isBoatSpot(spot.accessType);
   const shown = getSpotPhoto(spot.slug) ?? getNearbyPhoto(spot.slug)?.src;
@@ -202,15 +202,7 @@ export default async function SpotPage({ params }: PageProps) {
             <li>{t('guide.step_app')}</li>
           </ol>
           <div className="mt-4 flex flex-wrap gap-3">
-            <a href={links.google} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold transition-colors">
-              <Car className="w-4 h-4" />{t('guide.directions_google')}
-            </a>
-            <a href={links.waze} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 hover:border-teal-700 text-slate-700 hover:text-[#15313f] text-sm font-semibold transition-colors">
-              <Navigation className="w-4 h-4" />{t('spot.open_waze')}
-            </a>
-            <a href={links.apple} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 hover:border-teal-700 text-slate-700 hover:text-[#15313f] text-sm font-semibold transition-colors">
-              <Navigation className="w-4 h-4" />{t('guide.directions_apple')}
-            </a>
+            <NavigateNote name={text.name ?? spot.name} latitude={driveTo.latitude} longitude={driveTo.longitude} />
             {!spot.community && <a
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${spot.name}, ${spot.emirate}, UAE`)}`}
               target="_blank" rel="noopener noreferrer"

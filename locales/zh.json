@@ -2972,5 +2972,11 @@
   "bite.sea_swell": "涌浪 {h} 米",
   "bite.sea_current": "海流 {kn} 节",
   "bite.waves_up_to": "最大浪高 {h} 米",
-  "spot.video": "实钓视频"
+  "spot.video": "实钓视频",
+  "nav.button": "导航",
+  "nav.title": "GPS 指引就在 Ocean Sentinel 应用中",
+  "nav.body": "Ocean Sentinel 带你前往{name}：先导航到停车处或下水点，最后一段无论步行还是乘船，都由指南针导航带路，到达时会提醒你。应用可免费下载。",
+  "nav.more": "关于应用",
+  "nav.continue_maps": "没有应用？改用 Google Maps",
+  "nav.close": "关闭"
 }
