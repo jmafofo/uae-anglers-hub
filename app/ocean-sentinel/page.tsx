@@ -320,7 +320,7 @@ export default function OceanSentinelPage() {
           </div>
           {!APP_STORE_URL && <p className="text-slate-600 text-sm mb-3">{t('os.android_not_iphone')}</p>}
           <a href="#pricing" className="text-teal-800 hover:text-teal-800 transition-colors text-sm underline underline-offset-2">
-            {t('os.view_pricing', { price: 'AED\u00a025' })} <span aria-hidden className="inline-block rtl:rotate-180">→</span>
+            {t('os.view_pricing', { price: PREMIUM_MONTH_LABEL.replace(' ', '\u00a0') })} <span aria-hidden className="inline-block rtl:rotate-180">→</span>
           </a>
         </div>
       </section>
