@@ -27,7 +27,8 @@ export default function NavigateNote({ name, slug, latitude, longitude, compact 
   const maps = `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`;
   const android = GOOGLE_PLAY_URL || ANDROID_APK_URL;
   // Opens the spot in the app if it is installed. On Android the intent link falls back to the app page when it is not.
-  const appLink = !slug || !platform ? null
+  // iPhones get no fallback (the browser shows an error when the app is missing), so the button waits for the App Store listing.
+  const appLink = !slug || !platform || (platform === 'ios' && !APP_STORE_URL) ? null
     : platform === 'android'
       ? `intent://spot/${slug}#Intent;scheme=com.oceansentinel.app;package=com.oceansentinel.app;S.browser_fallback_url=${encodeURIComponent('https://uaeangler.com/ocean-sentinel')};end`
       : `com.oceansentinel.app://spot/${slug}`;
