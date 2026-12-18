@@ -2978,5 +2978,6 @@
   "nav.body": "Ocean Sentinel 带你前往{name}：先导航到停车处或下水点，最后一段无论步行还是乘船，都由指南针导航带路，到达时会提醒你。应用可免费下载。",
   "nav.more": "关于应用",
   "nav.continue_maps": "没有应用？改用 Google Maps",
-  "nav.close": "关闭"
+  "nav.close": "关闭",
+  "nav.open_app": "已有应用？在应用中打开此钓点"
 }

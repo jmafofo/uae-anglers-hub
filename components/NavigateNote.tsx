@@ -10,9 +10,14 @@ import { APP_STORE_URL, GOOGLE_PLAY_URL, ANDROID_APK_URL } from '@/lib/ocean-sen
  * GPS guide to the spot lives. While the app is not on every store, the note
  * keeps a plain Google Maps link at the bottom so nobody is left without directions.
  */
-export default function NavigateNote({ name, latitude, longitude, compact = false }: { name: string; latitude: number; longitude: number; compact?: boolean }) {
+export default function NavigateNote({ name, slug, latitude, longitude, compact = false }: { name: string; slug?: string; latitude: number; longitude: number; compact?: boolean }) {
   const { t } = useT();
   const [open, setOpen] = useState(false);
+  const [platform, setPlatform] = useState<'android' | 'ios' | null>(null);
+  useEffect(() => {
+    const ua = navigator.userAgent;
+    setPlatform(/Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) ? 'ios' : null);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
@@ -21,6 +26,11 @@ export default function NavigateNote({ name, latitude, longitude, compact = fals
   }, [open]);
   const maps = `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`;
   const android = GOOGLE_PLAY_URL || ANDROID_APK_URL;
+  // Opens the spot in the app if it is installed. On Android the intent link falls back to the app page when it is not.
+  const appLink = !slug || !platform ? null
+    : platform === 'android'
+      ? `intent://spot/${slug}#Intent;scheme=com.oceansentinel.app;package=com.oceansentinel.app;S.browser_fallback_url=${encodeURIComponent('https://uaeangler.com/ocean-sentinel')};end`
+      : `com.oceansentinel.app://spot/${slug}`;
   const btn = compact
     ? 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-[#cbd5dc] px-4 text-sm font-semibold text-[#18333f] transition-colors hover:bg-[#eaf1f2]'
     : 'flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#23675e] hover:bg-[#174e47] text-white text-sm font-semibold transition-colors';
@@ -36,6 +46,7 @@ export default function NavigateNote({ name, latitude, longitude, compact = fals
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e4eceb]"><Smartphone className="h-5 w-5 text-teal-800" /></div>
             <h2 id="nav-note-title" className="mt-3 font-serif text-xl text-[#15313f]">{t('nav.title')}</h2>
             <p className="mt-2 text-sm text-slate-700">{t('nav.body', { name })}</p>
+            {appLink && <a href={appLink} className="mt-4 flex items-center justify-center gap-2 rounded-lg border-2 border-[#23675e] px-4 py-2.5 text-sm font-semibold text-[#23675e] hover:bg-[#eaf1f2]"><Navigation className="w-4 h-4" />{t('nav.open_app')}</a>}
             <div className="mt-4 flex flex-wrap gap-2">
               {APP_STORE_URL && <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-[#23675e] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174e47]">{t('os.download_on')} App Store</a>}
               <a href={android} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-[#23675e] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#174e47]">{GOOGLE_PLAY_URL ? `${t('os.get_it_on')} Google Play` : `${t('os.download_for')} Android`}</a>

@@ -202,7 +202,7 @@ export default async function SpotPage({ params }: PageProps) {
             <li>{t('guide.step_app')}</li>
           </ol>
           <div className="mt-4 flex flex-wrap gap-3">
-            <NavigateNote name={text.name ?? spot.name} latitude={driveTo.latitude} longitude={driveTo.longitude} />
+            <NavigateNote name={text.name ?? spot.name} slug={spot.slug} latitude={driveTo.latitude} longitude={driveTo.longitude} />
             {!spot.community && <a
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${spot.name}, ${spot.emirate}, UAE`)}`}
               target="_blank" rel="noopener noreferrer"
