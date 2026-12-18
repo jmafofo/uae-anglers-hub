@@ -32,15 +32,15 @@ import dec2026 from './spots-dec2026.json';
 // rak-offshore was inland (Hajar mountains); now an open-water fishing-area pin ~18 km off RAK city, checked on
 // satellite imagery (17 Dec 2026). Its launch point stays Al Hamra marina.
 // 17 Dec 2026 pin audit (every pin measured against satellite water; 17 re-pinned to the water's edge and checked on
-// imagery, al-rams-beach included). No lawful public fishing point found, so no pin until reviewed:
-// fujairah-port-area (commercial port).
+// imagery, al-rams-beach included).
+// fujairah-port-area re-pinned 18 Dec 2026 to the open beach south of the port's boat harbour (the user confirmed it).
 // al-aryam-island re-pinned 18 Dec 2026: anglers' "Al Aryam" is the west end of Hameem Beach on the Al Selmiyyah side,
 // facing the island (the user's local knowledge; point B checked on satellite).
 // mangrove-village re-pinned 18 Dec 2026 to the Rabdan causeway the user marked (old text described the Eastern
 // Mangroves, a no-fishing park).
 // mina-zayed re-pinned 18 Dec 2026 to the dhow harbour quay (the user: port and shore edges near the city centre,
 // unlike the rock seawall of mina-breakwater); its old photo shows the breakwater rocks, so it is shown as nearby.
-const UNCONFIRMED = new Set(['fujairah-port-area']);
+const UNCONFIRMED = new Set<string>([]);
 export const isConfirmed = (slug: string) => !UNCONFIRMED.has(slug);
 
 /** A real photograph of this spot, if we have one. */
@@ -339,7 +339,7 @@ const rawSpots = [
   { name: 'RAK Offshore', latitude: 25.85, longitude: 55.8, emirate: 'Ras Al Khaimah', accessType: 'Deep Sea/Offshore', species: 'Sailfish, Tuna, Dorado, Giant Trevally, Sharks', access: 'Full-day charters only', bestTime: 'All year', facilities: 'Big-game fishing' },
   { name: 'Flamingo Beach', latitude: 25.7644, longitude: 55.9133, emirate: 'Ras Al Khaimah', accessType: 'Shore', species: 'Various coastal species', access: 'Public', bestTime: 'Various', facilities: 'Beach access' },
   { name: 'Fujairah Marine Club', latitude: 25.12637, longitude: 56.35767, emirate: 'Fujairah', accessType: 'Marina/Deep Sea', species: 'Dorado, Sailfish, Amberjack, Yellowfin Tuna, Trevally, Striped Marlin', access: 'Charter boats', bestTime: 'October to March', facilities: 'Full charter services' },
-  { name: 'Fujairah Port Area', latitude: 25.125, longitude: 56.355, emirate: 'Fujairah', accessType: 'Shore/Port', species: 'Various', access: 'Public areas', bestTime: 'Various', facilities: 'Port access' },
+  { name: 'Fujairah Port Area', latitude: 25.16, longitude: 56.3578, emirate: 'Fujairah', accessType: 'Shore/Beach', species: 'Queenfish, Trevally, Barracuda, Emperor', access: "Open sandy beach just south of the boat harbour beside the Port of Fujairah, where the harbour's rock breakwater meets the shore. Fish from the beach; deep water is a short cast out. Keep out of the boat harbour, stay off the breakwater where signs prohibit it, and keep well away from the port fence. Check Fujairah's current recreational fishing rules and any signs before casting.", bestTime: 'Early morning and evening, on a moving tide', facilities: 'Open sandy beach, Rock breakwater alongside, Deep water close in' },
   { name: 'Dibba', latitude: 25.60686, longitude: 56.2895, emirate: 'Fujairah', accessType: 'Shore/Fishing Village', species: 'Various', access: 'Public - Major fishing hub', bestTime: 'Early morning (market opens 5 AM)', facilities: 'Live fish auctions, fishing village' },
   { name: 'Khor Fakkan', latitude: 25.335, longitude: 56.342, emirate: 'Fujairah', accessType: 'Shore/Bay', species: 'Various Gulf of Oman species', access: 'Public', bestTime: 'Various', facilities: 'Bay area, scenic location' },
   { name: 'Fujairah Beaches', latitude: 25.1236, longitude: 56.3355, emirate: 'Fujairah', accessType: 'Shore', species: 'Various', access: 'Multiple public beaches', bestTime: 'Various', facilities: 'Beach access along coast' },
