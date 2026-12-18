@@ -419,6 +419,50 @@
     "longitude": 55.32599,
     "kind": "parking"
    }
+  },
+  {
+   "name": "Mirbah & Qidfa Beach",
+   "slug": "mirbah-qidfa-beach",
+   "latitude": 25.285,
+   "longitude": 56.3722,
+   "emirate": "Fujairah",
+   "accessType": "Shore",
+   "species": [
+    "Queenfish",
+    "Trevally",
+    "Barracuda",
+    "Emperor"
+   ],
+   "access": "Open sandy beach along the Mirbah corniche, running about 4 km north from Mirbah harbour toward Qidfa and the Khor Fakkan border. Anglers also fish the shore in front of the Qidfa power and desalination plant; stay outside its fences and away from the water outlet. Check Fujairah's current recreational fishing rules and any signs before casting.",
+   "bestTime": "Early morning and evening, on a moving tide",
+   "facilities": [
+    "Corniche road and parking",
+    "Open sandy beach",
+    "Deep water close in"
+   ],
+   "description": "Mirbah & Qidfa Beach is a long stretch of sandy shore on Fujairah's Gulf of Oman coast, from Mirbah harbour north past Qidfa to the edge of Khor Fakkan. The corniche road runs right behind the beach, so you can park, walk a few steps and start casting, then move along the sand to find fish. The water drops off quickly, which brings queenfish, trevally and barracuda within casting range, with emperor on the bottom. Cast metal lures and stickbaits at first light, or fish cut bait on the bottom on a moving tide. Further north, anglers fish in front of the Qidfa power and desalination plant: keep outside its fences and well away from the water outlet. Swell from the Gulf of Oman can build quickly, so check the forecast, and check Fujairah's current fishing rules and any signs before casting."
+  },
+  {
+   "name": "Mirbah South Wall",
+   "slug": "mirbah-south-wall",
+   "latitude": 25.244,
+   "longitude": 56.375,
+   "emirate": "Fujairah",
+   "accessType": "Shore/Breakwater",
+   "species": [
+    "Queenfish",
+    "Trevally",
+    "Barracuda",
+    "Emperor"
+   ],
+   "access": "Rock wall along the north edge of the reclaimed land just south of Mirbah harbour, from the shore out to its corner on the open sea. Fish from the wall; keep out of the harbour itself and any fenced or signposted area. Check Fujairah's current recreational fishing rules and any signs before casting.",
+   "bestTime": "Early morning and evening, on a moving tide",
+   "facilities": [
+    "Rock wall",
+    "Open sea at the corner",
+    "Harbour channel alongside"
+   ],
+   "description": "Mirbah South Wall is the rock wall that edges the reclaimed land just south of Mirbah harbour on Fujairah's east coast. It runs from the shore past the harbour entrance to a corner that faces the open Gulf of Oman, so you can fish the calmer channel on one side and deeper open water at the end. Queenfish, trevally and barracuda patrol the edge, and emperor hold among the rocks. Cast metal lures and stickbaits from the corner at first light, or drop cut bait close to the rocks. The rocks are large and uneven, so wear shoes with good grip and take care when they are wet or after dark. Keep out of the harbour and any fenced or signposted area, and check Fujairah's current fishing rules before casting."
   }
  ]
 }

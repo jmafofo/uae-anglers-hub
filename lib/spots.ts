@@ -69,6 +69,8 @@ const NEARBY: Record<string, { src: string; place: string }> = {
   'al-sufouh-beach-breakwaters': { src: '/spot-photos/commons/umm-suqeim-beach.jpg', place: 'Umm Suqeim Beach' },
   'creek-park-dubai-creek': { src: '/spot-photos/dubai-creek-park.jpg', place: 'Dubai Creek' },
   'mina-zayed': { src: '/spot-photos/mina-zayed.jpg', place: 'Mina Breakwater' },
+  'mirbah-qidfa-beach': { src: '/spot-photos/commons/khor-fakkan.jpg', place: 'Khor Fakkan' },
+  'mirbah-south-wall': { src: '/spot-photos/commons/fujairah-port-area.jpg', place: 'Fujairah Port' },
 };
 // Videos filmed at a spot, shown on its page (the creator's own uploads, with their go-ahead).
 export type SpotVideo = { id: string; title: string; creator: string };

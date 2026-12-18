@@ -233,5 +233,15 @@
   "spot": "creek-park-dubai-creek",
   "lat": 25.23804,
   "lon": 55.32917
+ },
+ {
+  "spot": "mirbah-qidfa-beach",
+  "lat": 25.285,
+  "lon": 56.3722
+ },
+ {
+  "spot": "mirbah-south-wall",
+  "lat": 25.244,
+  "lon": 56.375
  }
 ]
