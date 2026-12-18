@@ -2971,5 +2971,6 @@
   "bite.sea_waves_period": "ঢেউ {h} m, প্রতি {s} s",
   "bite.sea_swell": "লম্বা ঢেউ {h} m",
   "bite.sea_current": "স্রোত {kn} kn",
-  "bite.waves_up_to": "ঢেউ {h} m পর্যন্ত"
+  "bite.waves_up_to": "ঢেউ {h} m পর্যন্ত",
+  "spot.video": "ভিডিওতে এখানে মাছ ধরা"
 }

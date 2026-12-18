@@ -2971,5 +2971,6 @@
   "bite.sea_waves_period": "लहरें {h} m, हर {s} s",
   "bite.sea_swell": "लंबी लहरें {h} m",
   "bite.sea_current": "धारा {kn} kn",
-  "bite.waves_up_to": "लहरें {h} m तक"
+  "bite.waves_up_to": "लहरें {h} m तक",
+  "spot.video": "वीडियो में यहाँ की फ़िशिंग"
 }

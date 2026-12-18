@@ -2971,5 +2971,6 @@
   "bite.sea_waves_period": "തിരമാല {h} m, ഓരോ {s} s",
   "bite.sea_swell": "നീണ്ട തിരമാല {h} m",
   "bite.sea_current": "ഒഴുക്ക് {kn} kn",
-  "bite.waves_up_to": "തിരമാല {h} m വരെ"
+  "bite.waves_up_to": "തിരമാല {h} m വരെ",
+  "spot.video": "വീഡിയോയിൽ ഇവിടെ നിന്നുള്ള മീൻപിടുത്തം"
 }

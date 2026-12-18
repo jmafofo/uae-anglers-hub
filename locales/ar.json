@@ -2971,5 +2971,6 @@
   "bite.sea_waves_period": "الأمواج {h} م، كل {s} ث",
   "bite.sea_swell": "الموج الطويل {h} م",
   "bite.sea_current": "التيار {kn} عقدة",
-  "bite.waves_up_to": "الأمواج حتى {h} م"
+  "bite.waves_up_to": "الأمواج حتى {h} م",
+  "spot.video": "الصيد هنا بالفيديو"
 }

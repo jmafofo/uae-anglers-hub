@@ -2971,5 +2971,6 @@
   "bite.sea_waves_period": "அலை {h} m, ஒவ்வொரு {s} s",
   "bite.sea_swell": "நீள் அலை {h} m",
   "bite.sea_current": "நீரோட்டம் {kn} kn",
-  "bite.waves_up_to": "அலை {h} m வரை"
+  "bite.waves_up_to": "அலை {h} m வரை",
+  "spot.video": "இங்கே மீன்பிடித்த வீடியோ"
 }

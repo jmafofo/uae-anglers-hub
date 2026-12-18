@@ -2971,5 +2971,6 @@
   "bite.sea_waves_period": "浪高 {h} 米，周期 {s} 秒",
   "bite.sea_swell": "涌浪 {h} 米",
   "bite.sea_current": "海流 {kn} 节",
-  "bite.waves_up_to": "最大浪高 {h} 米"
+  "bite.waves_up_to": "最大浪高 {h} 米",
+  "spot.video": "实钓视频"
 }

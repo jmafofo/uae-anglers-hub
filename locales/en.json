@@ -2971,5 +2971,6 @@
   "bite.sea_waves_period": "Waves {h} m, every {s} s",
   "bite.sea_swell": "Swell {h} m",
   "bite.sea_current": "Current {kn} kn",
-  "bite.waves_up_to": "Waves up to {h} m"
+  "bite.waves_up_to": "Waves up to {h} m",
+  "spot.video": "Fished on video"
 }

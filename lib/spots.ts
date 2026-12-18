@@ -70,6 +70,15 @@ const NEARBY: Record<string, { src: string; place: string }> = {
   'creek-park-dubai-creek': { src: '/spot-photos/dubai-creek-park.jpg', place: 'Dubai Creek' },
   'mina-zayed': { src: '/spot-photos/mina-zayed.jpg', place: 'Mina Breakwater' },
 };
+// Videos filmed at a spot, shown on its page (the creator's own uploads, with their go-ahead).
+export type SpotVideo = { id: string; title: string; creator: string };
+const ARYAM_HAMEEM: SpotVideo = { id: 'nYCxoMgX_Js', title: 'Al Aryam to Hameem | 8.6km stretch, 5 spots in 1 Day', creator: "The Angler's Tales" };
+const SPOT_VIDEOS: Record<string, SpotVideo[]> = {
+  'al-aryam-island': [ARYAM_HAMEEM],
+  'hameem-beach': [ARYAM_HAMEEM],
+};
+export const getSpotVideos = (slug: string): SpotVideo[] => SPOT_VIDEOS[slug] ?? [];
+
 export function getNearbyPhoto(slug: string): { src: string; place: string } | null {
   return NEARBY[slug] ?? null;
 }
@@ -253,7 +262,13 @@ export function generateSpotDescription(spot: FishingSpot): string {
  * fishing advice for a spot. Output is deterministic and stays between 80 and
  * 150 words.
  */
+// Spot-specific tips where the generic template would give the wrong advice.
+const HAMEEM_TIP = (name: string) => `At ${name}, travel light and keep moving along the beach. A 2500-size spinning reel on a light 6.5–7 ft rod, 20 lb braid and a 25 lb fluorocarbon leader is enough for queenfish and needlefish. Cast small swimbaits or metals of about 5 to 7 g wherever gizzard shad and minnows are breaking the surface, and retrieve fast. For hamour and other bottom fish, fish cut bait or squid near the drop-off at dawn and dusk. If you camp overnight, bring a headlamp, plenty of water and a cooler, keep noise low, and leave the beach cleaner than you found it.`;
+const TIP_OVERRIDES: Record<string, (name: string) => string> = { 'al-aryam-island': HAMEEM_TIP, 'hameem-beach': HAMEEM_TIP };
+
 export function getSpotFishingTips(spot: FishingSpot): string {
+  const override = TIP_OVERRIDES[spot.slug];
+  if (override) return override(spot.name);
   const species = joinList(spot.species.slice(0, 4));
   const best = cleanPhrase(spot.bestTime).toLowerCase();
   const access = spot.accessType.toLowerCase();
@@ -312,7 +327,7 @@ const rawSpots = [
   { name: 'Safa Park Lake', latitude: 25.1855, longitude: 55.2447, emirate: 'Dubai', accessType: 'Freshwater', species: 'Tilapia, Carp, Catfish, Bream', access: 'Public park (entry fee AED 4)', bestTime: 'All day', facilities: 'Park amenities, boat rentals' },
   { name: 'Al Seef District', latitude: 25.2607, longitude: 55.3091, emirate: 'Dubai', accessType: 'Shore/Marina', species: 'Tilapia, Kingfish, Sea Bass', access: 'Marina berths', bestTime: 'All day', facilities: 'Marina facilities, restaurants, heritage area' },
   { name: 'Umm Suqeim Beach', latitude: 25.1426, longitude: 55.1876, emirate: 'Dubai', accessType: 'Shore', species: 'Various species', access: 'Public', bestTime: 'Various', facilities: 'Beach amenities' },
-  { name: 'Al Aryam Island', latitude: 24.2383, longitude: 54.288, emirate: 'Abu Dhabi', accessType: 'Shore/Camping', species: 'Hamour, Small fish', access: "Sandy shore at the west end of Hameem Beach, on the Al Selmiyyah side of the lagoon, facing Al Aryam Island across the water (anglers call the spot Al Aryam; it is on the mainland, not the island). A road runs to the water's edge. Open to anglers and campers. Keep clear of the fenced area with a helipad just south of the road, and obey any signs. Abu Dhabi recreational fishing licence (TAMM) required.", bestTime: 'Early morning, evening and overnight, on a moving tide', facilities: "Camping area, Road to the water's edge, Good for families" },
+  { name: 'Al Aryam Island', latitude: 24.2383, longitude: 54.288, emirate: 'Abu Dhabi', accessType: 'Shore/Camping', species: 'Queenfish, Needlefish, Hamour, Small fish', access: "Sandy shore at the west end of Hameem Beach, on the Al Selmiyyah side of the lagoon, facing Al Aryam Island across the water (anglers call the spot Al Aryam; it is on the mainland, not the island). It is the western end of the 8.6 km Hameem Beach stretch. A road runs to the water's edge. Open to anglers and campers. Keep clear of the fenced area with a helipad just south of the road, and obey any signs. Abu Dhabi recreational fishing licence (TAMM) required.", bestTime: 'Early morning, evening and overnight, on a moving tide', facilities: "Camping area, Road to the water's edge, Good for families" },
   { name: 'Mina Breakwater', latitude: 24.52808, longitude: 54.36262, emirate: 'Abu Dhabi', accessType: 'Shore/Breakwater', species: 'Queenfish, Trevally, Barracuda, Kingfish', access: 'Public', bestTime: '10AM onwards', facilities: 'Rock seawall, Open water for long casts' },
   { name: 'Marina Mall Island', latitude: 24.47676, longitude: 54.33013, emirate: 'Abu Dhabi', accessType: 'Shore', species: 'Shari (Ray fish)', access: 'Public', bestTime: 'All day', facilities: 'Mall nearby' },
   { name: 'Salam Corniche', latitude: 24.4425, longitude: 54.4085, emirate: 'Abu Dhabi', accessType: 'Shore', species: 'Mixed catches', access: 'Public - No tents allowed', bestTime: 'Day fishing', facilities: 'Corniche facilities' },
@@ -345,7 +360,7 @@ const rawSpots = [
   { name: 'Fujairah Beaches', latitude: 25.1236, longitude: 56.3355, emirate: 'Fujairah', accessType: 'Shore', species: 'Various', access: 'Multiple public beaches', bestTime: 'Various', facilities: 'Beach access along coast' },
 
   // Community additions
-  { name: 'Hameem Beach', latitude: 24.240377, longitude: 54.306735, emirate: 'Abu Dhabi', accessType: 'Shore/Camping', species: 'Hammour, Kingfish, Barracuda, Emperor Fish, Trevally, Spangled Emperor, Queen Fish, Cobia, Grouper, Bream', access: 'Public - Remote pristine beach on the Abu Dhabi coast. No restrictions. Camping permitted overnight.', bestTime: 'Early morning, evening, and overnight — one of the best night fishing beaches in Abu Dhabi', facilities: 'Camping allowed, fire pits, crystal clear shallow water, pristine unspoiled shoreline, very low fishing pressure' },
+  { name: 'Hameem Beach', latitude: 24.240377, longitude: 54.306735, emirate: 'Abu Dhabi', accessType: 'Shore/Camping', species: 'Queenfish, Needlefish, Trevally, Barracuda, Hammour, Kingfish, Emperor Fish, Spangled Emperor, Cobia, Grouper, Bream', access: 'Public sandy beach on the Abu Dhabi coast.', bestTime: 'Early morning, evening and overnight — one of the best night fishing beaches in Abu Dhabi', facilities: 'Camping allowed, 8.6 km of sandy shoreline, Several spots along the beach road, Low fishing pressure' },
   { name: 'Mangrove Village', latitude: 24.38923, longitude: 54.4996, emirate: 'Abu Dhabi', accessType: 'Shore/Breakwater', species: 'Mullet, Trevally, Barracuda, Grouper, Sea Bass', access: "Rock causeway beside the Mangrove Village compound in Rabdan (near Bawabat Abu Dhabi), and the reclaimed sand island it leads to, on the channel facing Musaffah. Fish from the causeway rocks or the island's south-west corner. This shore is not on Abu Dhabi Municipality's list of designated fishing sites, so obey any no-fishing signs. Recreational fishing licence (TAMM) required.", bestTime: "Early morning and evening, on a moving tide", facilities: "Rock causeway, Open sand island, Channel water with tidal flow" },
   { name: 'Al Mamzah Beach', latitude: 25.326, longitude: 55.407, emirate: 'Dubai', accessType: 'Shore', species: 'Kingfish, Queenfish, Trevally, Barracuda, Bream, Sultan Ibrahim', access: 'Public beach park (small entry fee)', bestTime: 'Early morning, evening, good year-round', facilities: 'Beach park, parking, showers, nearby cafes, calm sheltered water' },
   { name: 'Al Zorah Nature Reserve', latitude: 25.422, longitude: 55.472, emirate: 'Ajman', accessType: 'Mangrove/Flats', species: 'Mullet, Trevally, Barracuda, Grouper, Sea Bass, Rabbitfish', access: 'Public - Kayak rentals available at reserve entrance', bestTime: 'Early morning, high tide for best results', facilities: 'Kayak rental, nature trails, flamingo colony, mangrove boardwalk' },

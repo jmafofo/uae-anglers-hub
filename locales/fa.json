@@ -2971,5 +2971,6 @@
   "bite.sea_waves_period": "موج {h} متر، هر {s} ثانیه",
   "bite.sea_swell": "موج دوردست {h} متر",
   "bite.sea_current": "جریان {kn} گره",
-  "bite.waves_up_to": "موج تا {h} متر"
+  "bite.waves_up_to": "موج تا {h} متر",
+  "spot.video": "ماهیگیری اینجا در ویدیو"
 }

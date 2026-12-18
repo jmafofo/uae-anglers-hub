@@ -2971,5 +2971,6 @@
   "bite.sea_waves_period": "Alon {h} m, bawat {s} s",
   "bite.sea_swell": "Swell {h} m",
   "bite.sea_current": "Agos {kn} kn",
-  "bite.waves_up_to": "Alon hanggang {h} m"
+  "bite.waves_up_to": "Alon hanggang {h} m",
+  "spot.video": "Pangingisda rito, sa video"
 }

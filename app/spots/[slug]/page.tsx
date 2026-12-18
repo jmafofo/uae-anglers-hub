@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { MapPin, Fish, Clock, Building2, ArrowLeft, Navigation, BookOpen, Images, Car, Smartphone, Users } from 'lucide-react';
 import commonsCredits from '@/lib/commons-credits.json';
 import SpotPhoto from '@/components/SpotPhoto';
-import { fishingSpots, getSpotPhoto, isConfirmed, getNearbyPhoto, getSpotGallery, getSpotFishingTips } from '@/lib/spots';
+import { fishingSpots, getSpotPhoto, isConfirmed, getNearbyPhoto, getSpotGallery, getSpotFishingTips, getSpotVideos } from '@/lib/spots';
 import { CreatorWaypoints } from '@/components/CreatorWaypoints';
 import Byline from '@/components/Byline';
 import { AdSlot } from '@/components/AdSlot';
@@ -366,6 +366,22 @@ export default async function SpotPage({ params }: PageProps) {
             </p>
           </div>
         </div>
+
+        {/* Videos filmed at this spot */}
+        {getSpotVideos(spot.slug).map(v => (
+          <div key={v.id} className="mb-10">
+            <h2 className="text-sm font-semibold text-slate-600 uppercase tracking-wider mb-3">{t('spot.video')}</h2>
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+              <div className="aspect-video">
+                <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0`} title={`${v.title} — ${v.creator}`} loading="lazy" className="h-full w-full border-0" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+              </div>
+              <p className="px-4 py-3 text-sm text-slate-700">
+                <span className="font-medium">{v.title}</span>{' · '}
+                <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer" className="text-teal-800 underline">{t('videos.on_youtube', { creator: v.creator })}</a>
+              </p>
+            </div>
+          </div>
+        ))}
 
         <Byline sources="Local angler reports, MOCCAE access guidance" reviewedAt="June 2026" />
 
