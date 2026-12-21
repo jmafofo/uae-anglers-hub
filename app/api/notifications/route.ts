@@ -10,6 +10,8 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuthUniversal, getUserSupabase } from '@/lib/api-auth';
+import { localizeNotification } from '@/lib/notification-text';
+import { LOCALE_COOKIE } from '@/lib/i18n/config';
 
 export async function GET(req: NextRequest) {
   const auth = await requireAuthUniversal(req);
@@ -48,8 +50,12 @@ export async function GET(req: NextRequest) {
     console.error('[notifications GET count]', countErr);
   }
 
+  // The app says its language in X-App-Language; the website keeps it in a cookie.
+  const lang = req.headers.get('x-app-language') ?? req.cookies.get(LOCALE_COOKIE)?.value;
+  const notifications = await Promise.all((data ?? []).map(n => localizeNotification(n, lang)));
+
   return NextResponse.json({
-    notifications: data ?? [],
+    notifications,
     unreadCount: unreadCount ?? 0,
   });
 }

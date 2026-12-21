@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
   const auth = await requireAuthUniversal(req);
   if (!auth.ok) return auth.response;
 
-  let body: { expoPushToken?: unknown; platform?: unknown };
+  let body: { expoPushToken?: unknown; platform?: unknown; language?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -28,6 +28,9 @@ export async function POST(req: NextRequest) {
     typeof body.expoPushToken === 'string' ? body.expoPushToken.trim() : '';
   const platform =
     typeof body.platform === 'string' ? body.platform.trim().toLowerCase() : null;
+
+  // The app's language on this phone, so alerts arrive in it.
+  const language = typeof body.language === 'string' && /^[a-z]{2}$/.test(body.language) ? body.language : null;
 
   if (!expoPushToken || !expoPushToken.startsWith('ExponentPushToken')) {
     return NextResponse.json(
@@ -45,6 +48,7 @@ export async function POST(req: NextRequest) {
       user_id: auth.user.id,
       expo_push_token: expoPushToken,
       platform,
+      language,
     },
     { onConflict: 'expo_push_token' }
   );

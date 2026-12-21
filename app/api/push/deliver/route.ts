@@ -12,6 +12,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { sendPushNotifications } from '@/lib/push';
+import { localizeNotification } from '@/lib/notification-text';
 
 export async function POST(req: NextRequest) {
   // Verify webhook secret
@@ -44,7 +45,7 @@ export async function POST(req: NextRequest) {
 
   const { data: rows, error } = await admin
     .from('push_tokens')
-    .select('expo_push_token')
+    .select('expo_push_token, language')
     .eq('user_id', userId);
 
   if (error) {
@@ -59,8 +60,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true, sent: 0 });
   }
 
-  const tokens = rows.map((r) => r.expo_push_token);
-  await sendPushNotifications(tokens, title, pushBody ?? '', data);
+  // Each phone gets the alert in the language its app is set to.
+  const type = typeof (data as { type?: unknown } | undefined)?.type === 'string' ? (data as { type: string }).type : '';
+  const byLanguage = new Map<string, string[]>();
+  for (const r of rows) {
+    const lang = r.language ?? 'en';
+    byLanguage.set(lang, [...(byLanguage.get(lang) ?? []), r.expo_push_token]);
+  }
+  for (const [lang, tokens] of byLanguage) {
+    const text = await localizeNotification({ type, title, body: pushBody ?? '' }, lang);
+    await sendPushNotifications(tokens, text.title, text.body ?? '', data);
+  }
 
-  return NextResponse.json({ success: true, sent: tokens.length });
+  return NextResponse.json({ success: true, sent: rows.length });
 }
