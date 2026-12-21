@@ -925,7 +925,7 @@
   "downloads.step_1": "I-tap ang “I-download para sa Android” sa phone mo.",
   "downloads.step_2": "Buksan ang na-download na file. Kung magtanong ang Android, payagan ang install mula sa browser mo.",
   "downloads.step_3": "Buksan ang Ocean Sentinel at mag-sign in gamit ang UAEAngler account mo.",
-  "downloads.step_4": "Payagan ang notifications para matanggap mo ang mga go fishing alert.",
+  "downloads.step_4": "Payagan ang notifications para matanggap mo ang mga message, reply at go fishing alert.",
   "downloads.title": "Dalhin ang UAEAngler sa tubig.",
   "downloads.update_note": "May app ka na? I-install lang ang version na ito sa ibabaw nito. Walang magbabago sa account at mga catch mo.",
   "downloads.version_direct": "Bersyon {version} · {size} · direktang download",
@@ -3030,5 +3030,12 @@
   "notif.club_invite_body": "{name}, nag-imbita sa iyo na sumali sa {club}",
   "notif.someone": "Isang angler",
   "notif.a_club": "isang club",
-  "notif.a_group": "isang group"
+  "notif.a_group": "isang group",
+  "downloads.new_1": "Notifications sa Android: malalaman mo agad ang mga bagong message, reply at mention",
+  "downloads.new_2": "May bell sa Home at Komunidad na naglilista ng mga notification mo; i-tap ang isa para buksan ang chat, club o usapan sa forum",
+  "downloads.new_3": "Katulong sa pangingisda: magtanong tungkol sa mga spot, isda, patakaran at kondisyon",
+  "downloads.new_4": "Dinadala ka ng button na “May app ka na? Buksan ang spot na ito sa app” sa uaeangler.com diretso sa spot",
+  "downloads.new_5": "AI fish identification: libre bawat buwan, mas marami sa Premium",
+  "downloads.new_6": "Fish biting index, at go fishing alert sa gabi bago ang magandang araw sa mga spot na fina-follow mo",
+  "downloads.new_7": "Kusang darating ang mga update sa susunod na buksan mo ang app"
 }

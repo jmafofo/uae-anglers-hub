@@ -30,7 +30,7 @@ export default async function DownloadsPage() {
           <p className="mt-2 text-sm text-slate-600">{GOOGLE_PLAY_URL ? t('downloads.version_play', { version: ANDROID_VERSION }) : t('downloads.version_direct', { version: ANDROID_VERSION, size: ANDROID_SIZE })}</p>
           <a href={android} target="_blank" rel="noopener noreferrer" className="coastal-button mt-6 inline-flex"><Download size={18} />{t('downloads.android_button')}</a>
           <h3 className="mt-8 text-sm font-semibold uppercase tracking-wider text-slate-600">{t('downloads.whats_new')}</h3>
-          <ul className="mt-3 space-y-2 text-sm text-slate-700">{ANDROID_WHATS_NEW.map(t => <li key={t} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-teal-800" />{t}</li>)}</ul>
+          <ul className="mt-3 space-y-2 text-sm text-slate-700">{ANDROID_WHATS_NEW.map(k => <li key={k} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-teal-800" />{t(k)}</li>)}</ul>
           {!GOOGLE_PLAY_URL && <>
             <h3 className="mt-8 text-sm font-semibold uppercase tracking-wider text-slate-600">{t('downloads.how_to_install')}</h3>
             <ol className="mt-3 list-decimal space-y-2 ps-5 text-sm text-slate-700">{steps.map(s => <li key={s}>{t(s)}</li>)}</ol>

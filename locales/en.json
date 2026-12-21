@@ -925,7 +925,7 @@
   "downloads.step_1": "Tap “Download for Android” on your phone.",
   "downloads.step_2": "Open the downloaded file. If Android asks, allow installs from your browser.",
   "downloads.step_3": "Open Ocean Sentinel and sign in with your UAEAngler account.",
-  "downloads.step_4": "Allow notifications so your go fishing alerts can reach you.",
+  "downloads.step_4": "Allow notifications so messages, replies and go fishing alerts can reach you.",
   "downloads.title": "Take UAEAngler to the water.",
   "downloads.update_note": "Already have the app? Install this version over it. Your account and catches stay as they are.",
   "downloads.version_direct": "Version {version} · {size} · direct download",
@@ -3030,5 +3030,12 @@
   "notif.club_invite_body": "{name} invited you to join {club}",
   "notif.someone": "Someone",
   "notif.a_club": "a club",
-  "notif.a_group": "a group"
+  "notif.a_group": "a group",
+  "downloads.new_1": "Notifications on Android: you hear about new messages, replies and mentions straight away",
+  "downloads.new_2": "A bell on Home and Community lists your notifications; tap one to open the chat, club or forum thread",
+  "downloads.new_3": "Fishing assistant: ask about spots, fish, rules and conditions",
+  "downloads.new_4": "On spot pages at uaeangler.com, “Already have the app? Open this spot” takes you straight to the spot",
+  "downloads.new_5": "AI fish identification: free every month, more with Premium",
+  "downloads.new_6": "Fish biting index, and go fishing alerts the evening before a strong day at spots you follow",
+  "downloads.new_7": "Updates arrive by themselves the next time you open the app"
 }

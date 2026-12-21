@@ -3,7 +3,7 @@
 // the direct download instead.
 export const APP_STORE_URL = '';
 export const GOOGLE_PLAY_URL = '';
-export const ANDROID_APK_URL = 'https://expo.dev/artifacts/eas/_zrQvILmdBwadgzHoin77Q5KhSAEC3wwukJE0Pln95M.apk';
+export const ANDROID_APK_URL = 'https://expo.dev/artifacts/eas/GUyTXqz5DlTpp3RFXmtgVd5LIKE7Em1NB7NEsuavI2o.apk';
 /**
  * Premium is sold on the website only and unlocks the app on the same account.
  * Prices from 2026-12-17; people who subscribed earlier keep the price they pay.
@@ -18,16 +18,6 @@ export const PREMIUM_MONTHLY_FILS = 1499;
 export const PREMIUM_YEARLY_FILS = 9900;
 /** Shown on /downloads. Update with each new Android build. */
 export const ANDROID_VERSION = '1.0.8';
-export const ANDROID_SIZE = '92 MB';
-export const ANDROID_WHATS_NEW = [
-  'Automatic updates: after this version, fixes arrive by themselves the next time you open the app',
-  'Tapping a spot no longer closes the app: Show on map and Directions open Google Maps',
-  'Profile shows your name and your creator page link',
-  'The water pollution check now says why if it cannot run, and Profile shows the app version',
-  'Taking a photo no longer leaves a white screen',
-  'All 106 UAE species, one Scan Fish button, and Forgot password on the sign-in screen',
-  'New UAEAngler icon, and Continue with Google now signs you in',
-  'Fish biting index: the best days and hours to fish at each spot',
-  'Go fishing alerts the evening before a strong day at spots you follow',
-  'AI fish identification with Ocean Sentinel Premium',
-];
+export const ANDROID_SIZE = '94 MB';
+/** Phrase keys (locales/<lang>.json) for the "What's new" list on /downloads. */
+export const ANDROID_WHATS_NEW = [1, 2, 3, 4, 5, 6, 7].map(n => `downloads.new_${n}`);

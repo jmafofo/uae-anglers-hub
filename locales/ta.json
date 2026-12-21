@@ -925,7 +925,7 @@
   "downloads.step_1": "உங்கள் phone-ல் “Android-க்கு download” என்பதைத் தட்டுங்கள்.",
   "downloads.step_2": "Download ஆன file-ஐத் திறங்கள். Android கேட்டால், உங்கள் browser-லிருந்து install செய்ய அனுமதியுங்கள்.",
   "downloads.step_3": "Ocean Sentinel-ஐத் திறந்து உங்கள் UAEAngler கணக்கில் sign in செய்யுங்கள்.",
-  "downloads.step_4": "\"மீன் பிடிக்கப் போகலாம்\" alerts உங்களை வந்தடைய notifications-ஐ அனுமதியுங்கள்.",
+  "downloads.step_4": "செய்திகள், பதில்கள், \"மீன் பிடிக்கப் போகலாம்\" alerts உங்களை வந்தடைய notifications-ஐ அனுமதியுங்கள்.",
   "downloads.title": "UAEAngler-ஐக் கடலுக்கு உடன் அழைத்துச் செல்லுங்கள்.",
   "downloads.update_note": "ஏற்கனவே app உள்ளதா? இந்த version-ஐ அதன் மேல் install செய்யுங்கள். உங்கள் கணக்கும் மீன் பதிவுகளும் அப்படியே இருக்கும்.",
   "downloads.version_direct": "Version {version} · {size} · நேரடி download",
@@ -3030,5 +3030,12 @@
   "notif.club_invite_body": "{name} உங்களை {club}-ல் சேர அழைத்தார்",
   "notif.someone": "ஒருவர்",
   "notif.a_club": "ஒரு கிளப்",
-  "notif.a_group": "ஒரு குரூப்"
+  "notif.a_group": "ஒரு குரூப்",
+  "downloads.new_1": "Android-ல் notifications: புதிய செய்திகள், பதில்கள், mentions பற்றி உடனே தெரியும்",
+  "downloads.new_2": "முகப்பு, சமூகம் திரைகளில் உள்ள மணி ஐகான் உங்கள் notifications-ஐக் காட்டும்; ஏதாவது ஒன்றைத் தட்டினால் அரட்டை, கிளப் அல்லது ஃபோரம் திரி திறக்கும்",
+  "downloads.new_3": "மீன்பிடி Assistant: Spots, மீன்கள், விதிகள், நிலைமைகள் பற்றிக் கேளுங்கள்",
+  "downloads.new_4": "uaeangler.com-ல் உள்ள \"ஆப் ஏற்கனவே உள்ளதா? இந்த இடத்தை ஆப்பில் திறங்கள்\" பட்டன் உங்களை நேராக அந்த இடத்துக்கே அழைத்துச் செல்லும்",
+  "downloads.new_5": "AI மீன் அடையாளம்: ஒவ்வொரு மாதமும் இலவசம், Premium-ல் இன்னும் அதிகம்",
+  "downloads.new_6": "மீன் கடி குறியீடு, மேலும் நீங்கள் follow செய்யும் Spots-ல் சிறந்த நாளுக்கு முந்தைய மாலை \"மீன் பிடிக்கப் போகலாம்\" alerts",
+  "downloads.new_7": "அடுத்த முறை app-ஐத் திறக்கும்போது updates தானாகவே வந்துவிடும்"
 }

@@ -925,7 +925,7 @@
   "downloads.step_1": "在手机上点击“下载 Android 版”。",
   "downloads.step_2": "打开下载的文件。如 Android 提示，请允许从浏览器安装应用。",
   "downloads.step_3": "打开 Ocean Sentinel，用你的 UAEAngler 账户登录。",
-  "downloads.step_4": "允许通知，这样出钓提醒才能及时送达。",
+  "downloads.step_4": "允许通知，这样消息、回复和出钓提醒才能及时送达。",
   "downloads.title": "带上 UAEAngler，去水边。",
   "downloads.update_note": "已经装了应用？直接覆盖安装此版本即可，你的账户和渔获都会保留。",
   "downloads.version_direct": "版本 {version} · {size} · 直接下载",
@@ -3030,5 +3030,12 @@
   "notif.club_invite_body": "{name} 邀请你加入 {club}",
   "notif.someone": "一位钓友",
   "notif.a_club": "一个俱乐部",
-  "notif.a_group": "一个群聊"
+  "notif.a_group": "一个群聊",
+  "downloads.new_1": "Android 通知：新消息、回复和 @ 提及第一时间提醒你",
+  "downloads.new_2": "首页和社区的铃铛会列出你的通知；点一下即可打开对应的聊天、俱乐部或论坛主题帖",
+  "downloads.new_3": "钓鱼助手：钓点、鱼类、规定、钓况都可以问",
+  "downloads.new_4": "uaeangler.com 上的“已有应用？在应用中打开此钓点”按钮，可直接带你到该钓点",
+  "downloads.new_5": "AI 识鱼：每月免费使用，Premium 次数更多",
+  "downloads.new_6": "鱼口指数；你关注的钓点遇上好日子时，前一天傍晚发送出钓提醒",
+  "downloads.new_7": "下次打开应用时，更新会自动送达"
 }
