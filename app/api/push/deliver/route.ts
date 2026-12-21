@@ -60,6 +60,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true, sent: 0 });
   }
 
+  // The app icon shows how many notifications are unread (this one included).
+  const { count: unread } = await admin
+    .from('notifications')
+    .select('id', { count: 'exact', head: true })
+    .eq('user_id', userId)
+    .eq('is_read', false);
+
   // Each phone gets the alert in the language its app is set to.
   const type = typeof (data as { type?: unknown } | undefined)?.type === 'string' ? (data as { type: string }).type : '';
   const byLanguage = new Map<string, string[]>();
@@ -69,7 +76,7 @@ export async function POST(req: NextRequest) {
   }
   for (const [lang, tokens] of byLanguage) {
     const text = await localizeNotification({ type, title, body: pushBody ?? '' }, lang);
-    await sendPushNotifications(tokens, text.title, text.body ?? '', data);
+    await sendPushNotifications(tokens, text.title, text.body ?? '', data, Math.max(1, unread ?? 1));
   }
 
   return NextResponse.json({ success: true, sent: rows.length });

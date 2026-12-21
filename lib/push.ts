@@ -42,7 +42,9 @@ export async function sendPushNotifications(
   tokens: string[],
   title: string,
   body: string,
-  data?: object
+  data?: object,
+  /** The number on the app icon (iPhone), e.g. the reader's unread notifications. */
+  badge = 1
 ): Promise<{ token: string; ticket: ExpoPushTicket }[]> {
   if (!tokens.length) return [];
 
@@ -60,7 +62,7 @@ export async function sendPushNotifications(
       body,
       data: data ?? {},
       sound: 'default',
-      badge: 1,
+      badge,
     }));
 
     try {
