@@ -1,6 +1,7 @@
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 
-export type Upload = { videoId: string; title: string; creator: string; published: string };
+/** entryId: the channel's featured entry, which members like when one of its uploads plays. */
+export type Upload = { videoId: string; title: string; creator: string; published: string; entryId?: string };
 
 const CHANNEL = /^UC[\w-]{22}$/;
 const HOUR = 3600;
@@ -56,14 +57,16 @@ async function embeddable(videoId: string): Promise<boolean> {
 
 /** The newest uploads of every featured channel, `perChannel` each, newest first. */
 export async function latestChannelUploads(perChannel = 2): Promise<Upload[]> {
-  const { data, error } = await getSupabaseAdmin().from('featured_videos').select('channel_id').eq('status', 'approved').not('channel_id', 'is', null);
+  const { data, error } = await getSupabaseAdmin().from('featured_videos').select('id,channel_id').eq('status', 'approved').not('channel_id', 'is', null);
   if (error) throw error;
-  const channels = [...new Set((data ?? []).map(r => r.channel_id as string))].slice(0, 30);
+  const entries = new Map<string, string>();
+  for (const r of data ?? []) if (!entries.has(r.channel_id as string)) entries.set(r.channel_id as string, r.id as string);
+  const channels = [...entries.keys()].slice(0, 30);
   const lists = await Promise.all(channels.map(async id => {
     const picked: Upload[] = [];
     for (const u of (await channelUploads(id)).slice(0, perChannel + 3)) {
       if (picked.length === perChannel) break;
-      if (await embeddable(u.videoId)) picked.push(u);
+      if (await embeddable(u.videoId)) picked.push({ ...u, entryId: entries.get(id) });
     }
     return picked;
   }));

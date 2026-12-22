@@ -24,15 +24,19 @@ type Clip = { id: string; creator: string; title: string; source: string; vote?:
 export default function FishingShowcase({ brands = [], videos = [], latest = [] }: { brands?: FilmBrand[]; videos?: RankedVideo[]; latest?: Upload[] }) {
   // Only the newest uploads of featured channels play. Older films stay on /videos;
   // they play here only if YouTube's feeds can't be read.
+  // A new upload is liked through its channel's entry, so every clip has a Like button.
   const voted = new Map(videos.map(v => [v.videoId, v]));
-  const fresh: Clip[] = latest.map(u => ({ id: u.videoId, creator: u.creator, title: u.title, source: `https://www.youtube.com/watch?v=${u.videoId}`, vote: voted.get(u.videoId) }));
+  const entries = new Map(videos.map(v => [v.id, v]));
+  const voteFor = (u: Upload): RankedVideo | undefined => voted.get(u.videoId)
+    ?? (u.entryId ? entries.get(u.entryId) ?? { id: u.entryId, videoId: u.videoId, title: u.title, creator: u.creator, likes: 0 } : undefined);
+  const fresh: Clip[] = latest.map(u => ({ id: u.videoId, creator: u.creator, title: u.title, source: `https://www.youtube.com/watch?v=${u.videoId}`, vote: voteFor(u) }));
   const fallback: Clip[] = videos.map(v => ({ id: v.videoId, creator: v.creator, title: v.title, source: `https://www.youtube.com/watch?v=${v.videoId}`, vote: v }));
   const { t, dir } = useT();
   const clips: Clip[] = fresh.length ? fresh : fallback.length ? fallback : CURATED;
   const count = clips.length;
   const [votes, setVotes] = useState<Record<string, { likes: number; liked: boolean }>>({});
   useEffect(() => {
-    if (!videos.length) return;
+    if (!videos.length && !latest.length) return;
     let live = true;
     (async () => {
       const r = await fetch('/api/videos', { headers: await getAuthHeaders() });
@@ -41,7 +45,7 @@ export default function FishingShowcase({ brands = [], videos = [], latest = [] 
       setVotes(Object.fromEntries(d.videos.map(v => [v.id, { likes: v.likes, liked: d.liked.includes(v.id) }])));
     })().catch(() => {});
     return () => { live = false; };
-  }, [videos]);
+  }, [videos, latest]);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [rotating, setRotating] = useState(false);
