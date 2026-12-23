@@ -45,10 +45,13 @@ export default async function PhotoCredits() {
                 const name = credit.kind === 'marina' ? marinaBySlug(credit.slug!)?.caption ?? slug : credit.kind === 'species'
                   ? fishSpecies.find(f => f.slug === slug)?.name ?? slug
                   : fishingSpots.find(s => s.slug === slug)?.name ?? slug;
-                const href = credit.kind === 'marina' ? `/charters/${credit.slug}` : credit.kind === 'species' ? `/species/${slug}` : `/spots/${slug}`;
+                // Hidden spots and retired species keep their credit but no link (their pages are gone).
+                const href = credit.kind === 'marina' ? `/charters/${credit.slug}` : credit.kind === 'species'
+                  ? (fishSpecies.some(f => f.slug === slug) ? `/species/${slug}` : null)
+                  : (fishingSpots.some(s => s.slug === slug) ? `/spots/${slug}` : null);
                 return (
                   <article key={slug} className="rounded-xl border border-slate-200 bg-white p-5">
-                    <Link href={href} className="font-semibold text-teal-900">{name}</Link>
+                    {href ? <Link href={href} className="font-semibold text-teal-900">{name}</Link> : <span className="font-semibold text-teal-900">{name}</span>}
                     <span className="ms-2 text-xs uppercase tracking-wide text-slate-600">{t(`credits.kind_${credit.kind}`)}</span>
                     <p className="mt-3 text-sm">{credit.author}</p>
                     <p className="mt-3 text-sm"><a href={credit.licenseUrl} className="text-teal-800 underline">{t('credits.source_license')}</a> · {credit.license}</p>

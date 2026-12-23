@@ -15,7 +15,8 @@ export const STRIP_CLIPS: Clip[] = [clip('band-school'), { ...clip('band-trevall
 const ROTATE_MS = 7000, RATE = 0.7, FADE_MS = 2200;
 
 /** Muted, slowed film that crossfades between clips. Reduced-motion and data-saver visitors get the still frame. */
-export default function LiveWater({ clips = UNDERWATER, children }: { clips?: Clip[]; children?: React.ReactNode }) {
+/** priority: the first picture on the page (home hero), fetched before everything else. */
+export default function LiveWater({ clips = UNDERWATER, children, priority = false }: { clips?: Clip[]; children?: React.ReactNode; priority?: boolean }) {
   const [motionOk, setMotionOk] = useState(false);
   const [active, setActive] = useState(0);
   const box = useRef<HTMLDivElement>(null);
@@ -57,7 +58,7 @@ export default function LiveWater({ clips = UNDERWATER, children }: { clips?: Cl
   return (
     <div ref={box} className="absolute inset-0 isolate overflow-hidden bg-[#0f5d86]" aria-hidden="true">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={clips[0].poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={clips[0].poster} alt="" fetchPriority={priority ? 'high' : undefined} loading={priority ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover" />
       {motionOk && clips.map((clip, i) => (
         <video
           key={clip.src}

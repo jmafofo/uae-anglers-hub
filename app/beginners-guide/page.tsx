@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import { getT } from '@/lib/i18n/server';
+import { fishingSpots } from '@/lib/spots';
 import { rich } from '@/lib/i18n/rich';
 
 export const metadata: Metadata = {
@@ -21,6 +22,8 @@ const beginnerSpots = [
   { name: 'Sharjah Corniche', slug: 'sharjah-corniche', key: 'sharjah_corniche' },
   { name: 'Al Khan Lagoon', slug: 'al-khan-lagoon', key: 'al_khan' },
 ];
+// Only spots that still have a page (hidden spots are left out).
+const shownSpots = beginnerSpots.filter(s => fishingSpots.some(f => f.slug === s.slug));
 const TACKLE = ['shore', 'boat', 'hooks', 'lures'];
 
 const linkClass = 'text-teal-800 hover:text-teal-800 transition-colors';
@@ -64,7 +67,7 @@ export default async function BeginnersGuidePage() {
           <H k="guide.spots_title" />
           <P k="guide.spots_intro" />
           <ul className="space-y-3 text-slate-700 list-disc ps-5 mt-4">
-            {beginnerSpots.map((spot) => (
+            {shownSpots.map((spot) => (
               <li key={spot.slug}>
                 <Link
                   href={`/spots/${spot.slug}`}
